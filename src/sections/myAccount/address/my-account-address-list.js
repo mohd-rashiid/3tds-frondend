@@ -1,0 +1,194 @@
+'use client';
+
+import dynamic from 'next/dynamic';
+import { useSnackbar } from 'notistack';
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import AddIcon from '@mui/icons-material/Add';
+import { Grid, Card, Button, Typography, CircularProgress } from '@mui/material';
+
+import { useBoolean } from 'src/hooks/use-boolean';
+import useLocalizedText from 'src/hooks/useLocalizedText';
+
+import { colors } from 'src/utils/colors';
+
+import { getProfileState } from 'src/server/selectors/selector';
+import { removeAddress, fetchAllAddress, makeDefaultAddress } from 'src/server/slice/userSlice';
+
+import { ConfirmDialog } from 'src/components/custom-dialog';
+
+import { MyProfileAddressSkeleton } from 'src/sections/myAccount/address/address-skeleton';
+
+const AddressForm = dynamic(() => import('src/sections/checkout/address/address-new-form'), {
+  ssr: false,
+});
+
+const MyAccountAddress = dynamic(
+  () => import('src/sections/myAccount/address/my-account-address'),
+  { ssr: false }
+);
+
+export default function MyAccountAddressList() {
+  const getText = useLocalizedText();
+  const dispatch = useDispatch();
+  const { enqueueSnackbar } = useSnackbar();
+
+  const addressForm = useBoolean();
+
+  const { loading, createAddressLoading, address } = useSelector(getProfileState);
+
+  const defaultAddress =
+    address?.userShippingAddresses?.find((item) => item.is_default === true) || null;
+  const nonDefaultAddresses =
+    address?.userShippingAddresses?.filter((item) => !item.is_default) || [];
+
+  useEffect(() => {
+    const credentials = {
+      state: {
+        filter_data: {
+          is_deleted: false,
+          is_active: true,
+        },
+      },
+      page: 1,
+      search: '',
+      limit: 10,
+    };
+    dispatch(fetchAllAddress(credentials));
+  }, [dispatch]);
+
+  const [selectedAddressId, setSelectedAddressId] = useState('');
+
+  const handleEditAddress = (addressId) => {
+    addressForm.onTrue();
+    setSelectedAddressId(addressId);
+  };
+
+  const handleCloseAddressForm = () => {
+    addressForm.onFalse();
+    setSelectedAddressId('');
+  };
+
+  const confirmRemoveAddress = useBoolean();
+
+  const handleRemoveAddressPopup = (addressId) => {
+    confirmRemoveAddress?.onTrue();
+    setSelectedAddressId(addressId);
+  };
+
+  const handleDeleteAddressConfirmClick = () => {
+    const credentials = {
+      addressId: selectedAddressId,
+      onClosePopup: confirmRemoveAddress?.onFalse,
+      enqueueSnackbar,
+    };
+    dispatch(removeAddress(credentials));
+  };
+  const handleMakeDefaultAddressClick = (addressUid) => {
+    const credentials = {
+      state: {
+        user_shipping_address: addressUid,
+        is_default: true,
+      },
+      enqueueSnackbar,
+      dispatch,
+    };
+
+    dispatch(makeDefaultAddress(credentials));
+  };
+  return (
+    <>
+      {addressForm.value && (
+        <AddressForm
+          variant="popup"
+          open={addressForm.value}
+          onClose={handleCloseAddressForm}
+          updateDataId={selectedAddressId}
+        />
+      )}
+      <Grid container spacing={2} mb={3}>
+        {loading ? (
+          <Grid item xs={12} sm={12} md={12} sx={{ display: 'flex', flexDirection: 'column' }}>
+            <MyProfileAddressSkeleton />
+          </Grid>
+        ) : (
+          <>
+            <Grid item xs={12} sm={6} md={4} sx={{ display: 'flex', flexDirection: 'column' }}>
+              <Card
+                onClick={() => {
+                  setSelectedAddressId('');
+                  addressForm.onTrue();
+                }}
+                sx={{
+                  height: '100%',
+                  minHeight: '150px',
+                  p: 2,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 1,
+                  cursor: 'pointer',
+                }}
+              >
+                <AddIcon sx={{ color: 'grey' }} />
+
+                <Typography variant="body2" color={colors.themeSecondary}>
+                  {getText('add_new_address')}
+                </Typography>
+              </Card>
+            </Grid>
+
+            {defaultAddress ? (
+              <Grid item xs={12} sm={6} md={8} sx={{ display: 'flex', flexDirection: 'column' }}>
+                <MyAccountAddress
+                  address={defaultAddress}
+                  onClose={handleCloseAddressForm}
+                  updateDataId={selectedAddressId}
+                  handleEditAddress={handleEditAddress}
+                  handleRemoveAddressPopup={handleRemoveAddressPopup}
+                  AddressDefault="default"
+                />
+              </Grid>
+            ) : (
+              <Grid item xs={12} sm={6} md={8} sx={{ display: 'flex', flexDirection: 'column' }} />
+            )}
+
+            {nonDefaultAddresses.map((data, index) => (
+              <Grid item xs={12} sm={6} md={4} key={index} sx={{ display: 'flex' }}>
+                <MyAccountAddress
+                  address={data}
+                  onClose={handleCloseAddressForm}
+                  updateDataId={selectedAddressId}
+                  handleEditAddress={handleEditAddress}
+                  handleRemoveAddressPopup={handleRemoveAddressPopup}
+                  setDefaultAddress="setDefaultAddress"
+                  handleMakeDefaultAddressClick={handleMakeDefaultAddressClick}
+                />
+              </Grid>
+            ))}
+          </>
+        )}
+      </Grid>
+      {confirmRemoveAddress.value && (
+        <ConfirmDialog
+          open={confirmRemoveAddress.value}
+          onClose={confirmRemoveAddress.onFalse}
+          title={getText('remove')}
+          content={`${getText('are_you_sure_you_want_to_delete_this_address')}?`}
+          action={
+            <Button variant="contained" color="error" onClick={handleDeleteAddressConfirmClick}>
+              {getText('remove')}{' '}
+              {createAddressLoading && (
+                <CircularProgress color="inherit" size={14} sx={{ color: '#fff', mx: 1 }} />
+              )}
+            </Button>
+          }
+        />
+      )}
+    </>
+  );
+}
+
+MyAccountAddressList.propTypes = {};

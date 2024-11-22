@@ -1,0 +1,112 @@
+import React from 'react';
+import { useSelector } from 'react-redux';
+import { usePathname } from 'next/navigation';
+import { CartIcon } from 'public/assets/icon/CartIcon';
+import { HomeIcon } from 'public/assets/icon/HomeIcon';
+import { UserIcon } from 'public/assets/icon/UserIcon';
+import { ProductIcon } from 'public/assets/icon/ProductIcon';
+import { CartActiveIcon } from 'public/assets/icon/CartActiveIcon';
+import { HomeActiveIcon } from 'public/assets/icon/HomeActiveIcon';
+import { UserActiveIcon } from 'public/assets/icon/UserActiveIcon';
+import { ProductActiveIcon } from 'public/assets/icon/ProductActiveIcon';
+
+import { Box, Badge, Stack, Typography } from '@mui/material';
+
+import { paths } from 'src/routes/paths';
+
+import useLocalizedText from 'src/hooks/useLocalizedText';
+import { useGetToken } from 'src/hooks/useHandleSessions';
+
+import { colors } from 'src/utils/colors';
+
+import { TOKEN_PREFIX } from 'src/server/http';
+import { getCartSate } from 'src/server/selectors/selector';
+
+import OspLink from 'src/components/link/osp-link';
+
+const MobileFooterBar = () => {
+  const pathname = usePathname();
+  const getText = useLocalizedText();
+  const { token, isSuccess } = useGetToken(TOKEN_PREFIX);
+
+  const { cart } = useSelector(getCartSate);
+
+  const footerData = [
+    {
+      title: `${getText('home')}`,
+      link: '/',
+      icon: (
+        <HomeIcon
+          sx={{ display: 'flex', alignItems: 'center' }}
+          className="footer-icon-color-svg"
+        />
+      ),
+      activeIcon: <HomeActiveIcon className="footer-icon" />,
+    },
+    {
+      title: `${getText('products')}`,
+      link: `${paths.public.products}/`,
+      icon: (
+        <ProductIcon
+          className="footer-icon-color-svg"
+          sx={{ display: 'flex', alignItems: 'center' }}
+        />
+      ),
+      activeIcon: <ProductActiveIcon className="m-auto d-block" />,
+    },
+    {
+      title: `${getText('cart')}`,
+      link: `${paths.public.cart}/`,
+      icon: (
+        <>
+          {cart?.cart_items?.length > 0 ? (
+            <Badge badgeContent={cart?.cart_items?.length} color="primary">
+              <CartIcon className="footer-icon-color-svg" />
+            </Badge>
+          ) : (
+            <CartIcon className="footer-icon-color-svg" />
+          )}
+        </>
+      ),
+      activeIcon: <CartActiveIcon className="m-auto d-block" />,
+    },
+    {
+      title: `${getText('Account')}`,
+      link: isSuccess && token ? `${paths.private.my_account.root}/` : `${paths.public.login}/`,
+      icon: <UserIcon className="footer-icon-color-svg" />,
+      activeIcon: <UserActiveIcon className="m-auto d-block" />,
+    },
+  ];
+
+  return (
+    <footer
+      className="main"
+      style={{
+        backgroundColor: '#232B35',
+        position: 'fixed',
+        bottom: 0,
+        width: '100%',
+        zIndex: 2,
+        boxShadow: 'rgba(100, 100, 111, 0.2) 0px 7px 29px 0px',
+      }}
+    >
+      <Stack direction="row" justifyContent="space-between" px={2} pt={2}>
+        {footerData?.map((item, key) => (
+          <OspLink key={key} sx={{ '&:hover': { textDecoration: 'none' } }} href={item?.link || ''}>
+            <Box display="flex" flexDirection="column" alignItems="center">
+              {pathname === item?.link ? item?.activeIcon : item?.icon}
+              <Typography color={pathname === item?.link ? 'white' : '#7e7e7e'} fontSize={12}>
+                {item?.title}
+              </Typography>
+              {pathname === item?.link && (
+                <Box mb={1} width="100%" sx={{ borderBottom: `2px solid ${colors.themeSecondary}` }} />
+              )}
+            </Box>
+          </OspLink>
+        ))}
+      </Stack>
+    </footer>
+  );
+};
+
+export default MobileFooterBar;
