@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import { Box, Stack } from '@mui/system';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -15,8 +14,6 @@ import { fDate } from 'src/utils/format-time';
 import Image from 'src/components/image';
 import { useLightBox } from 'src/components/lightbox';
 
-const TextMaxLine = dynamic(() => import('src/components/text-max-line'), { ssr: false });
-const Lightbox = dynamic(() => import('src/components/lightbox/lightbox'), { ssr: false });
 // ----------------------------------------------------------------------
 
 export default function MyAccountReview({ review, handleRemoveAddressPopup }) {

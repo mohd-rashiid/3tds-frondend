@@ -1,9 +1,6 @@
-'use client';
-
 import { m } from 'framer-motion';
 import { useEffect } from 'react';
 import parse from 'html-react-parser';
-import { usePathname } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Stack } from '@mui/system';
@@ -17,6 +14,7 @@ import { getSettingsState } from 'src/server/selectors/selector';
 import { varBounce, MotionContainer } from 'src/components/animate';
 
 import { LegalSkeleton } from './legal-skeleton';
+import { usePathname } from 'next/navigation';
 
 // ----------------------------------------------------------------------
 

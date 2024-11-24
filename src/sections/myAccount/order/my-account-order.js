@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { useSelector } from 'react-redux';
 
 import { Box, Stack } from '@mui/system';
@@ -21,12 +20,6 @@ import { useCurrency } from 'src/providers/CurrencyProvider';
 import { getOrderSingleViewState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
-
-const TextMaxLine = dynamic(() => import('src/components/text-max-line'), { ssr: false });
-
-const ReviewDialog = dynamic(() => import('src/sections/product/review/reviewModal'), {
-  ssr: false,
-});
 
 // ----------------------------------------------------------------------
 

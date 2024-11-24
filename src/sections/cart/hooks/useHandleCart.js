@@ -1,4 +1,3 @@
-import dynamic from 'next/dynamic';
 import { useSnackbar } from 'notistack';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -13,10 +12,6 @@ import useTranslatedText from 'src/hooks/useTranslatedText';
 import { TOKEN_PREFIX } from 'src/server/http';
 import { getCartSate } from 'src/server/selectors/selector';
 import { updateMyCart, updateLocalCart } from 'src/server/slice/cartOrderSlice';
-
-const TextMaxLine = dynamic(() => import('src/components/text-max-line/text-max-line'), {
-  ssr: false,
-});
 
 const useHandleCart = ({ product }) => {
   const dispatch = useDispatch();

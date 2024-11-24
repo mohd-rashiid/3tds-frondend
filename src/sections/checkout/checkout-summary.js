@@ -1,6 +1,5 @@
 import { Fragment } from 'react';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { useSelector } from 'react-redux';
 
 import Box from '@mui/material/Box';
@@ -24,11 +23,6 @@ import { useCurrency } from 'src/providers/CurrencyProvider';
 import { getCartSate, getOrderState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
-
-const Scrollbar = dynamic(() => import('src/components/scrollbar'), { ssr: false });
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
-
-const CheckoutProductList = dynamic(() => import('./checkout-item-card'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

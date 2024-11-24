@@ -1,6 +1,5 @@
 import { Fragment } from 'react';
 import { useSelector } from 'react-redux';
-import { usePathname } from 'next/navigation';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -12,6 +11,7 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Accordion, CardMedia, AccordionDetails, AccordionSummary } from '@mui/material';
 
 import { paths } from 'src/routes/paths';
+import { usePathname } from 'src/routes/hooks';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import useTranslatedText from 'src/hooks/useTranslatedText';

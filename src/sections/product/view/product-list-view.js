@@ -1,6 +1,3 @@
-'use client';
-
-import dynamic from 'next/dynamic';
 import { useDispatch, useSelector } from 'react-redux';
 import { useMemo, useState, useEffect, useCallback } from 'react';
 
@@ -20,12 +17,6 @@ import { getProductState } from 'src/server/selectors/selector';
 import { fetchAllProducts } from 'src/server/slice/productSlice';
 
 import { useSettingsContext } from 'src/components/settings';
-
-const ProductSort = dynamic(() => import('../list-filter/product-sort'), { ssr: false });
-const ProductList = dynamic(() => import('../list-filter/product-list'), { ssr: false });
-const ProductLimit = dynamic(() => import('../list-filter/product-limit'), { ssr: false });
-const ProductFilters = dynamic(() => import('../list-filter/product-filters'), { ssr: false });
-const EmptyContent = dynamic(() => import('src/components/empty-content'), { ssr: false });
 
 export const PRODUCT_LIMIT_OPTIONS = [
   { value: '2', label: '2' },

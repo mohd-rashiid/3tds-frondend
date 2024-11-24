@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -14,9 +13,6 @@ import { fShortenNumber } from 'src/utils/format-number';
 import { fetchReview } from 'src/server/slice/reviewSlice';
 import { checkProductPurchase } from 'src/server/slice/productSlice';
 import { getReviewState, getProductState } from 'src/server/selectors/selector';
-
-const ReviewDialog = dynamic(() => import('./reviewModal'), { ssr: false });
-const ProductReviewList = dynamic(() => import('./product-review-list'), { ssr: false });
 
 const variants = {
   hidden: { opacity: 0, y: 20 },

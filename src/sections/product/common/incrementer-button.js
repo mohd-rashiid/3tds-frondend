@@ -1,13 +1,10 @@
 import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
-import dynamic from 'next/dynamic';
 
 import Stack from '@mui/material/Stack';
 import { alpha } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import { Box, CircularProgress } from '@mui/material';
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

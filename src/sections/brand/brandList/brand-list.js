@@ -1,8 +1,5 @@
-'use client';
-
 import { useEffect } from 'react';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Box } from '@mui/system';
@@ -26,9 +23,7 @@ import Image from 'src/components/image';
 import { useSettingsContext } from 'src/components/settings';
 
 import { BrandItemSkeleton } from './brand-skeleton';
-
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
-const TextMaxLine = dynamic(() => import('src/components/text-max-line'), { ssr: false });
+import OspLink from 'src/components/link/osp-link';
 
 export default function BrandListView() {
   const settings = useSettingsContext();

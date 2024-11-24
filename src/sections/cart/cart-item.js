@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { useSnackbar } from 'notistack';
 import { useDispatch } from 'react-redux';
 
@@ -27,13 +26,6 @@ import { fetchWishListUpdate } from 'src/server/slice/userSlice';
 import Image from 'src/components/image';
 
 import useHandleCart from './hooks/useHandleCart';
-
-const IncrementorButton = dynamic(() => import('../product/common/incrementer-button'), {
-  ssr: false,
-});
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
-const TextMaxLine = dynamic(() => import('src/components/text-max-line'), { ssr: false });
 
 export default function CartProductList({ cartItem }) {
   const getText = useLocalizedText();

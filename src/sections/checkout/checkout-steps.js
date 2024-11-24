@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import Box from '@mui/material/Box';
 import Step from '@mui/material/Step';
@@ -8,8 +7,6 @@ import Stepper from '@mui/material/Stepper';
 import { styled } from '@mui/material/styles';
 import StepLabel, { stepLabelClasses } from '@mui/material/StepLabel';
 import MuiStepConnector, { stepConnectorClasses } from '@mui/material/StepConnector';
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

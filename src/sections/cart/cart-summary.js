@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { useSnackbar } from 'notistack';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -31,20 +30,6 @@ import { TOKEN_PREFIX } from 'src/server/http';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 import { getOrderState } from 'src/server/selectors/selector';
 import { resetCoupon, validateCoupon } from 'src/server/slice/cartOrderSlice';
-// import {
-//   Chip,
-//   Tooltip,
-//   Accordion,
-//   CircularProgress,
-//   AccordionDetails,
-//   AccordionSummary,
-// } from '@mui/material';
-const Chip = dynamic(() => import('@mui/material/Chip'), { ssr: false });
-const Tooltip = dynamic(() => import('@mui/material/Tooltip'), { ssr: false });
-const Accordion = dynamic(() => import('@mui/material/Accordion'), { ssr: false });
-const CircularProgress = dynamic(() => import('@mui/material/CircularProgress'), { ssr: false });
-const AccordionDetails = dynamic(() => import('@mui/material/AccordionDetails'), { ssr: false });
-const AccordionSummary = dynamic(() => import('@mui/material/AccordionSummary'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

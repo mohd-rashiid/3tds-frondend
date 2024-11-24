@@ -1,7 +1,4 @@
-'use client';
-
 import * as Yup from 'yup';
-import dynamic from 'next/dynamic';
 import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
 import { useState, useEffect } from 'react';
@@ -25,18 +22,14 @@ import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
 import { colors } from 'src/utils/colors';
 
+import MainLayout from 'src/layouts/main';
 import { TOKEN_PREFIX } from 'src/server/http';
 import { getAuthState } from 'src/server/selectors/selector';
 import { CART_KEY, uploadBulkCart } from 'src/server/slice/cartOrderSlice';
 import { loginUser, verifyOtp, guestUserLogin } from 'src/server/slice/authentication';
 
-import { RHFCode } from 'src/components/hook-form';
+import FormProvider, { RHFCode } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
-
-const MainLayout = dynamic(() => import('src/layouts/main'), { ssr: false });
-const FormProvider = dynamic(() => import('src/components/hook-form/form-provider'), {
-  ssr: false,
-});
 
 const LoginView = () => {
   const dispatch = useDispatch();

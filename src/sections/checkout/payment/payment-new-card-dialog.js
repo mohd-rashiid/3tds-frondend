@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -12,8 +11,6 @@ import DialogContent from '@mui/material/DialogContent';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

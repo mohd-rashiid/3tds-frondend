@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import React, { useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
@@ -7,8 +6,6 @@ import { Autoplay, Navigation } from 'swiper/modules';
 import { Box, IconButton } from '@mui/material';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import KeyboardArrowLeftRoundedIcon from '@mui/icons-material/KeyboardArrowLeftRounded';
-
-const ProductCardOne = dynamic(() => import('./product-card-one'), { ssr: false });
 
 // SwiperCore.use([Navigation, Autoplay]);
 

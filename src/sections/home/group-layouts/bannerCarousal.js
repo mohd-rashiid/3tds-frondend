@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 
@@ -11,8 +10,6 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 import Image from 'src/components/image';
 
 import { useResponsive } from '../../../hooks/useResponsive';
-
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
 
 // SwiperCore.use([Navigation, Autoplay]);
 

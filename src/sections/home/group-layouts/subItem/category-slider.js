@@ -1,10 +1,9 @@
 import React from 'react';
-import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 
-const CategoryList = dynamic(() => import('../../categoryList'), { ssr: false });
+import CategoryList from '../../categoryList';
 
 function CategorySlider({ handleData }) {
   return (

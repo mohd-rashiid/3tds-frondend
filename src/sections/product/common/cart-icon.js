@@ -1,13 +1,10 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import Box from '@mui/material/Box';
 import Badge from '@mui/material/Badge';
 
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

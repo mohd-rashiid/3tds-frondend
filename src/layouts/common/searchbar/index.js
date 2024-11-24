@@ -301,6 +301,8 @@ const ResultItem = ({ product, handleClick }) => {
     </Box>
   );
 };
+
 ResultItem.propTypes = {
   product: PropTypes.object,
+  handleClick: PropTypes.any,
 };

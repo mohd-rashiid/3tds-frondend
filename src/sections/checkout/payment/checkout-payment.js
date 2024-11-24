@@ -1,6 +1,5 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -30,11 +29,6 @@ import { colors } from 'src/utils/colors';
 
 import { getOrderState } from 'src/server/selectors/selector';
 import { createOrder, updateOrder, handleOrderLocalData } from 'src/server/slice/cartOrderSlice';
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
-const FormProvider = dynamic(() => import('src/components/hook-form'), { ssr: false });
-
-const CheckoutSummary = dynamic(() => import('../checkout-summary'), { ssr: false });
 
 export default function CheckoutPayment({ onBackStep, dataOption }) {
   const checkout = {

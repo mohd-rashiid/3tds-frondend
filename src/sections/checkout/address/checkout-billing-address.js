@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { useSnackbar } from 'notistack';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -49,13 +48,6 @@ import {
 import { ConfirmDialog } from 'src/components/custom-dialog';
 
 import { AddressItem, AddressNewForm } from '.';
-
-const AddressForm = dynamic(() => import('./address-new-form'), { ssr: false });
-const CheckoutSummary = dynamic(() => import('../checkout-summary'), { ssr: false });
-const AddressAlertDialog = dynamic(() => import('./address-confirmation'), { ssr: false });
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
-// ----------------------------------------------------------------------
 
 export default function CheckoutBillingAddress({
   onNextStep,

@@ -1,11 +1,11 @@
-import NextLink from 'next/link';
 import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
+import { Link } from 'react-router-dom';
 
 const OspLink = forwardRef(({ href, children, sx, ...props }, ref) => {
   if (typeof href === 'string') {
     return (
-      <NextLink
+      <Link
         href={href}
         passHref
         prefetch
@@ -20,7 +20,7 @@ const OspLink = forwardRef(({ href, children, sx, ...props }, ref) => {
         {...props}
       >
         {children}
-      </NextLink>
+      </Link>
     );
   }
   return '';

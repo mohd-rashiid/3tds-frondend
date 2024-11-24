@@ -1,7 +1,4 @@
-'use client';
-
 import React from 'react';
-import dynamic from 'next/dynamic';
 
 import { Stack, Container } from '@mui/system';
 import { Button, Typography } from '@mui/material';
@@ -14,9 +11,6 @@ import useLocalizedText from 'src/hooks/useLocalizedText';
 import { colors } from 'src/utils/colors';
 
 import { useSettingsContext } from 'src/components/settings';
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
 
 export const OrderFail = () => {
   const { isMobile } = useScreenWidth();

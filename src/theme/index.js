@@ -1,5 +1,3 @@
-'use client';
-
 import { useMemo } from 'react';
 import PropTypes from 'prop-types';
 
@@ -22,7 +20,6 @@ import { customShadows } from './custom-shadows';
 import { componentsOverrides } from './overrides';
 import { createPresets } from './options/presets';
 import { createContrast } from './options/contrast';
-import NextAppDirEmotionCacheProvider from './next-emotion-cache';
 
 // ----------------------------------------------------------------------
 
@@ -70,14 +67,12 @@ export default function ThemeProvider({ children }) {
   );
 
   return (
-    <NextAppDirEmotionCacheProvider options={{ key: 'css' }}>
-      <MuiThemeProvider theme={themeWithLocale}>
-        <RTL themeDirection={settings.themeDirection}>
-          <CssBaseline />
-          {children}
-        </RTL>
-      </MuiThemeProvider>
-    </NextAppDirEmotionCacheProvider>
+    <MuiThemeProvider theme={themeWithLocale}>
+      <RTL themeDirection={settings.themeDirection}>
+        <CssBaseline />
+        {children}
+      </RTL>
+    </MuiThemeProvider>
   );
 }
 

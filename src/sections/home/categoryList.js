@@ -1,7 +1,4 @@
-'use client';
-
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import { Stack, Typography } from '@mui/material';
 
@@ -11,8 +8,7 @@ import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
 import Image from 'src/components/image';
-
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
+import OspLink from 'src/components/link/osp-link';
 
 const CategoryList = ({ categoryData }) => {
   const formattedImage = useImageTransformation(categoryData?.logo?.url, 'w_200');

@@ -1,8 +1,4 @@
-'use client';
-
-import dynamic from 'next/dynamic';
 import React, { useEffect } from 'react';
-import { useParams } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Stack, Container } from '@mui/system';
@@ -20,11 +16,7 @@ import { getOrderSingleViewState } from 'src/server/selectors/selector';
 import { fetchMyCart, fetchOrderSingleView } from 'src/server/slice/cartOrderSlice';
 
 import { useSettingsContext } from 'src/components/settings';
-
-const OrderItems = dynamic(() => import('./orderItems'), { ssr: false });
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
+import { useParams } from 'react-router';
 
 export const OrderSuccess = () => {
   const { isMobile, screenWidth } = useScreenWidth();

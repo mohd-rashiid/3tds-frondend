@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import ReactPlayer from 'react-player';
 import { useSnackbar } from 'notistack';
 import { useDispatch, useSelector } from 'react-redux';
@@ -31,9 +30,6 @@ import { fetchWishListUpdate, fetchIsWishlistCheck } from 'src/server/slice/user
 import Image from 'src/components/image';
 import Lightbox, { useLightBox } from 'src/components/lightbox';
 import Carousel, { useCarousel, CarouselArrowIndex } from 'src/components/carousel';
-
-const Label = dynamic(() => import('src/components/label'), { ssr: false });
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

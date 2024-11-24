@@ -1,12 +1,10 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
-import { CartIcon } from 'public/assets/icon/Cart';
-import { CartAdded } from 'public/assets/icon/CartAdded';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import { Label } from '@mui/icons-material';
 import { Tooltip, Typography } from '@mui/material';
 import SouthRoundedIcon from '@mui/icons-material/SouthRounded';
 import StarRateRoundedIcon from '@mui/icons-material/StarRateRounded';
@@ -28,16 +26,16 @@ import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCa
 
 import { colors } from 'src/utils/colors';
 
+import { CartIcon } from 'src/assets/icon/CartIcon';
+import { CartAdded } from 'src/assets/icon/CartAdded';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 
 import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
+import OspLink from 'src/components/link/osp-link';
+import TextMaxLine from 'src/components/text-max-line';
 
 import useHandleCart from 'src/sections/cart/hooks/useHandleCart';
-
-const Label = dynamic(() => import('src/components/label'), { ssr: false });
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
-const TextMaxLine = dynamic(() => import('src/components/text-max-line'), { ssr: false });
 
 export const product_label_layouts = ['LAYOUT_1', 'LAYOUT_2', 'LAYOUT_3', 'LAYOUT_4', 'LAYOUT_5'];
 
@@ -106,7 +104,9 @@ export default function ProductCardOne({
             maxHeight: '200px',
             margin: 'auto',
           }}
-          className={`product-image ${product?.images[1]?.url && !outOfStock && 'hover-image-available'}`}
+          className={`product-image ${
+            product?.images[1]?.url && !outOfStock && 'hover-image-available'
+          }`}
         />
 
         {/* // second image  */}

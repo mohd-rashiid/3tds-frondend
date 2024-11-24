@@ -1,6 +1,3 @@
-'use client';
-
-import dynamic from 'next/dynamic';
 import { useEffect, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -17,9 +14,9 @@ import useTranslatedText from 'src/hooks/useTranslatedText';
 import { fetchCategoriesByHierarchy } from 'src/server/slice/categorySlice';
 import { getSettingsState, getCategoriesState } from 'src/server/selectors/selector';
 
-const AllCategoryDropdownList = dynamic(() => import('./allCategoryList'), { ssr: false });
+import OspLink from 'src/components/link/osp-link';
 
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
+import AllCategoryDropdownList from './allCategoryList';
 
 export default function TopSlider() {
   const dispatch = useDispatch();

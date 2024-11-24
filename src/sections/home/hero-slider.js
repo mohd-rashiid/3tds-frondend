@@ -1,7 +1,4 @@
-'use client';
-
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import { Stack } from '@mui/system';
 import { Box, Typography } from '@mui/material';
@@ -15,9 +12,9 @@ import useLocalizedText from 'src/hooks/useLocalizedText';
 
 import { colors } from 'src/utils/colors';
 
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
+import OspLink from 'src/components/link/osp-link';
 
-const Banners = dynamic(() => import('./banners'), { ssr: false });
+import Banners from './banners';
 
 const HeroSlider = ({ bannerDetails }) => {
   const { isMobile } = useScreenWidth();

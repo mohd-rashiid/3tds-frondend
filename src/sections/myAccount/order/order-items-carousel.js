@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 import React, { useRef, useState, useEffect } from 'react';
@@ -19,8 +18,6 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 
 import Image from 'src/components/image';
-
-const TextMaxLine = dynamic(() => import('src/components/text-max-line'), { ssr: false });
 
 // SwiperCore.use([Navigation, Autoplay]);
 

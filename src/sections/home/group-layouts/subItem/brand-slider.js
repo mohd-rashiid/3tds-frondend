@@ -1,10 +1,9 @@
 import React from 'react';
-import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 
-const BrandList = dynamic(() => import('../../brandList'), { ssr: false });
+import BrandList from '../../brandList';
 
 function BrandSlider({ handleData }) {
   return (

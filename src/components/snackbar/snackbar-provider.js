@@ -1,5 +1,3 @@
-'use client';
-
 import { useRef } from 'react';
 import PropTypes from 'prop-types';
 import { closeSnackbar, SnackbarProvider as NotistackProvider } from 'notistack';

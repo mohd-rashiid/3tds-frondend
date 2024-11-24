@@ -1,12 +1,9 @@
 import React from 'react';
-import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 
-const CollectionOrSaleData = dynamic(() => import('../../collectionOrSpecialSaleList'), {
-  ssr: false,
-});
+import CollectionOrSaleData from '../../collectionOrSpecialSaleList';
 
 function CollectionSlider({ handleData, groupDetail }) {
   return (

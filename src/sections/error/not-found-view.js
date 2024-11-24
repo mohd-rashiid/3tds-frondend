@@ -1,7 +1,4 @@
-'use client';
-
 import { m } from 'framer-motion';
-import dynamic from 'next/dynamic';
 
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
@@ -11,8 +8,6 @@ import { RouterLink } from 'src/routes/components';
 import { PageNotFoundIllustration } from 'src/assets/illustrations';
 
 import { varBounce, MotionContainer } from 'src/components/animate';
-
-const CompactLayout = dynamic(() => import('src/layouts/compact'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

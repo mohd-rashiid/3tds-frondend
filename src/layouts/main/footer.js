@@ -1,9 +1,5 @@
 import { Fragment } from 'react';
 import { useSelector } from 'react-redux';
-import { MailIcon } from 'public/assets/icon/MailIcon';
-import { PhoneIcon } from 'public/assets/icon/PhoneIcon';
-import { AddressIcon } from 'public/assets/icon/AddressIcon';
-import { ContactIcon } from 'public/assets/icon/ContactIcon';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -17,6 +13,10 @@ import Typography from '@mui/material/Typography';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 
+import { MailIcon } from 'src/assets/icon/MailIcon';
+import { PhoneIcon } from 'src/assets/icon/PhoneIcon';
+import { AddressIcon } from 'src/assets/icon/AddressIcon';
+import { ContactIcon } from 'src/assets/icon/ContactIcon';
 import { getSettingsState } from 'src/server/selectors/selector';
 
 import Logo from 'src/components/logo';

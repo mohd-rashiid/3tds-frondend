@@ -1,4 +1,3 @@
-import dynamic from 'next/dynamic';
 import { useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -12,8 +11,6 @@ import { getProductState } from 'src/server/selectors/selector';
 import { productFilterObjectState } from 'src/server/slice/productSlice';
 
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
 
 // ----------------------------------------------------------------------
 export const PRODUCT_SORT_OPTIONS = [

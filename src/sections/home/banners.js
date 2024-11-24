@@ -1,7 +1,5 @@
-'use client';
-
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
+import VimeoPlayer from 'react-player/vimeo';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { useRef, useState, useEffect } from 'react';
 import { Autoplay, Navigation } from 'swiper/modules';
@@ -19,12 +17,6 @@ import { colors } from 'src/utils/colors';
 import Image from 'src/components/image';
 
 import { ProductDetailsSkeleton } from '../product/common/product-skeleton';
-// const Swiper = dynamic(() => import('swiper/react').then((mod) => mod.Swiper), { ssr: false });
-// const SwiperSlide = dynamic(() => import('swiper/react').then((mod) => mod.SwiperSlide), {
-//   ssr: false,
-// });
-
-const Vimeo = dynamic(() => import('@u-wave/react-vimeo'), { ssr: false });
 
 // SwiperCore.use([Navigation, Autoplay]);
 
@@ -140,7 +132,7 @@ const Banners = ({ bannerData }) => {
                     >
                       {!isPlayerReadyMobile && <ProductDetailsSkeleton />}
 
-                      <Vimeo
+                      <VimeoPlayer
                         className="Main-banner-Vimeo"
                         video={item?.video_id || ''}
                         responsive
@@ -174,7 +166,7 @@ const Banners = ({ bannerData }) => {
                       }}
                     >
                       {!isPlayerReady && <ProductDetailsSkeleton />}
-                      <Vimeo
+                      <VimeoPlayer
                         video={item?.video_id || ''}
                         responsive
                         muted

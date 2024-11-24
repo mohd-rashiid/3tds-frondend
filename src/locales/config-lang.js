@@ -1,5 +1,3 @@
-'use client';
-
 import { enUS as enUSAdapter, arSA as arSAAdapter } from 'date-fns/locale';
 
 import { enUS as enUSDate } from '@mui/x-date-pickers/locales';

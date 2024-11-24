@@ -1,6 +1,3 @@
-'use client';
-
-import dynamic from 'next/dynamic';
 import { useSnackbar } from 'notistack';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -27,10 +24,6 @@ import { getReviewState, getProfileState } from 'src/server/selectors/selector';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 
 import { MyProfileReviewSkeleton } from 'src/sections/myAccount/review/review-skeleton';
-
-const MyAccountReview = dynamic(() => import('src/sections/myAccount/review/my-account-review'), {
-  ssr: false,
-});
 
 // ----------------------------------------------------------------------
 

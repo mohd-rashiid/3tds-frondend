@@ -1,6 +1,3 @@
-'use client';
-
-import dynamic from 'next/dynamic';
 import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -17,13 +14,6 @@ import { fetchWishList } from 'src/server/slice/userSlice';
 import { getProfileState } from 'src/server/selectors/selector';
 
 import { MyProfileReviewSkeleton } from 'src/sections/myAccount/review/review-skeleton';
-
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
-
-const MyAccountWishlist = dynamic(
-  () => import('src/sections/myAccount/wishlist/my-account-wishlist'),
-  { ssr: false }
-);
 
 // ----------------------------------------------------------------------
 // export const metadata = {

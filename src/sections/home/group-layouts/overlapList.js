@@ -1,6 +1,4 @@
-// import { TfiArrowCircleRight } from "react-icons/tfi";
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -14,8 +12,6 @@ import { getProductState } from 'src/server/selectors/selector';
 import { fetchAllProducts } from 'src/server/slice/productSlice';
 
 import ProductCardOne from 'src/sections/product/cards/product-card-one';
-
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
 
 export const OverlapList = ({ groupDetail }) => {
   const { screenWidth, isMobile } = useScreenWidth();

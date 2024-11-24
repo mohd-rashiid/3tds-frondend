@@ -1,6 +1,3 @@
-'use client';
-
-import dynamic from 'next/dynamic';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -18,14 +15,6 @@ import { fDate } from 'src/utils/format-time';
 
 import { getOrderState } from 'src/server/selectors/selector';
 import { fetchAllOrder } from 'src/server/slice/cartOrderSlice';
-
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
-
-const Searchbar = dynamic(() => import('src/sections/myAccount/order/searchbar'), { ssr: false });
-const OrderItemsCarousel = dynamic(
-  () => import('src/sections/myAccount/order/order-items-carousel'),
-  { ssr: false }
-);
 
 // ----------------------------------------------------------------------
 

@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import { Stack } from '@mui/system';
 import {
@@ -22,11 +21,6 @@ import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 
 import { TableNoData, TableHeadCustom } from 'src/components/table';
-
-const MyAccountOrderProduct = dynamic(() => import('./my-account-order'), { ssr: false });
-const MyAccountOrderProducts = dynamic(() => import('./my-account-order-products'), { ssr: false });
-
-const Scrollbar = dynamic(() => import('src/components/scrollbar'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

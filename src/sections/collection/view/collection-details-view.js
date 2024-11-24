@@ -1,8 +1,5 @@
-'use client';
-
 import { useEffect } from 'react';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Box } from '@mui/material';
@@ -25,16 +22,6 @@ import { useSettingsContext } from 'src/components/settings';
 import { ProductItemSkeleton } from 'src/sections/product/common/product-skeleton';
 
 import { BrandItemSkeleton } from '../collection-skeleton';
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
-const EmptyContent = dynamic(() => import('src/components/empty-content'), { ssr: false });
-
-const SubBannerCarousel = dynamic(() => import('../sub-banner-carousel'), { ssr: false });
-
-const Banners = dynamic(() => import('src/sections/home/banners'), { ssr: false });
-const ProductCardOne = dynamic(() => import('src/sections/product/cards/product-card-one'), {
-  ssr: false,
-});
 
 export default function CollectionDetailsView({ id }) {
   const settings = useSettingsContext();

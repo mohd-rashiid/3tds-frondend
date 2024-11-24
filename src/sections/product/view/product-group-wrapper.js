@@ -1,12 +1,9 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getProductState } from 'src/server/selectors/selector';
 import { fetchProductGroups } from 'src/server/slice/productSlice';
-
-const ProductGroup = dynamic(() => import('../productGroup/productGroup'), { ssr: false });
 
 function ProductGroupWrapper({ product, offset }) {
   const dispatch = useDispatch();

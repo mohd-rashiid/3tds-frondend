@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -16,13 +15,6 @@ import { fetchAllProducts } from 'src/server/slice/productSlice';
 import useLocalizedText from '../../../hooks/useLocalizedText';
 import useTranslatedText from '../../../hooks/useTranslatedText';
 import useImageTransformation from '../../../hooks/useImageTransformation';
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
-
-const ProductCardTwo = dynamic(() => import('src/sections/product/cards/product-card-2'), {
-  ssr: false,
-});
 
 export const ListHorizontal = ({ groupDetail }) => {
   const getText = useLocalizedText();

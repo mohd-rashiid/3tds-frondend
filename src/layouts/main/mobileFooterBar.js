@@ -1,18 +1,10 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
-import { usePathname } from 'next/navigation';
-import { CartIcon } from 'public/assets/icon/CartIcon';
-import { HomeIcon } from 'public/assets/icon/HomeIcon';
-import { UserIcon } from 'public/assets/icon/UserIcon';
-import { ProductIcon } from 'public/assets/icon/ProductIcon';
-import { CartActiveIcon } from 'public/assets/icon/CartActiveIcon';
-import { HomeActiveIcon } from 'public/assets/icon/HomeActiveIcon';
-import { UserActiveIcon } from 'public/assets/icon/UserActiveIcon';
-import { ProductActiveIcon } from 'public/assets/icon/ProductActiveIcon';
 
 import { Box, Badge, Stack, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/paths';
+import { usePathname } from 'src/routes/hooks';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useGetToken } from 'src/hooks/useHandleSessions';
@@ -20,7 +12,15 @@ import { useGetToken } from 'src/hooks/useHandleSessions';
 import { colors } from 'src/utils/colors';
 
 import { TOKEN_PREFIX } from 'src/server/http';
+import { HomeIcon } from 'src/assets/icon/HomeIcon';
+import { CartIcon } from 'src/assets/icon/CartIcon';
+import { UserIcon } from 'src/assets/icon/UserIcon';
+import { ProductIcon } from 'src/assets/icon/ProductIcon';
 import { getCartSate } from 'src/server/selectors/selector';
+import { HomeActiveIcon } from 'src/assets/icon/HomeActiveIcon';
+import { CartActiveIcon } from 'src/assets/icon/CartActiveIcon';
+import { UserActiveIcon } from 'src/assets/icon/UserActiveIcon';
+import { ProductActiveIcon } from 'src/assets/icon/ProductActiveIcon';
 
 import OspLink from 'src/components/link/osp-link';
 
@@ -99,7 +99,11 @@ const MobileFooterBar = () => {
                 {item?.title}
               </Typography>
               {pathname === item?.link && (
-                <Box mb={1} width="100%" sx={{ borderBottom: `2px solid ${colors.themeSecondary}` }} />
+                <Box
+                  mb={1}
+                  width="100%"
+                  sx={{ borderBottom: `2px solid ${colors.themeSecondary}` }}
+                />
               )}
             </Box>
           </OspLink>

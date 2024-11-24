@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -8,8 +7,6 @@ import MenuItem from '@mui/material/MenuItem';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

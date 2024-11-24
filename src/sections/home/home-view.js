@@ -1,8 +1,6 @@
-'use client';
-
-import dynamic from 'next/dynamic';
 import { useScroll } from 'framer-motion';
 import { useDispatch, useSelector } from 'react-redux';
+import InfiniteScroll from 'react-infinite-scroll-component';
 import { useRef, useState, useEffect, useCallback } from 'react';
 
 import { Box, Stack, Container } from '@mui/system';
@@ -11,32 +9,25 @@ import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import { useValidateCache } from 'src/hooks/useValidateCache';
 
+import MainLayout from 'src/layouts/main';
 import { fetchGroups } from 'src/server/slice/groupSlice';
 import { fetchBanners } from 'src/server/slice/bannerSlice';
 import { getGroupState, getBannerState } from 'src/server/selectors/selector';
 
+import ScrollProgress from 'src/components/scroll-progress';
+
+import TopSlider from './top-slider';
+import Supports from './support-data';
+import HeroSlider from './hero-slider';
+import ImageGrid from './group-layouts/imageGrid';
+import Highlight from './group-layouts/highlight';
 import { BannerSkeleton } from './banner-skeleton';
+import IconCarousal from './group-layouts/IconCarousal';
 import { OverlapList } from './group-layouts/overlapList';
 import { BannerCarousal } from './group-layouts/bannerCarousal';
 import { ListHorizontal } from './group-layouts/listHorrizontal';
 import { ProductCarousal } from './group-layouts/productCarousal';
 import { SpecialSellCarousal } from './group-layouts/specialSellCarousal';
-
-const InfiniteScroll = dynamic(() => import('react-infinite-scroll-component'), { ssr: false });
-
-const TopSlider = dynamic(() => import('./top-slider'), { ssr: false });
-const Supports = dynamic(() => import('./support-data'), { ssr: false });
-const HeroSlider = dynamic(() => import('./hero-slider'), {
-  ssr: false,
-  loading: () => <BannerSkeleton />,
-});
-const ImageGrid = dynamic(() => import('./group-layouts/imageGrid'), { ssr: false });
-const Highlight = dynamic(() => import('./group-layouts/highlight'), { ssr: false });
-const IconCarousal = dynamic(() => import('./group-layouts/IconCarousal'), { ssr: false });
-
-const MainLayout = dynamic(() => import('src/layouts/main'), { ssr: false });
-
-const ScrollProgress = dynamic(() => import('src/components/scroll-progress'), { ssr: false });
 
 export default function HomeView() {
   const { scrollYProgress } = useScroll();

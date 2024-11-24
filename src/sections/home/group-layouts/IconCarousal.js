@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Box } from '@mui/system';
@@ -22,12 +21,12 @@ import {
   getCollectionState,
 } from 'src/server/selectors/selector';
 
-const CollectionSlider = dynamic(() => import('./subItem/collection-slider'), { ssr: false });
-const CategorySlider = dynamic(() => import('./subItem/category-slider'), { ssr: false });
-const BrandSlider = dynamic(() => import('./subItem/brand-slider'), { ssr: false });
+import Iconify from 'src/components/iconify';
+import OspLink from 'src/components/link/osp-link';
 
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
+import BrandSlider from './subItem/brand-slider';
+import CategorySlider from './subItem/category-slider';
+import CollectionSlider from './subItem/collection-slider';
 
 const IconCarousal = ({ groupDetail }) => {
   const getText = useLocalizedText();

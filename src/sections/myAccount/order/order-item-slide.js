@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { SwiperSlide } from 'swiper/react';
 
 import { Stack } from '@mui/system';
@@ -15,8 +14,6 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 
 import Image from 'src/components/image';
-
-const TextMaxLine = dynamic(() => import('src/components/text-max-line'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

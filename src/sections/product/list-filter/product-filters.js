@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { useState, useEffect } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import { useDispatch, useSelector } from 'react-redux';
@@ -32,10 +31,6 @@ import {
   productFilterObjectState,
   removeProductFilterObjectState,
 } from 'src/server/slice/productSlice';
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
-const Scrollbar = dynamic(() => import('src/components/scrollbar'), { ssr: false });
-const TextMaxLine = dynamic(() => import('src/components/text-max-line'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

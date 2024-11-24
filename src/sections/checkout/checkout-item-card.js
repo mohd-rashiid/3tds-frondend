@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import { Box, Stack } from '@mui/system';
 import { Typography } from '@mui/material';
@@ -13,8 +12,6 @@ import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCa
 import { useCurrency } from 'src/providers/CurrencyProvider';
 
 import Image from 'src/components/image';
-
-const TextMaxLine = dynamic(() => import('src/components/text-max-line'), { ssr: false });
 
 export default function CheckoutProductList({ cartItem }) {
   const getText = useLocalizedText();

@@ -1,7 +1,4 @@
-'use client';
-
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { useRef, useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
@@ -26,22 +23,18 @@ import { fetchBrands, fetchBrandSingleView } from 'src/server/slice/brandSlice';
 import { getBrandSate, getBannerState, getProductState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
+import OspLink from 'src/components/link/osp-link';
+import TextMaxLine from 'src/components/text-max-line';
+import EmptyContent from 'src/components/empty-content';
 import { useSettingsContext } from 'src/components/settings';
 
+import Banners from 'src/sections/home/banners';
+import ProductCardOne from 'src/sections/product/cards/product-card-one';
 import { ProductItemSkeleton } from 'src/sections/product/common/product-skeleton';
 
 import { BrandItemSkeleton } from '../brand-skeleton';
-
-const SubBannerCarousel = dynamic(() => import('../sub-banner-carousel'), { ssr: false });
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
-const TextMaxLine = dynamic(() => import('src/components/text-max-line'), { ssr: false });
-const EmptyContent = dynamic(() => import('src/components/empty-content'), { ssr: false });
-
-const Banners = dynamic(() => import('src/sections/home/banners'), { ssr: false });
-const ProductCardOne = dynamic(() => import('src/sections/product/cards/product-card-one'), {
-  ssr: false,
-});
+import SubBannerCarousel from '../sub-banner-carousel';
 
 // SwiperCore.use([Navigation, Autoplay]);
 

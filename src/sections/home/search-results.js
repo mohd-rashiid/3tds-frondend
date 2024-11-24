@@ -1,7 +1,4 @@
-'use client';
-
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import { Box, Stack, Typography } from '@mui/material';
 
@@ -15,9 +12,6 @@ import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCa
 import { useCurrency } from 'src/providers/CurrencyProvider';
 
 import Image from 'src/components/image';
-
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
-const TextMaxLine = dynamic(() => import('src/components/text-max-line'), { ssr: false });
 
 const SearchResults = ({ result }) => {
   const getText = useLocalizedText();

@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import Box from '@mui/material/Box';
 import { Grid } from '@mui/material';
@@ -8,8 +7,6 @@ import Pagination, { paginationClasses } from '@mui/material/Pagination';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
 import { ProductItemSkeleton } from '../common/product-skeleton';
-
-const ProductCardOne = dynamic(() => import('../cards/product-card-one'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

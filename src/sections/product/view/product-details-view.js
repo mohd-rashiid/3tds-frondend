@@ -1,8 +1,5 @@
-'use client';
-
 import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import parse from 'html-react-parser';
 import { FormProvider } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
@@ -60,32 +57,6 @@ import useHandleCart from 'src/sections/cart/hooks/useHandleCart';
 
 import { product_label_layouts } from '../cards/product-card-one';
 import { ProductDetailsSkeleton } from '../common/product-skeleton';
-
-const ShippingLocation = dynamic(() => import('src/sections/cart/shipping-location'), {
-  ssr: false,
-});
-const ProductGroupWrapper = dynamic(() => import('./product-group-wrapper'), { ssr: false });
-const IncrementorButton = dynamic(() => import('../common/incrementer-button'), { ssr: false });
-
-const RelatedProductCarousel = dynamic(() => import('../cards/related-product-card'), {
-  ssr: false,
-});
-const ProductDetailsReview = dynamic(() => import('../review/product-details-review'), {
-  ssr: false,
-});
-const ProductDetailsCarousel = dynamic(() => import('../single/product-details-carousel'), {
-  ssr: false,
-});
-const ProductDetailsDescription = dynamic(() => import('../common/product-details-description'), {
-  ssr: false,
-});
-
-const Label = dynamic(() => import('src/components/label'), { ssr: false });
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
-
-const CustomBreadcrumbs = dynamic(() => import('src/components/custom-breadcrumbs'), {
-  ssr: false,
-});
 
 export default function ProductShopDetailsView({ id }) {
   const settings = useSettingsContext();

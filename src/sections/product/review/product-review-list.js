@@ -1,7 +1,4 @@
-import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
-
-const ProductReviewItem = dynamic(() => import('./product-review-item'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import { Box, Stack, Container } from '@mui/system';
 import { Card, Grid, Divider, Typography } from '@mui/material';
@@ -9,12 +8,6 @@ import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
 import { fDate } from 'src/utils/format-time';
-
-const OrderItemRow = dynamic(() => import('./orderItemsRow'), { ssr: false });
-
-const AddressCard = dynamic(() => import('src/sections/myAccount/address/address-card'), {
-  ssr: false,
-});
 
 function OrderItems({ orderSingleViewDetails }) {
   const getText = useLocalizedText();

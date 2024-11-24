@@ -1,6 +1,3 @@
-'use client';
-
-import dynamic from 'next/dynamic';
 import { useRef, useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -23,14 +20,6 @@ import { getOrderState } from 'src/server/selectors/selector';
 import { updateOrder, handleOrderLocalData } from 'src/server/slice/cartOrderSlice';
 
 import { useSettingsContext } from 'src/components/settings';
-
-const CheckoutSteps = dynamic(() => import('../checkout-steps'), { ssr: false });
-const CheckoutPayment = dynamic(() => import('../payment/checkout-payment'), { ssr: false });
-const CheckoutBillingAddress = dynamic(() => import('../address/checkout-billing-address'), {
-  ssr: false,
-});
-
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

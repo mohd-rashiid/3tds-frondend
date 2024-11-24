@@ -1,7 +1,4 @@
-'use client';
-
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import { Stack } from '@mui/system';
 import { Typography } from '@mui/material';
@@ -15,8 +12,6 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 
 import Image from 'src/components/image';
-
-const TextMaxLine = dynamic(() => import('src/components/text-max-line'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

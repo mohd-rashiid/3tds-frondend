@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import SouthRoundedIcon from '@mui/icons-material/SouthRounded';
 import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
@@ -20,10 +19,6 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCalculator';
 
 import { useCurrency } from 'src/providers/CurrencyProvider';
-
-const Label = dynamic(() => import('src/components/label'), { ssr: false });
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
-const TextMaxLine = dynamic(() => import('src/components/text-max-line'), { ssr: false });
 
 export const product_label_layouts = ['LAYOUT_1', 'LAYOUT_2', 'LAYOUT_3', 'LAYOUT_4', 'LAYOUT_5'];
 

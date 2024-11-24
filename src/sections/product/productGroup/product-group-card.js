@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -15,9 +14,6 @@ import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCa
 import { useCurrency } from 'src/providers/CurrencyProvider';
 
 import Image from 'src/components/image';
-
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
-const TextMaxLine = dynamic(() => import('src/components/text-max-line'), { ssr: false });
 
 export const product_label_layouts = ['LAYOUT_1', 'LAYOUT_2', 'LAYOUT_3', 'LAYOUT_4', 'LAYOUT_5'];
 
@@ -64,7 +60,9 @@ export default function ProductGroupCard({ product = null, action = null, noCart
           maxHeight: '200px',
           margin: 'auto',
         }}
-        className={`product-image ${product?.images[1]?.url && !outOfStock && 'hover-image-available'}`}
+        className={`product-image ${
+          product?.images[1]?.url && !outOfStock && 'hover-image-available'
+        }`}
       />
 
       {/* // second image  */}

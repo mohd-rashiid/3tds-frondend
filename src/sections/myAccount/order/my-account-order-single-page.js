@@ -1,8 +1,4 @@
-'use client';
-
-import dynamic from 'next/dynamic';
 import React, { useEffect } from 'react';
-import { useParams } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Stack } from '@mui/system';
@@ -37,11 +33,7 @@ import { fDate } from 'src/utils/format-time';
 
 import { fetchOrderSingleView } from 'src/server/slice/cartOrderSlice';
 import { getOrderSingleViewState } from 'src/server/selectors/selector';
-
-const AddressCard = dynamic(() => import('../address/address-card'), { ssr: false });
-const MyAccountOrderItems = dynamic(() => import('./my-account-order-Items'), { ssr: false });
-
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
+import { useParams } from 'react-router';
 
 // ----------------------------------------------------------------------
 

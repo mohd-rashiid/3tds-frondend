@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import Stack from '@mui/material/Stack';
 import { Divider } from '@mui/material';
@@ -11,10 +10,6 @@ import ListItemText from '@mui/material/ListItemText';
 import { fDate } from 'src/utils/format-time';
 
 import { useLightBox } from 'src/components/lightbox';
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
-
-const Lightbox = dynamic(() => import('src/components/lightbox/lightbox'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

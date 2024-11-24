@@ -1,6 +1,5 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { useSnackbar } from 'notistack';
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -29,9 +28,6 @@ import { createReview } from 'src/server/slice/reviewSlice';
 import { getProfileState } from 'src/server/selectors/selector';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
-const OspImageUploader = dynamic(() => import('src/components/uploadNew'), { ssr: false });
 
 ReviewDialog.propTypes = {
   open: PropTypes.bool,

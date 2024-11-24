@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import { Box } from '@mui/system';
 import { Typography } from '@mui/material';
@@ -8,8 +7,6 @@ import LocalPhoneIcon from '@mui/icons-material/LocalPhone';
 import EmailRoundedIcon from '@mui/icons-material/EmailRounded';
 
 import useTranslatedText from 'src/hooks/useTranslatedText';
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
 
 function AddressCard({ addressData = {}, addressOnly }) {
   const {

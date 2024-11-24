@@ -1,7 +1,6 @@
 import Slider from 'react-slick';
 import { useEffect } from 'react';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 import { useDispatch, useSelector } from 'react-redux';
@@ -22,10 +21,6 @@ import { fetchAllProducts } from 'src/server/slice/productSlice';
 import ProductCardOne from 'src/sections/product/cards/product-card-one';
 
 import { MainBannerCarousel } from '../MainBannerCarousel';
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
-
 // SwiperCore.use([Navigation, Autoplay]);
 
 export const ProductCarousal = ({ groupDetail }) => {

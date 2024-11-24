@@ -1,7 +1,4 @@
-'use client';
-
 import { Fragment } from 'react';
-import dynamic from 'next/dynamic';
 import { useSelector } from 'react-redux';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -26,19 +23,6 @@ import usePrefetchRoutes from 'src/hooks/usePrefetchRoutes';
 import { colors } from 'src/utils/colors';
 
 import { getCartSate, getOrderState, getProductState } from 'src/server/selectors/selector';
-
-const CartSummary = dynamic(() => import('../cart-summary'), { ssr: false });
-const CartProductList = dynamic(() => import('../cart-item'), { ssr: false });
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
-const EmptyContent = dynamic(() => import('src/components/empty-content/empty-content'), {
-  ssr: false,
-});
-
-const ProductCardOne = dynamic(() => import('src/sections/product/cards/product-card-one'), {
-  ssr: false,
-});
 
 // ----------------------------------------------------------------------
 

@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import Box from '@mui/material/Box';
 import { Radio } from '@mui/material';
@@ -8,11 +7,6 @@ import Typography from '@mui/material/Typography';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
-const Label = dynamic(() => import('src/components/label'), { ssr: false });
-
-const AddressCard = dynamic(() => import('src/sections/myAccount/address/address-card'), {
-  ssr: false,
-});
 // ----------------------------------------------------------------------
 
 export default function AddressItem({

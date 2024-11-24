@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 import React, { useRef, useState, Fragment, useEffect } from 'react';
@@ -14,8 +13,7 @@ import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
 import Image from 'src/components/image';
-
-const Vimeo = dynamic(() => import('@u-wave/react-vimeo'), { ssr: false });
+import Vimeo from '@u-wave/react-vimeo';
 
 function SubBannerCarousel({ bannerData }) {
   const { screenWidth } = useScreenWidth();

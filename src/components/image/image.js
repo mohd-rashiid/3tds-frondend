@@ -1,6 +1,7 @@
-import NextImage from 'next/image';
 import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
+
+import { CardMedia } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
@@ -9,8 +10,9 @@ const Image = forwardRef(
     { priority = false, alt, src, loading = 'lazy', sx, width = 100, height = 100, className },
     ref
   ) => (
-    <NextImage
-      ref={ref} // Forward the ref to the NextImage component
+    <CardMedia
+      component="img"
+      ref={ref}
       alt={alt}
       src={src}
       priority={priority}

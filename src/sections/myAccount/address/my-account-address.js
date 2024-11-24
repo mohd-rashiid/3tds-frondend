@@ -1,7 +1,4 @@
-'use client';
-
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import { Stack } from '@mui/system';
 import { Card, Typography } from '@mui/material';
@@ -10,8 +7,6 @@ import FmdGoodIcon from '@mui/icons-material/FmdGood';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 
 import { colors } from 'src/utils/colors';
-
-const AddressCard = dynamic(() => import('./address-card'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

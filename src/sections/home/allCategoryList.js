@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 
 import { Box, Stack, Typography } from '@mui/material';
 
@@ -12,9 +11,9 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 import { colors } from 'src/utils/colors';
 
 import Image from 'src/components/image';
+import OspLink from 'src/components/link/osp-link';
+import TextMaxLine from 'src/components/text-max-line';
 
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
-const TextMaxLine = dynamic(() => import('src/components/text-max-line'), { ssr: false });
 // ----------------------------------------------------------------------
 
 export default function AllCategoryDropdownList({ data }) {

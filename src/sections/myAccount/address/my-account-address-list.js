@@ -1,6 +1,3 @@
-'use client';
-
-import dynamic from 'next/dynamic';
 import { useSnackbar } from 'notistack';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -19,15 +16,6 @@ import { removeAddress, fetchAllAddress, makeDefaultAddress } from 'src/server/s
 import { ConfirmDialog } from 'src/components/custom-dialog';
 
 import { MyProfileAddressSkeleton } from 'src/sections/myAccount/address/address-skeleton';
-
-const AddressForm = dynamic(() => import('src/sections/checkout/address/address-new-form'), {
-  ssr: false,
-});
-
-const MyAccountAddress = dynamic(
-  () => import('src/sections/myAccount/address/my-account-address'),
-  { ssr: false }
-);
 
 export default function MyAccountAddressList() {
   const getText = useLocalizedText();

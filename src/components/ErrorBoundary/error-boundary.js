@@ -1,5 +1,4 @@
-'use client';
-
+import PropTypes from 'prop-types';
 import React, { useState, useEffect } from 'react';
 
 import { env } from 'src/server/http';
@@ -49,6 +48,10 @@ const ErrorBoundary = ({ children }) => {
 };
 
 export default ErrorBoundary;
+
+ErrorBoundary.propTypes = {
+  children: PropTypes.any,
+};
 
 const styles = {
   container: {

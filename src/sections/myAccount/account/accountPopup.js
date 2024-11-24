@@ -1,7 +1,6 @@
 import * as Yup from 'yup';
 import { useMemo } from 'react';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -31,8 +30,6 @@ import { updateUser } from 'src/server/slice/userSlice';
 import { getProfileState } from 'src/server/selectors/selector';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
 
 MyAccountProfileDialog.propTypes = {
   open: PropTypes.bool,

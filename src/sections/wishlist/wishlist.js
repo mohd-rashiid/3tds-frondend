@@ -1,6 +1,3 @@
-'use client';
-
-import dynamic from 'next/dynamic';
 import React, { useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -23,19 +20,6 @@ import { fetchAllProducts } from 'src/server/slice/productSlice';
 import { useSettingsContext } from 'src/components/settings';
 
 import { WishlistItemSkeleton } from './wishlist-skeleton';
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
-const OspLink = dynamic(() => import('src/components/link/osp-link'), { ssr: false });
-
-const ProductCardThree = dynamic(() => import('src/sections/product/cards/product-card-3'), {
-  ssr: false,
-});
-const ProductCardThreeMobile = dynamic(
-  () => import('src/sections/product/cards/product-card-3-mobile'),
-  { ssr: false }
-);
-
-const ProductCardOne = dynamic(() => import('../product/cards/product-card-one'), { ssr: false });
 
 export const Wishlist = () => {
   const { isTab, isSmallTab } = useResponsive();

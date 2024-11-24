@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -25,11 +24,10 @@ import {
 import { SplashScreen } from 'src/components/loading-screen';
 
 import Header from './header';
+import Footer from './footer';
 import MobileHeader from './mobileHeader';
+import MobileFooter from './mobileFooter';
 import MobileFooterBar from './mobileFooterBar';
-
-const MobileFooter = dynamic(() => import('./mobileFooter'), { ssr: false });
-const Footer = dynamic(() => import('./footer'), { ssr: false });
 
 // ----------------------------------------------------------------------
 

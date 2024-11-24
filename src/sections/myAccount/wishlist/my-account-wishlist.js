@@ -1,8 +1,5 @@
-'use client';
-
 import { useState } from 'react';
 import PropTypes from 'prop-types';
-import dynamic from 'next/dynamic';
 import { useSnackbar } from 'notistack';
 import { useDispatch } from 'react-redux';
 
@@ -23,14 +20,6 @@ import { fetchWishListUpdate } from 'src/server/slice/userSlice';
 import Image from 'src/components/image';
 
 import useHandleCart from 'src/sections/cart/hooks/useHandleCart';
-
-const Iconify = dynamic(() => import('src/components/iconify'), { ssr: false });
-const TextMaxLine = dynamic(() => import('src/components/text-max-line'), { ssr: false });
-
-const IncrementorButton = dynamic(
-  () => import('src/sections/myAccount/common/incrementer-button'),
-  { ssr: false }
-);
 
 // ----------------------------------------------------------------------
 
