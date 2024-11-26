@@ -1,15 +1,10 @@
-import PropTypes from 'prop-types';
+import { useParams } from 'src/routes/hooks';
 
 import BrandDetailsView from 'src/sections/brand/view/brand-details-view';
 
-export default function BrandSinglePage({ params }) {
+export default function BrandSinglePage() {
+  const params = useParams();
   const { id } = params;
 
   return <BrandDetailsView id={id} />;
 }
-
-BrandSinglePage.propTypes = {
-  params: PropTypes.shape({
-    id: PropTypes.string,
-  }),
-};

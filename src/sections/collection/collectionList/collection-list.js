@@ -55,7 +55,7 @@ export default function CollectionListView() {
     dispatch(fetchCollections(credentials));
   }, [dispatch]);
   const collectionData = collections?.collections;
-  // console.log(collectionData)
+
   const renderSkeleton = (
     <Grid container spacing={2} sx={{ p: 2 }}>
       {[...Array(16)].map((_, index) => (
@@ -74,11 +74,7 @@ export default function CollectionListView() {
         my: isMobile ? 2 : 4,
       }}
     >
-      <Grid
-        container
-        spacing={2}
-        // justifyContent="center"
-      >
+      <Grid container spacing={2}>
         {collectionData?.map((item, key) => {
           const collectionName = item?.title?.english.replace(/ /g, '-');
 
@@ -101,6 +97,8 @@ export default function CollectionListView() {
                     cursor: 'pointer',
                     aspectRatio: '1 / 1',
                     width: '100%',
+                    boxShadow: 'none',
+                    border: '1px solid #E5E5E5',
                   }}
                 >
                   <CollectionImages item={item} />
@@ -171,14 +169,14 @@ const CollectionImages = ({ item }) => {
         justifyContent: 'center',
         alignItems: 'center',
         width: '100%',
-        // aspectRatio: '1 / 1',
         overflow: 'hidden',
       }}
     >
       <Image
         src={CollectionImage}
         alt={CollectionAltText}
-        style={{
+        style={{}}
+        imageStyle={{
           objectFit: 'contain',
           maxWidth: '100%',
           aspectRatio: 1 / 1,

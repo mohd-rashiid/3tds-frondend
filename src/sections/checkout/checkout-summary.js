@@ -1,7 +1,6 @@
 import { Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
-import { Scrollbar } from 'swiper/modules';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -24,6 +23,7 @@ import { useCurrency } from 'src/providers/CurrencyProvider';
 import { getCartSate, getOrderState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
+import Scrollbar from 'src/components/scrollbar';
 import OspLink from 'src/components/link/osp-link';
 
 import CheckoutProductList from './checkout-item-card';

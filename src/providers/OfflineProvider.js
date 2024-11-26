@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { useState, useEffect } from 'react';
 
-import OfflinePage from 'src/pages/error/offline';
+import OfflinePage from 'src/pages/error/OfflinePage';
 
 export const OfflineProvider = ({ children }) => {
   const [isOffline, setIsOffline] = useState(false);

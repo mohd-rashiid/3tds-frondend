@@ -99,6 +99,8 @@ export default function BrandListView() {
                     cursor: 'pointer',
                     aspectRatio: '1 / 1',
                     width: '100%',
+                    boxShadow: 'none',
+                    border: '1px solid #E5E5E5',
                   }}
                 >
                   <BrandImages item={item} />

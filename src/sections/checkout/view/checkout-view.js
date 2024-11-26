@@ -34,8 +34,6 @@ export default function CheckoutView() {
 
   const { localState } = useSelector(getOrderState);
 
-  // const { address } = useSelector(getProfileState);
-
   const [dataOption, setDataOption] = useState({});
   const getText = useLocalizedText();
 

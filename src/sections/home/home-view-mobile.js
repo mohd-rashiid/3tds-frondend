@@ -1,4 +1,3 @@
-import { useScroll } from 'framer-motion';
 import { useDispatch, useSelector } from 'react-redux';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { useRef, useState, useEffect, useCallback } from 'react';
@@ -9,12 +8,9 @@ import { Stack, Container } from '@mui/material';
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { useValidateCache } from 'src/hooks/useValidateCache';
 
-import MainLayout from 'src/layouts/main';
 import { fetchGroups } from 'src/server/slice/groupSlice';
 import { fetchBanners } from 'src/server/slice/bannerSlice';
 import { getGroupState, getBannerState } from 'src/server/selectors/selector';
-
-import ScrollProgress from 'src/components/scroll-progress';
 
 import Supports from './support-data';
 import HeroSlider from './hero-slider';
@@ -28,7 +24,7 @@ import { ProductCarousal } from './group-layouts/productCarousal';
 import { SpecialSellCarousal } from './group-layouts/specialSellCarousal';
 
 export default function HomeViewMobile() {
-  const { scrollYProgress } = useScroll();
+  // const { scrollYProgress } = useScroll();
   const dispatch = useDispatch();
 
   const { groups } = useSelector(getGroupState);
@@ -159,35 +155,32 @@ export default function HomeViewMobile() {
     }
   };
 
+  // <ScrollProgress scrollYProgress={scrollYProgress} />
   return (
-    <MainLayout>
-      <ScrollProgress scrollYProgress={scrollYProgress} />
+    <Box mt={0} mb={2}>
+      <HeroSlider bannerDetails={mainBannerData} />
+      <Supports />
 
-      <Box mt={0} mb={2}>
-        <HeroSlider bannerDetails={mainBannerData} />
-        <Supports />
-
-        <div ref={ref} style={{ marginTop: offset ? 0 : '100px' }}>
-          <InfiniteScroll
-            scrollThreshold={0.6}
-            dataLength={filteredFinalGp?.length ?? 0}
-            next={HandleFetchNextPage}
-            hasMore={pages < allPages}
-          >
-            <Stack spacing={5}>
-              {orderedList?.map((group, idx) => (
-                <Container
-                  key={idx}
-                  maxWidth="xl"
-                  sx={{ px: group?.layout === 'OVERLAP_LIST' ? 0 : 2 }}
-                >
-                  <Box>{groupTypeHandler(group)}</Box>
-                </Container>
-              ))}
-            </Stack>
-          </InfiniteScroll>
-        </div>
-      </Box>
-    </MainLayout>
+      <div ref={ref} style={{ marginTop: offset ? 0 : '100px' }}>
+        <InfiniteScroll
+          scrollThreshold={0.6}
+          dataLength={filteredFinalGp?.length ?? 0}
+          next={HandleFetchNextPage}
+          hasMore={pages < allPages}
+        >
+          <Stack spacing={5}>
+            {orderedList?.map((group, idx) => (
+              <Container
+                key={idx}
+                maxWidth="xl"
+                sx={{ px: group?.layout === 'OVERLAP_LIST' ? 0 : 2 }}
+              >
+                <Box>{groupTypeHandler(group)}</Box>
+              </Container>
+            ))}
+          </Stack>
+        </InfiniteScroll>
+      </div>
+    </Box>
   );
 }

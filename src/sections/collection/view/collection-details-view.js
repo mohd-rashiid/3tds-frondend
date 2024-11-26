@@ -160,13 +160,26 @@ export default function CollectionDetailsView({ id }) {
     </>
   );
 
+  const handleMarginTop = () => {
+    let value = 0;
+
+    if (!isMobile) {
+      if (screenWidth < 900) {
+        value = 18;
+      } else if (screenWidth < 1200) {
+        value = 8;
+      }
+    }
+
+    return value;
+  };
+
   return (
     <Container
       className="padding-zero"
       maxWidth={settings.themeStretch ? false : 'xl'}
       sx={{
-        // eslint-disable-next-line no-nested-ternary
-        mt: isMobile ? 0 : screenWidth < 900 ? 18 : 8,
+        mt: handleMarginTop(),
         mb: 15,
       }}
     >

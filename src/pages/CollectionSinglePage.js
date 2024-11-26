@@ -1,15 +1,10 @@
-import PropTypes from 'prop-types';
+import { useParams } from 'src/routes/hooks';
 
 import CollectionDetailsView from 'src/sections/collection/view/collection-details-view';
 
-export default function CollectionSinglePage({ params }) {
+export default function CollectionSinglePage() {
+  const params = useParams();
   const { id } = params;
 
   return <CollectionDetailsView id={id} />;
 }
-
-CollectionSinglePage.propTypes = {
-  params: PropTypes.shape({
-    id: PropTypes.string,
-  }),
-};
