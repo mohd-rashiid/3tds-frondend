@@ -8,6 +8,8 @@ import EmailRoundedIcon from '@mui/icons-material/EmailRounded';
 
 import useTranslatedText from 'src/hooks/useTranslatedText';
 
+import Iconify from 'src/components/iconify';
+
 function AddressCard({ addressData = {}, addressOnly }) {
   const {
     // uid,

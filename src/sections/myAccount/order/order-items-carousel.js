@@ -18,6 +18,7 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 
 import Image from 'src/components/image';
+import TextMaxLine from 'src/components/text-max-line';
 
 // SwiperCore.use([Navigation, Autoplay]);
 

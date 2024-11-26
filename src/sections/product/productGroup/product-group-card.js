@@ -14,6 +14,8 @@ import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCa
 import { useCurrency } from 'src/providers/CurrencyProvider';
 
 import Image from 'src/components/image';
+import OspLink from 'src/components/link/osp-link';
+import TextMaxLine from 'src/components/text-max-line';
 
 export const product_label_layouts = ['LAYOUT_1', 'LAYOUT_2', 'LAYOUT_3', 'LAYOUT_4', 'LAYOUT_5'];
 

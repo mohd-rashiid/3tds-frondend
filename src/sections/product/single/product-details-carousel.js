@@ -5,13 +5,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useRef, Fragment, useState, useEffect } from 'react';
 
 import Box from '@mui/material/Box';
+import { Stack } from '@mui/system';
 import Avatar from '@mui/material/Avatar';
-import { Stack, useMediaQuery } from '@mui/system';
-import { IconButton, Typography } from '@mui/material';
 import { styled, useTheme } from '@mui/material/styles';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import { IconButton, Typography, useMediaQuery } from '@mui/material';
 import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
 
 import { paths } from 'src/routes/paths';
@@ -28,6 +28,8 @@ import { getProfileState } from 'src/server/selectors/selector';
 import { fetchWishListUpdate, fetchIsWishlistCheck } from 'src/server/slice/userSlice';
 
 import Image from 'src/components/image';
+import Label from 'src/components/label';
+import Iconify from 'src/components/iconify';
 import Lightbox, { useLightBox } from 'src/components/lightbox';
 import Carousel, { useCarousel, CarouselArrowIndex } from 'src/components/carousel';
 

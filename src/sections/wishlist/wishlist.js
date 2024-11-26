@@ -17,9 +17,14 @@ import { colors } from 'src/utils/colors';
 import { getProductState } from 'src/server/selectors/selector';
 import { fetchAllProducts } from 'src/server/slice/productSlice';
 
+import Iconify from 'src/components/iconify';
+import OspLink from 'src/components/link/osp-link';
 import { useSettingsContext } from 'src/components/settings';
 
 import { WishlistItemSkeleton } from './wishlist-skeleton';
+import ProductCardThree from '../product/cards/product-card-3';
+import ProductCardOne from '../product/cards/product-card-one';
+import ProductCardThreeMobile from '../product/cards/product-card-3-mobile';
 
 export const Wishlist = () => {
   const { isTab, isSmallTab } = useResponsive();

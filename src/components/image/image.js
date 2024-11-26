@@ -1,34 +1,44 @@
 import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
 
-import { CardMedia } from '@mui/material';
+import { Box } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
 const Image = forwardRef(
   (
-    { priority = false, alt, src, loading = 'lazy', sx, width = 100, height = 100, className },
+    {
+      priority = false,
+      alt,
+      src,
+      loading = 'lazy',
+      sx,
+      width = 100,
+      height = 100,
+      className,
+      imageStyle,
+    },
     ref
   ) => (
-    <CardMedia
-      component="img"
-      ref={ref}
-      alt={alt}
-      src={src}
-      priority={priority}
-      width={width}
-      height={height}
-      loading={priority ? undefined : loading}
-      layout="responsive"
-      unoptimized
-      className={className}
-      sizes="(max-width: 768px) 100vw, 600px"
-      style={{
+    <Box
+      sx={{
+        width: '100%',
+        height: 'auto',
+        position: 'relative',
         ...sx,
       }}
-      placeholder="blur"
-      blurDataURL="/assets/imageLoading.gif"
-    />
+      className={className}
+    >
+      <img
+        ref={ref}
+        alt={alt}
+        src={src}
+        loading={priority ? undefined : loading}
+        width={width}
+        height={height}
+        style={{ width: '100%', height: 'auto', objectFit: 'contain', ...imageStyle }}
+      />
+    </Box>
   )
 );
 
@@ -43,6 +53,7 @@ Image.propTypes = {
   className: PropTypes.string,
   sx: PropTypes.object,
   priority: PropTypes.bool,
+  imageStyle: PropTypes.object,
 };
 
 export default Image;

@@ -6,6 +6,7 @@ import MenuItem from '@mui/material/MenuItem';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 
+import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------

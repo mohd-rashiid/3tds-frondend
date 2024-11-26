@@ -6,6 +6,7 @@ import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
+import ProductCardOne from '../cards/product-card-one';
 import { ProductItemSkeleton } from '../common/product-skeleton';
 
 // ----------------------------------------------------------------------

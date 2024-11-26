@@ -4,7 +4,6 @@ import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import { Label } from '@mui/icons-material';
 import { Tooltip, Typography } from '@mui/material';
 import SouthRoundedIcon from '@mui/icons-material/SouthRounded';
 import StarRateRoundedIcon from '@mui/icons-material/StarRateRounded';
@@ -31,6 +30,7 @@ import { CartAdded } from 'src/assets/icon/CartAdded';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 
 import Image from 'src/components/image';
+import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import OspLink from 'src/components/link/osp-link';
 import TextMaxLine from 'src/components/text-max-line';

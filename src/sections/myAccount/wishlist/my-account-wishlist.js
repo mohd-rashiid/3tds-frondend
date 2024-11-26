@@ -18,8 +18,12 @@ import { useCurrency } from 'src/providers/CurrencyProvider';
 import { fetchWishListUpdate } from 'src/server/slice/userSlice';
 
 import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
+import TextMaxLine from 'src/components/text-max-line';
 
 import useHandleCart from 'src/sections/cart/hooks/useHandleCart';
+
+import IncrementorButton from '../common/incrementer-button';
 
 // ----------------------------------------------------------------------
 

@@ -12,7 +12,6 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
-import usePrefetchRoutes from 'src/hooks/usePrefetchRoutes';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
 import { useLocales } from 'src/locales';
@@ -20,6 +19,8 @@ import { getCollectionState } from 'src/server/selectors/selector';
 import { fetchCollections } from 'src/server/slice/collectionSlice';
 
 import Image from 'src/components/image';
+import OspLink from 'src/components/link/osp-link';
+import TextMaxLine from 'src/components/text-max-line';
 import { useSettingsContext } from 'src/components/settings';
 
 import { CollectionItemSkeleton } from './collection-skeleton';
@@ -35,8 +36,6 @@ export default function CollectionListView() {
   const { isMobile, screenWidth } = useScreenWidth();
 
   const { collections, loading } = useSelector(getCollectionState);
-
-  usePrefetchRoutes([paths.private.collectionView('default-collection')], 3000, 3000);
 
   useEffect(() => {
     const credentials = {
@@ -56,7 +55,7 @@ export default function CollectionListView() {
     dispatch(fetchCollections(credentials));
   }, [dispatch]);
   const collectionData = collections?.collections;
-  // console.log(collectionData)
+
   const renderSkeleton = (
     <Grid container spacing={2} sx={{ p: 2 }}>
       {[...Array(16)].map((_, index) => (
@@ -75,11 +74,7 @@ export default function CollectionListView() {
         my: isMobile ? 2 : 4,
       }}
     >
-      <Grid
-        container
-        spacing={2}
-        // justifyContent="center"
-      >
+      <Grid container spacing={2}>
         {collectionData?.map((item, key) => {
           const collectionName = item?.title?.english.replace(/ /g, '-');
 
@@ -102,6 +97,8 @@ export default function CollectionListView() {
                     cursor: 'pointer',
                     aspectRatio: '1 / 1',
                     width: '100%',
+                    boxShadow: 'none',
+                    border: '1px solid #E5E5E5',
                   }}
                 >
                   <CollectionImages item={item} />
@@ -172,14 +169,14 @@ const CollectionImages = ({ item }) => {
         justifyContent: 'center',
         alignItems: 'center',
         width: '100%',
-        // aspectRatio: '1 / 1',
         overflow: 'hidden',
       }}
     >
       <Image
         src={CollectionImage}
         alt={CollectionAltText}
-        style={{
+        style={{}}
+        imageStyle={{
           objectFit: 'contain',
           maxWidth: '100%',
           aspectRatio: 1 / 1,

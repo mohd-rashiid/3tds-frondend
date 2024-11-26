@@ -15,7 +15,10 @@ import { removeAddress, fetchAllAddress, makeDefaultAddress } from 'src/server/s
 
 import { ConfirmDialog } from 'src/components/custom-dialog';
 
+import AddressForm from 'src/sections/checkout/address/address-new-form';
 import { MyProfileAddressSkeleton } from 'src/sections/myAccount/address/address-skeleton';
+
+import MyAccountAddress from './my-account-address';
 
 export default function MyAccountAddressList() {
   const getText = useLocalizedText();

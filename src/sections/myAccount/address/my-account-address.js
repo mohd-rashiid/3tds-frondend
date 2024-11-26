@@ -8,6 +8,8 @@ import useLocalizedText from 'src/hooks/useLocalizedText';
 
 import { colors } from 'src/utils/colors';
 
+import AddressCard from './address-card';
+
 // ----------------------------------------------------------------------
 
 export default function MyAccountAddress({

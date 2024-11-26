@@ -17,10 +17,15 @@ import { fetchBrandSingleView } from 'src/server/slice/brandSlice';
 import { fetchCollectionSingleView } from 'src/server/slice/collectionSlice';
 import { getBannerState, getCollectionState } from 'src/server/selectors/selector';
 
+import Iconify from 'src/components/iconify';
+import EmptyContent from 'src/components/empty-content';
 import { useSettingsContext } from 'src/components/settings';
 
+import Banners from 'src/sections/home/banners';
+import ProductCardOne from 'src/sections/product/cards/product-card-one';
 import { ProductItemSkeleton } from 'src/sections/product/common/product-skeleton';
 
+import SubBannerCarousel from '../sub-banner-carousel';
 import { BrandItemSkeleton } from '../collection-skeleton';
 
 export default function CollectionDetailsView({ id }) {
@@ -155,13 +160,26 @@ export default function CollectionDetailsView({ id }) {
     </>
   );
 
+  const handleMarginTop = () => {
+    let value = 0;
+
+    if (!isMobile) {
+      if (screenWidth < 900) {
+        value = 18;
+      } else if (screenWidth < 1200) {
+        value = 8;
+      }
+    }
+
+    return value;
+  };
+
   return (
     <Container
       className="padding-zero"
       maxWidth={settings.themeStretch ? false : 'xl'}
       sx={{
-        // eslint-disable-next-line no-nested-ternary
-        mt: isMobile ? 0 : screenWidth < 900 ? 18 : 8,
+        mt: handleMarginTop(),
         mb: 15,
       }}
     >

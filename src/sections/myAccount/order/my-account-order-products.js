@@ -15,6 +15,9 @@ import { colors } from 'src/utils/colors';
 import { getOrderSingleViewState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
+import TextMaxLine from 'src/components/text-max-line';
+
+import ReviewDialog from 'src/sections/product/review/reviewModal';
 
 // ----------------------------------------------------------------------
 

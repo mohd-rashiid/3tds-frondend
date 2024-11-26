@@ -18,11 +18,19 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
-import usePrefetchRoutes from 'src/hooks/usePrefetchRoutes';
 
 import { colors } from 'src/utils/colors';
 
 import { getCartSate, getOrderState, getProductState } from 'src/server/selectors/selector';
+
+import Iconify from 'src/components/iconify';
+import OspLink from 'src/components/link/osp-link';
+import EmptyContent from 'src/components/empty-content';
+
+import ProductCardOne from 'src/sections/product/cards/product-card-one';
+
+import CartSummary from '../cart-summary';
+import CartProductList from '../cart-item';
 
 // ----------------------------------------------------------------------
 
@@ -69,8 +77,6 @@ export default function CartView() {
 
     return 0;
   };
-
-  usePrefetchRoutes([paths.private.checkout], 3000, 3000);
 
   return (
     <Container

@@ -12,6 +12,7 @@ import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCa
 import { useCurrency } from 'src/providers/CurrencyProvider';
 
 import Image from 'src/components/image';
+import TextMaxLine from 'src/components/text-max-line';
 
 export default function CheckoutProductList({ cartItem }) {
   const getText = useLocalizedText();

@@ -5,18 +5,21 @@ import Stack from '@mui/material/Stack';
 import { Chip, Grid } from '@mui/material';
 import Container from '@mui/material/Container';
 
-import { paths } from 'src/routes/paths';
-
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
-import usePrefetchRoutes from 'src/hooks/usePrefetchRoutes';
 
 import { getProductState } from 'src/server/selectors/selector';
 import { fetchAllProducts } from 'src/server/slice/productSlice';
 
+import EmptyContent from 'src/components/empty-content';
 import { useSettingsContext } from 'src/components/settings';
+
+import ProductSort from '../list-filter/product-sort';
+import ProductList from '../list-filter/product-list';
+import ProductLimit from '../list-filter/product-limit';
+import ProductFilters from '../list-filter/product-filters';
 
 export const PRODUCT_LIMIT_OPTIONS = [
   { value: '2', label: '2' },
@@ -34,7 +37,6 @@ export default function ProductShopView() {
   const getText = useLocalizedText();
   const { productFilterObject, loading, products: productData } = useSelector(getProductState);
   const openFilters = useBoolean();
-  usePrefetchRoutes([paths.public.productView('default-product')], 3000, 3000);
 
   const [showLimit, setShowLimit] = useState('30');
   const [currentPage, setCurrentPage] = useState(1);

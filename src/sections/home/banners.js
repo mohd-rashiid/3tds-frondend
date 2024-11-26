@@ -252,12 +252,12 @@ const ImageComp = ({ item, isMobile }) => {
     <Image
       alt="banner"
       src={transformedImage}
-      sx={{
-        maxWidth: '100%',
+      sx={{}}
+      imageStyle={{
+        height: '550px',
         objectFit: 'cover',
         borderRadius: !isMobile && '15px',
         aspectRatio: isMobile ? '3/4' : '16/9',
-        maxHeight: '100%',
       }}
       // priority
     />

@@ -22,7 +22,6 @@ import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
 import { colors } from 'src/utils/colors';
 
-import MainLayout from 'src/layouts/main';
 import { TOKEN_PREFIX } from 'src/server/http';
 import { getAuthState } from 'src/server/selectors/selector';
 import { CART_KEY, uploadBulkCart } from 'src/server/slice/cartOrderSlice';
@@ -288,36 +287,34 @@ const LoginView = () => {
   };
 
   return (
-    <MainLayout>
-      <Stack direction="row" justifyContent="center" mt={getMarginTop()}>
-        <Card sx={{ my: 15, p: '16px', width: 420, minHeight: 400 }}>
-          {renderHead}
-          <Stack spacing={2.5}>
-            {renderForm}
-            <Typography variant="caption" fontSize={13} textAlign="center" color="text.disabled">
-              {getText('by_signing_up_i_agree_to')}{' '}
-              <Typography
-                color="#1C252E"
-                variant="caption"
-                fontSize={13}
-                sx={{ textDecoration: 'underline', cursor: 'pointer' }}
-              >
-                {getText('terms_of_use_login')}
-              </Typography>{' '}
-              {getText('and')}{' '}
-              <Typography
-                color="#1C252E"
-                variant="caption"
-                fontSize={13}
-                sx={{ textDecoration: 'underline', cursor: 'pointer' }}
-              >
-                {getText('privacy_policy')}
-              </Typography>
+    <Stack direction="row" justifyContent="center" mt={getMarginTop()}>
+      <Card sx={{ my: 15, p: '16px', width: 420, minHeight: 400 }}>
+        {renderHead}
+        <Stack spacing={2.5}>
+          {renderForm}
+          <Typography variant="caption" fontSize={13} textAlign="center" color="text.disabled">
+            {getText('by_signing_up_i_agree_to')}{' '}
+            <Typography
+              color="#1C252E"
+              variant="caption"
+              fontSize={13}
+              sx={{ textDecoration: 'underline', cursor: 'pointer' }}
+            >
+              {getText('terms_of_use_login')}
+            </Typography>{' '}
+            {getText('and')}{' '}
+            <Typography
+              color="#1C252E"
+              variant="caption"
+              fontSize={13}
+              sx={{ textDecoration: 'underline', cursor: 'pointer' }}
+            >
+              {getText('privacy_policy')}
             </Typography>
-          </Stack>
-        </Card>
-      </Stack>
-    </MainLayout>
+          </Typography>
+        </Stack>
+      </Card>
+    </Stack>
   );
 };
 

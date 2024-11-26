@@ -15,6 +15,12 @@ import { colors } from 'src/utils/colors';
 import { getProductState } from 'src/server/selectors/selector';
 import { fetchAllProducts } from 'src/server/slice/productSlice';
 
+import Iconify from 'src/components/iconify';
+import OspLink from 'src/components/link/osp-link';
+
+import ProductCardThree from 'src/sections/product/cards/product-card-3';
+import ProductCardThreeMobile from 'src/sections/product/cards/product-card-3-mobile';
+
 export const SpecialSellCarousal = ({ groupDetail }) => {
   const getText = useLocalizedText();
   const { isMobile } = useScreenWidth();

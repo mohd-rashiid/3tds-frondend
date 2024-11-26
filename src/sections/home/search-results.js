@@ -12,6 +12,8 @@ import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCa
 import { useCurrency } from 'src/providers/CurrencyProvider';
 
 import Image from 'src/components/image';
+import OspLink from 'src/components/link/osp-link';
+import TextMaxLine from 'src/components/text-max-line';
 
 const SearchResults = ({ result }) => {
   const getText = useLocalizedText();

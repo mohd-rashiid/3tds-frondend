@@ -29,6 +29,7 @@ import { colors } from 'src/utils/colors';
 import { updateUser } from 'src/server/slice/userSlice';
 import { getProfileState } from 'src/server/selectors/selector';
 
+import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 MyAccountProfileDialog.propTypes = {

@@ -10,6 +10,7 @@ import useLocalizedText from 'src/hooks/useLocalizedText';
 import { getProductState } from 'src/server/selectors/selector';
 import { productFilterObjectState } from 'src/server/slice/productSlice';
 
+import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------

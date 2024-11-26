@@ -1,14 +1,12 @@
 import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router-dom';
 
 const OspLink = forwardRef(({ href, children, sx, ...props }, ref) => {
   if (typeof href === 'string') {
     return (
-      <Link
-        href={href}
-        passHref
-        prefetch
+      <RouterLink
+        to={href}
         ref={ref}
         style={{
           textDecoration: 'none',
@@ -20,10 +18,10 @@ const OspLink = forwardRef(({ href, children, sx, ...props }, ref) => {
         {...props}
       >
         {children}
-      </Link>
+      </RouterLink>
     );
   }
-  return '';
+  return null;
 });
 
 OspLink.displayName = 'OspLink';

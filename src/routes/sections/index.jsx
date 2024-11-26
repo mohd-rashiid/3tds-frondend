@@ -1,19 +1,13 @@
 import { Navigate, useRoutes } from 'react-router-dom';
 
-import HomePage from 'src/pages/home';
+import { authRoutes, publicRoutes } from './routes';
 
-
-// ----------------------------------------------------------------------
 
 export default function Router() {
-  return useRoutes([
 
-    {
-      path: '/',
-      element: (
-        <HomePage />
-      ),
-    },
+  return useRoutes([
+    ...publicRoutes,
+    ...authRoutes,
 
     // No match 404
     { path: '*', element: <Navigate to="/404" replace /> },

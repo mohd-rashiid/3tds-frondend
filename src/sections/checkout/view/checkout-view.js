@@ -12,14 +12,18 @@ import { useRouter } from 'src/routes/hooks';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
-import usePrefetchRoutes from 'src/hooks/usePrefetchRoutes';
 
 import { isEqual } from 'src/utils/isEqualCheck';
 
 import { getOrderState } from 'src/server/selectors/selector';
 import { updateOrder, handleOrderLocalData } from 'src/server/slice/cartOrderSlice';
 
+import OspLink from 'src/components/link/osp-link';
 import { useSettingsContext } from 'src/components/settings';
+
+import CheckoutSteps from '../checkout-steps';
+import CheckoutPayment from '../payment/checkout-payment';
+import CheckoutBillingAddress from '../address/checkout-billing-address';
 
 // ----------------------------------------------------------------------
 
@@ -29,14 +33,6 @@ export default function CheckoutView() {
   const dispatch = useDispatch();
 
   const { localState } = useSelector(getOrderState);
-
-  usePrefetchRoutes(
-    [paths.private.order_success('order-success'), paths.private.order_fail],
-    3000,
-    3000
-  );
-
-  // const { address } = useSelector(getProfileState);
 
   const [dataOption, setDataOption] = useState({});
   const getText = useLocalizedText();

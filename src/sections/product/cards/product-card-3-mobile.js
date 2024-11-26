@@ -20,6 +20,9 @@ import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCa
 import { useCurrency } from 'src/providers/CurrencyProvider';
 
 import Image from 'src/components/image';
+import Label from 'src/components/label';
+import OspLink from 'src/components/link/osp-link';
+import TextMaxLine from 'src/components/text-max-line';
 
 import useHandleCart from 'src/sections/cart/hooks/useHandleCart';
 

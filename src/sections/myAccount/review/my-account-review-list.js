@@ -25,6 +25,8 @@ import { ConfirmDialog } from 'src/components/custom-dialog';
 
 import { MyProfileReviewSkeleton } from 'src/sections/myAccount/review/review-skeleton';
 
+import MyAccountReview from './my-account-review';
+
 // ----------------------------------------------------------------------
 
 // export const metadata = {

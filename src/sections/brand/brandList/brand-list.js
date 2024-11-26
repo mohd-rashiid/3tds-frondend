@@ -12,7 +12,6 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
-import usePrefetchRoutes from 'src/hooks/usePrefetchRoutes';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
 import { useLocales } from 'src/locales';
@@ -20,10 +19,11 @@ import { fetchBrands } from 'src/server/slice/brandSlice';
 import { getBrandSate } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
+import OspLink from 'src/components/link/osp-link';
+import TextMaxLine from 'src/components/text-max-line';
 import { useSettingsContext } from 'src/components/settings';
 
 import { BrandItemSkeleton } from './brand-skeleton';
-import OspLink from 'src/components/link/osp-link';
 
 export default function BrandListView() {
   const settings = useSettingsContext();
@@ -35,8 +35,6 @@ export default function BrandListView() {
   const { isMobile, screenWidth } = useScreenWidth();
 
   const { brands, loading } = useSelector(getBrandSate);
-
-  usePrefetchRoutes([paths.public.brandView('default-brand')], 3000, 3000);
 
   useEffect(() => {
     const credentials = {
@@ -101,6 +99,8 @@ export default function BrandListView() {
                     cursor: 'pointer',
                     aspectRatio: '1 / 1',
                     width: '100%',
+                    boxShadow: 'none',
+                    border: '1px solid #E5E5E5',
                   }}
                 >
                   <BrandImages item={item} />

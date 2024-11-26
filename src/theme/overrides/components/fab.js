@@ -33,9 +33,10 @@ export function fab(theme) {
       },
       // FILLED
       ...((circularVariant || extendedVariant) && {
-        ...((defaultColor || inheritColor) && {
-          boxShadow: theme.customShadows.z8,
-        }),
+        ...((defaultColor || inheritColor) &&
+          {
+            // boxShadow: theme.customShadows.z8,
+          }),
         ...(inheritColor && {
           backgroundColor: theme.palette.text.primary,
           color: lightMode ? theme.palette.common.white : theme.palette.grey[800],
