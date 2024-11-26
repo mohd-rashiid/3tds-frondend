@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -17,6 +18,7 @@ import { fetchAllProducts } from 'src/server/slice/productSlice';
 
 import Iconify from 'src/components/iconify';
 import OspLink from 'src/components/link/osp-link';
+import { cardVariants } from 'src/components/animate';
 
 import ProductCardOne from 'src/sections/product/cards/product-card-one';
 
@@ -230,7 +232,15 @@ export default function Highlight({ groupDetail }) {
                   xs={6}
                   className="mb-4"
                 >
-                  <ProductCardOne product={item} />
+                  <m.div
+                    key={key}
+                    variants={cardVariants}
+                    initial="hidden"
+                    animate="visible"
+                    transition={{ duration: 0.4, delay: key * 0.1 }}
+                  >
+                    <ProductCardOne product={item} />
+                  </m.div>
                 </Grid>
               ))}
           </Grid>

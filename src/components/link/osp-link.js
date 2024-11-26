@@ -27,8 +27,8 @@ const OspLink = forwardRef(({ href, children, sx, ...props }, ref) => {
 OspLink.displayName = 'OspLink';
 
 OspLink.propTypes = {
-  href: PropTypes.string.isRequired,
-  children: PropTypes.node.isRequired,
+  href: PropTypes.any.isRequired,
+  children: PropTypes.any,
   sx: PropTypes.object,
 };
 

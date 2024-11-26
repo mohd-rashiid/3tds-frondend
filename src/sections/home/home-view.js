@@ -14,8 +14,8 @@ import { getGroupState, getBannerState } from 'src/server/selectors/selector';
 import TopSlider from './top-slider';
 import Supports from './support-data';
 import HeroSlider from './hero-slider';
-import ImageGrid from './group-layouts/imageGrid';
 import Highlight from './group-layouts/highlight';
+import ImageGrid from './group-layouts/imageGrid';
 import { BannerSkeleton } from './banner-skeleton';
 import IconCarousal from './group-layouts/IconCarousal';
 import { OverlapList } from './group-layouts/overlapList';
@@ -163,7 +163,7 @@ export default function HomeView() {
         <Supports />
       </Container>
 
-      <div style={{ marginTop: '100px' }}>
+      <div style={{ marginTop: '100px', marginBottom: '50px' }}>
         <InfiniteScroll
           scrollThreshold={0.6}
           dataLength={filteredFinalGp?.length ?? 0}
