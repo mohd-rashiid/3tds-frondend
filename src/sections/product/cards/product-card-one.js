@@ -96,7 +96,6 @@ export default function ProductCardOne({
             maxWidth: '200px',
             maxHeight: '200px',
             margin: 'auto',
-            padding: '8px',
           }}
           imageStyle={{
             ...(outOfStock && {

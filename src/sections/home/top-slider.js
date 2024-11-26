@@ -105,7 +105,7 @@ export default function TopSlider() {
               </OspLink>
             ) : (
               <a
-                href={item?.link}
+                href={typeof item?.link === 'string' ? item?.link : '#'}
                 color="black"
                 target="_blank"
                 rel="noreferrer"
