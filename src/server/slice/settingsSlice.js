@@ -1,10 +1,8 @@
-// store/productSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 import { useClearToken } from 'src/hooks/useHandleSessions';
 
 import { get, post, TOKEN_PREFIX } from '../http';
-// import { covertToJSON } from "../../util/stateToJson";
 
 // Thunk to fetchSeo
 export const fetchSEO = createAsyncThunk(
@@ -152,6 +150,7 @@ const settingsSlice = createSlice({
     paymentSettings: {},
     legalSettings: {},
     shippingSettings: {},
+    cache: {},
   },
   reducers: {
     clearProductState: (state) => {
@@ -180,8 +179,17 @@ const settingsSlice = createSlice({
         state.loading = true;
       })
       .addCase(fetchSEO.fulfilled, (state, action) => {
+        console.log(action.meta.arg);
+        console.log(action);
+
+        // const currentDateNormalDate = new Date();
+        // const currentDate = new Date(currentDateNormalDate.toLocaleString('en-US', { timeZone }));
+
         state.loading = false;
         state.SEOData = action.payload;
+
+        // state.cache[action.meta.arg.productName] = { ...action.payload, cachedTime: currentDate };
+
         state.error = null;
       })
       .addCase(fetchSEO.rejected, (state, action) => {
