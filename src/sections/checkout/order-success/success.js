@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useParams } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Stack, Container } from '@mui/system';
@@ -15,8 +16,11 @@ import { colors } from 'src/utils/colors';
 import { getOrderSingleViewState } from 'src/server/selectors/selector';
 import { fetchMyCart, fetchOrderSingleView } from 'src/server/slice/cartOrderSlice';
 
+import Iconify from 'src/components/iconify';
+import OspLink from 'src/components/link/osp-link';
 import { useSettingsContext } from 'src/components/settings';
-import { useParams } from 'react-router';
+
+import OrderItems from './orderItems';
 
 export const OrderSuccess = () => {
   const { isMobile, screenWidth } = useScreenWidth();

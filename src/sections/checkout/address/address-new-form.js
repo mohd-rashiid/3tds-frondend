@@ -11,11 +11,11 @@ import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumbe
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Dialog from '@mui/material/Dialog';
-import { useMediaQuery } from '@mui/system';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import LoadingButton from '@mui/lab/LoadingButton';
 import DialogTitle from '@mui/material/DialogTitle';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import DialogContent from '@mui/material/DialogContent';
 import { TextField, Autocomplete } from '@mui/material';
 

@@ -9,7 +9,8 @@ import ListItemText from '@mui/material/ListItemText';
 
 import { fDate } from 'src/utils/format-time';
 
-import { useLightBox } from 'src/components/lightbox';
+import Iconify from 'src/components/iconify';
+import Lightbox, { useLightBox } from 'src/components/lightbox';
 
 // ----------------------------------------------------------------------
 

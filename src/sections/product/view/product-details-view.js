@@ -37,7 +37,6 @@ import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import useTranslatedText from 'src/hooks/useTranslatedText';
-import usePrefetchRoutes from 'src/hooks/usePrefetchRoutes';
 import { useValidateCache } from 'src/hooks/useValidateCache';
 import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCalculator';
@@ -50,13 +49,23 @@ import { useCurrency } from 'src/providers/CurrencyProvider';
 import { getProductState, getProductDetailsSate } from 'src/server/selectors/selector';
 import { fetchProductDetails, fetchRelatedProduct } from 'src/server/slice/productSlice';
 
+import Label from 'src/components/label';
+import Iconify from 'src/components/iconify';
 import OspLink from 'src/components/link/osp-link';
 import { useSettingsContext } from 'src/components/settings';
+import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
 import useHandleCart from 'src/sections/cart/hooks/useHandleCart';
+import ShippingLocation from 'src/sections/cart/shipping-location';
 
+import ProductGroupWrapper from './product-group-wrapper';
+import IncrementorButton from '../common/incrementer-button';
 import { product_label_layouts } from '../cards/product-card-one';
+import RelatedProductCarousel from '../cards/related-product-card';
 import { ProductDetailsSkeleton } from '../common/product-skeleton';
+import ProductDetailsReview from '../review/product-details-review';
+import ProductDetailsCarousel from '../single/product-details-carousel';
+import ProductDetailsDescription from '../common/product-details-description';
 
 export default function ProductShopDetailsView({ id }) {
   const settings = useSettingsContext();
@@ -69,7 +78,6 @@ export default function ProductShopDetailsView({ id }) {
   const cache = useSelector((state) => state.product.cache);
   const cachedProduct = cache[id];
   const isCacheValid = useValidateCache(cachedProduct?.cachedTime);
-  usePrefetchRoutes([paths.public.brandView('default-brand'), paths.public.cart], 3000, 3000);
 
   const { currentLang } = useLocales();
 

@@ -7,6 +7,8 @@ import { Box, IconButton } from '@mui/material';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import KeyboardArrowLeftRoundedIcon from '@mui/icons-material/KeyboardArrowLeftRounded';
 
+import ProductCardOne from './product-card-one';
+
 // SwiperCore.use([Navigation, Autoplay]);
 
 function RelatedProductCarousel({ products }) {

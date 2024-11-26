@@ -9,6 +9,10 @@ import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
 import { fDate } from 'src/utils/format-time';
 
+import AddressCard from 'src/sections/myAccount/address/address-card';
+
+import OrderItemRow from './orderItemsRow';
+
 function OrderItems({ orderSingleViewDetails }) {
   const getText = useLocalizedText();
   const { isMobile } = useScreenWidth();

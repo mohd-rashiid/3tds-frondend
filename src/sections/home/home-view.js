@@ -1,20 +1,15 @@
-import { useScroll } from 'framer-motion';
 import { useDispatch, useSelector } from 'react-redux';
+import { useState, useEffect, useCallback } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
-import { useRef, useState, useEffect, useCallback } from 'react';
 
 import { Box, Stack, Container } from '@mui/system';
 
-import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import { useValidateCache } from 'src/hooks/useValidateCache';
 
-import MainLayout from 'src/layouts/main';
 import { fetchGroups } from 'src/server/slice/groupSlice';
 import { fetchBanners } from 'src/server/slice/bannerSlice';
 import { getGroupState, getBannerState } from 'src/server/selectors/selector';
-
-import ScrollProgress from 'src/components/scroll-progress';
 
 import TopSlider from './top-slider';
 import Supports from './support-data';
@@ -30,7 +25,7 @@ import { ProductCarousal } from './group-layouts/productCarousal';
 import { SpecialSellCarousal } from './group-layouts/specialSellCarousal';
 
 export default function HomeView() {
-  const { scrollYProgress } = useScroll();
+  // const { scrollYProgress } = useScroll();
   const dispatch = useDispatch();
   const { screenWidth } = useScreenWidth();
 
@@ -81,31 +76,23 @@ export default function HomeView() {
 
   const orderedList = filteredFinalGp?.sort((a, b) => a.priority - b.priority);
 
-  const ref = useRef();
-
-  const offset = useOffSetTop(2, {
-    container: ref,
-  });
-
   useEffect(() => {
-    if (offset) {
-      const credentials = {
-        page: pages,
-        search: '',
-        limit,
-        state: {
-          filter_data: {
-            is_deleted: false,
-            is_active: true,
-          },
-          sort_data: {
-            priority: 1,
-          },
+    const credentials = {
+      page: pages,
+      search: '',
+      limit,
+      state: {
+        filter_data: {
+          is_deleted: false,
+          is_active: true,
         },
-      };
-      dispatch(fetchGroups(credentials));
-    }
-  }, [dispatch, offset, pages]);
+        sort_data: {
+          priority: 1,
+        },
+      },
+    };
+    dispatch(fetchGroups(credentials));
+  }, [dispatch, pages]);
 
   useEffect(() => {
     if (!cacheDataAvailable && !isCacheValid) {
@@ -167,34 +154,31 @@ export default function HomeView() {
     return 11;
   };
 
+  // {/* <ScrollProgress scrollYProgress={scrollYProgress} /> */}
   return (
-    <MainLayout>
-      <ScrollProgress scrollYProgress={scrollYProgress} />
+    <Box mt={getMarginTop()} mb={2}>
+      <Container maxWidth="xl">
+        <TopSlider />
+        {loading ? <BannerSkeleton /> : <HeroSlider bannerDetails={mainBannerData} />}
+        <Supports />
+      </Container>
 
-      <Box mt={getMarginTop()} mb={2}>
-        <Container maxWidth="xl">
-          <TopSlider />
-          {loading ? <BannerSkeleton /> : <HeroSlider bannerDetails={mainBannerData} />}
-          <Supports />
-        </Container>
-
-        <div ref={ref} style={{ marginTop: offset ? 0 : '100px' }}>
-          <InfiniteScroll
-            scrollThreshold={0.6}
-            dataLength={filteredFinalGp?.length ?? 0}
-            next={HandleFetchNextPage}
-            hasMore={pages < allPages}
-          >
-            <Stack spacing={5}>
-              {orderedList?.map((group, idx) => (
-                <Container key={idx} maxWidth="xl" sx={{ px: 2 }}>
-                  <Box>{groupTypeHandler(group)}</Box>
-                </Container>
-              ))}
-            </Stack>
-          </InfiniteScroll>
-        </div>
-      </Box>
-    </MainLayout>
+      <div style={{ marginTop: '100px' }}>
+        <InfiniteScroll
+          scrollThreshold={0.6}
+          dataLength={filteredFinalGp?.length ?? 0}
+          next={HandleFetchNextPage}
+          hasMore={pages < allPages}
+        >
+          <Stack spacing={5}>
+            {orderedList?.map((group, idx) => (
+              <Container key={idx} maxWidth="xl" sx={{ px: 2 }}>
+                <Box>{groupTypeHandler(group)}</Box>
+              </Container>
+            ))}
+          </Stack>
+        </InfiniteScroll>
+      </div>
+    </Box>
   );
 }

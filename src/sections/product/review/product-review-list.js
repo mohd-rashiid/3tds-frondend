@@ -1,5 +1,7 @@
 import PropTypes from 'prop-types';
 
+import ProductReviewItem from './product-review-item';
+
 // ----------------------------------------------------------------------
 
 export default function ProductReviewList({ reviews }) {

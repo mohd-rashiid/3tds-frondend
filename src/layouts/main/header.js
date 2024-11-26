@@ -60,7 +60,7 @@ export default function Header() {
     (newLang) => {
       const url = new URL(window.location.href);
       url.searchParams.set('lang', newLang);
-      router.push(url?.href);
+      router.push(url?.pathname);
       onChangeLang(newLang);
     },
     [onChangeLang, router]

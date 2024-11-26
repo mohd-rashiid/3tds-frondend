@@ -45,9 +45,13 @@ import {
   getSettingsState,
 } from 'src/server/selectors/selector';
 
+import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 
+import AddressForm from './address-new-form';
 import { AddressItem, AddressNewForm } from '.';
+import CheckoutSummary from '../checkout-summary';
+import AddressAlertDialog from './address-confirmation';
 
 export default function CheckoutBillingAddress({
   onNextStep,

@@ -12,7 +12,8 @@ import { colors } from 'src/utils/colors';
 import { fDate } from 'src/utils/format-time';
 
 import Image from 'src/components/image';
-import { useLightBox } from 'src/components/lightbox';
+import TextMaxLine from 'src/components/text-max-line';
+import Lightbox, { useLightBox } from 'src/components/lightbox';
 
 // ----------------------------------------------------------------------
 

@@ -15,7 +15,7 @@ export const StyledNotistack = styled(MaterialDesignContent)(({ theme }) => {
     },
     '&.notistack-MuiContent': {
       color: theme.palette.text.primary,
-      boxShadow: theme.customShadows.z8,
+      // boxShadow: theme.customShadows.z8,
       borderRadius: theme.shape.borderRadius,
       padding: theme.spacing(0.5, 2, 0.5, 0.5),
       backgroundColor: theme.palette.background.paper,

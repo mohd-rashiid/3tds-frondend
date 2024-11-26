@@ -24,8 +24,12 @@ import { useCurrency } from 'src/providers/CurrencyProvider';
 import { fetchWishListUpdate } from 'src/server/slice/userSlice';
 
 import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
+import OspLink from 'src/components/link/osp-link';
+import TextMaxLine from 'src/components/text-max-line';
 
 import useHandleCart from './hooks/useHandleCart';
+import IncrementorButton from '../myAccount/common/incrementer-button';
 
 export default function CartProductList({ cartItem }) {
   const getText = useLocalizedText();

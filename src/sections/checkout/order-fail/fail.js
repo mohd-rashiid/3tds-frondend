@@ -10,6 +10,8 @@ import useLocalizedText from 'src/hooks/useLocalizedText';
 
 import { colors } from 'src/utils/colors';
 
+import Iconify from 'src/components/iconify';
+import OspLink from 'src/components/link/osp-link';
 import { useSettingsContext } from 'src/components/settings';
 
 export const OrderFail = () => {

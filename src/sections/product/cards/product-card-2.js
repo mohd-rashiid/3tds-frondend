@@ -20,6 +20,10 @@ import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCa
 
 import { useCurrency } from 'src/providers/CurrencyProvider';
 
+import Label from 'src/components/label';
+import OspLink from 'src/components/link/osp-link';
+import TextMaxLine from 'src/components/text-max-line';
+
 export const product_label_layouts = ['LAYOUT_1', 'LAYOUT_2', 'LAYOUT_3', 'LAYOUT_4', 'LAYOUT_5'];
 
 const ProductCardTwo = ({ product }) => {

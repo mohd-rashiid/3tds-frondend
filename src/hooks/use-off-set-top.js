@@ -1,36 +1,32 @@
 import { useScroll } from 'framer-motion';
 import { useMemo, useState, useEffect, useCallback } from 'react';
 
-// ----------------------------------------------------------------------
-
-export function useOffSetTop(top = 0, options) {
-  const { scrollY } = useScroll(options);
-
+// Custom Hook
+export function useOffSetTop(top = 0, options = {}) {
+  const { container } = options;
+  const { scrollY } = useScroll({ container });
   const [value, setValue] = useState(false);
 
   const onOffSetTop = useCallback(() => {
-    scrollY.on('change', (scrollHeight) => {
+    const unsubscribe = scrollY.on('change', (scrollHeight) => {
       if (scrollHeight > top) {
         setValue(true);
       } else {
         setValue(false);
       }
     });
+
+    return unsubscribe;
   }, [scrollY, top]);
 
   useEffect(() => {
-    onOffSetTop();
+    const unsubscribe = onOffSetTop();
+
+    // Cleanup on unmount
+    return () => unsubscribe();
   }, [onOffSetTop]);
 
   const memoizedValue = useMemo(() => value, [value]);
 
   return memoizedValue;
 }
-
-// Usage
-// const offset = useOffSetTop(100);
-
-// Or
-// const offset = useOffSetTop(100, {
-//   container: ref,
-// });

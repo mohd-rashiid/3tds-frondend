@@ -13,7 +13,11 @@ import { colors } from 'src/utils/colors';
 import { fetchWishList } from 'src/server/slice/userSlice';
 import { getProfileState } from 'src/server/selectors/selector';
 
+import OspLink from 'src/components/link/osp-link';
+
 import { MyProfileReviewSkeleton } from 'src/sections/myAccount/review/review-skeleton';
+
+import MyAccountWishlist from './my-account-wishlist';
 
 // ----------------------------------------------------------------------
 // export const metadata = {

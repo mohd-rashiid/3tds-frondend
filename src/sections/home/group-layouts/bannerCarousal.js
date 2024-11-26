@@ -8,6 +8,7 @@ import { Box } from '@mui/material';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
 import Image from 'src/components/image';
+import OspLink from 'src/components/link/osp-link';
 
 import { useResponsive } from '../../../hooks/useResponsive';
 

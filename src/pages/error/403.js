@@ -1,10 +1,6 @@
-import { View403 } from 'src/sections/error';
-
 // ----------------------------------------------------------------------
 
-export const metadata = {
-  title: '403 Forbidden',
-};
+import { View403 } from 'src/sections/error';
 
 export default function Page403() {
   return <View403 />;

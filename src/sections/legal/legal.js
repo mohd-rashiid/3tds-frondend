@@ -7,6 +7,7 @@ import { Stack } from '@mui/system';
 import Typography from '@mui/material/Typography';
 
 import { paths } from 'src/routes/paths';
+import { usePathname } from 'src/routes/hooks';
 
 import { fetchSettings } from 'src/server/slice/settingsSlice';
 import { getSettingsState } from 'src/server/selectors/selector';
@@ -14,7 +15,6 @@ import { getSettingsState } from 'src/server/selectors/selector';
 import { varBounce, MotionContainer } from 'src/components/animate';
 
 import { LegalSkeleton } from './legal-skeleton';
-import { usePathname } from 'next/navigation';
 
 // ----------------------------------------------------------------------
 

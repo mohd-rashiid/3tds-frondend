@@ -5,6 +5,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getProductState } from 'src/server/selectors/selector';
 import { fetchProductGroups } from 'src/server/slice/productSlice';
 
+import ProductGroup from '../productGroup/productGroup';
+
 function ProductGroupWrapper({ product, offset }) {
   const dispatch = useDispatch();
 

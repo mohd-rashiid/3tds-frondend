@@ -14,6 +14,9 @@ import { fetchReview } from 'src/server/slice/reviewSlice';
 import { checkProductPurchase } from 'src/server/slice/productSlice';
 import { getReviewState, getProductState } from 'src/server/selectors/selector';
 
+import ReviewDialog from './reviewModal';
+import ProductReviewList from './product-review-list';
+
 const variants = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0 },

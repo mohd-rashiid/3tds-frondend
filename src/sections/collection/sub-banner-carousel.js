@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import VimeoPlayer from 'react-player/vimeo';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 import React, { useRef, useState, Fragment, useEffect } from 'react';
@@ -110,7 +111,7 @@ function SubBannerCarousel({ bannerData }) {
                     cursor: 'pointer',
                   }}
                 >
-                  <Vimeo
+                  <VimeoPlayer
                     video={item?.video_id || ''}
                     responsive
                     muted

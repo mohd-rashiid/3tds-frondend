@@ -32,6 +32,10 @@ import {
   removeProductFilterObjectState,
 } from 'src/server/slice/productSlice';
 
+import Iconify from 'src/components/iconify';
+import Scrollbar from 'src/components/scrollbar';
+import TextMaxLine from 'src/components/text-max-line';
+
 // ----------------------------------------------------------------------
 
 export default function ProductFilters({ open, onOpen, onClose, isStatic }) {
