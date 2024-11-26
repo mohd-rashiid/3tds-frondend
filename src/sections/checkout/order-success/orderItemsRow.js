@@ -45,7 +45,7 @@ export default function OrderItemRow({ order }) {
         <Stack
           sx={{
             my: 'auto',
-            p: 0.5,
+            p: 0,
             height: isMobile ? '100px' : '150px',
             width: isMobile ? '100px' : '150px',
             minWidth: isMobile ? '100px' : '150px',
@@ -61,11 +61,14 @@ export default function OrderItemRow({ order }) {
               alt={translatedText}
               src={transformedImage}
               sx={{
-                borderRadius: '10px',
                 maxWidth: '100%',
                 maxHeight: '100%',
+                padding: 0.5,
+              }}
+              imageStyle={{
                 objectFit: 'cover',
                 aspectRatio: 1 / 1,
+                borderRadius: '10px',
               }}
               className={`product-image ${
                 order?.product?.images[0]?.url && 'hover-image-available'
@@ -75,8 +78,9 @@ export default function OrderItemRow({ order }) {
             <Image
               alt="alt"
               src="/assets/images/default/product.png"
-              sx={{
-                borderRadius: '10px',
+              sx={{}}
+              imageStyle={{
+                objectFit: 'cover',
                 aspectRatio: 1 / 1,
               }}
             />

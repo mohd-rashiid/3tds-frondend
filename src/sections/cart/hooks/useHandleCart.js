@@ -13,6 +13,8 @@ import { TOKEN_PREFIX } from 'src/server/http';
 import { getCartSate } from 'src/server/selectors/selector';
 import { updateMyCart, updateLocalCart } from 'src/server/slice/cartOrderSlice';
 
+import TextMaxLine from 'src/components/text-max-line';
+
 const useHandleCart = ({ product }) => {
   const dispatch = useDispatch();
   const router = useRouter();

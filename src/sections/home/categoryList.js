@@ -24,7 +24,11 @@ const CategoryList = ({ categoryData }) => {
         <Image
           src={formattedImage}
           alt={formattedAltText}
-          sx={{ objectFit: 'contain', cursor: 'pointer', maxWidth: '100%', aspectRatio: 1 / 1 }}
+          sx={{ cursor: 'pointer', maxWidth: '100%' }}
+          imageStyle={{
+            objectFit: 'contain',
+            aspectRatio: 1 / 1,
+          }}
         />
         <Typography textAlign="center" color="black" fontSize={12}>
           {formattedCatName}

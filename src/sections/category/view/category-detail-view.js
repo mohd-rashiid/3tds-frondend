@@ -310,10 +310,15 @@ const CategorySingleView = ({ params }) => {
                     src="/assets/images/default/default.png"
                     alt="default Image"
                     sx={{
-                      aspectRatio: 1 / 1,
-                      objectFit: 'contain',
                       maxWidth: '72px',
                       maxHeight: '72px',
+                      margin: 'auto',
+                    }}
+                    imageStyle={{
+                      aspectRatio: 1 / 1,
+                      objectFit: 'contain',
+                      width: '72px',
+                      height: '72px',
                     }}
                   />
                   <Box textAlign="center" pt={0}>
@@ -448,6 +453,7 @@ CategorySingleView.propTypes = {
 };
 
 const CategorySubItem = ({ setSelectItem, item }) => {
+  const image = useImageTransformation(item?.logo?.url);
   const onHandleClickItem = () => {
     setSelectItem(item);
   };
@@ -465,13 +471,18 @@ const CategorySubItem = ({ setSelectItem, item }) => {
       onClick={onHandleClickItem}
     >
       <Image
-        src="/assets/images/default/default.png"
+        src={image || '/assets/images/default/default.png'}
         alt="default Image"
         sx={{
-          aspectRatio: 1 / 1,
-          objectFit: 'contain',
           maxWidth: '72px',
           maxHeight: '72px',
+          margin: 'auto',
+        }}
+        imageStyle={{
+          aspectRatio: 1 / 1,
+          objectFit: 'contain',
+          width: '72px',
+          height: '72px',
         }}
       />
       <Box textAlign="center" pt={0}>
@@ -492,22 +503,4 @@ const CategorySubItem = ({ setSelectItem, item }) => {
 CategorySubItem.propTypes = {
   item: PropTypes.any,
   setSelectItem: PropTypes.any,
-};
-
-const SubCategoryImage = ({ item }) => {
-  const image = useImageTransformation(item?.logo?.url);
-  return (
-    <Image
-      src={image || '/assets/images/default/default.png'}
-      alt="img"
-      style={{
-        objectFit: 'contain',
-        maxWidth: '120px',
-        aspectRatio: 1 / 1,
-      }}
-    />
-  );
-};
-SubCategoryImage.propTypes = {
-  item: PropTypes.any,
 };

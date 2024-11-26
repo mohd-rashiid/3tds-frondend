@@ -36,6 +36,7 @@ import { fetchSearchProducts, productFilterObjectState } from 'src/server/slice/
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
+import EmptyContent from 'src/components/empty-content';
 import SearchNotFound from 'src/components/search-not-found/search-not-found';
 
 // ----------------------------------------------------------------------
@@ -183,11 +184,13 @@ function Searchbar({ isFullPage }) {
       {isFullPage ? (
         <Box>
           {renderFullPageSearch}
-          {productFilterObject?.search &&
-            searchedProductList?.length &&
+          {productFilterObject?.search && searchedProductList?.length ? (
             searchedProductList?.map((result, index) => (
               <ResultItem handleClick={handleSingleViewClick} product={result} key={index} />
-            ))}
+            ))
+          ) : (
+            <EmptyContent description="No results were found for this keyword." />
+          )}
         </Box>
       ) : (
         renderNormalSearchComp
@@ -237,11 +240,16 @@ const ResultItem = ({ product, handleClick }) => {
           alt={translatedText}
           src={transformedImage || '/assets/images/default/product.png'}
           sx={{
+            height: '60px',
+            width: '60px',
+          }}
+          imageStyle={{
             borderRadius: '10px',
-            maxHeight: '60px',
-            maxWidth: '60px',
-            minWidth: '60px',
+            height: '60px',
+            width: '60px',
+            objectFit: 'contain',
             ratio: '1/1',
+            minWidth: '60px',
           }}
           className={`product-image ${product?.images[1]?.url && 'hover-image-available'}`}
         />
@@ -281,7 +289,7 @@ const ResultItem = ({ product, handleClick }) => {
               ) : (
                 ''
               )}
-              {discountPercentage && (
+              {discountPercentage ? (
                 <Typography
                   variant="subtitle2"
                   color="#30ae4a"
@@ -293,6 +301,8 @@ const ResultItem = ({ product, handleClick }) => {
                 >
                   {discountPercentage}% {getText('off')}
                 </Typography>
+              ) : (
+                ''
               )}
             </Stack>
           }

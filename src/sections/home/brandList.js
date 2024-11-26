@@ -26,9 +26,12 @@ const BrandList = ({ brandData }) => {
           src={formattedImage}
           alt={formattedAltText}
           sx={{
-            objectFit: 'contain',
             cursor: 'pointer',
             maxWidth: isMobile ? 60 : 100,
+          }}
+          imageStyle={{
+            objectFit: 'contain',
+            maxWidth: '100%',
             aspectRatio: 1 / 1,
           }}
         />

@@ -30,7 +30,11 @@ export default function OfflineView() {
             alt="buildex-logo"
             src="/assets/illustrations/offline.webp"
             disabledEffect
-            sx={{ borderRadius: 1, aspectRatio: 1 / 1 }}
+            sx={{}}
+            imageStyle={{
+              borderRadius: 1,
+              aspectRatio: 1 / 1,
+            }}
           />
         </Box>
 

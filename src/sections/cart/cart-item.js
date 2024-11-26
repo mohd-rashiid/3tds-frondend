@@ -89,12 +89,13 @@ export default function CartProductList({ cartItem }) {
         <Image
           alt={translatedText}
           src={transformedImage}
-          sx={{
-            borderRadius: '10px',
-            maxHeight: isSmallDevice ? '110px' : '200px',
-            maxWidth: isSmallDevice ? '110px' : '200px',
-            minWidth: isSmallDevice ? '110px' : '200px',
+          sx={{}}
+          imageStyle={{
+            width: isSmallDevice ? '110px' : '200px',
+            Height: isSmallDevice ? '110px' : '200px',
             aspectRatio: 1 / 1,
+            borderRadius: '10px',
+            maxWidth: '200px',
           }}
           className={`product-image `}
         />
@@ -102,12 +103,12 @@ export default function CartProductList({ cartItem }) {
         <Image
           alt="alt"
           src="/assets/images/default/product.png"
-          sx={{
-            borderRadius: '10px',
-            maxHeight: '110px',
-            maxWidth: '110px',
-            minWidth: '110px',
+          imageStyle={{
+            width: isSmallDevice ? '110px' : '200px',
+            Height: isSmallDevice ? '110px' : '200px',
             aspectRatio: 1 / 1,
+            borderRadius: '10px',
+            maxWidth: '200px',
           }}
         />
       )}

@@ -62,11 +62,14 @@ export default function MyAccountReview({ review, handleRemoveAddressPopup }) {
                 alt={translatedText}
                 src={review?.product?.images[0]?.url}
                 sx={{
-                  borderRadius: '10px',
                   maxWidth: '100%',
-                  aspectRatio: 1 / 1,
                   maxHeight: '100%',
-                  objectFit: 'cover',
+                  padding: 1,
+                }}
+                imageStyle={{
+                  aspectRatio: 1 / 1,
+                  objectFit: 'contain',
+                  borderRadius: '10px',
                 }}
                 className={`product-image ${
                   review?.product?.images[0]?.url && 'hover-image-available'
@@ -76,7 +79,8 @@ export default function MyAccountReview({ review, handleRemoveAddressPopup }) {
               <Image
                 alt="alt"
                 src="/assets/images/default/product.png"
-                sx={{
+                sx={{}}
+                imageStyle={{
                   aspectRatio: 1 / 1,
                   borderRadius: '10px',
                 }}

@@ -125,7 +125,12 @@ const ProductCardThree = ({ product }) => {
             <Image
               src={transformedImage}
               alt={translatedText}
-              sx={{ objectFit: 'contain', width: '100%', aspectRatio: 1 / 1 }}
+              imageStyle={{
+                objectFit: 'contain',
+                width: '100%',
+                aspectRatio: 1 / 1,
+              }}
+              sx={{ width: '100%' }}
             />
             {productLabelTwo && (
               <Label

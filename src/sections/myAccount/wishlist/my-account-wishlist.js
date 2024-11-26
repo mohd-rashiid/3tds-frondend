@@ -84,13 +84,17 @@ export default function MyAccountWishlist({ wishListData }) {
               src={transformedImage}
               sx={{
                 border: '1px solid #e9e9e9',
-                aspectRatio: 1 / 1,
                 borderRadius: '10px',
                 minHeight: isMobile ? '100px' : '150px',
                 minWidth: isMobile ? '100px' : '150px',
                 maxHeight: '150px',
                 maxWidth: '150px',
+                padding: '10px',
+              }}
+              imageStyle={{
                 objectFit: 'contain',
+                aspectRatio: 1 / 1,
+                borderRadius: '10px',
               }}
               className={`product-image ${product?.images[1]?.url && 'hover-image-available'}`}
             />
@@ -101,13 +105,16 @@ export default function MyAccountWishlist({ wishListData }) {
               sx={{
                 borderRadius: '10px',
                 maxHeight: isMobile ? '150px' : '200px',
-                aspectRatio: 1 / 1,
                 maxWidth: isMobile ? '150px' : '200px',
+              }}
+              imageStyle={{
+                aspectRatio: 1 / 1,
+                borderRadius: '10px',
               }}
             />
           )}
         </Stack>
-        <Stack spacing={isMobile ? 5 : 9}>
+        <Stack spacing={isMobile ? 5 : 6}>
           <Stack>
             <TextMaxLine variant="body2" line={2} sx={{ fontWeight: 'fontWeightSemiBold' }}>
               {translatedProductName}

@@ -91,6 +91,7 @@ export default function CartView() {
           <Card
             sx={{
               mb: 3,
+              pb: 3,
               border: isSmallDevice ? 'none' : '',
               boxShadow: isSmallDevice ? 'none' : '',
             }}

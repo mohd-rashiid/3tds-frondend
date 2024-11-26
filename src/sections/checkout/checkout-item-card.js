@@ -35,18 +35,18 @@ export default function CheckoutProductList({ cartItem }) {
   const translateCurrencyText = useTranslatedText(currency?.title);
 
   return (
-    <Stack direction="row" spacing={0.5} alignItems="start" justifyContent="center">
+    <Stack direction="row" px={2} py={1} spacing={0.5} alignItems="start" justifyContent="start">
       <Stack>
         {product?.images?.length > 0 ? (
           <Image
             alt={translatedText}
             src={transformedImage}
-            sx={{
-              borderRadius: '10px',
-              maxHeight: '100px',
-              maxWidth: '100px',
-              minWidth: '100px',
+            sx={{}}
+            imageStyle={{
               aspectRatio: 1 / 1,
+              borderRadius: '10px',
+              width: '100px',
+              height: '100px',
             }}
             className={`product-image ${product?.images[1]?.url && 'hover-image-available'}`}
           />
@@ -55,11 +55,15 @@ export default function CheckoutProductList({ cartItem }) {
             alt="alt"
             src="/assets/images/default/product.png"
             sx={{
-              borderRadius: '10px',
               maxHeight: '100px',
               maxWidth: '100px',
               minWidth: '100px',
+            }}
+            imageStyle={{
               aspectRatio: 1 / 1,
+              borderRadius: '10px',
+              width: '100px',
+              height: '100px',
             }}
           />
         )}

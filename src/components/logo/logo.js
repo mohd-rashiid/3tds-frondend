@@ -38,7 +38,7 @@ const Logo = forwardRef(({ isFooter, isFav, disabledLink = false, sx, ...other }
         alt="buildex-logo"
         src={getImageSrc()}
         disabledEffect
-        sx={{ borderRadius: 1, aspectRatio: 1 / 1 ,objectFit:'contain'}}
+        sx={{ borderRadius: 1, aspectRatio: 1 / 1, objectFit: 'contain' }}
       />
     </Box>
   );

@@ -328,7 +328,7 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
                   sx={{
                     width: THUMB_SIZE,
                     height: THUMB_SIZE,
-                    opacity: 0.48,
+                    opacity: 1,
                     cursor: 'pointer',
                     ...(carouselLarge.currentIndex === index && {
                       opacity: 1,
@@ -410,11 +410,13 @@ const ProductDetailsCarouselImage = ({ slide, lightbox }) => {
       src={transformedImage}
       onClick={() => lightbox.onOpen(slide?.src)}
       sx={{
-        aspectRatio: 1 / 1,
-        objectFit: 'contain',
         cursor: 'zoom-in',
         borderRadius: !isMobile && '15px',
         border: !isMobile && '1px solid #e9e9e9',
+      }}
+      imageStyle={{
+        aspectRatio: 1 / 1,
+        objectFit: 'contain',
       }}
     />
   );
@@ -438,7 +440,7 @@ const ThumbImageComp = ({ item, carouselLarge, index, theme }) => {
       sx={{
         width: THUMB_SIZE,
         height: THUMB_SIZE,
-        opacity: 0.48,
+        opacity: 1,
         cursor: 'pointer',
         ...(carouselLarge.currentIndex === index && {
           opacity: 1,
