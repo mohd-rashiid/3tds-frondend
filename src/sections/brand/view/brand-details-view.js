@@ -1,7 +1,5 @@
+import { useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { useRef, useEffect } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, Navigation } from 'swiper/modules';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Button from '@mui/material/Button';
@@ -36,8 +34,6 @@ import { ProductItemSkeleton } from 'src/sections/product/common/product-skeleto
 import { BrandItemSkeleton } from '../brand-skeleton';
 import SubBannerCarousel from '../sub-banner-carousel';
 
-// SwiperCore.use([Navigation, Autoplay]);
-
 export default function BrandDetailsView({ id }) {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
@@ -46,7 +42,6 @@ export default function BrandDetailsView({ id }) {
   const { isMobile, screenWidth } = useScreenWidth();
   const isBellowTab = width < 768;
   const removeArrow = id?.replaceAll('-', ' ');
-  const swiperRef = useRef(null);
 
   const { brands: subBrands, loading: brandLoading, brandSingleView } = useSelector(getBrandSate);
   const { banners } = useSelector(getBannerState);
@@ -102,7 +97,6 @@ export default function BrandDetailsView({ id }) {
   const mainBanner = banners?.banners?.filter((item) => item.position === 'MAIN');
   const productData = brandProduct?.products || [];
 
-  // console.log(productData);
   useEffect(() => {
     const credentials = {
       page: '',
@@ -162,29 +156,6 @@ export default function BrandDetailsView({ id }) {
           <SubBannerCarousel bannerData={subBanner} />
         </Grid>
 
-        {/* <Box
-          px={3}
-          gap={3}
-          display="grid"
-          width="100%"
-          gridTemplateColumns={{
-            xs: 'repeat(2, 1fr)',
-            sm: 'repeat(3, 1fr)',
-            md: 'repeat(4, 1fr)',
-            lg: 'repeat(4, 1fr)',
-          }}
-        >
-          {brandProductLoading ? (
-            renderProductSkeleton
-          ) : (
-            <>
-              {productData?.slice(0, 4)?.map((product, key) => (
-                <ProductCardOne key={key} product={product} />
-              ))}
-            </>
-          )}
-        </Box>
-         */}
         <Box
           px={3}
           gap={3}
@@ -210,9 +181,6 @@ export default function BrandDetailsView({ id }) {
       </Grid>
     </>
   );
-
-  const swiperClasses =
-    subBrands?.brands?.length < 8 ? 'custom-swiper align-center' : 'custom-swiper bellow-length';
 
   const translatedBrandName = useTranslatedText(brandSingleViewData?.name);
 
@@ -254,7 +222,10 @@ export default function BrandDetailsView({ id }) {
                 <Image
                   alt={brandSingleViewData?.logo?.public_id}
                   src={brandSingleViewData?.logo?.url}
-                  sx={{ padding: '12px', AspectRatio: 1 / 1 }}
+                  sx={{ padding: '12px' }}
+                  imageStyle={{
+                    aspectRatio: 1 / 1,
+                  }}
                 />
               ) : (
                 <Stack sx={{ p: isMobile ? 1 : 2 }}>
@@ -268,80 +239,42 @@ export default function BrandDetailsView({ id }) {
             </Box>
           </Stack>
 
-          <Swiper
-            onSwiper={(swiper) => {
-              swiperRef.current = swiper;
-            }}
-            modules={[Navigation, Autoplay]}
-            autoplay={false}
-            navigation={{
-              prevEl: '.custom_prev_cat',
-              nextEl: '.custom_next_cat',
-            }}
-            style={{
-              width: '100%',
-            }}
-            className={`sub-brand-slider-container ${swiperClasses}`}
-            breakpoints={{
-              100: {
-                slidesPerView: 3.5,
+          <Stack
+            sx={{
+              alignItems: 'center',
+              justifyContent: 'start',
+              flexDirection: 'row',
+              gap: 2,
+              overflowX: 'scroll',
+              '&::-webkit-scrollbar': {
+                display: 'none',
               },
-              300: {
-                slidesPerView: 3.5,
-              },
-              400: {
-                slidesPerView: 3.5,
-              },
-              480: {
-                slidesPerView: 3.5,
-              },
-              500: {
-                slidesPerView: 4.5,
-              },
-              640: {
-                slidesPerView: 5.5,
-              },
-              768: {
-                slidesPerView: 6.5,
-              },
-              870: {
-                slidesPerView: 7.5,
-              },
-              1024: {
-                slidesPerView: 8.5,
-              },
-              1200: {
-                slidesPerView: 8.5,
-              },
-              1440: {
-                slidesPerView: 8.5,
-              },
+              maxWidth: '100%',
             }}
           >
             {subBrands?.brands?.map((item, key) => (
-              <SwiperSlide key={key}>
-                <OspLink
-                  sx={{ '&:hover': { textDecoration: 'none' } }}
-                  key={paths.public.brandView(item?.name?.english?.replace(/ /g, '-'))}
-                  href={`${paths.public.brandView(item?.name?.english?.replace(/ /g, '-'))}?lang=${
-                    currentLang?.value
-                  }`}
+              <OspLink
+                sx={{ '&:hover': { textDecoration: 'none' } }}
+                key={paths.public.brandView(item?.name?.english?.replace(/ /g, '-'))}
+                href={`${paths.public.brandView(item?.name?.english?.replace(/ /g, '-'))}?lang=${
+                  currentLang?.value
+                }`}
+              >
+                <Stack
+                  sx={{ padding: '5px' }}
+                  alignItems="center"
+                  justifyContent="center"
+                  spacing={0.5}
                 >
-                  <Stack
-                    sx={{ padding: '5px' }}
-                    alignItems="center"
-                    justifyContent="center"
-                    spacing={0.5}
-                  >
-                    <SubBrandLogoImage item={item} />
-                    {TranslateSubBrandName(item?.name)}
-                  </Stack>
-                </OspLink>
-              </SwiperSlide>
+                  <SubBrandLogoImage item={item} />
+                  {TranslateSubBrandName(item?.name)}
+                </Stack>
+              </OspLink>
             ))}
-          </Swiper>
+          </Stack>
         </Stack>
       </Container>
+
       <Container
         className="padding-zero"
         maxWidth={settings.themeStretch ? false : 'xl'}
@@ -399,7 +332,17 @@ const SubBrandLogoImage = ({ item }) => {
             src={BrandLogo}
             alt={BrandLogoAltText}
             ratio="1/1"
-            sx={{ width: 80, height: 80 }}
+            sx={{
+              width: 80,
+              height: 80,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+            imageStyle={{
+              width: 80,
+              height: 80,
+            }}
           />
         </Avatar>
       ) : (

@@ -540,8 +540,10 @@ const ImageItem = ({
           alt={image?.public_id}
           src={image?.url}
           sx={{
-            maxWidth: '100%',
-            maxHeight: '100%',
+
+          }}
+          imageStyle={{
+            width: '150px',
             objectFit: 'contain',
             borderRadius: '15px',
             filter:

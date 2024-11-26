@@ -51,16 +51,18 @@ export default function ProductGroupCard({ product = null, action = null, noCart
         alt={translatedAltText}
         src={transformedImage}
         sx={{
-          borderRadius: '10px',
-          aspectRatio: '1/1',
-          objectFit: 'contain',
+          maxWidth: '200px',
+          maxHeight: '200px',
+          margin: 'auto',
+        }}
+        imageStyle={{
           ...(outOfStock && {
             opacity: 0.48,
             filter: 'grayscale(1)',
           }),
-          maxWidth: '200px',
-          maxHeight: '200px',
-          margin: 'auto',
+          borderRadius: '10px',
+          aspectRatio: '1/1',
+          objectFit: 'contain',
         }}
         className={`product-image ${
           product?.images[1]?.url && !outOfStock && 'hover-image-available'
@@ -73,16 +75,18 @@ export default function ProductGroupCard({ product = null, action = null, noCart
           alt={translatedTextTwo}
           src={transformedImageTwo}
           sx={{
-            borderRadius: '10px',
-            aspectRatio: '1/1',
-            objectFit: 'contain',
+            maxWidth: '200px',
+            maxHeight: '200px',
+            margin: 'auto',
+          }}
+          imageStyle={{
             ...(outOfStock && {
               opacity: 0.48,
               filter: 'grayscale(1)',
             }),
-            maxWidth: '200px',
-            maxHeight: '200px',
-            margin: 'auto',
+            borderRadius: '10px',
+            aspectRatio: '1/1',
+            objectFit: 'contain',
           }}
           className="product-image hover-image"
         />
@@ -112,14 +116,16 @@ export default function ProductGroupCard({ product = null, action = null, noCart
             alt="alt"
             src="/assets/images/default/product.png"
             sx={{
-              aspectRatio: 1 / 1,
-              borderRadius: '10px',
+              maxWidth: '200px',
+              maxHeight: '200px',
+            }}
+            imageStyle={{
               ...(!outOfStock && {
                 opacity: 0.48,
                 filter: 'grayscale(1)',
               }),
-              maxWidth: '200px',
-              maxHeight: '200px',
+              aspectRatio: 1 / 1,
+              borderRadius: '10px',
             }}
           />
         )}

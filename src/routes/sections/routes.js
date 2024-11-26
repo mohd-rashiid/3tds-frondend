@@ -54,8 +54,6 @@ const publicRoutes = [
 
       { path: 'cart', element: <CartPage /> },
 
-      { path: 'search', element: <SearchPage /> },
-
       { path: 'legal/privacy-policy', element: <PrivacyPolicyPage /> },
       { path: 'legal/terms-and-conditions', element: <TeamsAndCondition /> },
       { path: 'legal/shipping-policy', element: <PrivacyPolicyPage /> },
@@ -76,9 +74,11 @@ const publicRoutes = [
       { path: 'error/500', element: <Page500 /> },
       { path: 'error/403', element: <Page403 /> },
       { path: 'error/404', element: <Page404 /> },
-      { path: 'error/offline', element: <OfflinePage /> },
     ],
   },
+
+  { path: 'search', element: <SearchPage /> },
+  { path: 'error/offline', element: <OfflinePage /> },
 
   {
     path: '/404',

@@ -44,6 +44,7 @@ export default function ProductFilters({ open, onOpen, onClose, isStatic }) {
 
   const { productFilterObject } = useSelector(getProductState);
   const { categoriesByHierarchy } = useSelector(getCategoriesState);
+
   const { brandsByHierarchy } = useSelector(getBrandSate);
 
   // Remove filter

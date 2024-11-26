@@ -201,8 +201,12 @@ export const CategoryLogo = ({ imageData }) => {
           sx={{
             maxWidth: 40,
             maxHeight: 40,
+          }}
+          imageStyle={{
             objectFit: 'contain',
             aspectRatio: '1/1',
+            width: 40,
+            height: 40,
           }}
         />
       ) : (
@@ -212,10 +216,14 @@ export const CategoryLogo = ({ imageData }) => {
           height={40}
           width={40}
           sx={{
-            objectFit: 'contain',
-            aspectRatio: '1/1',
             maxWidth: 40,
             maxHeight: 40,
+          }}
+          imageStyle={{
+            objectFit: 'contain',
+            aspectRatio: '1/1',
+            width: 40,
+            height: 40,
           }}
         />
       )}

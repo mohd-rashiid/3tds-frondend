@@ -102,7 +102,11 @@ const ProductCardThreeMobile = ({ product }) => {
               <Image
                 src={transformedImage}
                 alt={translatedText}
-                style={{ objectFit: 'contain', aspectRatio: 1 / 1 }}
+                style={{}}
+                imageStyle={{
+                  objectFit: 'contain',
+                  aspectRatio: 1 / 1,
+                }}
               />
               {productLabelTwo && (
                 <Label

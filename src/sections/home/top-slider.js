@@ -10,6 +10,7 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useBoolean } from 'src/hooks/use-boolean';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import useTranslatedText from 'src/hooks/useTranslatedText';
+import { useValidateCache } from 'src/hooks/useValidateCache';
 
 import { fetchCategoriesByHierarchy } from 'src/server/slice/categorySlice';
 import { getSettingsState, getCategoriesState } from 'src/server/selectors/selector';
@@ -22,7 +23,14 @@ export default function TopSlider() {
   const dispatch = useDispatch();
   const openMenu = useBoolean(false);
 
-  const { categoriesByHierarchy } = useSelector(getCategoriesState);
+  const { categoriesByHierarchy: serverCategoriesByHierarchy } = useSelector(getCategoriesState);
+  const cache = useSelector((state) => state.categories.cache);
+  const cachedCategoryHierarchy = cache?.categoriesByHierarchy;
+  const isCacheValid = useValidateCache(cachedCategoryHierarchy?.cachedTime);
+
+  const categoriesByHierarchy =
+    cachedCategoryHierarchy && isCacheValid ? cachedCategoryHierarchy : serverCategoriesByHierarchy;
+
   const { basicSettings } = useSelector(getSettingsState);
 
   const nestedCategory = categoriesByHierarchy?.categories;
@@ -39,16 +47,18 @@ export default function TopSlider() {
   }, [openMenu]);
 
   useEffect(() => {
-    if (openMenu?.value) {
-      const credentials = {
-        page: 1,
-        search: '',
-        limit: 10,
-        state: {},
-      };
-      dispatch(fetchCategoriesByHierarchy(credentials));
+    if (!cachedCategoryHierarchy && !isCacheValid) {
+      if (openMenu?.value) {
+        const credentials = {
+          page: 1,
+          search: '',
+          limit: 10,
+          state: {},
+        };
+        dispatch(fetchCategoriesByHierarchy(credentials));
+      }
     }
-  }, [dispatch, openMenu?.value]);
+  }, [cachedCategoryHierarchy, dispatch, isCacheValid, openMenu?.value]);
 
   return (
     <Box display="flex" gap={1}>

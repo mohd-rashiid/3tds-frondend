@@ -203,7 +203,12 @@ const SubBannerImage = ({ item }) => {
     <Image
       alt={item?.image?.url ? BannerLogoAltText : 'null'}
       src={item?.image?.url ? BannerImage : ''}
-      sx={{ objectFit: 'cover', borderRadius: '15px', aspectRatio: '8 / 3', maxHeight: '100%' }}
+      imageStyle={{
+        objectFit: 'cover',
+        borderRadius: '15px',
+        aspectRatio: '8 / 3',
+      }}
+      sx={{}}
     />
   );
 };

@@ -16,9 +16,7 @@ import { colors } from 'src/utils/colors';
 
 import Image from 'src/components/image';
 
-import { ProductDetailsSkeleton } from '../product/common/product-skeleton';
-
-// SwiperCore.use([Navigation, Autoplay]);
+import { BannerSkeleton } from '../product/common/banner-skeleton';
 
 const Banners = ({ bannerData }) => {
   const { screenWidth } = useScreenWidth();
@@ -35,8 +33,6 @@ const Banners = ({ bannerData }) => {
       console.log('No valid link found for this item');
     }
   };
-  // console.log('bannerData', bannerData);
-
   const [showPrevArrow, setShowPrevArrow] = useState(false);
   const [showNextArrow, setShowNextArrow] = useState(false);
   const swiperRef = useRef(null);
@@ -76,7 +72,6 @@ const Banners = ({ bannerData }) => {
           swiperRef.current = swiper;
           updateArrowVisibility(swiper);
         }}
-        // pagination
         onSlideChange={(swiper) => updateArrowVisibility(swiper)}
         navigation={{
           prevEl: '.custom_prev_i1',
@@ -130,7 +125,7 @@ const Banners = ({ bannerData }) => {
                         cursor: 'pointer',
                       }}
                     >
-                      {!isPlayerReadyMobile && <ProductDetailsSkeleton />}
+                      {!isPlayerReadyMobile && <BannerSkeleton />}
 
                       <VimeoPlayer
                         className="Main-banner-Vimeo"
@@ -165,7 +160,8 @@ const Banners = ({ bannerData }) => {
                         cursor: 'pointer',
                       }}
                     >
-                      {!isPlayerReady && <ProductDetailsSkeleton />}
+                      {!isPlayerReady && <BannerSkeleton />}
+
                       <VimeoPlayer
                         video={item?.video_id || ''}
                         responsive

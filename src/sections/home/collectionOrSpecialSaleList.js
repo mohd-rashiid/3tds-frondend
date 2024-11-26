@@ -11,9 +11,9 @@ import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 
 const CollectionOrSaleData = ({ data, type }) => {
-  const formatedImage = useImageTransformation(data?.logo?.url);
-  const formatedAltText = useTranslatedText(data?.logo?.alt_text);
-  const formatedCatName = useTranslatedText(data?.title);
+  const formattedImage = useImageTransformation(data?.logo?.url);
+  const formattedAltText = useTranslatedText(data?.logo?.alt_text);
+  const formattedCatName = useTranslatedText(data?.title);
   return (
     <OspLink
       href={paths.public.collectionView(data?.title?.english.replace(/ /g, '-'))}
@@ -21,12 +21,16 @@ const CollectionOrSaleData = ({ data, type }) => {
     >
       <Stack direction="row" flexDirection="column" alignItems="center">
         <Image
-          src={formatedImage}
-          alt={formatedAltText}
-          sx={{ objectFit: 'contain', cursor: 'pointer', maxWidth: '100%', aspectRatio: 1 / 1 }}
+          src={formattedImage}
+          alt={formattedAltText}
+          sx={{ cursor: 'pointer', maxWidth: '100%' }}
+          imageStyle={{
+            objectFit: 'contain',
+            aspectRatio: 1 / 1,
+          }}
         />
         <Typography textAlign="center" color="black" fontSize={12}>
-          {formatedCatName}
+          {formattedCatName}
         </Typography>
       </Stack>
     </OspLink>

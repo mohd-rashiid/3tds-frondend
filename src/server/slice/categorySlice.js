@@ -1,7 +1,7 @@
 // store/productSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-import { get, post } from '../http';
+import { get, post, timeZone } from '../http';
 
 // Thunk to fetch all category
 export const fetchCategories = createAsyncThunk(
@@ -65,6 +65,7 @@ const categorySlice = createSlice({
     categories: [],
     categoriesByHierarchy: [],
     categoryDetails: {},
+    cache: {},
   },
   reducers: {
     clearCategoryState: (state) => {
@@ -90,8 +91,12 @@ const categorySlice = createSlice({
         state.loading = true;
       })
       .addCase(fetchCategoriesByHierarchy.fulfilled, (state, action) => {
+        const currentDateNormalDate = new Date();
+        const currentDate = new Date(currentDateNormalDate.toLocaleString('en-US', { timeZone }));
+
         state.loading = false;
         state.categoriesByHierarchy = action.payload;
+        state.cache.categoriesByHierarchy = { ...action.payload, cachedTime: currentDate };
         state.error = null;
       })
       .addCase(fetchCategoriesByHierarchy.rejected, (state, action) => {

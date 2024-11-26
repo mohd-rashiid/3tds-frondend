@@ -20,8 +20,6 @@ import { useCurrency } from 'src/providers/CurrencyProvider';
 import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
 
-// SwiperCore.use([Navigation, Autoplay]);
-
 function OrderItemsCarousel({ orderData }) {
   const rtl = useLayoutStyle();
 
@@ -34,7 +32,6 @@ function OrderItemsCarousel({ orderData }) {
     setShowNextArrow(!swiper.isEnd);
   };
 
-  // console.log(orderData)
   useEffect(() => {
     if (swiperRef.current) {
       updateArrowVisibility(swiperRef.current);
@@ -132,7 +129,12 @@ const SubBannerImage = ({ item }) => {
     <Image
       alt={item?.image?.url ? BannerLogoAltText : 'null'}
       src={item?.image?.url ? BannerImage : ''}
-      sx={{ objectFit: 'cover', borderRadius: '15px', aspectRatio: '8 / 3', maxHeight: '100%' }}
+      sx={{ maxHeight: '100%' }}
+      imageStyle={{
+        objectFit: 'cover',
+        aspectRatio: '8 / 3',
+        borderRadius: '15px',
+      }}
     />
   );
 };
@@ -187,11 +189,13 @@ const CarouselItem = ({ item }) => {
                 alt="translatedText"
                 src={transformedImage}
                 sx={{
-                  borderRadius: 0,
                   maxWidth: '100%',
                   maxHeight: '100%',
+                }}
+                imageStyle={{
                   aspectRatio: 1 / 1,
                   objectFit: 'cover',
+                  borderRadius: 0,
                 }}
                 className={`product-image ${item?.image_url && 'hover-image-available'}`}
               />
@@ -199,9 +203,11 @@ const CarouselItem = ({ item }) => {
               <Image
                 alt="alt"
                 src="/assets/images/default/product.png"
-                sx={{
+                sx={{}}
+                imageStyle={{
                   aspectRatio: 1 / 1,
-                  borderRadius: '0px',
+                  objectFit: 'cover',
+                  borderRadius: 0,
                 }}
               />
             )}

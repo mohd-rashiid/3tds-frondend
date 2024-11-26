@@ -81,13 +81,10 @@ export default function MyAccountOrderProduct({ row, onView, orderId }) {
             <Stack direction="row" gap={1}>
               <Stack
                 sx={{
-                  // padding: 2,
                   my: 'auto',
-                  p: 0.5,
                   height: '90px',
                   width: '90px',
                   minWidth: '90px',
-                  // width:'100%',
                   border: '1px solid #e9e9e9',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -101,11 +98,14 @@ export default function MyAccountOrderProduct({ row, onView, orderId }) {
                     alt={translatedText}
                     src={image_url}
                     sx={{
-                      borderRadius: '10px',
                       maxWidth: '100%',
                       maxHeight: '100%',
+                      p: 0.5,
+                    }}
+                    imageStyle={{
                       objectFit: 'cover',
                       aspectRatio: 1 / 1,
+                      borderRadius: '10px',
                     }}
                     className={`product-image ${image_url && 'hover-image-available'}`}
                   />
@@ -113,9 +113,11 @@ export default function MyAccountOrderProduct({ row, onView, orderId }) {
                   <Image
                     alt="alt"
                     src="/assets/images/default/product.png"
-                    sx={{
-                      borderRadius: '10px',
+                    sx={{}}
+                    imageStyle={{
+                      objectFit: 'cover',
                       aspectRatio: 1 / 1,
+                      borderRadius: '10px',
                     }}
                   />
                 )}
