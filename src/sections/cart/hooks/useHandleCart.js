@@ -8,6 +8,7 @@ import { useRouter } from 'src/routes/hooks';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetToken } from 'src/hooks/useHandleSessions';
 import useTranslatedText from 'src/hooks/useTranslatedText';
+import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCalculator';
 
 import { TOKEN_PREFIX } from 'src/server/http';
 import { getCartSate } from 'src/server/selectors/selector';
@@ -20,6 +21,7 @@ const useHandleCart = ({ product }) => {
   const router = useRouter();
   const { enqueueSnackbar } = useSnackbar();
   const { isSuccess, token } = useGetToken(TOKEN_PREFIX);
+  const { offerPrice } = useProductOfferPriceCalculator(product);
 
   const { cart } = useSelector(getCartSate);
 
@@ -28,9 +30,7 @@ const useHandleCart = ({ product }) => {
 
   const cartUpdateSuccess = useBoolean();
 
-  // todo : local cart
   const handleAddItemToLocalCart = (quantity, action) => {
-    // const updatedCart = { ...cart };
     const updatedCart = {
       ...cart,
       cart_items: cart?.cart_items?.length > 0 ? [...cart.cart_items] : [],
@@ -39,7 +39,7 @@ const useHandleCart = ({ product }) => {
       total_price: cart?.total_price ?? 0,
     };
 
-    const productPrice = product?.offer_price ?? product?.price ?? 0;
+    const productPrice = offerPrice || product?.price || 0;
     updatedCart.items_price = 0;
     updatedCart.total_discount = 0;
     updatedCart.total_price = 0;
@@ -73,11 +73,12 @@ const useHandleCart = ({ product }) => {
 
     updatedCart.items_price = 0;
     updatedCart.cart_items.forEach((item) => {
-      const itemPrice = item.product?.offer_price ?? item.product?.price ?? 0;
+      // eslint-disable-next-line react-hooks/rules-of-hooks
+      const itemPrice = useProductOfferPriceCalculator(item).offerPrice || item.product?.price || 0;
       updatedCart.items_price += itemPrice * item.quantity;
     });
 
-    updatedCart.total_price = (updatedCart.items_price ?? 0) - (updatedCart.total_discount ?? 0);
+    updatedCart.total_price = (updatedCart?.items_price ?? 0) - (updatedCart.total_discount ?? 0);
 
     const credentials = {
       state: {

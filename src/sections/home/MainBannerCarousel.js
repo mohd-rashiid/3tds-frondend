@@ -7,7 +7,7 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 import Image from 'src/components/image';
 
 export const MainBannerCarousel = ({ bannerDetail }) => {
-  const formattedImage = useImageTransformation(bannerDetail?.url, 'w_1000');
+  const formattedImage = useImageTransformation(bannerDetail?.url, 'w_2000');
   const formattedAltText = useTranslatedText(bannerDetail?.alt_text);
   return (
     <Image

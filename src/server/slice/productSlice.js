@@ -329,7 +329,10 @@ const productSlice = createSlice({
 
         state.detailLoading = false;
         state.productDetails = action.payload;
-        state.cache[action.meta.arg.productName] = { ...action.payload, cachedTime: currentDate };
+        state.cache[action.meta.arg.productName] = {
+          ...action.payload,
+          cachedTime: currentDate?.toISOString(),
+        };
         state.error = null;
       })
       .addCase(fetchProductDetails.rejected, (state, action) => {

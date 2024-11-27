@@ -96,69 +96,74 @@ export const ListHorizontal = ({ groupDetail }) => {
 
   return (
     <Box position="relative">
-      <OspLink href={groupDetail?.link || ''} sx={{ '&:hover': { textDecoration: 'none' } }}>
-        <Stack direction="row" justifyContent="space-between" alignItems="flex-end">
-          <Box position="relative">
-            <Typography variant="body1" fontSize={isMobile ? 18 : 20} color="black">
-              {translatedTitle}
-            </Typography>
-            <Box
-              sx={{
-                backgroundColor: colors.themeSecondary,
-                height: 2,
-                width: 150,
-                position: 'absolute',
-                bottom: -9,
-              }}
-            />
-          </Box>
-          <Typography
-            variant="body2"
-            display="flex"
-            alignItems="center"
-            gap={2}
-            color="text.disabled"
-          >
-            {getText('view_all')}
-            {rtl ? (
-              <IconButton
+      {translatedTitle && (
+        <OspLink href={groupDetail?.link} sx={{ '&:hover': { textDecoration: 'none' } }}>
+          <Stack direction="row" justifyContent="space-between" alignItems="flex-end">
+            <Box position="relative">
+              <Typography variant="body1" fontSize={isMobile ? 18 : 20} color="black">
+                {translatedTitle}
+              </Typography>
+              <Box
                 sx={{
-                  backgroundColor: colors.themePrimary,
-                  borderRadius: '50%',
-                  p: isMobile ? '5px' : 0.5,
-                  '&:hover': {
-                    backgroundColor: colors.themePrimary,
-                  },
+                  backgroundColor: colors.themeSecondary,
+                  height: 2,
+                  width: 150,
+                  position: 'absolute',
+                  bottom: -9,
                 }}
+              />
+            </Box>
+            {groupDetail?.link && (
+              <Typography
+                variant="body2"
+                display="flex"
+                alignItems="center"
+                gap={2}
+                color="text.disabled"
               >
-                <Iconify
-                  icon="solar:alt-arrow-left-outline"
-                  width={isMobile ? 12 : 20}
-                  color="white"
-                />
-              </IconButton>
-            ) : (
-              <IconButton
-                sx={{
-                  backgroundColor: colors.themePrimary,
-                  borderRadius: '50%',
-                  p: isMobile ? '5px' : 0.5,
-                  '&:hover': {
-                    backgroundColor: colors.themePrimary,
-                  },
-                }}
-              >
-                <Iconify
-                  icon="solar:alt-arrow-right-outline"
-                  width={isMobile ? 12 : 20}
-                  color="white"
-                />
-              </IconButton>
+                {getText('view_all')}
+                {rtl ? (
+                  <IconButton
+                    sx={{
+                      backgroundColor: colors.themePrimary,
+                      borderRadius: '50%',
+                      p: isMobile ? '5px' : 0.5,
+                      '&:hover': {
+                        backgroundColor: colors.themePrimary,
+                      },
+                    }}
+                  >
+                    <Iconify
+                      icon="solar:alt-arrow-left-outline"
+                      width={isMobile ? 12 : 20}
+                      color="white"
+                    />
+                  </IconButton>
+                ) : (
+                  <IconButton
+                    sx={{
+                      backgroundColor: colors.themePrimary,
+                      borderRadius: '50%',
+                      p: isMobile ? '5px' : 0.5,
+                      '&:hover': {
+                        backgroundColor: colors.themePrimary,
+                      },
+                    }}
+                  >
+                    <Iconify
+                      icon="solar:alt-arrow-right-outline"
+                      width={isMobile ? 12 : 20}
+                      color="white"
+                    />
+                  </IconButton>
+                )}
+              </Typography>
             )}
-          </Typography>
-        </Stack>
-        <Divider sx={{ mb: 2, mt: 1 }} />
-      </OspLink>
+          </Stack>
+          <Divider sx={{ mb: 2, mt: 1 }} />
+        </OspLink>
+      )}
+
       <Grid item container spacing={1}>
         <Grid item md={3} sm={12} xs={12} xl={2} pb={screenWidth < 900 ? 2 : 0}>
           <OspLink

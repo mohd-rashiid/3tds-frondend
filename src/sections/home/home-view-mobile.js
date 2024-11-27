@@ -1,11 +1,10 @@
 import { useDispatch, useSelector } from 'react-redux';
+import { useState, useEffect, useCallback } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
-import { useRef, useState, useEffect, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import { Stack, Container } from '@mui/material';
 
-import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { useValidateCache } from 'src/hooks/useValidateCache';
 
 import { fetchGroups } from 'src/server/slice/groupSlice';
@@ -74,31 +73,23 @@ export default function HomeViewMobile() {
 
   const orderedList = filteredFinalGp?.sort((a, b) => a.priority - b.priority);
 
-  const ref = useRef();
-
-  const offset = useOffSetTop(2, {
-    container: ref,
-  });
-
   useEffect(() => {
-    if (offset) {
-      const credentials = {
-        page: pages,
-        search: '',
-        limit,
-        state: {
-          filter_data: {
-            is_deleted: false,
-            is_active: true,
-          },
-          sort_data: {
-            priority: 1,
-          },
+    const credentials = {
+      page: pages,
+      search: '',
+      limit,
+      state: {
+        filter_data: {
+          is_deleted: false,
+          is_active: true,
         },
-      };
-      dispatch(fetchGroups(credentials));
-    }
-  }, [dispatch, offset, pages]);
+        sort_data: {
+          priority: 1,
+        },
+      },
+    };
+    dispatch(fetchGroups(credentials));
+  }, [dispatch, pages]);
 
   useEffect(() => {
     if (!cacheDataAvailable && !isCacheValid) {
@@ -161,7 +152,7 @@ export default function HomeViewMobile() {
       <HeroSlider bannerDetails={mainBannerData} />
       <Supports />
 
-      <div ref={ref} style={{ marginTop: offset ? 0 : '100px' }}>
+      <div style={{ marginTop: '100px' }}>
         <InfiniteScroll
           scrollThreshold={0.6}
           dataLength={filteredFinalGp?.length ?? 0}

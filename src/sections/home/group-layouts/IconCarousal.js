@@ -127,50 +127,55 @@ const IconCarousal = ({ groupDetail }) => {
 
   return (
     <Box>
-      <OspLink href={groupDetail?.link || ''} sx={{ '&:hover': { textDecoration: 'none' } }}>
-        <Stack direction="row" justifyContent="space-between" alignItems="flex-end">
-          <Box position="relative">
-            <Typography variant="body1" fontSize={isMobile ? 18 : 20} color="black">
-              {translatedTitle}
-            </Typography>
-            <Box
-              sx={{
-                backgroundColor: colors.themeSecondary,
-                height: 2,
-                width: 150,
-                position: 'absolute',
-                bottom: -9,
-              }}
-            />
-          </Box>
-          <Typography
-            variant="body2"
-            display="flex"
-            alignItems="center"
-            gap={2}
-            color="text.disabled"
-          >
-            {getText('view_all')}
-            <IconButton
-              sx={{
-                backgroundColor: colors.themePrimary,
-                borderRadius: '50%',
-                p: isMobile ? '5px' : 0.5,
-                '&:hover': {
-                  backgroundColor: colors.themePrimary,
-                },
-              }}
-            >
-              <Iconify
-                icon={`solar:alt-arrow-${rtl ? 'left' : 'right'}-outline`}
-                width={isMobile ? 12 : 20}
-                color="white"
+      {translatedTitle && (
+        <OspLink href={groupDetail?.link} sx={{ '&:hover': { textDecoration: 'none' } }}>
+          <Stack direction="row" justifyContent="space-between" alignItems="flex-end">
+            <Box position="relative">
+              <Typography variant="body1" fontSize={isMobile ? 18 : 20} color="black">
+                {translatedTitle}
+              </Typography>
+              <Box
+                sx={{
+                  backgroundColor: colors.themeSecondary,
+                  height: 2,
+                  width: 150,
+                  position: 'absolute',
+                  bottom: -9,
+                }}
               />
-            </IconButton>
-          </Typography>
-        </Stack>
-        <Divider sx={{ mb: 2, mt: 1 }} />
-      </OspLink>
+            </Box>
+
+            {groupDetail?.link && (
+              <Typography
+                variant="body2"
+                display="flex"
+                alignItems="center"
+                gap={2}
+                color="text.disabled"
+              >
+                {getText('view_all')}
+                <IconButton
+                  sx={{
+                    backgroundColor: colors.themePrimary,
+                    borderRadius: '50%',
+                    p: isMobile ? '5px' : 0.5,
+                    '&:hover': {
+                      backgroundColor: colors.themePrimary,
+                    },
+                  }}
+                >
+                  <Iconify
+                    icon={`solar:alt-arrow-${rtl ? 'left' : 'right'}-outline`}
+                    width={isMobile ? 12 : 20}
+                    color="white"
+                  />
+                </IconButton>
+              </Typography>
+            )}
+          </Stack>
+          <Divider sx={{ mb: 2, mt: 1 }} />
+        </OspLink>
+      )}
       {groupDetail?.type === 'BRANDS' && <BrandSlider handleData={handleBrandData} />}
       {groupDetail?.type === 'CATEGORIES' && <CategorySlider handleData={handleCategoryData} />}
       {(groupDetail?.type === 'COLLECTIONS' || groupDetail?.type === 'SPECIAL_SALES') && (

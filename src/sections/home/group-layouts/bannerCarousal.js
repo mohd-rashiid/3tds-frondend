@@ -12,8 +12,6 @@ import OspLink from 'src/components/link/osp-link';
 
 import { useResponsive } from '../../../hooks/useResponsive';
 
-// SwiperCore.use([Navigation, Autoplay]);
-
 export const BannerCarousal = ({ groupDetail }) => {
   const { isMobile } = useResponsive();
 
@@ -68,7 +66,7 @@ BannerCarousal.propTypes = {
 };
 
 const ImageComponent = ({ item }) => {
-  const transformedImage = useImageTransformation(item?.url, 'w_500');
+  const transformedImage = useImageTransformation(item?.url, 'w_2000');
   return <Image src={transformedImage} alt="" sx={{ maxWidth: '100%' }} />;
 };
 
