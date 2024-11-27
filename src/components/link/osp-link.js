@@ -14,6 +14,7 @@ const OspLink = forwardRef(({ type = 'INTERNAL', href, children, sx, ...props },
             '&:hover': { textDecoration: 'none' },
             color: 'black',
             position: 'relative',
+            pointerEvents: href ? 'auto' : 'none',
             ...sx,
           }}
           {...props}
@@ -30,7 +31,7 @@ const OspLink = forwardRef(({ type = 'INTERNAL', href, children, sx, ...props },
       color="black"
       target="_blank"
       rel="noreferrer"
-      style={{ textDecoration: 'none', color: 'black' }}
+      style={{ textDecoration: 'none', color: 'black', pointerEvents: href ? 'auto' : 'none' }}
     >
       {children}
     </a>;

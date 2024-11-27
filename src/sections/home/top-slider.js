@@ -2,8 +2,8 @@ import { useEffect, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Box from '@mui/material/Box';
-import { Stack, Typography } from '@mui/material';
 import GridViewIcon from '@mui/icons-material/GridView';
+import { Stack, Button, Typography } from '@mui/material';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 
@@ -12,9 +12,12 @@ import useLocalizedText from 'src/hooks/useLocalizedText';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import { useValidateCache } from 'src/hooks/useValidateCache';
 
+import { colors } from 'src/utils/colors';
+
 import { fetchCategoriesByHierarchy } from 'src/server/slice/categorySlice';
 import { getSettingsState, getCategoriesState } from 'src/server/selectors/selector';
 
+import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 
 import AllCategoryDropdownList from './allCategoryList';
@@ -60,8 +63,6 @@ export default function TopSlider() {
     }
   }, [cachedCategoryHierarchy, dispatch, isCacheValid, openMenu?.value]);
 
-  console.log(headerData);
-
   return (
     <Box display="flex" gap={1}>
       <Stack
@@ -100,12 +101,53 @@ export default function TopSlider() {
           >
             <OspLink
               type={item?.link_type}
-              href={item?.link || ''}
+              href={item?.link}
               sx={{ '&:hover': { textDecoration: 'none' } }}
             >
-              <Typography whiteSpace="pre" color="black">
-                {item?.title}
-              </Typography>
+              {item?.is_button ? (
+                <Button
+                  fullWidth
+                  size="small"
+                  color="inherit"
+                  variant="outlined"
+                  startIcon={
+                    <Image
+                      src={item?.image?.url}
+                      sx={{
+                        height: '15px',
+                        width: '16px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                      imageStyle={{
+                        height: '15px',
+                        width: '15px',
+                        objectFit: 'contain',
+                      }}
+                    />
+                  }
+                  sx={{
+                    whiteSpace: 'nowrap',
+                    backgroundColor: item?.bg_color || colors.themePrimary,
+                    '&:hover': {
+                      backgroundColor: item?.bg_color || colors.themePrimary,
+                      border: 'none',
+                      boxShadow: 'none',
+                    },
+                    borderRadius: '4px',
+                    color: item?.fg_color || 'white',
+                    border: 'none',
+                    px: '13px',
+                  }}
+                >
+                  {item?.title}
+                </Button>
+              ) : (
+                <Typography whiteSpace="pre" color="black">
+                  {item?.title}
+                </Typography>
+              )}
             </OspLink>
           </Box>
         ))}

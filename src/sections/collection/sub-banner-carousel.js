@@ -16,8 +16,6 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 
-// SwiperCore.use([Navigation, Autoplay]);
-
 function SubBannerCarousel({ bannerData }) {
   const { screenWidth } = useScreenWidth();
   const rtl = useLayoutStyle();
@@ -27,10 +25,9 @@ function SubBannerCarousel({ bannerData }) {
   const swiperRef = useRef(null);
 
   const updateArrowVisibility = (swiper) => {
-    // setShowPrevArrow(!swiper.isBeginning); // Show previous arrow only if not at the beginning
     setShowPrevArrow(swiper.activeIndex > 0);
 
-    setShowNextArrow(!swiper.isEnd); // Show next arrow only if not at the end
+    setShowNextArrow(!swiper.isEnd);
   };
   useEffect(() => {
     if (swiperRef.current) {
