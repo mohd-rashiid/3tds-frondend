@@ -28,7 +28,6 @@ import { paths } from 'src/routes/paths';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
-import { useValidateCache } from 'src/hooks/useValidateCache';
 
 import { fDate } from 'src/utils/format-time';
 
@@ -51,18 +50,12 @@ export default function MyAccountOrderSinglePage() {
   const orderId = params?.id;
 
   const { orderSingleView: serverOrderSingleView } = useSelector(getOrderSingleViewState);
-  const cache = useSelector((state) => state.order.cache);
-  const cachedOrderView = cache[orderId];
-  const isCacheValid = useValidateCache(cachedOrderView?.cachedTime);
 
-  const orderSingleView =
-    cachedOrderView?.uid && isCacheValid ? cachedOrderView : serverOrderSingleView;
+  const orderSingleView = serverOrderSingleView;
 
   useEffect(() => {
-    if (orderId && !cachedOrderView?.uid && !isCacheValid) {
-      dispatch(fetchOrderSingleView({ orderId }));
-    }
-  }, [dispatch, orderId, cachedOrderView, isCacheValid]);
+    dispatch(fetchOrderSingleView({ orderId }));
+  }, [dispatch, orderId]);
 
   const steps = [
     // { label: 'PENDING', date: '2024-09-20', title: getText('pending') },

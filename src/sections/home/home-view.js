@@ -5,7 +5,6 @@ import InfiniteScroll from 'react-infinite-scroll-component';
 import { Box, Stack, Container } from '@mui/system';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
-import { useValidateCache } from 'src/hooks/useValidateCache';
 
 import { fetchGroups } from 'src/server/slice/groupSlice';
 import { fetchBanners } from 'src/server/slice/bannerSlice';
@@ -33,19 +32,9 @@ export default function HomeView() {
   const { banners, loading } = useSelector(getBannerState);
 
   const DefaultModule = 'HOME';
-  const cache = useSelector((state) => state.banners.cache);
-  const cachedBanner = cache[DefaultModule];
+  const mainBannerData = banners?.banners?.filter((item) => item.position === 'MAIN');
 
-  const isCacheValid = useValidateCache(cachedBanner?.cachedTime);
-
-  const cacheDataAvailable = cachedBanner !== undefined && cachedBanner?.banners?.length > 0;
-
-  const mainBannerData =
-    cacheDataAvailable && isCacheValid
-      ? cachedBanner?.banners
-      : banners?.banners?.filter((item) => item.position === 'MAIN');
-
-  const limit = 2;
+  const limit = 3;
   const total = groups?.total;
   const allPages = Math.ceil(total / limit);
 
@@ -95,24 +84,22 @@ export default function HomeView() {
   }, [dispatch, pages]);
 
   useEffect(() => {
-    if (!cacheDataAvailable && !isCacheValid) {
-      const credentials = {
-        page: 1,
-        search: '',
-        limit: 10,
-        state: {
-          module: DefaultModule,
-          filter_data: {
-            is_deleted: false,
-          },
-          sort_data: {
-            priority: 1,
-          },
+    const credentials = {
+      page: 1,
+      search: '',
+      limit: 10,
+      state: {
+        module: DefaultModule,
+        filter_data: {
+          is_deleted: false,
         },
-      };
-      dispatch(fetchBanners(credentials));
-    }
-  }, [dispatch, cacheDataAvailable, isCacheValid]);
+        sort_data: {
+          priority: 1,
+        },
+      },
+    };
+    dispatch(fetchBanners(credentials));
+  }, [dispatch]);
 
   const handleLayoutWithProduct = (group) => {
     switch (group.layout) {
@@ -163,7 +150,7 @@ export default function HomeView() {
         <Supports />
       </Container>
 
-      <div style={{ marginTop: '100px', marginBottom: '50px' }}>
+      <div style={{ marginTop: '30px', marginBottom: '50px' }}>
         <InfiniteScroll
           scrollThreshold={0.6}
           dataLength={filteredFinalGp?.length ?? 0}

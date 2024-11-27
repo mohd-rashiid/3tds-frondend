@@ -11,7 +11,7 @@ import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 
 const CollectionOrSaleData = ({ data, type }) => {
-  const formattedImage = useImageTransformation(data?.logo?.url);
+  const formattedImage = useImageTransformation(data?.logo?.url, 'w_500');
   const formattedAltText = useTranslatedText(data?.logo?.alt_text);
   const formattedCatName = useTranslatedText(data?.title);
   return (

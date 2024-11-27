@@ -422,7 +422,10 @@ const cartOrderSlice = createSlice({
       .addCase(fetchOrderSingleView.fulfilled, (state, action) => {
         const currentDateNormalDate = new Date();
         const currentDate = new Date(currentDateNormalDate.toLocaleString('en-US', { timeZone }));
-        state.cache[action.meta.arg.orderId] = { ...action.payload, cachedTime: currentDate };
+        state.cache[action.meta.arg.orderId] = {
+          ...action.payload,
+          cachedTime: currentDate.toISOString(),
+        };
 
         state.loading = false;
         state.orderSingleView = action.payload;

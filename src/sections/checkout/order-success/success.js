@@ -79,13 +79,13 @@ export const OrderSuccess = () => {
           {getText('your_order_has_been_placed_successfully')}
         </Typography>
         <Stack direction={isMobile ? 'column' : 'row'} mt={4} spacing={3}>
-          <OspLink href={paths.private.my_account.root || ''}>
+          <OspLink href={paths.private.my_account.root}>
             <Button size="large" sx={{ px: 6, borderRadius: '4px' }} variant="outlined">
               <Iconify icon="fluent:box-20-filled" sx={{ mr: 2 }} />
               {getText('go_to_my_orders')}
             </Button>
           </OspLink>
-          <OspLink href={paths.public.home || ''}>
+          <OspLink href={paths.public.home}>
             <Button
               size="large"
               sx={{

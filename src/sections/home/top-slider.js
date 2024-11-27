@@ -2,19 +2,21 @@ import { useEffect, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Box from '@mui/material/Box';
-import { Stack, Typography } from '@mui/material';
 import GridViewIcon from '@mui/icons-material/GridView';
+import { Stack, Button, Typography } from '@mui/material';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import useTranslatedText from 'src/hooks/useTranslatedText';
-import { useValidateCache } from 'src/hooks/useValidateCache';
+
+import { colors } from 'src/utils/colors';
 
 import { fetchCategoriesByHierarchy } from 'src/server/slice/categorySlice';
 import { getSettingsState, getCategoriesState } from 'src/server/selectors/selector';
 
+import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 
 import AllCategoryDropdownList from './allCategoryList';
@@ -24,12 +26,8 @@ export default function TopSlider() {
   const openMenu = useBoolean(false);
 
   const { categoriesByHierarchy: serverCategoriesByHierarchy } = useSelector(getCategoriesState);
-  const cache = useSelector((state) => state.categories.cache);
-  const cachedCategoryHierarchy = cache?.categoriesByHierarchy;
-  const isCacheValid = useValidateCache(cachedCategoryHierarchy?.cachedTime);
 
-  const categoriesByHierarchy =
-    cachedCategoryHierarchy && isCacheValid ? cachedCategoryHierarchy : serverCategoriesByHierarchy;
+  const categoriesByHierarchy = serverCategoriesByHierarchy;
 
   const { basicSettings } = useSelector(getSettingsState);
 
@@ -47,18 +45,16 @@ export default function TopSlider() {
   }, [openMenu]);
 
   useEffect(() => {
-    if (!cachedCategoryHierarchy && !isCacheValid) {
-      if (openMenu?.value) {
-        const credentials = {
-          page: 1,
-          search: '',
-          limit: 10,
-          state: {},
-        };
-        dispatch(fetchCategoriesByHierarchy(credentials));
-      }
+    if (openMenu?.value) {
+      const credentials = {
+        page: 1,
+        search: '',
+        limit: 10,
+        state: {},
+      };
+      dispatch(fetchCategoriesByHierarchy(credentials));
     }
-  }, [cachedCategoryHierarchy, dispatch, isCacheValid, openMenu?.value]);
+  }, [dispatch, openMenu?.value]);
 
   return (
     <Box display="flex" gap={1}>
@@ -67,7 +63,6 @@ export default function TopSlider() {
         direction="row"
         alignItems="center"
         spacing={0.5}
-        // width={400}
         flexShrink={0}
         sx={{ cursor: 'pointer' }}
         onMouseEnter={handleOpenMenu}
@@ -97,23 +92,56 @@ export default function TopSlider() {
               margin: '0px 20px',
             }}
           >
-            {item?.link_type === 'INTERNAL' ? (
-              <OspLink href={item?.link || ''} sx={{ '&:hover': { textDecoration: 'none' } }}>
+            <OspLink
+              type={item?.link_type}
+              href={item?.link}
+              sx={{ '&:hover': { textDecoration: 'none' } }}
+            >
+              {item?.is_button ? (
+                <Button
+                  fullWidth
+                  size="small"
+                  color="inherit"
+                  variant="outlined"
+                  startIcon={
+                    <Image
+                      src={item?.image?.url}
+                      sx={{
+                        height: '15px',
+                        width: '16px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                      imageStyle={{
+                        height: '15px',
+                        width: '15px',
+                        objectFit: 'contain',
+                      }}
+                    />
+                  }
+                  sx={{
+                    whiteSpace: 'nowrap',
+                    backgroundColor: item?.bg_color || colors.themePrimary,
+                    '&:hover': {
+                      backgroundColor: item?.bg_color || colors.themePrimary,
+                      border: 'none',
+                      boxShadow: 'none',
+                    },
+                    borderRadius: '4px',
+                    color: item?.fg_color || 'white',
+                    border: 'none',
+                    px: '13px',
+                  }}
+                >
+                  {item?.title}
+                </Button>
+              ) : (
                 <Typography whiteSpace="pre" color="black">
                   {item?.title}
                 </Typography>
-              </OspLink>
-            ) : (
-              <a
-                href={typeof item?.link === 'string' ? item?.link : '#'}
-                color="black"
-                target="_blank"
-                rel="noreferrer"
-                style={{ textDecoration: 'none', color: 'black' }}
-              >
-                <Typography whiteSpace="pre">{item?.title}</Typography>
-              </a>
-            )}
+              )}
+            </OspLink>
           </Box>
         ))}
       </Stack>

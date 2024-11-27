@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Stack, CardMedia } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
@@ -11,6 +11,7 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 import { getProductState } from 'src/server/selectors/selector';
 import { fetchAllProducts } from 'src/server/slice/productSlice';
 
+import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 
 import ProductCardOne from 'src/sections/product/cards/product-card-one';
@@ -105,7 +106,7 @@ export const OverlapList = ({ groupDetail }) => {
   };
 
   const translatedText = useTranslatedText(groupDetail?.images[0]?.alt_text);
-  const transformedImage = useImageTransformation(groupDetail?.images[0]?.url, 'w_1000');
+  const transformedImage = useImageTransformation(groupDetail?.images[0]?.url, 'w_1600', true);
   return (
     <Stack
       position="relative"
@@ -114,13 +115,15 @@ export const OverlapList = ({ groupDetail }) => {
         minHeight: '500px',
       }}
     >
-      <OspLink href={groupDetail?.link || ''}>
-        <CardMedia
-          loading="lazy"
-          component="img"
+      <OspLink href={groupDetail?.link}>
+        <Image
           src={transformedImage}
           alt={translatedText}
-          sx={{ borderRadius: isMobile ? 0 : 2 }}
+          className="cursor-pointer"
+          sx={{}}
+          imageStyle={{
+            borderRadius: isMobile ? 0 : 2,
+          }}
         />
       </OspLink>
 

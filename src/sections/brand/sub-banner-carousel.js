@@ -14,22 +14,12 @@ import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
 import Image from 'src/components/image';
+import OspLink from 'src/components/link/osp-link';
 
 function SubBannerCarousel({ bannerData }) {
   const { screenWidth } = useScreenWidth();
   const rtl = useLayoutStyle();
 
-  const handleNavigation = (item) => {
-    if (item && item.link) {
-      if (item.link_type === 'EXTERNAL') {
-        window.open(item.link, '_blank', 'noopener,noreferrer');
-      } else {
-        window.location.href = item.link;
-      }
-    } else {
-      console.log('No valid link found for this item');
-    }
-  };
   const [showPrevArrow, setShowPrevArrow] = useState(false);
   const [showNextArrow, setShowNextArrow] = useState(false);
   const swiperRef = useRef(null);
@@ -101,36 +91,41 @@ function SubBannerCarousel({ bannerData }) {
 
             return (
               <SwiperSlide className="dddd" key={key}>
-                <Box
-                  onClick={() => handleNavigation(item)}
-                  sx={{
-                    width: '100%',
-                    height: '100%',
-                    borderRadius: '15px',
-                    overflow: 'hidden',
-                    aspectRatio: '8 / 3',
-                    position: 'relative',
-                    cursor: 'pointer',
-                  }}
+                <OspLink
+                  type={item?.link_type}
+                  href={item?.link || ''}
+                  sx={{ '&:hover': { textDecoration: 'none' } }}
                 >
-                  <Vimeo
-                    video={item?.video_id}
-                    responsive
-                    muted
-                    playsInline
-                    autoplay
-                    controls={false}
-                    style={{
-                      position: 'absolute',
-                      top: 0,
-                      left: 0,
+                  <Box
+                    sx={{
                       width: '100%',
                       height: '100%',
-                      objectFit: 'contain',
-                      pointerEvents: 'none',
+                      borderRadius: '15px',
+                      overflow: 'hidden',
+                      aspectRatio: '8 / 3',
+                      position: 'relative',
+                      cursor: 'pointer',
                     }}
-                  />
-                </Box>
+                  >
+                    <Vimeo
+                      video={item?.video_id}
+                      responsive
+                      muted
+                      playsInline
+                      autoplay
+                      controls={false}
+                      style={{
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'contain',
+                        pointerEvents: 'none',
+                      }}
+                    />
+                  </Box>
+                </OspLink>
               </SwiperSlide>
             );
           }
@@ -139,13 +134,13 @@ function SubBannerCarousel({ bannerData }) {
             return (
               <SwiperSlide key={key}>
                 <Box sx={{ mx: 1 }}>
-                  <a
-                    href={item?.link}
-                    target={item?.link_type === 'EXTERNAL' ? '_blank' : '_self'}
-                    rel={item?.link_type === 'INTERNAL' ? 'noopener noreferrer' : undefined}
+                  <OspLink
+                    type={item?.link_type}
+                    href={item?.link || ''}
+                    sx={{ '&:hover': { textDecoration: 'none' } }}
                   >
                     <SubBannerImage item={item} />
-                  </a>
+                  </OspLink>
                 </Box>
               </SwiperSlide>
             );
@@ -197,7 +192,7 @@ SubBannerCarousel.propTypes = {
 };
 
 const SubBannerImage = ({ item }) => {
-  const BannerImage = useImageTransformation(item?.image?.url, 'w_500');
+  const BannerImage = useImageTransformation(item?.image?.url, 'w_500', true);
   const BannerLogoAltText = useTranslatedText(item?.image?.alt_text);
   return (
     <Image

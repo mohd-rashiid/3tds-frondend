@@ -1,12 +1,9 @@
 import { useDispatch, useSelector } from 'react-redux';
+import { useState, useEffect, useCallback } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
-import { useRef, useState, useEffect, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import { Stack, Container } from '@mui/material';
-
-import { useOffSetTop } from 'src/hooks/use-off-set-top';
-import { useValidateCache } from 'src/hooks/useValidateCache';
 
 import { fetchGroups } from 'src/server/slice/groupSlice';
 import { fetchBanners } from 'src/server/slice/bannerSlice';
@@ -31,17 +28,8 @@ export default function HomeViewMobile() {
   const { banners } = useSelector(getBannerState);
 
   const DefaultModule = 'HOME';
-  const cache = useSelector((state) => state.banners.cache);
-  const cachedBanner = cache[DefaultModule];
 
-  const isCacheValid = useValidateCache(cachedBanner?.cachedTime);
-
-  const cacheDataAvailable = cachedBanner !== undefined && cachedBanner?.banners?.length > 0;
-
-  const mainBannerData =
-    cacheDataAvailable && isCacheValid
-      ? cachedBanner?.banners
-      : banners?.banners?.filter((item) => item.position === 'MAIN');
+  const mainBannerData = banners?.banners?.filter((item) => item.position === 'MAIN');
 
   const limit = 2;
   const total = groups?.total;
@@ -74,51 +62,41 @@ export default function HomeViewMobile() {
 
   const orderedList = filteredFinalGp?.sort((a, b) => a.priority - b.priority);
 
-  const ref = useRef();
-
-  const offset = useOffSetTop(2, {
-    container: ref,
-  });
+  useEffect(() => {
+    const credentials = {
+      page: pages,
+      search: '',
+      limit,
+      state: {
+        filter_data: {
+          is_deleted: false,
+          is_active: true,
+        },
+        sort_data: {
+          priority: 1,
+        },
+      },
+    };
+    dispatch(fetchGroups(credentials));
+  }, [dispatch, pages]);
 
   useEffect(() => {
-    if (offset) {
-      const credentials = {
-        page: pages,
-        search: '',
-        limit,
-        state: {
-          filter_data: {
-            is_deleted: false,
-            is_active: true,
-          },
-          sort_data: {
-            priority: 1,
-          },
+    const credentials = {
+      page: 1,
+      search: '',
+      limit: 10,
+      state: {
+        module: DefaultModule,
+        filter_data: {
+          is_deleted: false,
         },
-      };
-      dispatch(fetchGroups(credentials));
-    }
-  }, [dispatch, offset, pages]);
-
-  useEffect(() => {
-    if (!cacheDataAvailable && !isCacheValid) {
-      const credentials = {
-        page: 1,
-        search: '',
-        limit: 10,
-        state: {
-          module: DefaultModule,
-          filter_data: {
-            is_deleted: false,
-          },
-          sort_data: {
-            priority: 1,
-          },
+        sort_data: {
+          priority: 1,
         },
-      };
-      dispatch(fetchBanners(credentials));
-    }
-  }, [dispatch, cacheDataAvailable, isCacheValid]);
+      },
+    };
+    dispatch(fetchBanners(credentials));
+  }, [dispatch]);
 
   const handleLayoutWithProduct = (group) => {
     switch (group.layout) {
@@ -161,7 +139,7 @@ export default function HomeViewMobile() {
       <HeroSlider bannerDetails={mainBannerData} />
       <Supports />
 
-      <div ref={ref} style={{ marginTop: offset ? 0 : '100px' }}>
+      <div style={{ marginTop: '100px' }}>
         <InfiniteScroll
           scrollThreshold={0.6}
           dataLength={filteredFinalGp?.length ?? 0}

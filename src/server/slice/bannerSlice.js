@@ -47,7 +47,7 @@ const bannerSlice = createSlice({
         state.loading = false;
         state.banners = action.payload;
         state.cache[action.meta.arg.state?.module] = {
-          cachedTime: currentDate,
+          cachedTime: currentDate.toISOString(),
           banners: action.payload?.banners?.filter((item) => item.position === 'MAIN'),
         };
         state.error = null;

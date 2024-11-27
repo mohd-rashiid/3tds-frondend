@@ -7,7 +7,9 @@ export const useProductPathname = (productData) => {
   const productUrl = productData?.url;
   const { currentLang } = useLocales();
 
-  const productRoute = `${paths.public.productView(productUrl || formattedName)}?lang=${currentLang?.value}`;
+  const productRoute = `${paths.public.productView(productUrl || formattedName)}?lang=${
+    currentLang?.value
+  }`;
 
   return {
     productRoute,

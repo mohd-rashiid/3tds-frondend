@@ -8,7 +8,7 @@ import { alpha } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { Accordion, CardMedia, AccordionDetails, AccordionSummary } from '@mui/material';
+import { Accordion, AccordionDetails, AccordionSummary } from '@mui/material';
 
 import { paths } from 'src/routes/paths';
 import { usePathname } from 'src/routes/hooks';
@@ -18,6 +18,7 @@ import useTranslatedText from 'src/hooks/useTranslatedText';
 
 import { getSettingsState } from 'src/server/selectors/selector';
 
+import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 import OspLink from 'src/components/link/osp-link';
 
@@ -180,13 +181,14 @@ export default function MobileFooter() {
           </Box>
           <Box sx={{ backgroundColor: 'text.disabled', width: 1.5, height: 55 }} />
           <Box>
-            <OspLink href={paths.public.home || ''}>
-              <CardMedia
-                loading="lazy"
-                component="img"
+            <OspLink href={paths.public.home}>
+              <Image
+                alt="footer-logo"
                 src="/assets/images/logs/footer-logo.png"
-                alt=""
-                sx={{ width: 170 }}
+                sx={{}}
+                imageStyle={{
+                  width: 170,
+                }}
               />
             </OspLink>
           </Box>

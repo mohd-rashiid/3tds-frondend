@@ -9,7 +9,7 @@ import { Box, Stack, Container } from '@mui/system';
 import LogoutIcon from '@mui/icons-material/Logout';
 import WidgetsIcon from '@mui/icons-material/Widgets';
 import FavoriteIcon from '@mui/icons-material/Favorite';
-import { Grid, Card, Tooltip, CardMedia, Typography, CircularProgress } from '@mui/material';
+import { Grid, Card, Tooltip, Typography, CircularProgress } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 
@@ -23,6 +23,7 @@ import { logOutUser } from 'src/server/slice/authentication';
 import { updateAccountTab } from 'src/server/slice/settingsSlice';
 import { getProfileState, getSettingsState } from 'src/server/selectors/selector';
 
+import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 
 import MyAccountProfileDialog from 'src/sections/myAccount/account/accountPopup';
@@ -134,16 +135,15 @@ export default function AccountLayout({ children }) {
                 justifyContent="center"
               >
                 <Stack>
-                  <CardMedia
-                    loading="lazy"
-                    component="img"
+                  <Image
+                    alt="account-logo"
                     src="/assets/images/default/male.jpg"
-                    alt="alt"
-                    sx={{
+                    sx={{}}
+                    imageStyle={{
                       objectFit: 'contain',
                       aspectRatio: 1 / 1,
-                      width: isMobile ? '170px' : '85px',
-                      borderRadius: '15px',
+                      width: '85px',
+                      borderRadius: '10px',
                     }}
                   />
                 </Stack>

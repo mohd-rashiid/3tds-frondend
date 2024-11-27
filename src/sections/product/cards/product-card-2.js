@@ -2,11 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 import SouthRoundedIcon from '@mui/icons-material/SouthRounded';
+import { Box, Card, Stack, Rating, Typography } from '@mui/material';
 import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
 import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
 import ArrowDownwardRoundedIcon from '@mui/icons-material/ArrowDownwardRounded';
 import LocalShippingRoundedIcon from '@mui/icons-material/LocalShippingRounded';
-import { Box, Card, Stack, Rating, CardMedia, Typography } from '@mui/material';
 import LocalFireDepartmentRoundedIcon from '@mui/icons-material/LocalFireDepartmentRounded';
 
 import { useResponsive } from 'src/hooks/useResponsive';
@@ -21,6 +21,7 @@ import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCa
 import { useCurrency } from 'src/providers/CurrencyProvider';
 
 import Label from 'src/components/label';
+import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 import TextMaxLine from 'src/components/text-max-line';
 
@@ -75,12 +76,14 @@ const ProductCardTwo = ({ product }) => {
               }}
             >
               {product?.images?.length > 0 ? (
-                <CardMedia
-                  loading="lazy"
-                  component="img"
+                <Image
                   src={transformedImage}
                   alt={translatedText}
                   sx={{
+                    height: '100%',
+                    width: '100%',
+                  }}
+                  imageStyle={{
                     objectFit: 'contain',
                     height: '100%',
                     ...(outOfStock && {
@@ -90,11 +93,14 @@ const ProductCardTwo = ({ product }) => {
                   }}
                 />
               ) : (
-                <CardMedia
-                  component="img"
+                <Image
                   src="/assets/images/default/product.png"
-                  alt="alt"
+                  alt="product"
                   sx={{
+                    height: '100%',
+                    width: '100%',
+                  }}
+                  imageStyle={{
                     objectFit: 'contain',
                     height: '100%',
                     ...(!outOfStock && {

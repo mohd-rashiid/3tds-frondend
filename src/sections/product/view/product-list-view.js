@@ -149,10 +149,10 @@ export default function ProductShopView() {
       return 20;
     }
     if (screenWidth < 1200) {
-      return 10;
+      return 13;
     }
 
-    return 0;
+    return 2;
   };
 
   return (

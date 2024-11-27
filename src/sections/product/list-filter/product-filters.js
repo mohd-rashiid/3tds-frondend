@@ -788,7 +788,7 @@ const DynamicSingleSelectInputGroup = ({
   title,
   label,
 }) => {
-  const toggle = useBoolean();
+  const toggle = useBoolean(true);
 
   return (
     <Stack spacing={0} alignItems="flex-start">

@@ -40,7 +40,7 @@ export const OrderFail = () => {
           {getText('any_payment_deducted_will_be_refunded_to_your_original_payment_method')}
         </Typography>
         <Stack direction={isMobile ? 'column' : 'row'} mt={4} spacing={3}>
-          <OspLink href={paths.public.products || ''}>
+          <OspLink href={paths.public.products}>
             <Button
               size="large"
               sx={{ px: 6, borderRadius: '4px', color: 'black' }}
@@ -49,7 +49,7 @@ export const OrderFail = () => {
               {getText('return_to_product_page')}
             </Button>
           </OspLink>
-          <OspLink href={paths.public.home || ''}>
+          <OspLink href={paths.public.home}>
             <Button
               size="large"
               width="100%"
