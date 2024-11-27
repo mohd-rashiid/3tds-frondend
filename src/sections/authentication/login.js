@@ -27,6 +27,7 @@ import { getAuthState } from 'src/server/selectors/selector';
 import { CART_KEY, uploadBulkCart } from 'src/server/slice/cartOrderSlice';
 import { loginUser, verifyOtp, guestUserLogin } from 'src/server/slice/authentication';
 
+import OspLink from 'src/components/link/osp-link';
 import FormProvider, { RHFCode } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 
@@ -294,23 +295,27 @@ const LoginView = () => {
           {renderForm}
           <Typography variant="caption" fontSize={13} textAlign="center" color="text.disabled">
             {getText('by_signing_up_i_agree_to')}{' '}
-            <Typography
-              color="#1C252E"
-              variant="caption"
-              fontSize={13}
-              sx={{ textDecoration: 'underline', cursor: 'pointer' }}
-            >
-              {getText('terms_of_use_login')}
-            </Typography>{' '}
+            <OspLink href={paths.legal.termsAndConditions}>
+              <Typography
+                color="#1C252E"
+                variant="caption"
+                fontSize={13}
+                sx={{ textDecoration: 'underline', cursor: 'pointer' }}
+              >
+                {getText('terms_of_use_login')}
+              </Typography>{' '}
+            </OspLink>
             {getText('and')}{' '}
-            <Typography
-              color="#1C252E"
-              variant="caption"
-              fontSize={13}
-              sx={{ textDecoration: 'underline', cursor: 'pointer' }}
-            >
-              {getText('privacy_policy')}
-            </Typography>
+            <OspLink href={paths.legal.privacyPolicy}>
+              <Typography
+                color="#1C252E"
+                variant="caption"
+                fontSize={13}
+                sx={{ textDecoration: 'underline', cursor: 'pointer' }}
+              >
+                {getText('privacy_policy')}
+              </Typography>
+            </OspLink>
           </Typography>
         </Stack>
       </Card>

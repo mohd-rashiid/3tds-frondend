@@ -8,7 +8,7 @@ export default function LoginPage() {
   return (
     <>
       <MetaHead />
-      <LoginView />;
+      <LoginView />
     </>
   );
 }

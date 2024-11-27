@@ -17,7 +17,6 @@ import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 
-import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import { useGetToken } from 'src/hooks/useHandleSessions';
 import useTranslatedText from 'src/hooks/useTranslatedText';
@@ -66,16 +65,16 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
 
   const refWishList = useRef();
 
-  const offset = useOffSetTop(5, {
-    container: refWishList,
-  });
+  // const offset = useOffSetTop(5, {
+  //   container: refWishList,
+  // });
 
   useEffect(() => {
-    if (product?.uid && offset) {
+    if (product?.uid) {
       const credentials = { productId: product?.uid };
       dispatch(fetchIsWishlistCheck(credentials));
     }
-  }, [dispatch, offset, product?.uid]);
+  }, [dispatch, product?.uid]);
 
   const [selectedSlide, setSelectedSlide] = useState(null);
 
