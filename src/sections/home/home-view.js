@@ -45,7 +45,7 @@ export default function HomeView() {
       ? cachedBanner?.banners
       : banners?.banners?.filter((item) => item.position === 'MAIN');
 
-  const limit = 2;
+  const limit = 3;
   const total = groups?.total;
   const allPages = Math.ceil(total / limit);
 
@@ -163,7 +163,7 @@ export default function HomeView() {
         <Supports />
       </Container>
 
-      <div style={{ marginTop: '100px', marginBottom: '50px' }}>
+      <div style={{ marginTop: '30px', marginBottom: '50px' }}>
         <InfiniteScroll
           scrollThreshold={0.6}
           dataLength={filteredFinalGp?.length ?? 0}

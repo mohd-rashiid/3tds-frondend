@@ -25,7 +25,7 @@ export default function OrderItemRow({ order }) {
   const translatedText = useTranslatedText(
     order?.product?.images[0]?.alt_text ? order?.product?.images[0]?.alt_text : {}
   );
-  const transformedImage = useImageTransformation(order?.product?.images[0]?.url);
+  const transformedImage = useImageTransformation(order?.product?.images[0]?.url, 'w_500');
 
   const translatedProductName = useTranslatedText(order?.product?.name);
 

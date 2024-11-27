@@ -192,7 +192,7 @@ SubBannerCarousel.propTypes = {
 };
 
 const SubBannerImage = ({ item }) => {
-  const BannerImage = useImageTransformation(item?.image?.url, 'w_500');
+  const BannerImage = useImageTransformation(item?.image?.url, 'w_500', true);
   const BannerLogoAltText = useTranslatedText(item?.image?.alt_text);
   return (
     <Image

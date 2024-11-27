@@ -157,7 +157,7 @@ export default function CollectionListView() {
   );
 }
 const CollectionImages = ({ item }) => {
-  const CollectionImage = useImageTransformation(item?.logo?.url);
+  const CollectionImage = useImageTransformation(item?.logo?.url, 'w_500');
   const CollectionAltText = useTranslatedText(item?.logo?.alt_text);
   const TranslatedText = useTranslatedText(item?.title);
   const { isMobile } = useScreenWidth();

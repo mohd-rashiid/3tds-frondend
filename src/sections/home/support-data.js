@@ -1,9 +1,11 @@
 import React from 'react';
 
-import { Grid, Stack, CardMedia, Typography } from '@mui/material';
+import { Grid, Stack, Typography } from '@mui/material';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
+
+import Image from 'src/components/image';
 
 export default function Supports() {
   const getText = useLocalizedText();
@@ -31,16 +33,21 @@ export default function Supports() {
     },
   ];
   return (
-    <Grid item container my={isMobile ? 1 : 3} px={2} spacing={1}>
+    <Grid item container my={isMobile ? 1 : 2} px={2} spacing={1}>
       {featureData?.map((item, key) => (
         <Grid item sm={6} xs={6} md={3} lg={3} xl={3} key={key}>
           <Stack direction="row" alignItems="center" justifyContent="center" mb={3}>
-            <CardMedia
-              loading="lazy"
-              component="img"
+            <Image
+              alt="support"
               src={item?.logo}
-              alt=""
-              sx={{ height: isMobile ? 30 : 35, width: isMobile ? 30 : 35 }}
+              sx={{
+                height: 35,
+                width: 35,
+              }}
+              imageStyle={{
+                height: isMobile ? 30 : 35,
+                width: isMobile ? 30 : 35,
+              }}
             />
             <Stack ml={2}>
               <Typography color="black" fontSize={isMobile ? 13 : 18} fontWeight={500}>

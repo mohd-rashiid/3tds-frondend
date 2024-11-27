@@ -23,7 +23,7 @@ export default function CheckoutProductList({ cartItem }) {
   const translatedText = useTranslatedText(
     product?.images[0]?.alt_text ? product?.images[0]?.alt_text : {}
   );
-  const transformedImage = useImageTransformation(product?.images[0]?.url);
+  const transformedImage = useImageTransformation(product?.images[0]?.url, 'w_500');
 
   const isOutOfStock = product?.stock <= 0;
 

@@ -187,12 +187,12 @@ SubBannerCarousel.propTypes = {
 };
 
 const SubBannerImage = ({ item }) => {
-  const BannerImage = useImageTransformation(item?.image?.url);
+  const BannerImage = useImageTransformation(item?.image?.url, '', true);
   const BannerLogoAltText = useTranslatedText(item?.image?.alt_text);
   return (
     <Image
-      alt={item?.image?.url ? BannerLogoAltText : 'null'}
-      src={item?.image?.url ? BannerImage : ''}
+      alt={BannerLogoAltText}
+      src={BannerImage}
       imageStyle={{
         objectFit: 'cover',
         borderRadius: '15px',

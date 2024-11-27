@@ -188,7 +188,7 @@ AllCategoryDropdownList.propTypes = {
 };
 
 export const CategoryLogo = ({ imageData }) => {
-  const transformedImage = useImageTransformation(imageData?.url);
+  const transformedImage = useImageTransformation(imageData?.url, 'w_300');
   const translatedText = useTranslatedText(imageData?.alt_text);
   return (
     <>

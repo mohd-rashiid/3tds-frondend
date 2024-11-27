@@ -6,7 +6,7 @@ export default function ProductPage() {
   return (
     <>
       <MetaHead />
-      <ProductShopView />;
+      <ProductShopView />
     </>
   );
 }

@@ -11,9 +11,9 @@ import LogoutIcon from '@mui/icons-material/Logout';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
 import PersonRoundedIcon from '@mui/icons-material/PersonRounded';
+import { Box, Stack, Typography, CircularProgress } from '@mui/material';
 import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
 import ChevronRightOutlinedIcon from '@mui/icons-material/ChevronRightOutlined';
-import { Box, Stack, CardMedia, Typography, CircularProgress } from '@mui/material';
 
 import { paths } from 'src/routes/paths';
 import { useRouter, usePathname } from 'src/routes/hooks';
@@ -25,6 +25,7 @@ import { TOKEN_PREFIX } from 'src/server/http';
 import { logOutUser } from 'src/server/slice/authentication';
 import { getProfileState } from 'src/server/selectors/selector';
 
+import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 
 // ----------------------------------------------------------------------
@@ -130,12 +131,14 @@ export default function NavMobile({ data }) {
             <IconButton onClick={handleCloseMenu}>
               <CloseIcon fontSize="large" sx={{ color: 'white' }} />
             </IconButton>
-            <CardMedia
-              loading="lazy"
-              component="img"
+
+            <Image
+              alt="nav-logo"
               src="/assets/images/logs/image.png"
-              alt=""
-              sx={{ width: 120 }}
+              sx={{}}
+              imageStyle={{
+                width: 120,
+              }}
             />
           </Box>
           <Stack direction="row" justifyContent="space-between" px={2} pb={1}>

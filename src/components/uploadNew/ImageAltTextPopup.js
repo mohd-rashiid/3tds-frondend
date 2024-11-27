@@ -6,11 +6,13 @@ import { yupResolver } from '@hookform/resolvers/yup';
 
 import { LoadingButton } from '@mui/lab';
 // @mui
-import { Stack, Dialog, CardMedia, Typography, DialogContent } from '@mui/material';
+import { Stack, Dialog, Typography, DialogContent } from '@mui/material';
 
 // components
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
+
+import Image from '../image';
 
 ImageAltTextPopup.propTypes = {
   open: PropTypes.bool,
@@ -69,7 +71,6 @@ export default function ImageAltTextPopup({ open, setOpen, isUpdate, handleAddAl
     handleAddAltTextToImage(data);
     handleClear();
   });
-  console.log(isUpdate);
   return (
     <div>
       <Dialog
@@ -84,14 +85,17 @@ export default function ImageAltTextPopup({ open, setOpen, isUpdate, handleAddAl
           </Typography>
           <FormProvider methods={methods} onSubmit={onSubmit}>
             <Stack spacing={2} sx={{ px: 0 }}>
-              <CardMedia
-                loading="lazy"
-                component="img"
+              <Image
+                alt="review"
                 src={isUpdate?.url}
-                height={isUpdate?.url && 300}
-                width={isUpdate?.url && 400}
                 sx={{
-                  maxHeight: isUpdate?.url &&'400px',
+                  height: '60px',
+                  width: '60px',
+                }}
+                imageStyle={{
+                  height: isUpdate?.url && 300,
+                  width: isUpdate?.url && 400,
+                  maxHeight: isUpdate?.url && '400px',
                   objectFit: 'contain',
                 }}
               />

@@ -13,7 +13,7 @@ import OspLink from 'src/components/link/osp-link';
 
 const BrandList = ({ brandData }) => {
   const { isMobile } = useScreenWidth();
-  const formattedImage = useImageTransformation(brandData?.logo?.url);
+  const formattedImage = useImageTransformation(brandData?.logo?.url, 'w_500');
   const formattedAltText = useTranslatedText(brandData?.logo?.alt_text);
 
   return (

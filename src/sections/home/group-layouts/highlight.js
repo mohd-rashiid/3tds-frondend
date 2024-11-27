@@ -3,7 +3,7 @@ import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Grid, Stack, Divider, CardMedia, Typography, IconButton } from '@mui/material';
+import { Box, Grid, Stack, Divider, Typography, IconButton } from '@mui/material';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
@@ -16,6 +16,7 @@ import { colors } from 'src/utils/colors';
 import { getProductState } from 'src/server/selectors/selector';
 import { fetchAllProducts } from 'src/server/slice/productSlice';
 
+import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 import OspLink from 'src/components/link/osp-link';
 import { cardVariants } from 'src/components/animate';
@@ -92,7 +93,7 @@ export default function Highlight({ groupDetail }) {
 
   const translatedTitle = useTranslatedText(groupDetail?.title);
   const translatedText = useTranslatedText(groupDetail?.images[0]?.alt_text);
-  const transformedImage = useImageTransformation(groupDetail?.images[0]?.url, 'w_1000');
+  const transformedImage = useImageTransformation(groupDetail?.images[0]?.url, 'w_1000', true);
 
   return (
     <>
@@ -154,15 +155,17 @@ export default function Highlight({ groupDetail }) {
       <Grid item container spacing={2}>
         <Grid item md={4} sm={12} xs={12} xl={4}>
           <OspLink href={groupDetail?.link || ''}>
-            <CardMedia
-              loading="lazy"
-              component="img"
+            <Image
               src={transformedImage}
               alt={translatedText}
               className="cursor-pointer"
-              width="100%"
-              height="100%"
-              sx={{ borderRadius: '15px' }}
+              sx={{
+                width: '100%',
+                height: '100%',
+              }}
+              imageStyle={{
+                borderRadius: '15px',
+              }}
             />
           </OspLink>
         </Grid>
