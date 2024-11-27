@@ -9,7 +9,6 @@ import { Box, Card, Grid, Chip, Stack, Container, Typography } from '@mui/materi
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
-import { useValidateCache } from 'src/hooks/useValidateCache';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
 import { colors } from 'src/utils/colors';
@@ -40,12 +39,7 @@ const CategorySingleView = ({ params }) => {
   } = useSelector(getCategoriesState);
   const categoryId = categoryDetails?.uid;
 
-  const cache = useSelector((state) => state.categories.cache);
-  const cachedCategoryHierarchy = cache?.categoriesByHierarchy;
-  const isCacheValid = useValidateCache(cachedCategoryHierarchy?.cachedTime);
-
-  const categoriesByHierarchy =
-    cachedCategoryHierarchy && isCacheValid ? cachedCategoryHierarchy : serverCategoriesByHierarchy;
+  const categoriesByHierarchy = serverCategoriesByHierarchy;
 
   const {
     products: productsByCategory,
@@ -68,26 +62,24 @@ const CategorySingleView = ({ params }) => {
   }, [categoryName, dispatch]);
 
   useEffect(() => {
-    if (!cachedCategoryHierarchy && !isCacheValid) {
-      if (categoryId) {
-        const credentials = {
-          page: 1,
-          search: '',
-          limit: 20,
-          state: {
-            filter_data: {
-              is_deleted: false,
-              uid: categoryId,
-            },
-            sort_data: {
-              createdAt: -1,
-            },
+    if (categoryId) {
+      const credentials = {
+        page: 1,
+        search: '',
+        limit: 20,
+        state: {
+          filter_data: {
+            is_deleted: false,
+            uid: categoryId,
           },
-        };
-        dispatch(fetchCategoriesByHierarchy(credentials));
-      }
+          sort_data: {
+            createdAt: -1,
+          },
+        },
+      };
+      dispatch(fetchCategoriesByHierarchy(credentials));
     }
-  }, [categoryId, dispatch, cachedCategoryHierarchy, isCacheValid]);
+  }, [categoryId, dispatch]);
 
   useEffect(() => {
     const credentials = {

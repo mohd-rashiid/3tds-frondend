@@ -3,14 +3,12 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-// import MenuIcon from '@mui/icons-material/Menu';
 import { Box, InputBase } from '@mui/material';
 
 import { paths } from 'src/routes/paths';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
-import { useValidateCache } from 'src/hooks/useValidateCache';
 
 import { colors } from 'src/utils/colors';
 
@@ -35,12 +33,8 @@ export default function MobileHeader() {
   const getText = useLocalizedText();
 
   const { categoriesByHierarchy: serverCategoriesByHierarchy } = useSelector(getCategoriesState);
-  const cache = useSelector((state) => state.categories.cache);
-  const cachedCategoryHierarchy = cache?.categoriesByHierarchy;
-  const isCacheValid = useValidateCache(cachedCategoryHierarchy?.cachedTime);
 
-  const categoriesByHierarchy =
-    cachedCategoryHierarchy && isCacheValid ? cachedCategoryHierarchy : serverCategoriesByHierarchy;
+  const categoriesByHierarchy = serverCategoriesByHierarchy;
 
   const nestedCategory = categoriesByHierarchy?.categories;
 
@@ -52,16 +46,14 @@ export default function MobileHeader() {
   );
 
   useEffect(() => {
-    if (!cachedCategoryHierarchy && !isCacheValid) {
-      const credentials = {
-        page: 1,
-        search: '',
-        limit: 10,
-        state: {},
-      };
-      dispatch(fetchCategoriesByHierarchy(credentials));
-    }
-  }, [cachedCategoryHierarchy, dispatch, isCacheValid]);
+    const credentials = {
+      page: 1,
+      search: '',
+      limit: 10,
+      state: {},
+    };
+    dispatch(fetchCategoriesByHierarchy(credentials));
+  }, [dispatch]);
 
   return (
     <Box sx={{ backgroundColor: '#232B35' }} py={2} px={2} width="100%">

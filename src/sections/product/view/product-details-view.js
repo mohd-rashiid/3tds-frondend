@@ -37,7 +37,6 @@ import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import useTranslatedText from 'src/hooks/useTranslatedText';
-import { useValidateCache } from 'src/hooks/useValidateCache';
 import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCalculator';
 
@@ -75,15 +74,12 @@ export default function ProductShopDetailsView({ id }) {
   const rtl = useLayoutStyle();
   const { isMobile, screenWidth } = useScreenWidth();
   const { product: serverProduct, detailLoading } = useSelector(getProductDetailsSate);
-  const cache = useSelector((state) => state.product.cache);
-  const cachedProduct = cache[id];
-  const isCacheValid = useValidateCache(cachedProduct?.cachedTime);
 
   const { currentLang } = useLocales();
 
   const { relatedProduct } = useSelector(getProductState);
 
-  const product = cachedProduct?.uid && isCacheValid ? cachedProduct : serverProduct;
+  const product = serverProduct;
 
   const refProductDetail = useRef();
 
@@ -93,11 +89,11 @@ export default function ProductShopDetailsView({ id }) {
 
   // api call
   useEffect(() => {
-    if (id && !cachedProduct?.uid && !isCacheValid) {
+    if (id) {
       const credentials = { productName: id };
       dispatch(fetchProductDetails(credentials));
     }
-  }, [dispatch, id, cachedProduct, isCacheValid]);
+  }, [dispatch, id]);
 
   useEffect(() => {
     if (product?.uid && offset) {
