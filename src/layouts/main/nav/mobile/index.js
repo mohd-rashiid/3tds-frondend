@@ -62,14 +62,17 @@ export default function NavMobile({ data }) {
     {
       name: `${getText('help&support')}`,
       icon: <HelpOutlineIcon fontSize="small" />,
+      link: '',
     },
     {
       name: `${getText('privacy_policy')}`,
       icon: <VerifiedUserOutlinedIcon fontSize="small" />,
+      link: paths.legal.privacyPolicy,
     },
     {
       name: `${getText('terms_of_use')}`,
       icon: <TextSnippetIcon fontSize="small" />,
+      link: paths.legal.termsAndConditions,
     },
   ];
 
@@ -182,17 +185,18 @@ export default function NavMobile({ data }) {
           </Stack>
           <Box>
             {bottomData?.map((item, key) => (
-              <Typography
-                key={key}
-                variant="body2"
-                display="flex"
-                alignItems="center"
-                gap={1}
-                pb={2}
-                color="black"
-              >
-                {item?.icon} {item?.name}
-              </Typography>
+              <OspLink key={key} href={item.link} sx={{ '&:hover': { textDecoration: 'none' } }}>
+                <Typography
+                  variant="body2"
+                  display="flex"
+                  alignItems="center"
+                  gap={1}
+                  pb={2}
+                  color="black"
+                >
+                  {item?.icon} {item?.name}
+                </Typography>
+              </OspLink>
             ))}
             {isSuccess && token && (
               <Typography

@@ -41,7 +41,7 @@ const Image = forwardRef(
           ref={ref}
           alt={alt}
           src={src}
-          loading={loading}
+          loading={loading} // eager
           width={width}
           height={height}
           style={{
@@ -56,6 +56,7 @@ const Image = forwardRef(
           animate={isLoaded ? { opacity: 1, filter: 'blur(0px)' } : {}}
           transition={{ duration: 0.5 }}
           onLoad={() => isLoaded.onTrue()}
+          placeholder={<p>Image is loading...</p>}
         />
       </Box>
     );

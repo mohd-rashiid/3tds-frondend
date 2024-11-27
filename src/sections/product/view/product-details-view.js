@@ -769,7 +769,7 @@ export default function ProductShopDetailsView({ id }) {
       maxWidth={settings.themeStretch ? false : 'xl'}
       sx={{
         mt: handleScreenWidth(),
-        mb: 15,
+        mb: 20,
         p: isMobile && 0,
       }}
     >
