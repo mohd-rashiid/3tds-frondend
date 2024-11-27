@@ -60,6 +60,8 @@ export default function TopSlider() {
     }
   }, [cachedCategoryHierarchy, dispatch, isCacheValid, openMenu?.value]);
 
+  console.log(headerData);
+
   return (
     <Box display="flex" gap={1}>
       <Stack
@@ -67,7 +69,6 @@ export default function TopSlider() {
         direction="row"
         alignItems="center"
         spacing={0.5}
-        // width={400}
         flexShrink={0}
         sx={{ cursor: 'pointer' }}
         onMouseEnter={handleOpenMenu}
@@ -97,23 +98,15 @@ export default function TopSlider() {
               margin: '0px 20px',
             }}
           >
-            {item?.link_type === 'INTERNAL' ? (
-              <OspLink href={item?.link || ''} sx={{ '&:hover': { textDecoration: 'none' } }}>
-                <Typography whiteSpace="pre" color="black">
-                  {item?.title}
-                </Typography>
-              </OspLink>
-            ) : (
-              <a
-                href={typeof item?.link === 'string' ? item?.link : '#'}
-                color="black"
-                target="_blank"
-                rel="noreferrer"
-                style={{ textDecoration: 'none', color: 'black' }}
-              >
-                <Typography whiteSpace="pre">{item?.title}</Typography>
-              </a>
-            )}
+            <OspLink
+              type={item?.link_type}
+              href={item?.link || ''}
+              sx={{ '&:hover': { textDecoration: 'none' } }}
+            >
+              <Typography whiteSpace="pre" color="black">
+                {item?.title}
+              </Typography>
+            </OspLink>
           </Box>
         ))}
       </Stack>
