@@ -7,17 +7,17 @@ import { fetchProductGroups } from 'src/server/slice/productSlice';
 
 import ProductGroup from '../productGroup/productGroup';
 
-function ProductGroupWrapper({ product, offset }) {
+function ProductGroupWrapper({ product }) {
   const dispatch = useDispatch();
 
   const { productGroups } = useSelector(getProductState);
 
   useEffect(() => {
-    if (product?.uid && offset) {
+    if (product?.uid) {
       const credentials = { productId: product?.uid };
       dispatch(fetchProductGroups(credentials));
     }
-  }, [dispatch, product?.uid, offset]);
+  }, [dispatch, product?.uid]);
 
   return <>{productGroups?.items?.length >= 1 ? <ProductGroup product={product} /> : ''}</>;
 }
@@ -26,5 +26,4 @@ export default ProductGroupWrapper;
 
 ProductGroupWrapper.propTypes = {
   product: PropTypes.any,
-  offset: PropTypes.any,
 };

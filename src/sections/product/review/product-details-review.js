@@ -22,7 +22,7 @@ const variants = {
   visible: { opacity: 1, y: 0 },
 };
 
-export default function ProductDetailsReview({ offset, totalRatings, totalReviews, productId }) {
+export default function ProductDetailsReview({ totalRatings, totalReviews, productId }) {
   const dispatch = useDispatch();
   const { screenWidth, isMobile } = useScreenWidth();
   const getText = useLocalizedText();
@@ -41,7 +41,7 @@ export default function ProductDetailsReview({ offset, totalRatings, totalReview
   const totalPages = Math.ceil(totalReview / limit);
 
   useEffect(() => {
-    if (offset && !totalReview) {
+    if (!totalReview) {
       const credentials = {
         state: {
           filter_data: {
@@ -55,7 +55,7 @@ export default function ProductDetailsReview({ offset, totalRatings, totalReview
       };
       dispatch(fetchReview(credentials));
     }
-  }, [currentPage, dispatch, limit, totalReview, offset, productId]);
+  }, [currentPage, dispatch, limit, totalReview, productId]);
 
   const handleReadMore = () => {
     if (showMore) {
@@ -216,5 +216,4 @@ ProductDetailsReview.propTypes = {
   totalRatings: PropTypes.number,
   totalReviews: PropTypes.number,
   productId: PropTypes.any,
-  offset: PropTypes.any,
 };

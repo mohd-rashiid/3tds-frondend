@@ -2,8 +2,8 @@ import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 import parse from 'html-react-parser';
 import { FormProvider } from 'react-hook-form';
+import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useRef, useState, Fragment, useEffect } from 'react';
 
 import { Stack } from '@mui/system';
 import { LoadingButton } from '@mui/lab';
@@ -32,7 +32,6 @@ import {
 
 import { paths } from 'src/routes/paths';
 
-import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
@@ -81,11 +80,10 @@ export default function ProductShopDetailsView({ id }) {
 
   const product = serverProduct;
 
-  const refProductDetail = useRef();
-
-  const offset = useOffSetTop(200, {
-    container: refProductDetail,
-  });
+  // const refProductDetail = useRef();
+  // const offset = useOffSetTop(200, {
+  //   container: refProductDetail,
+  // });
 
   // api call
   useEffect(() => {
@@ -96,11 +94,11 @@ export default function ProductShopDetailsView({ id }) {
   }, [dispatch, id]);
 
   useEffect(() => {
-    if (product?.uid && offset) {
+    if (product?.uid) {
       const credentials = { productId: product?.uid };
       dispatch(fetchRelatedProduct(credentials));
     }
-  }, [dispatch, offset, product?.uid]);
+  }, [dispatch, product?.uid]);
 
   const translatedProductName = useTranslatedText(product?.name ? product?.name : '');
   const translatedProductDescription = useTranslatedText(product?.description);
@@ -589,7 +587,7 @@ export default function ProductShopDetailsView({ id }) {
 
   const renderProduct = product?.uid && (
     <Grid container spacing={{ xs: 3, md: 5, lg: 8 }} sx={{ margin: 'unset' }}>
-      {product?.stock > 0 && <ProductGroupWrapper product={product} offset={offset} />}
+      {product?.stock > 0 && <ProductGroupWrapper product={product} />}
       {isMobile ? (
         <Box
           sx={{
@@ -724,11 +722,10 @@ export default function ProductShopDetailsView({ id }) {
           totalRatings={product?.average_rating}
           totalReviews={product?.review_count}
           productId={product?.uid}
-          offset={offset}
         />
       )}
 
-      {offset && relatedProduct?.related_products?.length > 0 && (
+      {relatedProduct?.related_products?.length > 0 && (
         <Grid xs={12} md={12} lg={12} mt={0}>
           <Typography
             variant="h6"
@@ -772,7 +769,7 @@ export default function ProductShopDetailsView({ id }) {
       maxWidth={settings.themeStretch ? false : 'xl'}
       sx={{
         mt: handleScreenWidth(),
-        mb: 15,
+        mb: 20,
         p: isMobile && 0,
       }}
     >

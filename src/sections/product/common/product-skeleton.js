@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 
+import { Box } from '@mui/system';
 import Stack from '@mui/material/Stack';
 import Paper from '@mui/material/Paper';
 import Skeleton from '@mui/material/Skeleton';
@@ -44,36 +45,56 @@ ProductItemSkeleton.propTypes = {
 
 export function ProductDetailsSkeleton({ ...other }) {
   return (
-    <Grid container spacing={8} {...other}>
-      <Grid xs={12} md={6} lg={7}>
-        <Skeleton sx={{ paddingTop: '100%' }} />
+    <Grid container spacing={4} {...other} mb={10}>
+      <Grid item xs={12} md={6} lg={7}>
+        <Box sx={{ position: 'relative', height: '300px' }}>
+          <Skeleton variant="rectangular" height="500px" width="100%" />
+          {/* Thumbnail Skeletons */}
+          <Stack direction="row" spacing={2} sx={{ mt: 2, mb: '20px' }}>
+            {[...Array(4)].map((_, index) => (
+              <Skeleton
+                key={index}
+                variant="rectangular"
+                sx={{
+                  width: 150,
+                  height: 150,
+                  borderRadius: 1,
+                }}
+              />
+            ))}
+          </Stack>
+        </Box>
       </Grid>
 
-      <Grid xs={12} md={6} lg={5}>
-        <Stack spacing={3}>
-          <Skeleton sx={{ height: 16, width: 48 }} />
-          <Skeleton sx={{ height: 16, width: 80 }} />
-          <Skeleton sx={{ height: 16, width: 0.5 }} />
-          <Skeleton sx={{ height: 16, width: 0.75 }} />
-          <Skeleton sx={{ height: 120 }} />
-        </Stack>
-      </Grid>
+      {/* Right Section: Product Info */}
+      <Grid item xs={12} md={6} lg={5}>
+        <Stack spacing={2}>
+          {/* Product Name */}
+          <Skeleton sx={{ height: 32, width: '60%' }} />
+          <Skeleton sx={{ height: 24, width: '40%' }} />
+          {/* Price */}
+          <Skeleton sx={{ height: 32, width: '30%' }} />
+          {/* Delivery Info */}
+          <Skeleton sx={{ height: 16, width: '80%' }} />
+          <Skeleton sx={{ height: 16, width: '80%' }} />
+          <Skeleton sx={{ height: 16, width: '80%' }} />
+          <Skeleton sx={{ height: 16, width: '80%' }} />
+          <Skeleton sx={{ height: 16, width: '80%' }} />
+          <Skeleton sx={{ height: 16, width: '50%' }} />
+          <Skeleton sx={{ height: 16, width: '50%' }} />
+          <Skeleton sx={{ height: 16, width: '50%' }} />
+          {/* Quantity Selector */}
+          <Stack direction="row" alignItems="center" spacing={2}>
+            <Skeleton variant="rectangular" sx={{ width: 40, height: 40, borderRadius: 1 }} />
+            <Skeleton variant="rectangular" sx={{ width: 100, height: 40, borderRadius: 1 }} />
+            <Skeleton variant="rectangular" sx={{ width: 40, height: 40, borderRadius: 1 }} />
+          </Stack>
 
-      <Grid xs={12}>
-        <Stack direction="row" alignItems="center">
-          {[...Array(3)].map((_, index) => (
-            <Stack
-              key={index}
-              spacing={2}
-              alignItems="center"
-              justifyContent="center"
-              sx={{ width: 1 }}
-            >
-              <Skeleton variant="circular" sx={{ width: 80, height: 80 }} />
-              <Skeleton sx={{ height: 16, width: 160 }} />
-              <Skeleton sx={{ height: 16, width: 80 }} />
-            </Stack>
-          ))}
+          {/* Buttons */}
+          <Stack direction="row" spacing={2} sx={{ mt: 2 }}>
+            <Skeleton variant="rectangular" sx={{ width: 120, height: 40, borderRadius: 1 }} />
+            <Skeleton variant="rectangular" sx={{ width: 120, height: 40, borderRadius: 1 }} />
+          </Stack>
         </Stack>
       </Grid>
     </Grid>
