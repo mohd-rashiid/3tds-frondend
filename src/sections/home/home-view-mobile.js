@@ -5,8 +5,6 @@ import InfiniteScroll from 'react-infinite-scroll-component';
 import Box from '@mui/material/Box';
 import { Stack, Container } from '@mui/material';
 
-import { useValidateCache } from 'src/hooks/useValidateCache';
-
 import { fetchGroups } from 'src/server/slice/groupSlice';
 import { fetchBanners } from 'src/server/slice/bannerSlice';
 import { getGroupState, getBannerState } from 'src/server/selectors/selector';
@@ -30,17 +28,8 @@ export default function HomeViewMobile() {
   const { banners } = useSelector(getBannerState);
 
   const DefaultModule = 'HOME';
-  const cache = useSelector((state) => state.banners.cache);
-  const cachedBanner = cache[DefaultModule];
 
-  const isCacheValid = useValidateCache(cachedBanner?.cachedTime);
-
-  const cacheDataAvailable = cachedBanner !== undefined && cachedBanner?.banners?.length > 0;
-
-  const mainBannerData =
-    cacheDataAvailable && isCacheValid
-      ? cachedBanner?.banners
-      : banners?.banners?.filter((item) => item.position === 'MAIN');
+  const mainBannerData = banners?.banners?.filter((item) => item.position === 'MAIN');
 
   const limit = 2;
   const total = groups?.total;
@@ -92,24 +81,22 @@ export default function HomeViewMobile() {
   }, [dispatch, pages]);
 
   useEffect(() => {
-    if (!cacheDataAvailable && !isCacheValid) {
-      const credentials = {
-        page: 1,
-        search: '',
-        limit: 10,
-        state: {
-          module: DefaultModule,
-          filter_data: {
-            is_deleted: false,
-          },
-          sort_data: {
-            priority: 1,
-          },
+    const credentials = {
+      page: 1,
+      search: '',
+      limit: 10,
+      state: {
+        module: DefaultModule,
+        filter_data: {
+          is_deleted: false,
         },
-      };
-      dispatch(fetchBanners(credentials));
-    }
-  }, [dispatch, cacheDataAvailable, isCacheValid]);
+        sort_data: {
+          priority: 1,
+        },
+      },
+    };
+    dispatch(fetchBanners(credentials));
+  }, [dispatch]);
 
   const handleLayoutWithProduct = (group) => {
     switch (group.layout) {
