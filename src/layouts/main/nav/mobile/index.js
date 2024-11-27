@@ -87,6 +87,10 @@ export default function NavMobile({ data }) {
       name: `${getText('products')}`,
       link: paths.public.products,
     },
+    // {
+    //   name: `${getText('categories')}`,
+    //   link: paths.public.c,
+    // },
     {
       name: `${getText('collections')}`,
       link: paths.public.collections,
@@ -137,7 +141,7 @@ export default function NavMobile({ data }) {
           <Stack direction="row" justifyContent="space-between" px={2} pb={1}>
             {isSuccess && token ? (
               <Typography variant="subtitle2" color="white">
-                {!user?.is_guest && user?.uid ? user?.name?.slice(0, 20) : getText('Account')}
+                {!user?.is_guest && user?.uid ? user?.name?.slice(0, 20) : getText('guest')}
               </Typography>
             ) : (
               <OspLink href={paths?.public.login} sx={{ '&:hover': { textDecoration: 'none' } }}>

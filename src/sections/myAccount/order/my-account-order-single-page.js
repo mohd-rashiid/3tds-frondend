@@ -65,9 +65,10 @@ export default function MyAccountOrderSinglePage() {
   }, [dispatch, orderId, cachedOrderView, isCacheValid]);
 
   const steps = [
-    { label: 'PENDING', date: '2024-09-20', title: getText('pending') },
+    // { label: 'PENDING', date: '2024-09-20', title: getText('pending') },
+    // { label: 'PICKUP_SCHEDULED', date: '2024-09-22', title: getText('pickup_scheduled') },
+
     { label: 'PROCESSING', date: '2024-09-21', title: getText('processing') },
-    { label: 'PICKUP_SCHEDULED', date: '2024-09-22', title: getText('pickup_scheduled') },
     { label: 'CANCELLED', date: '2024-09-23', title: getText('cancelled') },
     { label: 'SHIPPED', date: '2024-09-23', title: getText('shipped') },
     { label: 'DELIVERED', date: '2024-09-23', title: getText('delivered') },
@@ -102,7 +103,6 @@ export default function MyAccountOrderSinglePage() {
       return <CheckCircleIcon color="primary" />;
     }
     if (index === getStatusIndex()) {
-      // return <LocalShippingIcon color="secondary" />;
       return <CheckCircleIcon color="primary" />;
     }
     return <CircleIcon color="disabled" />;
@@ -118,10 +118,6 @@ export default function MyAccountOrderSinglePage() {
     }
     return <CircleIcon color="disabled" />;
   };
-
-  // const handleToggle = () => {
-  //   setExpanded(!expanded);
-  // };
 
   const activeStep = getStatusIndex();
   const deliveryType = (() => {
@@ -280,99 +276,54 @@ export default function MyAccountOrderSinglePage() {
           my={isMobile ? 1 : 2}
           justifyContent="space-between"
         >
-          {/* <Grid item xs={6} md={3}>
-          <Stack
-            border="1px solid #e9e9e9"
-            borderRadius="10px"
-            p={0.5}
-            display="flex"
-            flexDirection="row"
-            alignItems="center"
-            spacing={1}
-            height="100%"
-            px={1}
-            width="100%"
-          >
-            <Stack>
-              <StarIcon sx={{ color: 'yellow', fontSize: '17px', ml: 1 }} />
-            </Stack>
-            <Stack>
-              {isMobile ? (
-                <Typography onClick={handleButtonClick} variant="body2">
-                  {' '}
-                  {getText('rate_product')}
-                </Typography>
-              ) : (
-                <Typography onClick={handleButtonClick} variant="body2">
-                  {getText('rate_and_review_product')}
-                </Typography>
-              )}
-            </Stack>
-          </Stack>
-        </Grid> */}
-          {/* <Grid item xs={6} md={3}>
-            <Stack
-              border="1px solid #e9e9e9"
-              borderRadius="10px"
-              p={0.5}
-              alignItems="center"
-              spacing={1}
-              display="flex"
-              direction="row"
-              height="100%"
-              px={1}
-              width="100%"
-            >
-              <Stack item>
-                <DescriptionIcon sx={{ fontSize: '17px', ml: 1 }} />
+          {currentStatus === 'DELIVERED' && (
+            <Grid item xs={6} md={3}>
+              <Stack
+                border="1px solid #e9e9e9"
+                borderRadius="10px"
+                p={0.5}
+                alignItems="center"
+                spacing={1}
+                display="flex"
+                direction="row"
+                height="100%"
+                px={1}
+                width="100%"
+              >
+                <Stack>
+                  <ReplyIcon sx={{ fontSize: '17px', color: '#F24043', ml: 1 }} />
+                </Stack>
+                <Stack>
+                  <Typography variant="body2">{getText('return_product')}</Typography>
+                </Stack>
               </Stack>
-              <Stack item>
-                <Typography variant="body2">{getText('download_invoice')}</Typography>
-              </Stack>
-            </Stack>
-          </Grid> */}
-          <Grid item xs={6} md={3}>
-            <Stack
-              border="1px solid #e9e9e9"
-              borderRadius="10px"
-              p={0.5}
-              alignItems="center"
-              spacing={1}
-              display="flex"
-              direction="row"
-              height="100%"
-              px={1}
-              width="100%"
-            >
-              <Stack>
-                <ReplyIcon sx={{ fontSize: '17px', color: '#F24043', ml: 1 }} />
-              </Stack>
-              <Stack>
-                <Typography variant="body2">{getText('return_product')}</Typography>
-              </Stack>
-            </Stack>
-          </Grid>
-          <Grid item xs={6} md={3}>
-            <Stack
-              border="1px solid #e9e9e9"
-              borderRadius="10px"
-              p={0.5}
-              display="flex"
-              direction="row"
-              alignItems="center"
-              spacing={1}
-              px={1}
-              width="100%"
-              height="100%"
-            >
-              <Stack>
-                <CancelIcon sx={{ fontSize: '17px', ml: 1 }} />
-              </Stack>
-              <Stack>
-                <Typography variant="body2">{getText('cancel_product')}</Typography>
-              </Stack>
-            </Stack>
-          </Grid>
+            </Grid>
+          )}
+          {currentStatus !== 'SHIPPED' ||
+            currentStatus !== 'DELIVERED' ||
+            (currentStatus !== 'RETURNED' && (
+              <Grid item xs={6} md={3}>
+                <Stack
+                  border="1px solid #e9e9e9"
+                  borderRadius="10px"
+                  p={0.5}
+                  display="flex"
+                  direction="row"
+                  alignItems="center"
+                  spacing={1}
+                  px={1}
+                  width="100%"
+                  height="100%"
+                >
+                  <Stack>
+                    <CancelIcon sx={{ fontSize: '17px', ml: 1 }} />
+                  </Stack>
+                  <Stack>
+                    <Typography variant="body2">{getText('cancel_product')}</Typography>
+                  </Stack>
+                </Stack>
+              </Grid>
+            ))}
         </Grid>
         <Stack p={isMobile ? 1 : 0}>
           {!isMobile && (
@@ -412,19 +363,6 @@ export default function MyAccountOrderSinglePage() {
                 ))}
               </Stepper>
             </Box>
-
-            {/* 
-            <IconButton
-              onClick={handleToggle}
-              sx={{
-                position: 'absolute',
-                right: 8,
-                top: 8,
-                zIndex: 1,
-              }}
-            >
-              {expanded ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-            </IconButton> */}
           </Box>
         ) : (
           <Stepper
@@ -445,13 +383,14 @@ export default function MyAccountOrderSinglePage() {
           </Stepper>
         )}
 
-        <Stack direction={isMobile ? 'column' : 'row'} gap={3} p={isMobile ? 1 : 0} width="100%">
+        <Stack direction={isMobile ? 'column' : 'row'} gap={3} p={0} width="100%">
           <Stack flex={5} direction="row" alignItems="flex-start" gap={isMobile ? 5 : 1}>
             <Stack flex={isMobile ? 0 : 5}>
               <Typography component="span" variant="body2" sx={{ fontWeight: 500 }}>
                 {getText('shipped_address')}:
               </Typography>
             </Stack>
+
             {shippingAddress && (
               <Stack flex={8} ml={1}>
                 <AddressCard addressData={shippingAddress} />

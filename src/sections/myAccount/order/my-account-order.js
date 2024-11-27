@@ -5,7 +5,6 @@ import { useSelector } from 'react-redux';
 import { Box, Stack } from '@mui/system';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-// import useImageTransformation from 'src/hooks/useImageTransformation';
 import StarIcon from '@mui/icons-material/Star';
 import { TableBody, IconButton, Typography } from '@mui/material';
 

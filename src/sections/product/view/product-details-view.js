@@ -601,26 +601,28 @@ export default function ProductShopDetailsView({ id }) {
             paddingBottom: '20px',
           }}
         >
-          <Accordion
-            defaultExpanded
-            sx={{
-              m: 0,
-            }}
-            className="product-specification-box"
-          >
-            <AccordionSummary
-              expandIcon={<ExpandMoreIcon />}
-              aria-controls="panel3-content"
-              id="panel3-header"
+          {specifications?.length > 0 && (
+            <Accordion
+              defaultExpanded
+              sx={{
+                m: 0,
+              }}
+              className="product-specification-box"
             >
-              <Typography variant="subtitle1" gutterBottom sx={{ fontWeight: 700 }}>
-                {getText('specifications')}
-              </Typography>
-            </AccordionSummary>
-            <AccordionDetails>
-              {ProductSpecificationTable(product, getText, specifications)}
-            </AccordionDetails>
-          </Accordion>
+              <AccordionSummary
+                expandIcon={<ExpandMoreIcon />}
+                aria-controls="panel3-content"
+                id="panel3-header"
+              >
+                <Typography variant="subtitle1" gutterBottom sx={{ fontWeight: 700 }}>
+                  {getText('specifications')}
+                </Typography>
+              </AccordionSummary>
+              <AccordionDetails>
+                {ProductSpecificationTable(product, getText, specifications)}
+              </AccordionDetails>
+            </Accordion>
+          )}
 
           {translatedWarrantyNote && (
             <Accordion

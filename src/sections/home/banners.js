@@ -15,6 +15,7 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 import { colors } from 'src/utils/colors';
 
 import Image from 'src/components/image';
+import OspLink from 'src/components/link/osp-link';
 
 import { BannerSkeleton } from '../product/common/banner-skeleton';
 
@@ -22,17 +23,6 @@ const Banners = ({ bannerData }) => {
   const { screenWidth } = useScreenWidth();
   const rtl = useLayoutStyle();
 
-  const handleNavigation = (item) => {
-    if (item && item.link) {
-      if (item.link_type === 'EXTERNAL') {
-        window.open(item.link, '_blank', 'noopener,noreferrer');
-      } else {
-        window.location.href = item.link;
-      }
-    } else {
-      console.log('No valid link found for this item');
-    }
-  };
   const [showPrevArrow, setShowPrevArrow] = useState(false);
   const [showNextArrow, setShowNextArrow] = useState(false);
   const swiperRef = useRef(null);
@@ -104,83 +94,93 @@ const Banners = ({ bannerData }) => {
                 }}
               >
                 {isImage && (
-                  <a
-                    href={item?.link}
-                    target={item?.link_type === 'EXTERNAL' ? '_blank' : '_self'}
-                    rel={item?.link_type === 'INTERNAL' ? 'noopener noreferrer' : undefined}
+                  <OspLink
+                    type={item?.link_type}
+                    href={item?.link || ''}
+                    sx={{ '&:hover': { textDecoration: 'none' } }}
                   >
                     <ImageComp item={item} isMobile={isMobile} />
-                  </a>
+                  </OspLink>
                 )}
                 {isVideo &&
                   (isMobile ? (
-                    <Box
-                      onClick={() => handleNavigation(item)}
-                      sx={{
-                        width: '100%',
-                        overflow: 'hidden',
-                        aspectRatio: '3/ 4',
-                        height: '100%',
-                        position: 'relative',
-                        cursor: 'pointer',
-                      }}
+                    <OspLink
+                      type={item?.link_type}
+                      href={item?.link || ''}
+                      sx={{ '&:hover': { textDecoration: 'none' } }}
                     >
-                      {!isPlayerReadyMobile && <BannerSkeleton />}
-
-                      <VimeoPlayer
-                        className="Main-banner-Vimeo"
-                        video={item?.video_id || ''}
-                        responsive
-                        muted
-                        playsInline
-                        autoplay
-                        onReady={handlePlayerReadyMobile}
-                        controls={false}
-                        style={{
-                          position: 'absolute',
-                          top: 0,
-                          left: 0,
+                      <Box
+                        sx={{
                           width: '100%',
+                          overflow: 'hidden',
+                          aspectRatio: '3/ 4',
                           height: '100%',
-                          objectFit: 'cover',
-                          pointerEvents: 'none',
+                          position: 'relative',
+                          cursor: 'pointer',
                         }}
-                      />
-                    </Box>
+                      >
+                        {!isPlayerReadyMobile && <BannerSkeleton />}
+
+                        <VimeoPlayer
+                          className="Main-banner-Vimeo"
+                          video={item?.video_id || ''}
+                          responsive
+                          muted
+                          playsInline
+                          autoplay
+                          onReady={handlePlayerReadyMobile}
+                          controls={false}
+                          style={{
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                            pointerEvents: 'none',
+                          }}
+                        />
+                      </Box>
+                    </OspLink>
                   ) : (
-                    <Box
-                      onClick={() => handleNavigation(item)}
-                      sx={{
-                        width: '100%',
-                        borderRadius: '15px',
-                        overflow: 'hidden',
-                        aspectRatio: screenWidth < 786 ? '16/10' : '16 / 5',
-                        height: '100%',
-                        position: 'relative',
-                        cursor: 'pointer',
-                      }}
+                    <OspLink
+                      type={item?.link_type}
+                      href={item?.link || ''}
+                      sx={{ '&:hover': { textDecoration: 'none' } }}
                     >
-                      {!isPlayerReady && <BannerSkeleton />}
-
-                      <VimeoPlayer
-                        video={item?.video_id || ''}
-                        responsive
-                        muted
-                        playsInline
-                        controls={false}
-                        autoplay
-                        onReady={handlePlayerReady}
-                        style={{
-                          position: 'absolute',
-                          top: 0,
-                          left: 0,
+                      <Box
+                        sx={{
                           width: '100%',
+                          borderRadius: '15px',
+                          overflow: 'hidden',
+                          aspectRatio: screenWidth < 786 ? '16/10' : '16 / 5',
                           height: '100%',
-                          objectFit: 'contain',
-                          pointerEvents: 'none',
+                          position: 'relative',
+                          cursor: 'pointer',
                         }}
-                      />
-                    </Box>
+                      >
+                        {!isPlayerReady && <BannerSkeleton />}
+
+                        <VimeoPlayer
+                          video={item?.video_id || ''}
+                          responsive
+                          muted
+                          playsInline
+                          controls={false}
+                          autoplay
+                          onReady={handlePlayerReady}
+                          style={{
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'contain',
+                            pointerEvents: 'none',
+                          }}
+                        />
+                      </Box>
+                    </OspLink>
                   ))}
               </Box>
             </SwiperSlide>

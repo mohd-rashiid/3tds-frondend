@@ -90,17 +90,17 @@ const MobileFooterBar = () => {
         boxShadow: 'rgba(100, 100, 111, 0.2) 0px 7px 29px 0px',
       }}
     >
-      <Stack direction="row" justifyContent="space-between" px={2} pt={2}>
+      <Stack direction="row" justifyContent="space-between" alignItems="flex-end" px={2} py={2}>
         {footerData?.map((item, key) => (
           <OspLink key={key} sx={{ '&:hover': { textDecoration: 'none' } }} href={item?.link || ''}>
             <Box display="flex" flexDirection="column" alignItems="center">
               {pathname === item?.link ? item?.activeIcon : item?.icon}
-              <Typography color={pathname === item?.link ? 'white' : '#7e7e7e'} fontSize={12}>
+              <Typography color={pathname === item?.link ? 'white' : '#9c9c9c'} fontSize={12}>
                 {item?.title}
               </Typography>
               {pathname === item?.link && (
                 <Box
-                  mb={1}
+                  mb={0}
                   width="100%"
                   sx={{ borderBottom: `2px solid ${colors.themeSecondary}` }}
                 />

@@ -20,7 +20,7 @@ import { del, TOKEN_PREFIX, RESOURCE_BASE_URL } from 'src/server/http';
 
 import { varFade } from 'src/components/animate';
 
-import Image from '../image/image';
+import Image from '../image';
 import Iconify from '../iconify/iconify';
 import ImageDeleteError from './ImageDeleteError';
 import RejectionFiles from './errors-rejection-files';
