@@ -105,7 +105,7 @@ export const OverlapList = ({ groupDetail }) => {
   };
 
   const translatedText = useTranslatedText(groupDetail?.images[0]?.alt_text);
-  const transformedImage = useImageTransformation(groupDetail?.images[0]?.url, 'w_1000');
+  const transformedImage = useImageTransformation(groupDetail?.images[0]?.url, 'w_1600');
   return (
     <Stack
       position="relative"
@@ -114,7 +114,7 @@ export const OverlapList = ({ groupDetail }) => {
         minHeight: '500px',
       }}
     >
-      <OspLink href={groupDetail?.link || ''}>
+      <OspLink href={groupDetail?.link}>
         <CardMedia
           loading="lazy"
           component="img"

@@ -14,7 +14,6 @@ export const paths = {
     shippingPolicy: `/${ROOTS.Legal}/shipping-policy`,
   },
 
-  home: '',
   comingSoon: '/coming-soon',
   maintenance: '/maintenance',
   about: '/about-us',
@@ -27,7 +26,7 @@ export const paths = {
   offline: '/error/offline',
 
   public: {
-    home: '',
+    home: '/',
     login: '/login',
     products: '/product',
     productView: (slug) => `/product/${slug}`,

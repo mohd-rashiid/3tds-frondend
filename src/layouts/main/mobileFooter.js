@@ -180,7 +180,7 @@ export default function MobileFooter() {
           </Box>
           <Box sx={{ backgroundColor: 'text.disabled', width: 1.5, height: 55 }} />
           <Box>
-            <OspLink href={paths.public.home || ''}>
+            <OspLink href={paths.public.home}>
               <CardMedia
                 loading="lazy"
                 component="img"

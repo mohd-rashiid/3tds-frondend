@@ -96,7 +96,10 @@ const categorySlice = createSlice({
 
         state.loading = false;
         state.categoriesByHierarchy = action.payload;
-        state.cache.categoriesByHierarchy = { ...action.payload, cachedTime: currentDate };
+        state.cache.categoriesByHierarchy = {
+          ...action.payload,
+          cachedTime: currentDate.toISOString(),
+        };
         state.error = null;
       })
       .addCase(fetchCategoriesByHierarchy.rejected, (state, action) => {
