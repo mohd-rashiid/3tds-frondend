@@ -21,11 +21,6 @@ import OspLink from 'src/components/link/osp-link';
 import Searchbar from './searchbar';
 import OrderItemsCarousel from './order-items-carousel';
 
-// ----------------------------------------------------------------------
-
-// export const metadata = {
-//   title: 'My-Account-Order',
-// };
 export default function MyAccountOrderList() {
   const [search, setSearch] = useState('');
   const { isMobile } = useScreenWidth();

@@ -12,7 +12,6 @@ import Page403 from 'src/pages/error/Page403';
 import Page500 from 'src/pages/error/Page500';
 import Page404 from 'src/pages/error/Page404';
 import ProductPage from 'src/pages/ProductPage';
-import CompactLayout from 'src/layouts/compact';
 import CheckoutPage from 'src/pages/CheckoutPage';
 import OrderFailPage from 'src/pages/OrderFailPage';
 import CollectionPage from 'src/pages/CollectionPage';
@@ -64,11 +63,11 @@ const publicRoutes = [
   {
     path: '/',
     element: (
-      <CompactLayout>
+      <MainLayout>
         <Suspense fallback={<SplashScreen />}>
           <Outlet />
         </Suspense>
-      </CompactLayout>
+      </MainLayout>
     ),
     children: [
       { path: 'error/500', element: <Page500 /> },
@@ -83,9 +82,9 @@ const publicRoutes = [
   {
     path: '/404',
     element: (
-      <CompactLayout>
+      <MainLayout>
         <Page404 />
-      </CompactLayout>
+      </MainLayout>
     ),
   },
   { path: '*', element: <Navigate to="/404" /> },

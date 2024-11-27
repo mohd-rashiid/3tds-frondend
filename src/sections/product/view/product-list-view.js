@@ -1,6 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { useMemo, useState, useEffect, useCallback } from 'react';
 
+import { Box } from '@mui/system';
 import Stack from '@mui/material/Stack';
 import { Chip, Grid } from '@mui/material';
 import Container from '@mui/material/Container';
@@ -43,11 +44,9 @@ export default function ProductShopView() {
 
   const handleShowLimit = useCallback((newValue) => setShowLimit(newValue), []);
 
-  // Memoize product filter object to avoid recalculating on each render
   const modifiedFilterData = useMemo(() => {
     const modifiedObject = { ...productFilterObject?.filter_data, is_active: true };
 
-    // Remove empty filter conditions
     if (!modifiedObject?.categories?.$in?.length) delete modifiedObject.categories;
     if (!modifiedObject?.brands?.$in?.length) delete modifiedObject.brands;
     if (modifiedObject?.average_rating?.$gte === 0) delete modifiedObject.average_rating;
@@ -57,7 +56,6 @@ export default function ProductShopView() {
     return modifiedObject;
   }, [productFilterObject]);
 
-  // Debounce product fetch to avoid redundant calls
   useEffect(() => {
     const fetchProducts = async () => {
       const credentials = {
@@ -103,7 +101,7 @@ export default function ProductShopView() {
           />
         </Stack>
       )}
-      <Stack direction="row" flexWrap="wrap" spacing={1} flexShrink={0}>
+      <Stack direction="row" flexWrap="wrap" spacing={isMobile ? 0 : 1} flexShrink={0}>
         {isMdDown && (
           <ProductFilters
             isStatic={false}
@@ -162,9 +160,8 @@ export default function ProductShopView() {
       maxWidth={settings.themeStretch ? false : 'xl'}
       sx={{
         mb: 15,
-        // mt: { xs: 0, sm: 20, md: 10 },
         mt: handleScreenWidth(),
-        padding: { sm: '10px' },
+        padding: 0,
       }}
     >
       <Grid
@@ -189,11 +186,13 @@ export default function ProductShopView() {
 
           {(notFound || productsEmpty) && renderNotFound}
 
-          <ProductList
-            products={products}
-            pagination={{ currentPage, setCurrentPage, totalProducts, showLimit }}
-            loading={loading}
-          />
+          <Box sx={{ padding: '10px' }}>
+            <ProductList
+              products={products}
+              pagination={{ currentPage, setCurrentPage, totalProducts, showLimit }}
+              loading={loading}
+            />
+          </Box>
         </Grid>
       </Grid>
     </Container>

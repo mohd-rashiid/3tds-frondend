@@ -54,12 +54,13 @@ function OrderItemsCarousel({ orderData }) {
         }}
         className="custom-class mt-2"
         onSlideChange={(swiper) => updateArrowVisibility(swiper)}
+        slidesPerView={1.3}
         breakpoints={{
           400: {
-            slidesPerView: 1,
+            slidesPerView: 1.3,
           },
           480: {
-            slidesPerView: 1,
+            slidesPerView: 1.3,
           },
           640: {
             slidesPerView: 2,
@@ -76,11 +77,12 @@ function OrderItemsCarousel({ orderData }) {
         }}
       >
         {orderData?.map((item, index) => (
-          <SwiperSlide className="dddd" key={`${item?.uid}-${index}`}>
+          <SwiperSlide key={`${item?.uid}-${index}`}>
             <CarouselItem item={item} />
           </SwiperSlide>
         ))}
       </Swiper>
+
       {showPrevArrow && (
         <IconButton
           sx={{
@@ -230,16 +232,6 @@ const CarouselItem = ({ item }) => {
               <Typography component="span" variant="caption" sx={{ fontWeight: 'bold' }}>
                 {currencyConversionPrice}
               </Typography>
-              {/* &nbsp; &nbsp;
-<Typography
-component="span"
-variant="caption"
-color="primary"
-sx={{ fontWeight: '400' }}
->
-{`${item?.product_price_discount?.
-} Discount`}
-</Typography> */}
             </Typography>
           </Stack>
         </Stack>
@@ -247,12 +239,6 @@ sx={{ fontWeight: '400' }}
         <Stack py={1} spacing={isMobile ? 2 : 3} justifyContent="space-between">
           <Stack direction="row" alignItems="center" width="fit-content" spacing={3}>
             <Stack sx={{ ml: 1 }}>
-              {/* <Typography variant="body2" sx={{ fontWeight: 300,color:'#9f9f9f' }}>
-{getText('color')} : White
-</Typography>
-<Typography variant="body2" sx={{ fontWeight: 300 ,color:'#9f9f9f'}}>
-{getText('size')} : {`5"W x 7"H x 5"D`}
-</Typography> */}
               <Typography
                 display="flex"
                 alignItems="center"

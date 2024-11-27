@@ -179,7 +179,7 @@ export default function Header() {
                     }}
                   >
                     <PersonRoundedIcon fontSize="small" />{' '}
-                    {!user?.is_guest && user?.uid ? user?.name?.slice(0, 20) : getText('Account')}{' '}
+                    {!user?.is_guest && user?.uid ? user?.name?.slice(0, 20) : getText('guest')}{' '}
                     {isAccountData.value ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
                   </Typography>
                 </IconButton>

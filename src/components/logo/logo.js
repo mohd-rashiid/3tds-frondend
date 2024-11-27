@@ -6,7 +6,7 @@ import Box from '@mui/material/Box';
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import Image from '../image/image';
+import Image from '../image';
 import OspLink from '../link/osp-link';
 
 // ----------------------------------------------------------------------

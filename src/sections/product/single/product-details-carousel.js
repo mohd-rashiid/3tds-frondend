@@ -27,8 +27,8 @@ import { TOKEN_PREFIX } from 'src/server/http';
 import { getProfileState } from 'src/server/selectors/selector';
 import { fetchWishListUpdate, fetchIsWishlistCheck } from 'src/server/slice/userSlice';
 
-import Image from 'src/components/image';
 import Label from 'src/components/label';
+import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 import Lightbox, { useLightBox } from 'src/components/lightbox';
 import Carousel, { useCarousel, CarouselArrowIndex } from 'src/components/carousel';
