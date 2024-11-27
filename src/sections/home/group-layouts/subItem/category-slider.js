@@ -17,9 +17,8 @@ function CategorySlider({ handleData }) {
       className="custom-class"
       breakpoints={{
         300: {
-          slidesPerView: 4.3,
+          slidesPerView: 2.5,
         },
-
         640: {
           slidesPerView: 5.5,
         },
@@ -30,7 +29,7 @@ function CategorySlider({ handleData }) {
           slidesPerView: 8,
         },
         1200: {
-          slidesPerView: 11,
+          slidesPerView: 8,
         },
       }}
     >

@@ -183,6 +183,7 @@ export default function BrandDetailsView({ id }) {
   );
 
   const translatedBrandName = useTranslatedText(brandSingleViewData?.name);
+  const brandLogo = useImageTransformation(brandSingleViewData?.logo?.url, 'w_600');
 
   const getMarginTop = () => {
     if (isMobile) return 0;
@@ -221,7 +222,7 @@ export default function BrandDetailsView({ id }) {
               {brandSingleViewData?.logo?.url ? (
                 <Image
                   alt={brandSingleViewData?.logo?.public_id}
-                  src={brandSingleViewData?.logo?.url}
+                  src={brandLogo}
                   sx={{ padding: '12px' }}
                   imageStyle={{
                     aspectRatio: 1 / 1,
@@ -308,7 +309,7 @@ function TranslateSubBrandName(item) {
 }
 
 const SubBrandLogoImage = ({ item }) => {
-  const BrandLogo = useImageTransformation(item?.logo?.url);
+  const BrandLogo = useImageTransformation(item?.logo?.url, 'w_400');
   const BrandLogoAltText = useTranslatedText(item?.logo?.alt_text);
 
   const { isMobile } = useScreenWidth();

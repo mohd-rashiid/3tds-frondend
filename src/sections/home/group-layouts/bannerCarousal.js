@@ -66,7 +66,7 @@ BannerCarousal.propTypes = {
 };
 
 const ImageComponent = ({ item }) => {
-  const transformedImage = useImageTransformation(item?.url, 'w_2000');
+  const transformedImage = useImageTransformation(item?.url, 'w_2000', true);
   return <Image src={transformedImage} alt="" sx={{ maxWidth: '100%' }} />;
 };
 

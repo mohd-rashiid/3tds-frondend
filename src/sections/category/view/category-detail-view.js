@@ -453,7 +453,7 @@ CategorySingleView.propTypes = {
 };
 
 const CategorySubItem = ({ setSelectItem, item }) => {
-  const image = useImageTransformation(item?.logo?.url);
+  const image = useImageTransformation(item?.logo?.url, 'w_500');
   const onHandleClickItem = () => {
     setSelectItem(item);
   };

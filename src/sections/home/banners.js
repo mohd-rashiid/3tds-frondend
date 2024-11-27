@@ -242,7 +242,7 @@ Banners.propTypes = {
   bannerData: PropTypes.any,
 };
 const ImageComp = ({ item, isMobile }) => {
-  const transformedImage = useImageTransformation(item?.image?.url, 'w_1600');
+  const transformedImage = useImageTransformation(item?.image?.url, 'w_1600', true);
 
   return (
     <Image

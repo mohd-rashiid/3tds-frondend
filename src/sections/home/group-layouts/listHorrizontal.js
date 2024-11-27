@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Grid, Stack, Divider, CardMedia, Typography, IconButton } from '@mui/material';
+import { Box, Grid, Stack, Divider, Typography, IconButton } from '@mui/material';
 
 import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
@@ -12,6 +12,7 @@ import { colors } from 'src/utils/colors';
 import { getProductState } from 'src/server/selectors/selector';
 import { fetchAllProducts } from 'src/server/slice/productSlice';
 
+import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 import OspLink from 'src/components/link/osp-link';
 
@@ -92,7 +93,7 @@ export const ListHorizontal = ({ groupDetail }) => {
 
   const translatedTitle = useTranslatedText(groupDetail?.title);
   const translatedText = useTranslatedText(groupDetail?.images[0]?.alt_text);
-  const transformedImage = useImageTransformation(groupDetail?.images[0]?.url);
+  const transformedImage = useImageTransformation(groupDetail?.images[0]?.url, '', true);
 
   return (
     <Box position="relative">
@@ -172,12 +173,12 @@ export const ListHorizontal = ({ groupDetail }) => {
               '&:hover': { textDecoration: 'none' },
             }}
           >
-            <CardMedia
-              component="img"
-              loading="lazy"
+            <Image
               src={transformedImage}
               alt={translatedText}
-              sx={{
+              className="cursor-pointer"
+              sx={{}}
+              imageStyle={{
                 objectFit: 'cover',
                 borderRadius: '10px',
                 height: '100%',

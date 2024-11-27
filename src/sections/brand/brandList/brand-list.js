@@ -163,7 +163,7 @@ export default function BrandListView() {
   );
 }
 const BrandImages = ({ item }) => {
-  const BrandImage = useImageTransformation(item?.logo?.url);
+  const BrandImage = useImageTransformation(item?.logo?.url, 'w_500');
   const BrandAltText = useTranslatedText(item?.logo?.alt_text);
   const TranslatedText = useTranslatedText(item?.name);
   const { isMobile } = useScreenWidth();

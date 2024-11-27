@@ -11,7 +11,7 @@ import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 
 const CategoryList = ({ categoryData }) => {
-  const formattedImage = useImageTransformation(categoryData?.logo?.url, 'w_200');
+  const formattedImage = useImageTransformation(categoryData?.logo?.url, 'w_500');
   const formattedAltText = useTranslatedText(categoryData?.logo?.alt_text);
   const formattedCatName = useTranslatedText(categoryData?.name);
 
@@ -20,7 +20,7 @@ const CategoryList = ({ categoryData }) => {
       href={paths.public.categoryView(categoryData?.name?.english.replace(/ /g, '-'))}
       sx={{ '&:hover': { textDecoration: 'none' } }}
     >
-      <Stack direction="row" flexDirection="column" alignItems="center">
+      <Stack direction="row" flexDirection="column" alignItems="center" spacing={1.2}>
         <Image
           src={formattedImage}
           alt={formattedAltText}
