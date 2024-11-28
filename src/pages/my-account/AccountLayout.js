@@ -6,7 +6,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import StarIcon from '@mui/icons-material/Star';
 import SendIcon from '@mui/icons-material/Send';
 import { Box, Stack, Container } from '@mui/system';
-import LogoutIcon from '@mui/icons-material/Logout';
 import WidgetsIcon from '@mui/icons-material/Widgets';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import { Grid, Card, Tooltip, Typography, CircularProgress } from '@mui/material';
@@ -59,12 +58,12 @@ export default function AccountLayout({ children }) {
     { icon: <StarIcon />, text: `${getText('reviews')}`, path: 'reviews' },
     { icon: <SendIcon />, text: `${getText('address')}`, path: 'address' },
 
-    {
-      icon: <LogoutIcon />,
-      text: `${getText('logout')}`,
-      path: '',
-      onClick: handleLogOut,
-    },
+    // {
+    //   icon: <LogoutIcon />,
+    //   text: `${getText('logout')}`,
+    //   path: '',
+    //   onClick: handleLogOut,
+    // },
   ];
 
   const handleOpenProfilePopup = () => {
@@ -155,7 +154,36 @@ export default function AccountLayout({ children }) {
                     ) : (
                       <>
                         {user?.name ? (
-                          <Typography variant="subtitle2">{user?.name}</Typography>
+                          <Stack
+                            flexDirection={isMobile ? 'column' : 'row'}
+                            alignItems={isMobile ? 'start' : 'center'}
+                            spacing={1}
+                          >
+                            <Typography variant="subtitle2">{user?.name}</Typography>
+                            <Tooltip title={getText('edit_profile')} arrow>
+                              <Box
+                                p={0}
+                                sx={{
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  borderRadius: '50%',
+                                  cursor: 'pointer',
+                                  // '&:hover': {
+                                  //   backgroundColor: 'grey.300',
+                                  // },
+                                }}
+                              >
+                                <Iconify
+                                  width={10}
+                                  icon="fluent:edit-16-filled"
+                                  className="caption"
+                                  onClick={handleOpenProfilePopup}
+                                  sx={{ color: 'grey.500' }}
+                                />
+                              </Box>
+                            </Tooltip>
+                          </Stack>
                         ) : (
                           <Typography
                             variant="subtitle2"
@@ -179,26 +207,30 @@ export default function AccountLayout({ children }) {
               {!isGuest && (
                 <Stack sx={{ alignSelf: 'center !important' }}>
                   <Stack gap={2} direction="row" justifyContent="end">
-                    <Tooltip title={getText('edit_profile')} arrow>
+                    <Tooltip title={getText('logout')} arrow>
                       <Box
-                        p={1}
+                        onClick={handleLogOut}
+                        py={0.5}
+                        px={1.5}
                         sx={{
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          borderRadius: '50%',
+                          borderRadius: '12px',
                           cursor: 'pointer',
                           '&:hover': {
                             backgroundColor: 'grey.300',
                           },
+                          gap: '10px',
                         }}
                       >
+                        <Typography variant="body2">{getText('logout')}</Typography>
                         <Iconify
-                          width={22}
-                          icon="fluent:edit-16-filled"
+                          width={18}
+                          icon="mdi-light:logout"
                           className="caption"
                           onClick={handleOpenProfilePopup}
-                          sx={{ color: '#2196F3' }}
+                          sx={{ color: colors.themeBlack }}
                         />
                       </Box>
                     </Tooltip>
@@ -282,7 +314,13 @@ export default function AccountLayout({ children }) {
                   ))}
               </Stack>
             ) : (
-              <Card>
+              <Card
+                sx={{
+                  borderRadius: '12px',
+                  boxShadow: 'none',
+                  border: '1px solid rgba(229, 229, 229, 0.50)',
+                }}
+              >
                 {linkData?.map((item, index) => (
                   <Box
                     sx={{
@@ -303,18 +341,20 @@ export default function AccountLayout({ children }) {
                       p={2}
                       direction="row"
                       spacing={3}
-                      color={accountTab === item.path ? 'white' : 'text.disabled'}
+                      color={accountTab === item.path ? colors.themePrimary : 'text.disabled'}
                       sx={{
                         borderBottom: '1px solid #f4f3f3',
-                        backgroundColor: accountTab === item.path ? colors.themeSecondary : '',
-                        '&:hover': { backgroundColor: '#bf4d45', color: 'white' },
+                        // backgroundColor: accountTab === item.path ? colors.themeSecondary : '',
+                        '&:hover': { color: colors.themePrimary },
                       }}
                     >
                       {item.icon}
                       <Typography
-                        sx={{
-                          '&:hover': { color: 'white' },
-                        }}
+                        sx={
+                          {
+                            // '&:hover': { color: 'white' },
+                          }
+                        }
                       >
                         {item.text}
                       </Typography>

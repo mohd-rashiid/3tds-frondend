@@ -1,4 +1,5 @@
 import { useEffect, useCallback } from 'react';
+import { m, AnimatePresence } from 'framer-motion';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Box from '@mui/material/Box';
@@ -45,16 +46,16 @@ export default function TopSlider() {
   }, [openMenu]);
 
   useEffect(() => {
-    if (openMenu?.value) {
-      const credentials = {
-        page: 1,
-        search: '',
-        limit: 10,
-        state: {},
-      };
-      dispatch(fetchCategoriesByHierarchy(credentials));
-    }
-  }, [dispatch, openMenu?.value]);
+    // if (openMenu?.value) {
+    const credentials = {
+      page: 1,
+      search: '',
+      limit: 10,
+      state: {},
+    };
+    dispatch(fetchCategoriesByHierarchy(credentials));
+    // }
+  }, [dispatch]);
 
   return (
     <Box display="flex" gap={1}>
@@ -73,11 +74,28 @@ export default function TopSlider() {
           {getText('All_categories')}
         </Typography>
         {openMenu?.value ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
-        {openMenu?.value && (
-          <Stack position="absolute" top={33} left={0} zIndex={3} pt={1.5}>
-            <AllCategoryDropdownList data={nestedCategory} />
-          </Stack>
-        )}
+
+        <AnimatePresence>
+          {openMenu?.value && (
+            <m.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3, ease: 'easeInOut' }}
+              style={{
+                position: 'absolute',
+                top: 33,
+                left: 0,
+                zIndex: 3,
+                width: '100%', // Adjust width based on your needs
+              }}
+            >
+              <Stack>
+                <AllCategoryDropdownList data={nestedCategory} />
+              </Stack>
+            </m.div>
+          )}
+        </AnimatePresence>
       </Stack>
       <Typography fontSize={20}>{' | '}</Typography>
       <Stack direction="row" className="top-slider-tab">
@@ -105,6 +123,7 @@ export default function TopSlider() {
                   variant="outlined"
                   startIcon={
                     <Image
+                      alt="top slider"
                       src={item?.image?.url}
                       sx={{
                         height: '15px',

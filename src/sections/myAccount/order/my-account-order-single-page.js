@@ -2,23 +2,17 @@ import React, { useEffect } from 'react';
 import { useParams } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Stack } from '@mui/system';
+import { Stack } from '@mui/system';
 import ReplyIcon from '@mui/icons-material/Reply';
 import CancelIcon from '@mui/icons-material/Cancel';
-import CircleIcon from '@mui/icons-material/Circle';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import {
-  Step,
   Grid,
   Card,
-  Stepper,
-  StepLabel,
   Accordion,
   Typography,
-  StepConnector,
   AccordionSummary,
   AccordionDetails,
 } from '@mui/material';
@@ -57,62 +51,63 @@ export default function MyAccountOrderSinglePage() {
     dispatch(fetchOrderSingleView({ orderId }));
   }, [dispatch, orderId]);
 
-  const steps = [
-    // { label: 'PENDING', date: '2024-09-20', title: getText('pending') },
-    // { label: 'PICKUP_SCHEDULED', date: '2024-09-22', title: getText('pickup_scheduled') },
+  // const steps = [
+  //   // { label: 'PENDING', date: '2024-09-20', title: getText('pending') },
+  //   // { label: 'PICKUP_SCHEDULED', date: '2024-09-22', title: getText('pickup_scheduled') },
 
-    { label: 'PROCESSING', date: '2024-09-21', title: getText('processing') },
-    { label: 'CANCELLED', date: '2024-09-23', title: getText('cancelled') },
-    { label: 'SHIPPED', date: '2024-09-23', title: getText('shipped') },
-    { label: 'DELIVERED', date: '2024-09-23', title: getText('delivered') },
-    { label: 'RETURNED', date: '2024-09-23', title: getText('returned') },
-  ];
+  //   { label: 'PROCESSING', date: '2024-09-21', title: getText('processing') },
+  //   { label: 'CANCELLED', date: '2024-09-23', title: getText('cancelled') },
+  //   { label: 'SHIPPED', date: '2024-09-23', title: getText('shipped') },
+  //   { label: 'DELIVERED', date: '2024-09-23', title: getText('delivered') },
+  //   { label: 'RETURNED', date: '2024-09-23', title: getText('returned') },
+  // ];
 
   const currentStatus = orderSingleView?.order_status;
 
-  const getStatusIndex = () => {
-    switch (currentStatus) {
-      case 'PENDING':
-        return 0;
-      case 'PROCESSING':
-        return 1;
-      case 'PICKUP_SCHEDULED':
-        return 2;
-      case 'CANCELLED':
-        return 3;
-      case 'SHIPPED':
-        return 4;
-      case 'DELIVERED':
-        return 5;
-      case 'RETURNED':
-        return 6;
-      default:
-        return 0;
-    }
-  };
+  // const getStatusIndex = () => {
+  //   switch (currentStatus) {
+  //     case 'PENDING':
+  //       return 0;
+  //     case 'PROCESSING':
+  //       return 1;
+  //     case 'PICKUP_SCHEDULED':
+  //       return 2;
+  //     case 'CANCELLED':
+  //       return 3;
+  //     case 'SHIPPED':
+  //       return 4;
+  //     case 'DELIVERED':
+  //       return 5;
+  //     case 'RETURNED':
+  //       return 6;
+  //     default:
+  //       return 0;
+  //   }
+  // };
 
-  const getIcon = (index) => {
-    if (index < getStatusIndex()) {
-      return <CheckCircleIcon color="primary" />;
-    }
-    if (index === getStatusIndex()) {
-      return <CheckCircleIcon color="primary" />;
-    }
-    return <CircleIcon color="disabled" />;
-  };
+  // const getIcon = (index) => {
+  //   if (index < getStatusIndex()) {
+  //     return <CheckCircleIcon color="primary" />;
+  //   }
+  //   if (index === getStatusIndex()) {
+  //     return <CheckCircleIcon color="primary" />;
+  //   }
+  //   return <CircleIcon color="disabled" />;
+  // };
 
-  const getIconMobile = (index) => {
-    const statusIndex = getStatusIndex();
-    if (index < statusIndex) {
-      return <CheckCircleIcon color="primary" />;
-    }
-    if (index === statusIndex) {
-      return <CheckCircleIcon color="primary" />;
-    }
-    return <CircleIcon color="disabled" />;
-  };
+  // const getIconMobile = (index) => {
+  //   const statusIndex = getStatusIndex();
+  //   if (index < statusIndex) {
+  //     return <CheckCircleIcon color="primary" />;
+  //   }
+  //   if (index === statusIndex) {
+  //     return <CheckCircleIcon color="primary" />;
+  //   }
+  //   return <CircleIcon color="disabled" />;
+  // };
 
-  const activeStep = getStatusIndex();
+  // const activeStep = getStatusIndex();
+
   const deliveryType = (() => {
     if (orderSingleView?.delivery_type === 'HOME_DELIVERY') {
       return 'Home Delivery';
@@ -332,7 +327,8 @@ export default function MyAccountOrderSinglePage() {
           </Typography>
         </Stack>
 
-        {isMobile ? (
+        {/* // : todo */}
+        {/* {isMobile ? (
           <Box sx={{ width: '100%', position: 'relative', mb: 2 }}>
             <Box
               sx={{
@@ -374,7 +370,7 @@ export default function MyAccountOrderSinglePage() {
               </Step>
             ))}
           </Stepper>
-        )}
+        )} */}
 
         <Stack direction={isMobile ? 'column' : 'row'} gap={3} p={0} width="100%">
           <Stack flex={5} direction="row" alignItems="flex-start" gap={isMobile ? 5 : 1}>

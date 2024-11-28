@@ -25,16 +25,21 @@ const OspLink = forwardRef(({ type = 'INTERNAL', href, children, sx, ...props },
     }
     return null;
   }
-  if (typeof href === 'string') {
-    <a
-      href={href}
-      color="black"
-      target="_blank"
-      rel="noreferrer"
-      style={{ textDecoration: 'none', color: 'black', pointerEvents: href ? 'auto' : 'none' }}
-    >
-      {children}
-    </a>;
+
+  if (type === 'EXTERNAL') {
+    if (typeof href === 'string') {
+      return (
+        <a
+          href={href}
+          color="black"
+          target="_blank"
+          rel="noreferrer"
+          style={{ textDecoration: 'none', color: 'black', pointerEvents: href ? 'auto' : 'none' }}
+        >
+          {children}
+        </a>
+      );
+    }
   }
   return null;
 });

@@ -1,7 +1,7 @@
 // store/bannerSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-import { post, timeZone } from '../http';
+import { post } from '../http';
 
 // Thunk to fetch banners
 export const fetchBanners = createAsyncThunk(
@@ -41,15 +41,9 @@ const bannerSlice = createSlice({
         state.loading = true;
       })
       .addCase(fetchBanners.fulfilled, (state, action) => {
-        const currentDateNormalDate = new Date();
-        const currentDate = new Date(currentDateNormalDate.toLocaleString('en-US', { timeZone }));
-
         state.loading = false;
         state.banners = action.payload;
-        state.cache[action.meta.arg.state?.module] = {
-          cachedTime: currentDate.toISOString(),
-          banners: action.payload?.banners?.filter((item) => item.position === 'MAIN'),
-        };
+
         state.error = null;
       })
       .addCase(fetchBanners.rejected, (state, action) => {

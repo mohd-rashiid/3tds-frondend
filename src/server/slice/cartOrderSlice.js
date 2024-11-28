@@ -5,7 +5,7 @@ import { paths } from 'src/routes/paths';
 
 import { useGetToken } from 'src/hooks/useHandleSessions';
 
-import { get, post, timeZone, TOKEN_PREFIX } from '../http';
+import { get, post, TOKEN_PREFIX } from '../http';
 
 export const CART_KEY = 'userCart';
 
@@ -420,13 +420,6 @@ const cartOrderSlice = createSlice({
         state.loading = true;
       })
       .addCase(fetchOrderSingleView.fulfilled, (state, action) => {
-        const currentDateNormalDate = new Date();
-        const currentDate = new Date(currentDateNormalDate.toLocaleString('en-US', { timeZone }));
-        state.cache[action.meta.arg.orderId] = {
-          ...action.payload,
-          cachedTime: currentDate.toISOString(),
-        };
-
         state.loading = false;
         state.orderSingleView = action.payload;
 

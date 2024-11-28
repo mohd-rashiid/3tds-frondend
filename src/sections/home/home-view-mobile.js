@@ -139,26 +139,24 @@ export default function HomeViewMobile() {
       <HeroSlider bannerDetails={mainBannerData} />
       <Supports />
 
-      <div style={{ marginTop: '100px' }}>
-        <InfiniteScroll
-          scrollThreshold={0.6}
-          dataLength={filteredFinalGp?.length ?? 0}
-          next={HandleFetchNextPage}
-          hasMore={pages < allPages}
-        >
-          <Stack spacing={5}>
-            {orderedList?.map((group, idx) => (
-              <Container
-                key={idx}
-                maxWidth="xl"
-                sx={{ px: group?.layout === 'OVERLAP_LIST' ? 0 : 2 }}
-              >
-                <Box>{groupTypeHandler(group)}</Box>
-              </Container>
-            ))}
-          </Stack>
-        </InfiniteScroll>
-      </div>
+      <InfiniteScroll
+        scrollThreshold={0.6}
+        dataLength={filteredFinalGp?.length ?? 0}
+        next={HandleFetchNextPage}
+        hasMore={pages < allPages}
+      >
+        <Stack spacing={5}>
+          {orderedList?.map((group, idx) => (
+            <Container
+              key={idx}
+              maxWidth="xl"
+              sx={{ px: group?.layout === 'OVERLAP_LIST' ? 0 : 2 }}
+            >
+              <Box>{groupTypeHandler(group)}</Box>
+            </Container>
+          ))}
+        </Stack>
+      </InfiniteScroll>
     </Box>
   );
 }

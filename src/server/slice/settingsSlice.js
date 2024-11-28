@@ -179,17 +179,8 @@ const settingsSlice = createSlice({
         state.loading = true;
       })
       .addCase(fetchSEO.fulfilled, (state, action) => {
-        console.log(action.meta.arg);
-        console.log(action);
-
-        // const currentDateNormalDate = new Date();
-        // const currentDate = new Date(currentDateNormalDate.toLocaleString('en-US', { timeZone }));
-
         state.loading = false;
         state.SEOData = action.payload;
-
-        // state.cache[action.meta.arg.productName] = { ...action.payload, cachedTime: currentDate };
-
         state.error = null;
       })
       .addCase(fetchSEO.rejected, (state, action) => {

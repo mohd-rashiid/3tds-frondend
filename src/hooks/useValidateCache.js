@@ -13,16 +13,11 @@ export function useValidateCache(cachedTime) {
   const timeDifferenceInHours = Math.abs((currentDate - cachedDate) / (1000 * 60 * 60));
 
   return timeDifferenceInHours < 1;
-  // const currentDateNormalDate = new Date();
-
-  // const currentDate = new Date(currentDateNormalDate.toLocaleString('en-US', { timeZone }));
-  // const cachedTimer = cachedTime;
-
-  // const timeDifferenceInHours = cachedTimer
-  //   ? Math.abs((currentDate - cachedTimer) / (1000 * 60 * 60))
-  //   : null;
-
-  // const isCacheValid = timeDifferenceInHours !== null && timeDifferenceInHours < 1;
-
-  // return isCacheValid;
 }
+
+// state.cache[action.meta.arg.state?.module] = {
+//   cachedTime: currentDate.toISOString(),
+//   banners: action.payload?.banners?.filter((item) => item.position === 'MAIN'),
+// };
+// const currentDateNormalDate = new Date();
+// const currentDate = new Date(currentDateNormalDate.toLocaleString('en-US', { timeZone }));

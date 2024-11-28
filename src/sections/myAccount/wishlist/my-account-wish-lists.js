@@ -60,6 +60,8 @@ export default function MyAccountWishLists() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 p: 2,
+                boxShadow: 'none',
+                border: `1px solid ${colors.themeLightGray}`,
               }}
             >
               <OspLink href={paths.public.products} sx={{ '&:hover': { textDecoration: 'none' } }}>
@@ -78,7 +80,14 @@ export default function MyAccountWishLists() {
             </Card>
           ) : (
             <>
-              <Card sx={{ mb: 3, p: 2 }}>
+              <Card
+                sx={{
+                  mb: 3,
+                  p: 2,
+                  boxShadow: 'none',
+                  border: `1px solid ${colors.themeLightGray}`,
+                }}
+              >
                 {wishListItems?.wishlist_items?.map((cartItem, key) => (
                   <Fragment key={key}>
                     <MyAccountWishlist wishListData={cartItem} />

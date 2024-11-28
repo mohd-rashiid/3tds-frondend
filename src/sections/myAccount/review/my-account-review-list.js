@@ -18,6 +18,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 
+import { colors } from 'src/utils/colors';
+
 import { fetchReview, removeReview } from 'src/server/slice/reviewSlice';
 import { getReviewState, getProfileState } from 'src/server/selectors/selector';
 
@@ -98,6 +100,8 @@ export default function MyAccountReviewList() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 p: 2,
+                boxShadow: 'none',
+                border: `1px solid ${colors.themeLightGray}`,
               }}
             >
               <Typography variant="body1" textAlign="center">

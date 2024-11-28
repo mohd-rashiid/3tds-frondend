@@ -6,7 +6,7 @@ import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 import { useMemo, Fragment, useState, useEffect } from 'react';
-import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
+// import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -40,7 +40,8 @@ import {
   fetchSettings,
 } from 'src/server/slice/settingsSlice';
 
-import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
+import RHFPhoneField from 'src/components/hook-form/rhf-phone-input-new';
+// import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 import FormProvider, { RHFTextField, RHFRadioGroup } from 'src/components/hook-form';
 
 const NewAddressSchema = Yup.object().shape({
@@ -217,7 +218,8 @@ export default function AddressForm({
     if (updateDataId) {
       return {
         name: addressDetail?.name || '',
-        phone: `+${addressDetail?.country_code}${addressDetail?.phone} ` || '',
+        // phone: `+${addressDetail?.country_code}${addressDetail?.phone} ` || '',
+        phone: addressDetail?.phone || '',
         first_name: addressDetail?.first_name,
         middle_name: addressDetail?.middle_name,
         last_name: addressDetail?.last_name,
@@ -230,8 +232,9 @@ export default function AddressForm({
         landmark: addressDetail?.landmark,
         area: addressDetail?.area,
         pincode: addressDetail?.pincode,
-        whatsapp_number:
-          `+${addressDetail?.whatsapp_number_country_code}${addressDetail?.whatsapp_number}` || '',
+        // whatsapp_number:
+        //   `+${addressDetail?.whatsapp_number_country_code}${addressDetail?.whatsapp_number}` || '',
+        whatsapp_number: addressDetail?.whatsapp_number || '',
         tag: isBillingAddress ? '' : addressDetail?.tag || 'HOME',
         state: defaultState || {},
         country: defaultCountry,
@@ -246,15 +249,15 @@ export default function AddressForm({
     };
   }, [
     updateDataId,
-    defaultSettingsCountry,
     defaultSettingsState,
+    defaultSettingsCountry,
     addressDetail?.name,
-    addressDetail?.country_code,
     addressDetail?.phone,
     addressDetail?.first_name,
     addressDetail?.middle_name,
     addressDetail?.last_name,
     addressDetail?.email,
+    addressDetail?.country_code,
     addressDetail?.address,
     addressDetail?.address_line_1,
     addressDetail?.address_line_2,
@@ -262,7 +265,6 @@ export default function AddressForm({
     addressDetail?.landmark,
     addressDetail?.area,
     addressDetail?.pincode,
-    addressDetail?.whatsapp_number_country_code,
     addressDetail?.whatsapp_number,
     addressDetail?.tag,
     addressDetail?.tax_id,
@@ -290,18 +292,25 @@ export default function AddressForm({
     reset(defaultFormData);
   };
 
-  const [selectedPhoneCode, setSelectedPhoneCode] = useState('986');
-  const [selectedWhatsappCode, setSelectedWhatsappCode] = useState('986');
+  useEffect(() => {
+    setCountryCode(addressDetail?.country_code || '968');
+    setWhatsappCountryCode(addressDetail?.whatsapp_number_country_code || '968');
+  }, [addressDetail?.country_code, addressDetail?.whatsapp_number_country_code]);
 
-  const handlePhoneInputChange = (value) => {
-    const country_code = getCountryCallingCode(value);
-    setSelectedPhoneCode(country_code);
-  };
+  // const [selectedPhoneCode, setSelectedPhoneCode] = useState('986');
+  // const [selectedWhatsappCode, setSelectedWhatsappCode] = useState('986');
+  const [countryCode, setCountryCode] = useState('968');
+  const [whatsappCountryCode, setWhatsappCountryCode] = useState('968');
 
-  const handleWhatsappInputChange = (value) => {
-    const country_code = getCountryCallingCode(value);
-    setSelectedWhatsappCode(country_code);
-  };
+  // const handlePhoneInputChange = (value) => {
+  //   const country_code = getCountryCallingCode(value);
+  //   setSelectedPhoneCode(country_code);
+  // };
+
+  // const handleWhatsappInputChange = (value) => {
+  //   const country_code = getCountryCallingCode(value);
+  //   setSelectedWhatsappCode(country_code);
+  // };
 
   const onHandleSubmit = async (data) => {
     if (isBillingAddress === true) {
@@ -317,10 +326,12 @@ export default function AddressForm({
           state: data?.state?.value || null,
           country: data?.country?.value,
           district: data?.district?.value || null,
-          phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
-          country_code: selectedPhoneCode,
-          whatsapp_number: parsePhoneNumberFromString(data?.whatsapp_number)?.nationalNumber,
-          whatsapp_number_country_code: selectedWhatsappCode,
+          // phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
+          phone: data?.phone,
+          country_code: countryCode,
+          // whatsapp_number: parsePhoneNumberFromString(data?.whatsapp_number)?.nationalNumber,
+          whatsapp_number: data?.whatsapp_number,
+          whatsapp_number_country_code: whatsappCountryCode,
         },
         onClose: variant === 'popup' ? onClose : '',
         enqueueSnackbar,
@@ -613,26 +624,42 @@ export default function AddressForm({
       case 'WHATSAPP_NUMBER':
         return (
           <Box gridColumn={span}>
-            <RHFPhoneInput
+            {/* <RHFPhoneInput
               size="small"
               name={handleInputName(input?.field)}
               label={handleInputProperties(input?.field)?.label}
               placeholder={getText('enter_whats_app_number')}
               required={input?.is_required}
               setSelectedCode={(value) => handleWhatsappInputChange(value)}
+            /> */}
+            <RHFPhoneField
+              name={handleInputName(input?.field)}
+              label={handleInputProperties(input?.field)?.label}
+              required={input?.is_required}
+              size="small"
+              countryCode={countryCode}
+              setCountryCode={setCountryCode}
             />
           </Box>
         );
       case 'PHONE':
         return (
           <Box gridColumn={span}>
-            <RHFPhoneInput
+            {/* <RHFPhoneInput
               size="small"
               name={handleInputName(input?.field)}
               label={handleInputProperties(input?.field)?.label}
               placeholder={getText('enter_phone_number')}
               required={input?.is_required}
               setSelectedCode={(value) => handlePhoneInputChange(value)}
+            /> */}
+            <RHFPhoneField
+              name={handleInputName(input?.field)}
+              label={handleInputProperties(input?.field)?.label}
+              required={input?.is_required}
+              size="small"
+              countryCode={whatsappCountryCode}
+              setCountryCode={setWhatsappCountryCode}
             />
           </Box>
         );
@@ -732,12 +759,6 @@ export default function AddressForm({
         </DialogTitle>
 
         <DialogContent dividers>{FormContent}</DialogContent>
-
-        {/* <DialogActions>
-          <Button color="inherit" variant="outlined" onClick={onClose}>
-            {getText('Cancel')}
-          </Button>
-        </DialogActions> */}
       </Dialog>
     );
   }

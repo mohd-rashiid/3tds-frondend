@@ -60,8 +60,8 @@ import ProductGroupWrapper from './product-group-wrapper';
 import IncrementorButton from '../common/incrementer-button';
 import { product_label_layouts } from '../cards/product-card-one';
 import RelatedProductCarousel from '../cards/related-product-card';
-import { ProductDetailsSkeleton } from '../common/product-skeleton';
 import ProductDetailsReview from '../review/product-details-review';
+import { ProductDetailsSkeleton } from '../common/product-skeleton';
 import ProductDetailsCarousel from '../single/product-details-carousel';
 import ProductDetailsDescription from '../common/product-details-description';
 

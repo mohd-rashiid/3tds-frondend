@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
+import { m, AnimatePresence } from 'framer-motion';
 import { useDispatch, useSelector } from 'react-redux';
 
 import LogoutIcon from '@mui/icons-material/Logout';
@@ -50,6 +51,11 @@ const AccountData = ({ closeAccountData }) => {
     dispatch(logOutUser({ enqueueSnackbar, closeAccountData, dispatch, route }));
   };
 
+  const subCategoryVariants = {
+    hidden: { opacity: 0, y: -20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
+  };
+
   return (
     <ClickAwayListener onClickAway={closeAccountData}>
       <Card
@@ -62,52 +68,66 @@ const AccountData = ({ closeAccountData }) => {
           zIndex: 1,
         }}
       >
-        {data?.map((item, key) => (
-          <Stack
-            key={key}
-            px={2}
-            py={1}
-            sx={{ cursor: 'pointer', '&:hover': { backgroundColor: '#f1f3f5' } }}
-          >
-            <OspLink href={item?.link || ''}>
-              <Typography
-                variant="body2"
-                display="flex"
-                alignItems="center"
-                gap={1}
-                fontSize={15}
-                color="#212b36"
-              >
-                {item?.icon}
-                {item?.title}
-              </Typography>
-            </OspLink>
-          </Stack>
-        ))}
-        {pathName !== `${paths.private.checkout}/` && (
-          <Stack
-            px={2}
-            py={1}
-            sx={{ cursor: 'pointer', '&:hover': { backgroundColor: '#f1f3f5' } }}
-          >
-            <Typography
-              variant="body2"
-              display="flex"
-              alignItems="center"
-              gap={1}
-              fontSize={15}
-              color="#212b36"
-              onClick={handleLogOut}
+        <AnimatePresence>
+          {data?.map((item, key) => (
+            <m.div
+              key={key}
+              variants={subCategoryVariants}
+              initial="hidden"
+              animate="visible"
+              exit="hidden"
             >
-              {logoutLoading ? (
-                <CircularProgress color="inherit" size={20} />
-              ) : (
-                <LogoutIcon fontSize="small" />
-              )}
-              {getText('Logout')}
-            </Typography>
-          </Stack>
-        )}
+              <Stack
+                px={2}
+                py={1}
+                sx={{ cursor: 'pointer', '&:hover': { backgroundColor: '#f1f3f5' } }}
+              >
+                <OspLink href={item?.link || ''}>
+                  <Typography
+                    variant="body2"
+                    display="flex"
+                    alignItems="center"
+                    gap={1}
+                    fontSize={15}
+                    color="#212b36"
+                  >
+                    {item?.icon}
+                    {item?.title}
+                  </Typography>
+                </OspLink>
+              </Stack>
+            </m.div>
+          ))}
+        </AnimatePresence>
+
+        <AnimatePresence>
+          {pathName !== `${paths.private.checkout}/` && (
+            <m.div variants={subCategoryVariants} initial="hidden" animate="visible" exit="hidden">
+              <Stack
+                px={2.4}
+                py={1}
+                sx={{ cursor: 'pointer', '&:hover': { backgroundColor: '#f1f3f5' } }}
+              >
+                <Typography
+                  variant="body2"
+                  display="flex"
+                  alignItems="center"
+                  gap={1}
+                  fontSize={15}
+                  color="#212b36"
+                  onClick={handleLogOut}
+                >
+                  {logoutLoading ? (
+                    <CircularProgress color="inherit" size={20} />
+                  ) : (
+                    <LogoutIcon fontSize="small" />
+                  )}
+                  {getText('Logout')}
+                </Typography>
+              </Stack>
+            </m.div>
+          )}
+        </AnimatePresence>
       </Card>
     </ClickAwayListener>
   );
