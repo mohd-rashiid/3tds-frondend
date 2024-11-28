@@ -250,10 +250,10 @@ const ImageComp = ({ item, isMobile }) => {
       src={transformedImage}
       sx={{}}
       imageStyle={{
-        height: '550px',
+        height: isMobile ? 'unset' : '550px',
         objectFit: 'cover',
         borderRadius: !isMobile && '15px',
-        aspectRatio: isMobile ? '3/4' : '16/9',
+        aspectRatio: isMobile ? 'unset' : '16/9',
       }}
       // priority
     />

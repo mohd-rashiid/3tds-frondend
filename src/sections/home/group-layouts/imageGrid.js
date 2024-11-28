@@ -3,12 +3,17 @@ import PropTypes from 'prop-types';
 
 import { Grid } from '@mui/material';
 
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
 import Image from 'src/components/image';
+import OspLink from 'src/components/link/osp-link';
 
 export default function ImageGrid({ groupDetail }) {
+  const { screenWidth } = useScreenWidth();
+  const isMobile = screenWidth < 600;
+
   const translatedText1 = useTranslatedText(groupDetail?.images[0]?.alt_text);
   const transformedImage1 = useImageTransformation(groupDetail?.images[0]?.url, 'w_1000', true);
 
@@ -40,18 +45,24 @@ export default function ImageGrid({ groupDetail }) {
         transition={{ duration: 0.8 }}
         viewport={{ once: true, amount: 0.3 }}
       >
-        <Image
-          src={transformedImage1}
-          alt={translatedText1}
-          sx={{}}
-          imageStyle={{
-            aspectRatio: 0.49 / 1,
-            objectFit: 'cover',
-            borderRadius: '15px',
-            cursor: 'pointer',
-            height: '100%',
-          }}
-        />
+        <OspLink
+          type={groupDetail?.images[0]?.link_type}
+          href={groupDetail?.images[0]?.link || ''}
+          sx={{ '&:hover': { textDecoration: 'none' } }}
+        >
+          <Image
+            src={transformedImage1}
+            alt={translatedText1}
+            sx={{}}
+            imageStyle={{
+              aspectRatio: isMobile ? 1.9 / 4 : 'unset',
+              objectFit: 'cover',
+              borderRadius: '15px',
+              cursor: 'pointer',
+              height: '100%',
+            }}
+          />
+        </OspLink>
       </Grid>
 
       <Grid
@@ -68,30 +79,42 @@ export default function ImageGrid({ groupDetail }) {
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.8 }}
       >
-        <Image
-          src={transformedImage2}
-          alt={translatedText2}
-          sx={{}}
-          imageStyle={{
-            aspectRatio: 1 / 1,
-            objectFit: 'cover',
-            borderRadius: '15px',
-            cursor: 'pointer',
-            height: '100%',
-          }}
-        />
-        <Image
-          src={transformedImage3}
-          alt={translatedText3}
-          sx={{}}
-          imageStyle={{
-            aspectRatio: 1 / 1,
-            objectFit: 'cover',
-            borderRadius: '15px',
-            cursor: 'pointer',
-            height: '100%',
-          }}
-        />
+        <OspLink
+          type={groupDetail?.images[1]?.link_type}
+          href={groupDetail?.images[1]?.link || ''}
+          sx={{ '&:hover': { textDecoration: 'none' } }}
+        >
+          <Image
+            src={transformedImage2}
+            alt={translatedText2}
+            sx={{}}
+            imageStyle={{
+              aspectRatio: 1 / 1,
+              objectFit: 'cover',
+              borderRadius: '15px',
+              cursor: 'pointer',
+              height: '100%',
+            }}
+          />
+        </OspLink>
+        <OspLink
+          type={groupDetail?.images[2]?.link_type}
+          href={groupDetail?.images[2]?.link || ''}
+          sx={{ '&:hover': { textDecoration: 'none' } }}
+        >
+          <Image
+            src={transformedImage3}
+            alt={translatedText3}
+            sx={{}}
+            imageStyle={{
+              aspectRatio: 1 / 1,
+              objectFit: 'cover',
+              borderRadius: '15px',
+              cursor: 'pointer',
+              height: '100%',
+            }}
+          />
+        </OspLink>
       </Grid>
 
       <Grid
@@ -108,30 +131,42 @@ export default function ImageGrid({ groupDetail }) {
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.8 }}
       >
-        <Image
-          src={transformedImage4}
-          alt={translatedText4}
-          sx={{}}
-          imageStyle={{
-            aspectRatio: 1 / 1,
-            objectFit: 'cover',
-            borderRadius: '15px',
-            cursor: 'pointer',
-            height: '100%',
-          }}
-        />
-        <Image
-          src={transformedImage5}
-          alt={translatedText5}
-          sx={{}}
-          imageStyle={{
-            aspectRatio: 1 / 1,
-            objectFit: 'cover',
-            borderRadius: '15px',
-            cursor: 'pointer',
-            height: '100%',
-          }}
-        />
+        <OspLink
+          type={groupDetail?.images[3]?.link_type}
+          href={groupDetail?.images[3]?.link || ''}
+          sx={{ '&:hover': { textDecoration: 'none' } }}
+        >
+          <Image
+            src={transformedImage4}
+            alt={translatedText4}
+            sx={{}}
+            imageStyle={{
+              aspectRatio: 1 / 1,
+              objectFit: 'cover',
+              borderRadius: '15px',
+              cursor: 'pointer',
+              height: '100%',
+            }}
+          />
+        </OspLink>
+        <OspLink
+          type={groupDetail?.images[4]?.link_type}
+          href={groupDetail?.images[4]?.link || ''}
+          sx={{ '&:hover': { textDecoration: 'none' } }}
+        >
+          <Image
+            src={transformedImage5}
+            alt={translatedText5}
+            sx={{}}
+            imageStyle={{
+              aspectRatio: 1 / 1,
+              objectFit: 'cover',
+              borderRadius: '15px',
+              cursor: 'pointer',
+              height: '100%',
+            }}
+          />
+        </OspLink>
       </Grid>
 
       <Grid
@@ -145,18 +180,24 @@ export default function ImageGrid({ groupDetail }) {
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.8 }}
       >
-        <Image
-          src={transformedImage6}
-          alt={translatedText6}
-          sx={{}}
-          imageStyle={{
-            aspectRatio: 0.49 / 1,
-            objectFit: 'cover',
-            borderRadius: '15px',
-            cursor: 'pointer',
-            height: '100%',
-          }}
-        />
+        <OspLink
+          type={groupDetail?.images[5]?.link_type}
+          href={groupDetail?.images[5]?.link || ''}
+          sx={{ '&:hover': { textDecoration: 'none' } }}
+        >
+          <Image
+            src={transformedImage6}
+            alt={translatedText6}
+            sx={{}}
+            imageStyle={{
+              aspectRatio: isMobile ? 1.9 / 4 : 'unset',
+              objectFit: 'cover',
+              borderRadius: '15px',
+              cursor: 'pointer',
+              height: '100%',
+            }}
+          />
+        </OspLink>
       </Grid>
     </Grid>
   );

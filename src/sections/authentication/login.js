@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
-import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
+// import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
 
 import { LoadingButton } from '@mui/lab';
 import EastIcon from '@mui/icons-material/East';
@@ -29,7 +29,8 @@ import { loginUser, verifyOtp, guestUserLogin } from 'src/server/slice/authentic
 
 import OspLink from 'src/components/link/osp-link';
 import FormProvider, { RHFCode } from 'src/components/hook-form';
-import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
+// import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
+import RHFPhoneField from 'src/components/hook-form/rhf-phone-input-new';
 
 const LoginView = () => {
   const dispatch = useDispatch();
@@ -53,9 +54,10 @@ const LoginView = () => {
   const [otp, setOtp] = useState(false);
   const [seconds, setSeconds] = useState(60);
   const [isDisabled, setIsDisabled] = useState(true);
-  const [selectedCode, setSelectedCode] = useState('968');
+  // const [selectedCode, setSelectedCode] = useState('968');
   const [mobileNumber, setMobileNumber] = useState('');
   const [selectedCountryCode, setSelectedCountryCode] = useState('');
+  const [countryCode, setCountryCode] = useState('968');
 
   useEffect(() => {
     if (loginData?.user && otp) {
@@ -87,19 +89,19 @@ const LoginView = () => {
     formState: { isSubmitting },
   } = methods;
 
-  const handlePhoneInputChange = (value, inputName) => {
-    const country_code = getCountryCallingCode(value);
-    setSelectedCode(country_code);
-  };
+  // const handlePhoneInputChange = (value, inputName) => {
+  //   const country_code = getCountryCallingCode(value);
+  //   setSelectedCode(country_code);
+  // };
 
   const onSubmit = handleSubmit(async (data) => {
-    setSelectedCountryCode(selectedCode);
-    setMobileNumber(parsePhoneNumberFromString(data?.phone)?.nationalNumber);
+    setSelectedCountryCode(countryCode);
+    setMobileNumber(data?.phone);
 
     const credentials = {
       state: {
-        phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
-        country_code: selectedCode,
+        phone: data?.phone,
+        country_code: countryCode,
       },
       setOtp,
       enqueueSnackbar,
@@ -228,13 +230,19 @@ const LoginView = () => {
   const renderMobileForm = (
     <Stack spacing={2.5}>
       <Box>
-        <RHFPhoneInput
+        <RHFPhoneField
+          name="phone"
+          label="Phone"
+          countryCode={countryCode}
+          setCountryCode={setCountryCode}
+        />
+        {/* <RHFPhoneInput
           name="phone"
           label={getText('phone')}
           placeholder={getText('enter_phone_number')}
           required
           setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
-        />
+        /> */}
         <Typography variant="caption" color="text.disabled" pl={1}>
           {getText('otp_has_sent_to_this_phone_number')}
         </Typography>
