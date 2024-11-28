@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { Box, Stack, Divider, Typography, ClickAwayListener } from '@mui/material';
+
+import { useBoolean } from 'src/hooks/use-boolean';
 
 import { RHFTextField } from '.';
 import { CustomCountryListPopover } from './customCountryPopover';
@@ -19,54 +21,58 @@ export default function RHFPhoneField({
   required,
   ...other
 }) {
-  const [isOpenCountryCode, setIsOpenCountryCode] = useState(false);
+  const isOpenCountryCode = useBoolean(false) // better method
 
   const onClickCountry = (value) => {
-    // setIsOpenCountryCode(false);
+    isOpenCountryCode.onFalse()
     setCountryCode(value);
   };
+
+
+
 
   return (
     <Stack
       direction="row"
       width="100%"
-      sx={{ border: '1px solid #efefef', borderRadius: 1 }}
+      sx={{ border: '1px solid #efefef', borderRadius: 1, position: "relative" }}
       {...other}
     >
-      <Box
-        sx={{
-          width: 100,
-          height: '100%',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          position: 'relative',
-          margin: 'auto',
-          borderRight: '1px solid #dfd2d2',
-        }}
-        onClick={() => setIsOpenCountryCode(!isOpenCountryCode)}
-      >
-        {' '}
-        <Typography
-          display="flex"
-          alignItems="center"
-          textAlign="center"
-          color="text.disabled"
-          fontSize={15}
-          gap={0.5}
+      <ClickAwayListener onClickAway={() => isOpenCountryCode.onFalse()}>
+        {/* // changed : when user click the search box the dropdown close */}
+        <Box
+          sx={{
+            width: 100,
+            height: '100%',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            position: 'relative',
+            margin: 'auto',
+            borderRight: '1px solid #dfd2d2',
+          }}
         >
-          {countryCode}
-          {isOpenCountryCode ? (
-            <KeyboardArrowUpIcon fontSize="small" />
-          ) : (
-            <KeyboardArrowDownIcon fontSize="small" />
-          )}
-        </Typography>
-        {isOpenCountryCode && (
-          <ClickAwayListener onClickAway={() => setIsOpenCountryCode(false)}>
+          {' '}
+          <Typography
+            display="flex"
+            alignItems="center"
+            textAlign="center"
+            color="text.disabled"
+            fontSize={15}
+            gap={0.5}
+            onClick={() => isOpenCountryCode.onToggle()}
+          >
+            {countryCode}
+            {isOpenCountryCode.value ? (
+              <KeyboardArrowUpIcon fontSize="small" />
+            ) : (
+              <KeyboardArrowDownIcon fontSize="small" />
+            )}
+          </Typography>
+          {isOpenCountryCode.value && (
             <Stack
               position="absolute"
-              top={40}
+              top={45}
               left={0}
               zIndex={3}
               sx={{
@@ -75,11 +81,11 @@ export default function RHFPhoneField({
                 borderRadius: 1,
               }}
             >
-              <CustomCountryListPopover onClickCountry={onClickCountry} countryCode={countryCode} />
+              <CustomCountryListPopover isOpenCountryCode={isOpenCountryCode} onClickCountry={onClickCountry} countryCode={countryCode} />
             </Stack>
-          </ClickAwayListener>
-        )}
-      </Box>
+          )}
+        </Box>
+      </ClickAwayListener>
       <Divider orientation="vertical" />
       <RHFTextField
         name={name || 'phone'}

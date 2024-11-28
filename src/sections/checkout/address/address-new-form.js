@@ -759,12 +759,6 @@ export default function AddressForm({
         </DialogTitle>
 
         <DialogContent dividers>{FormContent}</DialogContent>
-
-        {/* <DialogActions>
-          <Button color="inherit" variant="outlined" onClick={onClose}>
-            {getText('Cancel')}
-          </Button>
-        </DialogActions> */}
       </Dialog>
     );
   }

@@ -18,7 +18,7 @@ import SearchNotFound from '../search-not-found/search-not-found';
 
 // ----------------------------------------------------------------------
 
-export function CustomCountryListPopover({ countryCode, onClickCountry, onClickAway }) {
+export function CustomCountryListPopover({ countryCode, onClickCountry }) {
   const [searchCountry, setSearchCountry] = useState('');
 
   const handleSearchCountry = useCallback((event) => {
@@ -33,33 +33,40 @@ export function CustomCountryListPopover({ countryCode, onClickCountry, onClickA
   const notFound = !dataFiltered.length && !!setSearchCountry;
 
   const renderList = (
-    <MenuList>
-      {dataFiltered.slice(0, 5).map((country) => {
-        if (!country.code) {
-          return null;
-        }
+    <Box
+      sx={{
+        maxHeight: 170,
+        overflow: 'auto', // add scrolling
+      }}
+    >
+      <MenuList>
+        {dataFiltered.slice(0, 5).map((country) => {
+          if (!country.code) {
+            return null;
+          }
 
-        return (
-          <MenuItem
-            key={country.code}
-            selected={countryCode === country.code}
-            autoFocus={countryCode === country.code}
-            onClick={() => {
-              // popover.onClose();
-              setSearchCountry('');
-              onClickCountry(country.phone);
-            }}
-          >
-            <ListItemText
-              primary={country.label}
-              secondary={`${country.code} (+${country.phone})`}
-              primaryTypographyProps={{ noWrap: true, typography: 'body2' }}
-              secondaryTypographyProps={{ typography: 'caption' }}
-            />
-          </MenuItem>
-        );
-      })}
-    </MenuList>
+          return (
+            <MenuItem
+              key={country.code}
+              selected={countryCode === country.code}
+              autoFocus={countryCode === country.code}
+              onClick={() => {
+                // popover.onClose();
+                setSearchCountry('');
+                onClickCountry(country.phone);
+              }}
+            >
+              <ListItemText
+                primary={country.label}
+                secondary={`${country.code} (+${country.phone})`}
+                primaryTypographyProps={{ noWrap: true, typography: 'body2' }}
+                secondaryTypographyProps={{ typography: 'caption' }}
+              />
+            </MenuItem>
+          );
+        })}
+      </MenuList>
+    </Box>
   );
 
   return (
@@ -92,5 +99,4 @@ export function CustomCountryListPopover({ countryCode, onClickCountry, onClickA
 CustomCountryListPopover.propTypes = {
   countryCode: PropTypes.any,
   onClickCountry: PropTypes.any,
-  onClickAway: PropTypes.any,
 };
