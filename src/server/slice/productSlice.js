@@ -1,7 +1,7 @@
 // store/productSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-import { get, post, timeZone } from '../http';
+import { get, post } from '../http';
 // import { covertToJSON } from "../../util/stateToJson";
 
 export const fetchSearchProducts = createAsyncThunk(
@@ -324,15 +324,8 @@ const productSlice = createSlice({
         state.detailLoading = true;
       })
       .addCase(fetchProductDetails.fulfilled, (state, action) => {
-        const currentDateNormalDate = new Date();
-        const currentDate = new Date(currentDateNormalDate.toLocaleString('en-US', { timeZone }));
-
         state.detailLoading = false;
         state.productDetails = action.payload;
-        state.cache[action.meta.arg.productName] = {
-          ...action.payload,
-          cachedTime: currentDate?.toISOString(),
-        };
         state.error = null;
       })
       .addCase(fetchProductDetails.rejected, (state, action) => {

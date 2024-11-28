@@ -9,14 +9,12 @@ const commonMetaData = (title) => ({
   twitterSite: '@Buildex',
   description:
     'Welcome to Buildex! Shop a wide range of quality products from top brands. Find the best deals on electronics, fashion, home appliances, and more. Fast shipping and great prices await you!',
-  images: [
-    {
-      url: '/assets/images/logs/favIcon.png',
-      width: 1200,
-      height: 630,
-      alt: 'Buildex E-Commerce Platform',
-    },
-  ],
+  images: {
+    url: '/assets/images/logs/favIcon.png',
+    width: 1200,
+    height: 630,
+    alt: 'Buildex E-Commerce Platform',
+  },
   type: 'website',
   url: 'https://buildexstores.com',
   card: 'summary_large_image',
@@ -24,6 +22,7 @@ const commonMetaData = (title) => ({
 
 const MetaHead = ({ title, description, keywords, openGraph, twitter }) => {
   const defaultMeta = commonMetaData(title);
+  const openGraphImage = openGraph?.images ? openGraph?.images : defaultMeta.images;
 
   return (
     <Helmet>
@@ -45,9 +44,7 @@ const MetaHead = ({ title, description, keywords, openGraph, twitter }) => {
           <meta property="og:url" content={defaultMeta.url} />
           <meta property="og:type" content={defaultMeta.type || 'website'} />
 
-          {defaultMeta.images?.map((image, index) => (
-            <meta key={index} property="og:image" content={image.url} />
-          ))}
+          <meta property="og:image" content={openGraphImage?.url} />
         </>
       )}
 

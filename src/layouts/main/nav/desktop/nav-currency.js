@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
+import { m, AnimatePresence } from 'framer-motion';
 import React, { useState, useCallback } from 'react';
 
 import { Card, Stack, Button, Typography } from '@mui/material';
@@ -32,6 +33,11 @@ function NavCurrency() {
   }, []);
 
   const translatedSiteCurrencyTitle = useTranslatedText(siteCurrency?.title);
+
+  const subCategoryVariants = {
+    hidden: { opacity: 0, y: -20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
+  };
 
   return (
     <Stack sx={{ position: 'relative' }}>
@@ -70,9 +76,19 @@ function NavCurrency() {
                 zIndex: 2,
               }}
             >
-              {currencies?.map((item, key) => (
-                <CurrencyTextBox currencies={item} key={key} />
-              ))}
+              <AnimatePresence>
+                {currencies?.map((item, key) => (
+                  <m.div
+                    key={key}
+                    variants={subCategoryVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="hidden"
+                  >
+                    <CurrencyTextBox currencies={item} />
+                  </m.div>
+                ))}
+              </AnimatePresence>
             </Card>
           )}
         </Button>
@@ -106,9 +122,19 @@ function NavCurrency() {
                 zIndex: 2,
               }}
             >
-              {currencies?.map((item, key) => (
-                <CurrencyTextBox currencies={item} key={key} />
-              ))}
+              <AnimatePresence>
+                {currencies?.map((item, key) => (
+                  <m.div
+                    key={key}
+                    variants={subCategoryVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="hidden"
+                  >
+                    <CurrencyTextBox currencies={item} key={key} />
+                  </m.div>
+                ))}
+              </AnimatePresence>
             </Card>
           )}
         </Button>

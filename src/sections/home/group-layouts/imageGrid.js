@@ -1,3 +1,4 @@
+import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 
 import { Grid } from '@mui/material';
@@ -27,8 +28,18 @@ export default function ImageGrid({ groupDetail }) {
   const transformedImage6 = useImageTransformation(groupDetail?.images[5]?.url, 'w_1000', true);
 
   return (
-    <Grid item container spacing={2}>
-      <Grid item md={3} sm={6} xs={6}>
+    <Grid container spacing={2}>
+      <Grid
+        item
+        md={3}
+        sm={6}
+        xs={6}
+        component={m.div}
+        initial={{ x: '-100%', opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, amount: 0.3 }}
+      >
         <Image
           src={transformedImage1}
           alt={translatedText1}
@@ -42,7 +53,21 @@ export default function ImageGrid({ groupDetail }) {
           }}
         />
       </Grid>
-      <Grid md={3} sm={6} xs={6} item display="flex" flexDirection="column" gap={2}>
+
+      <Grid
+        item
+        md={3}
+        sm={6}
+        xs={6}
+        display="flex"
+        flexDirection="column"
+        gap={2}
+        component={m.div}
+        initial={{ y: '100%', opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.8 }}
+      >
         <Image
           src={transformedImage2}
           alt={translatedText2}
@@ -68,7 +93,21 @@ export default function ImageGrid({ groupDetail }) {
           }}
         />
       </Grid>
-      <Grid md={3} sm={6} xs={6} item display="flex" flexDirection="column" gap={2}>
+
+      <Grid
+        item
+        md={3}
+        sm={6}
+        xs={6}
+        display="flex"
+        flexDirection="column"
+        gap={2}
+        component={m.div}
+        initial={{ x: '100%', opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.8 }}
+      >
         <Image
           src={transformedImage4}
           alt={translatedText4}
@@ -81,7 +120,6 @@ export default function ImageGrid({ groupDetail }) {
             height: '100%',
           }}
         />
-
         <Image
           src={transformedImage5}
           alt={translatedText5}
@@ -95,7 +133,18 @@ export default function ImageGrid({ groupDetail }) {
           }}
         />
       </Grid>
-      <Grid md={3} sm={6} xs={6} item>
+
+      <Grid
+        item
+        md={3}
+        sm={6}
+        xs={6}
+        component={m.div}
+        initial={{ y: '-100%', opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.8 }}
+      >
         <Image
           src={transformedImage6}
           alt={translatedText6}

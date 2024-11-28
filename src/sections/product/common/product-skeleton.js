@@ -43,10 +43,10 @@ ProductItemSkeleton.propTypes = {
 
 // ----------------------------------------------------------------------
 
-export function ProductDetailsSkeleton({ ...other }) {
+export function ProductDetailsSkeleton() {
   return (
-    <Grid container spacing={4} {...other} mb={10}>
-      <Grid item xs={12} md={6} lg={7}>
+    <Grid container spacing={4} mb={10}>
+      <Grid xs={12} md={6} lg={7}>
         <Box sx={{ position: 'relative', height: '300px' }}>
           <Skeleton variant="rectangular" height="500px" width="100%" />
           {/* Thumbnail Skeletons */}
@@ -67,7 +67,7 @@ export function ProductDetailsSkeleton({ ...other }) {
       </Grid>
 
       {/* Right Section: Product Info */}
-      <Grid item xs={12} md={6} lg={5}>
+      <Grid xs={12} md={6} lg={5}>
         <Stack spacing={2}>
           {/* Product Name */}
           <Skeleton sx={{ height: 32, width: '60%' }} />

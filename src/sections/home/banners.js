@@ -86,7 +86,7 @@ const Banners = ({ bannerData }) => {
             return '550px';
           };
           return (
-            <SwiperSlide key={key}>
+            <SwiperSlide>
               <Box
                 sx={{
                   height: getHightTop(),

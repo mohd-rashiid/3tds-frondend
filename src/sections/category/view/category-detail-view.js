@@ -1,7 +1,7 @@
 import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
-import React, { useMemo, useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect, useCallback } from 'react';
 
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Box, Card, Grid, Chip, Stack, Container, Typography } from '@mui/material';
@@ -193,7 +193,7 @@ const CategorySingleView = ({ params }) => {
     );
   };
 
-  const handleListAllProduct = () => {
+  const handleListAllProduct = useCallback(() => {
     const categories =
       categoriesByHierarchy?.categories?.length && categoriesByHierarchy?.categories[0];
     const firstGenCatIds = categories?.uid;
@@ -220,12 +220,14 @@ const CategorySingleView = ({ params }) => {
     updateProductFilterObject('categories', {
       $in: allGenCatIds,
     });
-  };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [categoriesByHierarchy?.categories, dispatch]);
 
   useEffect(() => {
-    handleListAllProduct();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (categoryName) {
+      handleListAllProduct();
+    }
+  }, [categoryName, handleListAllProduct]);
 
   const renderNotFound = <EmptyContent filled title="Product not found" sx={{ py: 10 }} />;
   const currentSelectedCategory = productFilterObject?.categoryLabel?.length
@@ -373,7 +375,7 @@ const CategorySingleView = ({ params }) => {
                   }}
                 >
                   <Chip
-                    pill
+                    pill="true"
                     label="All"
                     color="info"
                     sx={{
@@ -401,7 +403,7 @@ const CategorySingleView = ({ params }) => {
                       transition={{ delay: key * 0.1 }}
                     >
                       <Chip
-                        pill
+                        pill="true"
                         // eslint-disable-next-line react-hooks/rules-of-hooks
                         label={useTranslatedText(item?.name)}
                         onClick={() => handleClickSubItem(item)}
