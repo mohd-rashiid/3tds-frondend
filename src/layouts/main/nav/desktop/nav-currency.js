@@ -85,7 +85,7 @@ function NavCurrency() {
                     animate="visible"
                     exit="hidden"
                   >
-                    <CurrencyTextBox currencies={item} />
+                    <CurrencyTextBox currencies={item} handleCloseMenu={handleCloseMenu} />
                   </m.div>
                 ))}
               </AnimatePresence>
@@ -131,7 +131,11 @@ function NavCurrency() {
                     animate="visible"
                     exit="hidden"
                   >
-                    <CurrencyTextBox currencies={item} key={key} />
+                    <CurrencyTextBox
+                      currencies={item}
+                      key={key}
+                      handleCloseMenu={handleCloseMenu}
+                    />
                   </m.div>
                 ))}
               </AnimatePresence>
@@ -143,7 +147,7 @@ function NavCurrency() {
   );
 }
 
-function CurrencyTextBox({ currencies }) {
+function CurrencyTextBox({ currencies, handleCloseMenu }) {
   const translatedTitles = useTranslatedText(currencies?.title);
   const { changeCurrency } = useCurrency();
 
@@ -155,6 +159,7 @@ function CurrencyTextBox({ currencies }) {
       uid: cur?.uid,
     };
     changeCurrency(modifiedObject);
+    handleCloseMenu();
   };
 
   return (
@@ -171,4 +176,5 @@ function CurrencyTextBox({ currencies }) {
 export default NavCurrency;
 CurrencyTextBox.propTypes = {
   currencies: PropTypes.any,
+  handleCloseMenu: PropTypes.any,
 };

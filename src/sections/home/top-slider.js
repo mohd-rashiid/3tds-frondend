@@ -90,7 +90,7 @@ export default function TopSlider() {
                 width: '100%', // Adjust width based on your needs
               }}
             >
-              <Stack pt={1.5}>
+              <Stack>
                 <AllCategoryDropdownList data={nestedCategory} />
               </Stack>
             </m.div>
