@@ -154,7 +154,11 @@ export default function AccountLayout({ children }) {
                     ) : (
                       <>
                         {user?.name ? (
-                          <Stack flexDirection="row" alignItems="center" spacing={1}>
+                          <Stack
+                            flexDirection={isMobile ? 'column' : 'row'}
+                            alignItems={isMobile ? 'start' : 'center'}
+                            spacing={1}
+                          >
                             <Typography variant="subtitle2">{user?.name}</Typography>
                             <Tooltip title={getText('edit_profile')} arrow>
                               <Box

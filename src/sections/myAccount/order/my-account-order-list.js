@@ -105,11 +105,7 @@ export default function MyAccountOrderList() {
                     alignItems={isMobile && 'start'}
                   >
                     <Box>
-                      <Typography
-                        variant="body2"
-                        fontWeight="bold"
-                        color={isMobile ? colors.themeGray : colors.themeBlack}
-                      >
+                      <Typography variant="body2" fontWeight="bold" color={colors.themeBlack}>
                         {getText('order_id')}: {orderItem?.order_id}
                       </Typography>
                     </Box>
