@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 
 import { Box } from '@mui/system';
 import { Typography } from '@mui/material';
-import LocalPhoneIcon from '@mui/icons-material/LocalPhone';
 import EmailRoundedIcon from '@mui/icons-material/EmailRounded';
 
 import useTranslatedText from 'src/hooks/useTranslatedText';
@@ -135,12 +134,15 @@ function AddressCard({ addressData = {}, addressOnly }) {
         </Typography>
       )}
 
+      <Typography variant="caption" color="#999" mt={2} mb={0.5}>
+        Contact No :
+      </Typography>
       {phone && country_code && (
         <Typography
           variant="body2"
           sx={{ color: 'text.secondary', display: 'flex', alignItems: 'center', gap: 0.5 }}
         >
-          <LocalPhoneIcon fontSize="small" sx={{ height: '14px' }} />+{country_code} {phone}
+          {/* <LocalPhoneIcon fontSize="small" sx={{ height: '14px' }} /> */}+{country_code} {phone}
         </Typography>
       )}
 

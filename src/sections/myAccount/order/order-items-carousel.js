@@ -15,6 +15,8 @@ import useTranslatedText from 'src/hooks/useTranslatedText';
 import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
+import { colors } from 'src/utils/colors';
+
 import { useCurrency } from 'src/providers/CurrencyProvider';
 
 import Image from 'src/components/image';
@@ -166,7 +168,7 @@ const CarouselItem = ({ item }) => {
         alignItems="start"
         justifyContent="start"
         gap={0.5}
-        backgroundColor="#f2f2f2"
+        backgroundColor="#F7FAFF"
         borderRadius="5px"
         width="100%"
         p={1}
@@ -175,11 +177,11 @@ const CarouselItem = ({ item }) => {
           <Stack
             sx={{
               my: 'auto',
-              p: 0.5,
-              height: isMobile ? '100px' : '90px',
-              width: isMobile ? '100px' : '90px',
-              minWidth: isMobile ? '100px' : '90px',
-              border: '1px solid #e9e9e9',
+              height: '90px',
+              width: '90px',
+              minWidth: '90px',
+              border: '1.421px solid rgba(229, 229, 229, 0.30)',
+              background: '#FFF',
               alignItems: 'center',
               justifyContent: 'center',
               borderRadius: '6px',
@@ -215,7 +217,11 @@ const CarouselItem = ({ item }) => {
             )}
           </Stack>
           <Stack spacing={1}>
-            <TextMaxLine variant="body2" line={2} sx={{ fontWeight: 'fontWeightSemiBold' }}>
+            <TextMaxLine
+              variant="body2"
+              line={2}
+              sx={{ maxWidth: isMobile ? '125px' : '165px', fontWeight: 'fontWeightSemiBold' }}
+            >
               {translatedProductName}
             </TextMaxLine>
 
@@ -236,21 +242,30 @@ const CarouselItem = ({ item }) => {
           </Stack>
         </Stack>
 
-        <Stack py={1} spacing={isMobile ? 2 : 3} justifyContent="space-between">
-          <Stack direction="row" alignItems="center" width="fit-content" spacing={3}>
-            <Stack sx={{ ml: 1 }}>
-              <Typography
-                display="flex"
-                alignItems="center"
-                variant="caption"
-                fontSize={12}
-                sx={{ fontWeight: 500 }}
-              >
-                {getText('qty')} : {item?.quantity}
-              </Typography>
+        {!isMobile && (
+          <Stack
+            sx={{
+              color: colors.themeBlack,
+            }}
+            py={1}
+            spacing={isMobile ? 2 : 3}
+            justifyContent="space-between"
+          >
+            <Stack direction="row" alignItems="center" width="fit-content" spacing={3}>
+              <Stack sx={{ ml: 1 }}>
+                <Typography
+                  display="flex"
+                  alignItems="center"
+                  variant="caption"
+                  fontSize={12}
+                  sx={{ fontWeight: 500 }}
+                >
+                  {getText('qty')} : {item?.quantity}
+                </Typography>
+              </Stack>
             </Stack>
           </Stack>
-        </Stack>
+        )}
       </Stack>
     </Stack>
   );

@@ -73,6 +73,8 @@ export default function MyAccountOrderList() {
             alignItems: 'center',
             justifyContent: 'center',
             mt: 3,
+            boxShadow: 'none',
+            border: `1px solid ${colors.themeLightGray}`,
           }}
         >
           <OspLink href={paths.public.products}>
@@ -91,46 +93,32 @@ export default function MyAccountOrderList() {
         </Card>
       ) : (
         <>
-          <Card sx={{ p: 2, mt: 2 }}>
+          <Card
+            sx={{ p: 2, mt: 2, boxShadow: 'none', border: `1px solid ${colors.themeLightGray}` }}
+          >
             {orderList?.map((orderItem, index) => (
               <React.Fragment key={orderItem?.uid || index}>
-                <Stack
-                  direction={isMobile ? 'column' : 'row'}
-                  justifyContent="space-between"
-                  alignItems="center"
-                  mb={2}
-                >
-                  <Stack width="100%" direction="row" alignItems={isMobile && 'start'}>
+                <Stack direction="row" justifyContent="space-between" alignItems="start" mb={2}>
+                  <Stack
+                    width="100%"
+                    direction={isMobile ? 'column' : 'row'}
+                    alignItems={isMobile && 'start'}
+                  >
                     <Box>
-                      <Typography variant="body2" fontWeight="bold">
+                      <Typography
+                        variant="body2"
+                        fontWeight="bold"
+                        color={isMobile ? colors.themeGray : colors.themeBlack}
+                      >
                         {getText('order_id')}: {orderItem?.order_id}
                       </Typography>
-                      {/* <Typography
-                        display="flex"
-                        alignItems="center"
-                        variant="caption"
-                        fontSize={12}
-                        textAlign="center"
-                        sx={{ fontWeight: 500 }}
-                      >
-                        {fDateTime(orderItem?.createdAt)}
-                      </Typography> */}
                     </Box>
-                    <Divider orientation="vertical" flexItem sx={{ mx: 2 }} />
-                    {/* {orderItem?.estimated_delivery_date && (
-                      <>
-                        <Typography variant="body2" sx={{ color:colors.themePrimary }}>
-                          {getText('delivery_by')} :
-                          <Typography variant="body2" component="span" sx={{ fontWeight: 'bold' }}>
-                            {fDate(orderItem?.estimated_delivery_date)}
-                          </Typography>
-                        </Typography>{' '}
-                      </>
-                    )} */}
+                    {!isMobile && <Divider orientation="vertical" flexItem sx={{ mx: 2 }} />}
+
                     {orderItem?.delivered_at ? (
                       <>
-                        <Typography variant="body2" sx={{ color: '#30AE4A' }}>
-                          {getText('delivered_on')} :
+                        <Typography variant="body2" sx={{ color: colors.themeGreen }}>
+                          {getText('delivered_on')} :&nbsp;
                           <Typography component="span" variant="body2" sx={{ fontWeight: 'bold' }}>
                             {fDate(orderItem?.delivered_at)}
                           </Typography>
@@ -139,8 +127,8 @@ export default function MyAccountOrderList() {
                     ) : (
                       <>
                         {orderItem?.estimated_delivery_date && (
-                          <Typography variant="body2" sx={{ color: colors.themePrimary }}>
-                            {getText('delivery_by')} :
+                          <Typography variant="body2" sx={{ color: colors.themeOrange }}>
+                            {getText('delivery_by')} :&nbsp;
                             <Typography
                               variant="body2"
                               component="span"
@@ -153,7 +141,7 @@ export default function MyAccountOrderList() {
                       </>
                     )}
                   </Stack>
-                  <Stack width="100%" alignItems="end" mt={isMobile && 2}>
+                  <Stack width="100%" alignItems="end">
                     <OspLink
                       sx={{ '&:hover': { textDecoration: 'none' }, color: 'black' }}
                       key={paths.private.my_account.orderView(orderItem?.uid)}
@@ -162,15 +150,18 @@ export default function MyAccountOrderList() {
                       <Stack
                         border="1px solid #e9e9e9"
                         borderRadius="10px"
-                        p={0.5}
                         alignItems="center"
                         justifyContent="center"
                         direction="row"
                         spacing={1}
-                        px={1}
+                        px="16px"
+                        py="8px"
                         width="fit-content"
+                        sx={{
+                          borderRadius: '2px',
+                        }}
                       >
-                        <DescriptionIcon sx={{ fontSize: '17px' }} />
+                        <DescriptionIcon sx={{ fontSize: '17px', color: colors.themePrimary }} />
                         <Typography variant="body2"> {getText('view_details')} </Typography>
                       </Stack>
                     </OspLink>

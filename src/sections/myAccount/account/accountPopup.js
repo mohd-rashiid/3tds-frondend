@@ -145,9 +145,9 @@ export default function MyAccountProfileDialog({ open, setOpen, isUpdate }) {
           loading={isSubmitting || loading}
           sx={{
             color: 'white',
-            backgroundColor: colors.themeSecondary,
+            backgroundColor: colors.themePrimary,
             '&:hover': {
-              backgroundColor: '#bf4d45',
+              backgroundColor: colors.themePrimary,
             },
             ml: 'auto',
           }}

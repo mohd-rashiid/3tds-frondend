@@ -2,6 +2,7 @@ import { memo } from 'react';
 import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
+import { IconButton } from '@mui/material';
 import InputBase from '@mui/material/InputBase';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -28,15 +29,28 @@ function Searchbar({ setSearch, search }) {
           sx: { typography: 'p' },
         }}
         endAdornment={
-          <Iconify
-            icon="uil:search"
-            sx={{ color: colors.themeSecondary, height: '25px', width: '25px' }}
-          />
+          <IconButton
+            sx={{
+              backgroundColor: colors.themePrimary,
+              color: 'white',
+              borderRadius: '0px 6px 6px 0px',
+              px: '20px',
+              height: '40px',
+              '&:hover': {
+                backgroundColor: colors.themePrimary,
+              },
+            }}
+            size="small"
+          >
+            <Iconify icon="uil:search" sx={{ color: 'white', height: '20px', width: '20px' }} />
+          </IconButton>
         }
         sx={{
-          backgroundColor: '#f2f2f2',
-          borderRadius: '4px',
-          padding: '7px 10px',
+          // backgroundColor: '#f2f2f2',
+          border: `1px solid ${colors.themeLightGray}`,
+          borderRadius: '6px',
+          padding: '0px 0px 0px 10px',
+          color: 'black',
         }}
       />
     </Box>
