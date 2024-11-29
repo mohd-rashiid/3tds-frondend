@@ -266,7 +266,11 @@ const LoginView = () => {
             type="submit"
             variant="contained"
             loading={loading || isSubmitting}
-            sx={{ backgroundColor: colors.themePrimary }}
+            sx={{
+              backgroundColor: colors.themePrimary,
+              color: 'white',
+              ':hover': { backgroundColor: colors.themePrimary, color: 'white' },
+            }}
           >
             {otp ? `${getText('verify')}` : `${getText('get_otp')}`}
           </LoadingButton>
