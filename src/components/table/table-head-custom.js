@@ -55,7 +55,7 @@ export default function TableHeadCustom({
             sx={{
               width: headCell.width,
               minWidth: headCell.minWidth,
-              backgroundColor: custom ? 'rgba(175, 41, 31, 0.20)' : '',
+              backgroundColor: custom ? '#F7FAFF' : '',
               color: custom ? 'black' : '',
               borderTopLeftRadius: custom && index === 0 ? '12px' : '', // Apply top-left border radius to the first cell
               borderTopRightRadius: custom && index === headLabel.length - 1 ? '12px' : '', // Apply top-right border radius to the last cell

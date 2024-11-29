@@ -111,41 +111,45 @@ export default function MobileFooter() {
         }}
       >
         {LINKS?.map((item, key) => (
-          <Accordion
-            key={key}
-            sx={{
-              m: 0,
-              backgroundColor: '#242b35',
-              borderRadius: 0,
-              color: 'white',
-              boxShadow: 'none',
-            }}
-            className="footer-accordian"
-          >
-            <AccordionSummary
-              expandIcon={<ExpandMoreIcon sx={{ color: '#878787' }} />}
-              aria-controls="panel3-content"
-              id="panel3-header"
-            >
-              <Typography sx={{ color: '#878787' }} variant="body2">
-                {item?.headline}
-              </Typography>
-            </AccordionSummary>
-            <AccordionDetails>
-              {item?.children?.length >= 1 &&
-                item?.children?.map((link, key1) => (
-                  <Fragment key={key1}>
-                    <OspLink href={link?.link || '#'} sx={{ color: 'white' }} color="inherit">
-                      <Typography component="p" variant="body2" pb={1}>
-                        {link?.title}
-                      </Typography>
-                    </OspLink>
-                  </Fragment>
-                ))}
-            </AccordionDetails>
-          </Accordion>
+          <>
+            {item?.headline && (
+              <Accordion
+                key={key}
+                sx={{
+                  m: 0,
+                  backgroundColor: '#242b35',
+                  borderRadius: 0,
+                  color: 'white',
+                  boxShadow: 'none',
+                }}
+                className="footer-accordian"
+              >
+                <AccordionSummary
+                  expandIcon={<ExpandMoreIcon sx={{ color: '#878787' }} />}
+                  aria-controls="panel3-content"
+                  id="panel3-header"
+                >
+                  <Typography sx={{ color: '#878787' }} variant="body2">
+                    {item?.headline}
+                  </Typography>
+                </AccordionSummary>
+                <AccordionDetails>
+                  {item?.children?.length >= 1 &&
+                    item?.children?.map((link, key1) => (
+                      <Fragment key={key1}>
+                        <OspLink href={link?.link || '#'} sx={{ color: 'white' }} color="inherit">
+                          <Typography component="p" variant="body2" pb={1}>
+                            {link?.title}
+                          </Typography>
+                        </OspLink>
+                      </Fragment>
+                    ))}
+                </AccordionDetails>
+              </Accordion>
+            )}
+          </>
         ))}
-        <Divider />
+        <Divider sx={{ mt: '20px', mb: '10px' }} />
         <Stack
           direction="row"
           spacing={2}

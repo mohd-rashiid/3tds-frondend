@@ -23,8 +23,8 @@ import { useCurrency } from 'src/providers/CurrencyProvider';
 import Scrollbar from 'src/components/scrollbar';
 import { TableNoData, TableHeadCustom } from 'src/components/table';
 
+import MyAccountOrderProducts from './order-products';
 import MyAccountOrderProduct from './my-account-order';
-import MyAccountOrderProducts from './my-account-order-products';
 
 // ----------------------------------------------------------------------
 
@@ -52,6 +52,38 @@ export default function MyAccountOrderItems({ orderItems, orderId, orderData }) 
   const { currency } = useCurrency();
 
   const translateCurrencyText = useTranslatedText(currency?.title);
+
+  const renderTotals = (
+    <Stack spacing={1.5} mr={1.5} direction="row" justifyContent="end">
+      <Box sx={{ width: '100%', pl: 2, pr: 1 }}>
+        <Stack direction="row" spacing={3} mb={2}>
+          <Typography variant="body2" width={200}>
+            {getText('delivery_fee')}
+          </Typography>
+          <Typography variant="body2" width="100%" textAlign="end">
+            {translateCurrencyText} {currencyConvertedTotalShippingPrice}
+          </Typography>
+        </Stack>
+        <Stack direction="row" spacing={3} mb={2}>
+          <Typography variant="body2" width={200}>
+            {getText('cod_charge')}
+          </Typography>
+          <Typography variant="body2" width="100%" textAlign="end">
+            {translateCurrencyText} {currencyConvertedCodCharge}
+          </Typography>
+        </Stack>
+        <Stack direction="row" spacing={3} mb={2}>
+          <Typography variant="subtitle1" width={200}>
+            {getText('Total')}
+          </Typography>
+          <Typography variant="subtitle1" width="100%" textAlign="end">
+            {translateCurrencyText} {currencyConvertedTotalPrice}
+          </Typography>
+        </Stack>
+      </Box>
+    </Stack>
+  );
+
   return (
     <Stack width="100%">
       {isMobile ? (
@@ -62,6 +94,7 @@ export default function MyAccountOrderItems({ orderItems, orderId, orderData }) 
               {key + 1 !== orderItems?.length && (
                 <Divider sx={{ width: '90%', margin: 'auto', my: 2 }} />
               )}
+              {renderTotals}
             </React.Fragment>
           ))}
         </Card>
@@ -89,34 +122,7 @@ export default function MyAccountOrderItems({ orderItems, orderId, orderData }) 
               </TableBody>
             </Table>
 
-            <Stack spacing={1.5} mr={1.5} direction="row" justifyContent="end">
-              <Box>
-                <Stack direction="row" spacing={3} mb={2}>
-                  <Typography variant="body2" width={200}>
-                    {getText('delivery_fee')}
-                  </Typography>
-                  <Typography variant="body2" width="100%" textAlign="end">
-                    {translateCurrencyText} {currencyConvertedTotalShippingPrice}
-                  </Typography>
-                </Stack>
-                <Stack direction="row" spacing={3} mb={2}>
-                  <Typography variant="body2" width={200}>
-                    {getText('cod_charge')}
-                  </Typography>
-                  <Typography variant="body2" width="100%" textAlign="end">
-                    {translateCurrencyText} {currencyConvertedCodCharge}
-                  </Typography>
-                </Stack>
-                <Stack direction="row" spacing={3} mb={2}>
-                  <Typography variant="subtitle1" width={200}>
-                    {getText('Total')}
-                  </Typography>
-                  <Typography variant="subtitle1" width="100%" textAlign="end">
-                    {translateCurrencyText} {currencyConvertedTotalPrice}
-                  </Typography>
-                </Stack>
-              </Box>
-            </Stack>
+            {renderTotals}
           </Scrollbar>
         </TableContainer>
       )}

@@ -137,7 +137,6 @@ export default function HomeViewMobile() {
   return (
     <Box mt={0} mb={2}>
       <HeroSlider bannerDetails={mainBannerData} />
-      <Supports />
 
       <InfiniteScroll
         scrollThreshold={0.6}
@@ -157,6 +156,8 @@ export default function HomeViewMobile() {
           ))}
         </Stack>
       </InfiniteScroll>
+
+      <Supports />
     </Box>
   );
 }

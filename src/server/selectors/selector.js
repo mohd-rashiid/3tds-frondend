@@ -118,6 +118,7 @@ export const getOrderState = createSelector([selectOrder], (order) => ({
   resetCouponData: order.resetCoupon,
   localState: order.localState,
   bulkLoading: order.bulkLoading,
+  orderStatusLoading: order.orderStatusLoading,
 }));
 
 export const getCollectionState = createSelector([selectCollection], (collections) => ({

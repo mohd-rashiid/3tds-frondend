@@ -1,12 +1,12 @@
 import { useParams } from 'src/routes/hooks';
 
-import MyAccountOrderSinglePage from 'src/sections/myAccount/order/my-account-order-single-page';
+import OrderSinglePage from 'src/sections/myAccount/order/order-single-page';
 
 // ----------------------------------------------------------------------
 
-export default function OrderSinglePage() {
+export default function OrderSinglePageScreen() {
   const params = useParams();
   const { id } = params;
 
-  return <MyAccountOrderSinglePage id={id} />;
+  return <OrderSinglePage id={id} />;
 }

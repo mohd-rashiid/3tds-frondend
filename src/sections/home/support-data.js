@@ -33,10 +33,22 @@ export default function Supports() {
     },
   ];
   return (
-    <Grid item container my={isMobile ? 1 : 2} px={2} spacing={1}>
+    <Grid
+      item
+      container
+      my={isMobile ? 1 : 2}
+      sx={{ paddingRight: 0 }}
+      px={isMobile ? 3 : 2}
+      spacing={1}
+    >
       {featureData?.map((item, key) => (
         <Grid item sm={6} xs={6} md={3} lg={3} xl={3} key={key}>
-          <Stack direction="row" alignItems="center" justifyContent="center" mb={3}>
+          <Stack
+            direction="row"
+            alignItems="center"
+            justifyContent={isMobile ? 'start' : 'center'}
+            mb={3}
+          >
             <Image
               alt="support"
               src={item?.logo}
@@ -49,7 +61,8 @@ export default function Supports() {
                 width: isMobile ? 30 : 35,
               }}
             />
-            <Stack ml={2}>
+
+            <Stack ml={isMobile ? 1 : 2} sx={isMobile && { flex: 1 }}>
               <Typography color="black" fontSize={isMobile ? 13 : 18} fontWeight={500}>
                 {item?.title}
               </Typography>
