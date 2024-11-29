@@ -1,8 +1,8 @@
 import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 import parse from 'html-react-parser';
+import { useState, useEffect } from 'react';
 import { FormProvider } from 'react-hook-form';
-import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Stack } from '@mui/system';
@@ -79,11 +79,6 @@ export default function ProductShopDetailsView({ id }) {
   const { relatedProduct } = useSelector(getProductState);
 
   const product = serverProduct;
-
-  // const refProductDetail = useRef();
-  // const offset = useOffSetTop(200, {
-  //   container: refProductDetail,
-  // });
 
   // api call
   useEffect(() => {

@@ -198,7 +198,6 @@ export default function MyAccountOrderProducts({ row, orderId }) {
               )}
             </Box>
           ))}
-          <Divider sx={{ width: '90%', margin: 'auto', my: 2 }} />
           <Box
             sx={{
               display: 'flex',
@@ -207,13 +206,11 @@ export default function MyAccountOrderProducts({ row, orderId }) {
               mb: 1,
             }}
           >
-            <Typography variant="subtitle1" fontWeight="bold">
-              {getText('total')}
-            </Typography>
-            <Typography variant="subtitle1" fontWeight="bold">
-              {product_item_price}
-            </Typography>
+            <Typography variant="subtitle2"> {getText('total')}</Typography>
+            <Typography variant="subtitle2">{product_item_price}</Typography>
           </Box>
+
+          <Divider sx={{ width: '90%', margin: 'auto', my: 2 }} />
         </Stack>
       </Stack>
     </>

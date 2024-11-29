@@ -25,7 +25,7 @@ import AccountLayout from 'src/pages/my-account/AccountLayout';
 import CollectionSinglePage from 'src/pages/CollectionSinglePage';
 import PrivacyPolicyPage from 'src/pages/legal/PrivacyPolicyPage';
 import TeamsAndCondition from 'src/pages/legal/TeamsAndCondition';
-import OrderSinglePage from 'src/pages/my-account/OrderSinglePage';
+import OrderSinglePageScreen from 'src/pages/my-account/OrderSinglePage';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
@@ -115,7 +115,7 @@ const authRoutes = [
         ),
         children: [
           { path: '', element: <MyAccountPage /> },
-          { path: 'orders/:id', element: <OrderSinglePage /> },
+          { path: 'orders/:id', element: <OrderSinglePageScreen /> },
         ],
       },
 

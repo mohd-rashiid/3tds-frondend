@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useLocation, useNavigate } from 'react-router';
 
 import StarIcon from '@mui/icons-material/Star';
 import SendIcon from '@mui/icons-material/Send';
@@ -10,7 +11,8 @@ import WidgetsIcon from '@mui/icons-material/Widgets';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import { Grid, Card, Tooltip, Typography, CircularProgress } from '@mui/material';
 
-import { useRouter } from 'src/routes/hooks';
+import { paths } from 'src/routes/paths';
+import { useRouter, usePathname } from 'src/routes/hooks';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -31,13 +33,15 @@ import MyAccountProfileDialog from 'src/sections/myAccount/account/accountPopup'
 
 export default function AccountLayout({ children }) {
   const { isMobile, screenWidth } = useScreenWidth();
+  const pathname = usePathname();
+  const location = useLocation();
+  const navigate = useNavigate();
   const getText = useLocalizedText();
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const route = useRouter();
   const isGuest = Storage.get('is_guest');
-  // const pathname = usePathname();
-  // const isOrderDetails = pathname.startsWith('/my-account/orders/');
+  const isOrderDetails = pathname.startsWith('/my-account/orders/');
 
   const { user, logoutLoading } = useSelector(getProfileState);
   const { accountTab } = useSelector(getSettingsState);
@@ -47,6 +51,13 @@ export default function AccountLayout({ children }) {
   const handleLogOut = () => {
     dispatch(logOutUser({ enqueueSnackbar, dispatch, route }));
   };
+
+  useEffect(() => {
+    const path = location?.search?.split('?tab=')[1];
+    if (path) {
+      dispatch(updateAccountTab(path));
+    }
+  }, [dispatch, location?.search]);
 
   const linkData = [
     { icon: <WidgetsIcon />, text: `${getText('orders')}`, path: 'orders' },
@@ -83,29 +94,13 @@ export default function AccountLayout({ children }) {
     return 0;
   };
 
-  useEffect(() => {
-    const prefetchRoutes = async () => {
-      const routes = ['/my-account/orders/default-order-details'];
-
-      await Promise.all(
-        routes.map(async (newRoute) => {
-          try {
-            const response = await fetch(newRoute, { method: 'GET', cache: 'force-cache' });
-            if (response?.status === 200) {
-              console.log(`Successfully fetched ${newRoute}`);
-            } else {
-              console.error(`Failed to fetch ${newRoute}, status: ${response?.status}`);
-            }
-          } catch (error) {
-            console.error(`Failed to prefetch ${newRoute}`, error);
-          }
-        })
-      );
-    };
-
-    const timer = setTimeout(prefetchRoutes, 3000);
-    return () => clearTimeout(timer);
-  }, []);
+  const handleClickTabView = (item) => {
+    if (isOrderDetails) {
+      navigate(`${paths.private.my_account.root}?tab=${item.path}`);
+    } else {
+      dispatch(updateAccountTab(item.path));
+    }
+  };
 
   return (
     <>
@@ -256,62 +251,54 @@ export default function AccountLayout({ children }) {
                 spacing={0}
                 sx={{ border: '1px solid #E5E5E5', borderRadius: '12px', padding: '10px' }}
               >
-                {linkData
-                  ?.filter((i) => i.path !== '')
-                  ?.map((item, index) => (
-                    <Box
+                {/* ?.filter((i) => i.path !== '') */}
+                {linkData?.map((item, index) => (
+                  <Box
+                    sx={{
+                      color: accountTab === item.path ? 'white' : 'text.disabled',
+                      borderRadius: '12px',
+                    }}
+                    key={index}
+                    onClick={() => handleClickTabView(item)}
+                  >
+                    <Card
                       sx={{
-                        color: accountTab === item.path ? 'white' : 'text.disabled',
                         borderRadius: '12px',
-                      }}
-                      key={index}
-                      onClick={(e) => {
-                        if (item.onClick) {
-                          e.preventDefault();
-                          item.onClick();
-                        } else {
-                          dispatch(updateAccountTab(item.path));
-                        }
+                        p: '8px 12px',
+                        boxShadow: 'unset',
+                        justifyContent: 'space-between',
+                        display: 'flex',
+                        backgroundColor: accountTab === item.path ? '#2875f026' : '',
+                        '&:hover': {
+                          backgroundColor: '#2875f026',
+                          color: colors.themePrimary,
+                        },
+                        color: accountTab === item.path ? colors.themePrimary : 'text.disabled',
                       }}
                     >
-                      <Card
-                        sx={{
-                          borderRadius: '12px',
-                          p: '8px 12px',
-                          boxShadow: 'unset',
-                          justifyContent: 'space-between',
-                          display: 'flex',
-                          backgroundColor: accountTab === item.path ? '#2875f026' : '',
-                          '&:hover': {
-                            backgroundColor: '#2875f026',
-                            color: colors.themePrimary,
-                          },
-                          color: accountTab === item.path ? colors.themePrimary : 'text.disabled',
-                        }}
+                      <Stack
+                        direction="column"
+                        spacing={0.5}
+                        alignItems="center"
+                        justifyContent="center"
                       >
-                        <Stack
-                          direction="column"
-                          spacing={0.5}
-                          alignItems="center"
-                          justifyContent="center"
+                        {item.icon}
+                        <Typography
+                          sx={{
+                            '&:hover': { color: colors.themePrimary },
+                          }}
+                          variant="body2"
                         >
-                          {item.icon}
-                          <Typography
-                            sx={{
-                              '&:hover': { color: colors.themePrimary },
-                            }}
-                            variant="body2"
-                          >
-                            {item.text}
-                          </Typography>
+                          {item.text}
+                        </Typography>
 
-                          {item.text === `${getText('logout')}` && logoutLoading && (
-                            <CircularProgress size={16} sx={{ marginLeft: 1 }} />
-                          )}
-                        </Stack>
-                      </Card>
-                    </Box>
-                  ))}
+                        {item.text === `${getText('logout')}` && logoutLoading && (
+                          <CircularProgress size={16} sx={{ marginLeft: 1 }} />
+                        )}
+                      </Stack>
+                    </Card>
+                  </Box>
+                ))}
               </Stack>
             ) : (
               <Card
@@ -328,14 +315,7 @@ export default function AccountLayout({ children }) {
                       color: accountTab === item.path ? 'white' : 'text.disabled',
                     }}
                     key={index}
-                    onClick={(e) => {
-                      if (item.onClick) {
-                        e.preventDefault();
-                        item.onClick();
-                      } else {
-                        dispatch(updateAccountTab(item.path));
-                      }
-                    }}
+                    onClick={() => handleClickTabView(item)}
                   >
                     <Stack
                       p={2}

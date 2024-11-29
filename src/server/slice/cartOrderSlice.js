@@ -279,6 +279,27 @@ export const fetchOrderSingleView = createAsyncThunk(
   }
 );
 
+export const orderStatusUpdate = createAsyncThunk(
+  'update-order-status',
+  async ({ state, customNotification }, { rejectWithValue }) => {
+    try {
+      const response = await post(`/order/user/status/update`, state);
+      if (response.status === 2000) {
+        customNotification('Order status updated', {
+          variant: 'success',
+        });
+        return response.data;
+      }
+      if (response.status === 2001) {
+        return rejectWithValue(response.message || 'Something went wrong');
+      }
+      return rejectWithValue(response.message || 'Something went wrong');
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.message || 'Network Error');
+    }
+  }
+);
+
 const cartOrderSlice = createSlice({
   name: 'orders',
   initialState: {
@@ -295,6 +316,7 @@ const cartOrderSlice = createSlice({
       payment_type: 'ONLINE',
       delivery_type: 'HOME_DELIVERY',
     },
+    orderStatusLoading: false,
     cache: {},
   },
   reducers: {
@@ -427,6 +449,19 @@ const cartOrderSlice = createSlice({
       })
       .addCase(fetchOrderSingleView.rejected, (state, action) => {
         state.loading = false;
+        state.error = action.error.message;
+      });
+    builder
+      .addCase(orderStatusUpdate.pending, (state) => {
+        state.orderStatusLoading = true;
+      })
+      .addCase(orderStatusUpdate.fulfilled, (state, action) => {
+        state.orderStatusLoading = false;
+        state.orderSingleView = action.payload;
+        state.error = null;
+      })
+      .addCase(orderStatusUpdate.rejected, (state, action) => {
+        state.orderStatusLoading = false;
         state.error = action.error.message;
       });
     builder
