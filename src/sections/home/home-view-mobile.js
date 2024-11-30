@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
 
 import Box from '@mui/material/Box';
-import { Stack, Container } from '@mui/material';
+import { Stack, Container, Typography, CircularProgress } from '@mui/material';
 
 import { fetchGroups } from 'src/server/slice/groupSlice';
 import { fetchBanners } from 'src/server/slice/bannerSlice';
@@ -143,6 +143,12 @@ export default function HomeViewMobile() {
         dataLength={filteredFinalGp?.length ?? 0}
         next={HandleFetchNextPage}
         hasMore={pages < allPages}
+        loader={
+          <Stack alignItems="center" justifyContent="center" sx={{ my: 10 }}>
+            <Typography variant="body2">Hang on, loading inventory</Typography>
+            <CircularProgress color="success" size={20} />
+          </Stack>
+        }
       >
         <Stack spacing={5}>
           {orderedList?.map((group, idx) => (

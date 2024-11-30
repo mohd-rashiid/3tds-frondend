@@ -24,6 +24,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 
+import { colors } from 'src/utils/colors';
+
 import { fetchBrandsByHierarchy } from 'src/server/slice/brandSlice';
 import { fetchCategoriesByHierarchy } from 'src/server/slice/categorySlice';
 import { getBrandSate, getProductState, getCategoriesState } from 'src/server/selectors/selector';
@@ -38,6 +40,11 @@ import TextMaxLine from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
+const listItemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
+  exit: { opacity: 0, height: 0, transition: { duration: 0.3 } },
+};
 export default function ProductFilters({ open, onOpen, onClose, isStatic }) {
   const dispatch = useDispatch();
   const getText = useLocalizedText();
@@ -223,16 +230,26 @@ export default function ProductFilters({ open, onOpen, onClose, isStatic }) {
 
       {toggleAllCategory?.value && (
         <List sx={{ pt: 0, m: 0 }}>
-          {nestedCategory?.map((item, key) => (
-            <CategoryMenuItem
-              setSelectItem={handleSelectedCategories}
-              selected={productFilterObject?.categoryLabel}
-              key={key}
-              item={item}
-              activeIndices={productFilterObject?.filter_data?.categories?.$in || []}
-              isFirstLevel
-            />
-          ))}
+          <AnimatePresence>
+            <m.div
+              variants={listItemVariants}
+              initial="hidden"
+              animate="visible"
+              exit="hidden"
+              transition={{ duration: 0.3 }}
+            >
+              {nestedCategory?.map((item, key) => (
+                <CategoryMenuItem
+                  setSelectItem={handleSelectedCategories}
+                  selected={productFilterObject?.categoryLabel}
+                  key={key}
+                  item={item}
+                  activeIndices={productFilterObject?.filter_data?.categories?.$in || []}
+                  isFirstLevel
+                />
+              ))}
+            </m.div>
+          </AnimatePresence>
         </List>
       )}
     </Stack>
@@ -288,16 +305,18 @@ export default function ProductFilters({ open, onOpen, onClose, isStatic }) {
 
       {toggleAllBrands?.value && (
         <List sx={{ pt: 0, m: 0 }}>
-          {nestedBrand?.map((item, key) => (
-            <BrandMenuItem
-              setSelectItem={handleSelectedBrands}
-              selected={productFilterObject?.brandLabel}
-              key={key}
-              item={item}
-              activeIndices={productFilterObject?.filter_data?.brands?.$in || []}
-              isFirstLevel
-            />
-          ))}
+          <AnimatePresence>
+            {nestedBrand?.map((item, key) => (
+              <BrandMenuItem
+                setSelectItem={handleSelectedBrands}
+                selected={productFilterObject?.brandLabel}
+                key={key}
+                item={item}
+                activeIndices={productFilterObject?.filter_data?.brands?.$in || []}
+                isFirstLevel
+              />
+            ))}
+          </AnimatePresence>
         </List>
       )}
     </Stack>
@@ -360,6 +379,7 @@ export default function ProductFilters({ open, onOpen, onClose, isStatic }) {
         sx={{
           alignSelf: 'center',
           width: `calc(100% - 24px)`,
+          color: colors.themePrimary,
         }}
       />
     </Stack>
@@ -590,7 +610,16 @@ const CategoryMenuItem = ({ item, activeIndices, isFirstLevel, setSelectItem, se
     <ListItem sx={{ flexDirection: 'column', padding: '0' }}>
       <FormControlLabel
         control={
-          <Checkbox checked={activeIndices.includes(item?.uid)} onClick={onHandleClickItem} />
+          <Checkbox
+            sx={{
+              // color: colors.themePrimary,
+              '&.Mui-checked': {
+                color: colors.themePrimary,
+              },
+            }}
+            checked={activeIndices.includes(item?.uid)}
+            onClick={onHandleClickItem}
+          />
         }
         label={
           <Stack direction="row" alignItems="center" spacing={1}>
@@ -606,9 +635,10 @@ const CategoryMenuItem = ({ item, activeIndices, isFirstLevel, setSelectItem, se
       <AnimatePresence>
         {activeIndices.includes(item?.uid) && item?.sub_categories?.length > 0 && (
           <m.ul
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
+            variants={listItemVariants}
+            initial="hidden"
+            animate="visible"
+            exit="hidden"
             transition={{ duration: 0.3 }}
             className="dropdown"
             style={{ width: '100%', paddingLeft: '20px' }}
@@ -731,44 +761,66 @@ const BrandMenuItem = ({ item, activeIndices, isFirstLevel, setSelectItem }) => 
   const translatedBrandName = useTranslatedText(item?.name);
 
   return (
-    <ListItem sx={{ flexDirection: 'column', padding: '0' }}>
-      <FormControlLabel
-        control={
-          <Checkbox checked={activeIndices.includes(item?.uid)} onClick={onHandleClickItem} />
-        }
-        label={
-          <Stack direction="row" alignItems="center" spacing={1}>
-            <TextMaxLine line={1}>{translatedBrandName}</TextMaxLine>
-            {isFirstLevel && item?.sub_categories?.length > 0 && (
-              <KeyboardArrowDownTwoToneIcon fontSize="small" />
-            )}
-          </Stack>
-        }
-        sx={{ width: '100%', margin: 0 }}
-      />
+    <m.div
+      variants={listItemVariants}
+      initial="hidden"
+      animate="visible"
+      exit="hidden"
+      style={{
+        maxWidth: 600,
+        flexShrink: 0,
+        overflow: 'hidden',
+      }}
+    >
+      <ListItem sx={{ flexDirection: 'column', padding: '0' }}>
+        <FormControlLabel
+          control={
+            <Checkbox
+              sx={{
+                // color: colors.themePrimary,
+                '&.Mui-checked': {
+                  color: colors.themePrimary,
+                },
+              }}
+              checked={activeIndices.includes(item?.uid)}
+              onClick={onHandleClickItem}
+            />
+          }
+          label={
+            <Stack direction="row" alignItems="center" spacing={1}>
+              <TextMaxLine line={1}>{translatedBrandName}</TextMaxLine>
+              {isFirstLevel && item?.sub_categories?.length > 0 && (
+                <KeyboardArrowDownTwoToneIcon fontSize="small" />
+              )}
+            </Stack>
+          }
+          sx={{ width: '100%', margin: 0 }}
+        />
 
-      <AnimatePresence>
-        {activeIndices.includes(item?.uid) && item?.sub_categories?.length > 0 && (
-          <m.ul
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="dropdown"
-            style={{ width: '100%', paddingLeft: '20px' }}
-          >
-            {item?.sub_categories.map((subItem, subKey) => (
-              <BrandMenuItem
-                key={subKey}
-                item={subItem}
-                activeIndices={activeIndices}
-                setSelectItem={setSelectItem}
-              />
-            ))}
-          </m.ul>
-        )}
-      </AnimatePresence>
-    </ListItem>
+        <AnimatePresence>
+          {activeIndices.includes(item?.uid) && item?.sub_categories?.length > 0 && (
+            <m.ul
+              variants={listItemVariants}
+              initial="hidden"
+              animate="visible"
+              exit="hidden"
+              transition={{ duration: 0.3 }}
+              className="dropdown"
+              style={{ width: '100%', paddingLeft: '20px' }}
+            >
+              {item?.sub_categories.map((subItem, subKey) => (
+                <BrandMenuItem
+                  key={subKey}
+                  item={subItem}
+                  activeIndices={activeIndices}
+                  setSelectItem={setSelectItem}
+                />
+              ))}
+            </m.ul>
+          )}
+        </AnimatePresence>
+      </ListItem>
+    </m.div>
   );
 };
 
@@ -811,6 +863,12 @@ const DynamicSingleSelectInputGroup = ({
                   <Checkbox
                     checked={currentSelected === item}
                     onClick={(e) => onHandleClickItem(e, item)}
+                    sx={{
+                      // color: colors.themePrimary,
+                      '&.Mui-checked': {
+                        color: colors.themePrimary,
+                      },
+                    }}
                   />
                 }
                 label={label(item)}
@@ -862,6 +920,12 @@ const DynamicMultiSelectInputGroup = ({
                   <Checkbox
                     checked={currentSelected.includes(item)}
                     onClick={(e) => onHandleClickItem(e, item)}
+                    sx={{
+                      // color: colors.themePrimary,
+                      '&.Mui-checked': {
+                        color: colors.themePrimary,
+                      },
+                    }}
                   />
                 }
                 label={label(item)}

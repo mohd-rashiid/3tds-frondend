@@ -44,6 +44,8 @@ import RHFPhoneField from 'src/components/hook-form/rhf-phone-input-new';
 // import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 import FormProvider, { RHFTextField, RHFRadioGroup } from 'src/components/hook-form';
 
+import AddressFormLoading from './address-form-loading';
+
 const NewAddressSchema = Yup.object().shape({
   name: Yup.string(),
   first_name: Yup.string(),
@@ -127,7 +129,7 @@ export default function AddressForm({
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
 
   const { createAddressLoading, addressDetail } = useSelector(getProfileState);
-  const { shippingSettings, states, country, district, basicSettings } =
+  const { shippingSettings, states, country, district, basicSettings, loading } =
     useSelector(getSettingsState);
 
   // get address details
@@ -190,8 +192,6 @@ export default function AddressForm({
       }) || [],
     [default_country?.title?.english, default_country?.uid]
   );
-
-  console.log(default_country);
 
   const defaultCountry = useMemo(
     () =>
@@ -680,70 +680,76 @@ export default function AddressForm({
   };
 
   const FormContent = (
-    <FormProvider methods={methods} onSubmit={handleSubmit(onHandleSubmit)}>
-      <Stack spacing={1}>
-        {!isBillingAddress && (
-          <RHFRadioGroup
-            row
-            name="tag"
-            options={[
-              { label: 'Home', value: 'HOME' },
-              { label: 'Work', value: 'WORK' },
-            ]}
-            sx={{ mb: 1 }}
-          />
-        )}
-
-        <Box
-          rowGap={2}
-          columnGap={2}
-          display="grid"
-          gridTemplateColumns={{
-            xs: 'repeat(1, 1fr)',
-            sm: 'repeat(2, 1fr)',
-          }}
-        >
-          {shippingInputs?.map((item, key) => (
-            <Fragment key={key}>{handleRenderInputs(item)}</Fragment>
-          ))}
-
-          {isBillingAddress && (
-            <Box gridColumn="span 1">
-              <RHFTextField
-                name="tax_id"
-                label="Tax Id"
-                type="string"
-                placeholder="Enter tax id"
-                required={false}
-                shrink
+    <>
+      {loading ? (
+        <AddressFormLoading />
+      ) : (
+        <FormProvider methods={methods} onSubmit={handleSubmit(onHandleSubmit)}>
+          <Stack spacing={1}>
+            {!isBillingAddress && (
+              <RHFRadioGroup
+                row
+                name="tag"
+                options={[
+                  { label: 'Home', value: 'HOME' },
+                  { label: 'Work', value: 'WORK' },
+                ]}
+                sx={{ mb: 1 }}
               />
-            </Box>
-          )}
-        </Box>
-      </Stack>
+            )}
 
-      <Stack direction="row" justifyContent="flex-end" spacing={2} mt={2}>
-        <LoadingButton
-          type="submit"
-          color="primary"
-          variant="outlined"
-          loading={isSubmitting || createAddressLoading}
-        >
-          {(() => {
-            if (variant === 'popup') {
-              if (updateDataId) {
+            <Box
+              rowGap={2}
+              columnGap={2}
+              display="grid"
+              gridTemplateColumns={{
+                xs: 'repeat(1, 1fr)',
+                sm: 'repeat(2, 1fr)',
+              }}
+            >
+              {shippingInputs?.map((item, key) => (
+                <Fragment key={key}>{handleRenderInputs(item)}</Fragment>
+              ))}
+
+              {isBillingAddress && (
+                <Box gridColumn="span 1">
+                  <RHFTextField
+                    name="tax_id"
+                    label="Tax Id"
+                    type="string"
+                    placeholder="Enter tax id"
+                    required={false}
+                    shrink
+                  />
+                </Box>
+              )}
+            </Box>
+          </Stack>
+
+          <Stack direction="row" justifyContent="flex-end" spacing={2} mt={2}>
+            <LoadingButton
+              type="submit"
+              color="primary"
+              variant="outlined"
+              loading={isSubmitting || createAddressLoading}
+            >
+              {(() => {
+                if (variant === 'popup') {
+                  if (updateDataId) {
+                    return getText('save_address');
+                  }
+                  return getText('deliver_to_this_address');
+                }
+                if (isBillingAddress) {
+                  return 'Save billing address';
+                }
                 return getText('save_address');
-              }
-              return getText('deliver_to_this_address');
-            }
-            if (isBillingAddress) {
-              return 'Save billing address';
-            }
-            return getText('save_address');
-          })()}
-        </LoadingButton>
-      </Stack>
-    </FormProvider>
+              })()}
+            </LoadingButton>
+          </Stack>
+        </FormProvider>
+      )}
+    </>
   );
 
   if (variant === 'popup') {

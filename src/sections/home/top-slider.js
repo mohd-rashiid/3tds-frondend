@@ -87,7 +87,7 @@ export default function TopSlider() {
                 top: 33,
                 left: 0,
                 zIndex: 3,
-                width: '100%', // Adjust width based on your needs
+                width: '100%',
               }}
             >
               <Stack>

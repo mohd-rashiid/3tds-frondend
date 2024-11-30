@@ -106,7 +106,7 @@ export default function AllCategoryDropdownList({ data }) {
           }}
         >
           {data?.map((item, key) => (
-            <m.div key={key} variants={listItemVariants} style={{ marginBottom: 8 }}>
+            <m.div key={key} variants={listItemVariants} style={{ marginBottom: 0 }}>
               <OspLink
                 href={paths.public.categoryView(item?.name?.english?.replace(/ /g, '-'))}
                 sx={{ '&:hover': { textDecoration: 'none' } }}
@@ -118,6 +118,8 @@ export default function AllCategoryDropdownList({ data }) {
                   position="relative"
                   sx={{
                     '&:hover': { backgroundColor: '#EAE9E9' },
+                    paddingTop: '10px',
+                    paddingBottom: '10px',
                   }}
                   px={1}
                   py={0.7}

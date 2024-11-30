@@ -85,6 +85,7 @@ export const getProductState = createSelector([selectProduct], (product) => ({
 
 export const getGroupState = createSelector([selectGroup], (group) => ({
   groups: group.groups,
+  loading: group.loading,
 }));
 
 export const getBannerState = createSelector([selectBanners], (banner) => ({
@@ -102,12 +103,12 @@ export const getSettingsState = createSelector([selectSettings], (settings) => (
   legalSettings: settings.legalSettings,
   shippingSettings: settings.shippingSettings,
   pickupLocations: settings.pickupLocations,
-
   states: settings.states,
   country: settings.country,
   district: settings.district,
   SEOData: settings.SEOData,
   accountTab: settings.accountTab,
+  loading: settings.loading,
 }));
 
 export const getOrderState = createSelector([selectOrder], (order) => ({

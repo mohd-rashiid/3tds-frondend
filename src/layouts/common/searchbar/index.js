@@ -154,7 +154,7 @@ function Searchbar({ isFullPage }) {
             sx={{
               borderRadius: '4px',
               position: 'absolute',
-              top: '75px',
+              top: '50px',
               width: '97%',
               padding: 0,
               paddingBottom: '10px',

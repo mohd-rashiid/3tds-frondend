@@ -3,8 +3,8 @@ import { useMemo, useState, useEffect, useCallback } from 'react';
 
 import { Box } from '@mui/system';
 import Stack from '@mui/material/Stack';
-import { Chip, Grid } from '@mui/material';
 import Container from '@mui/material/Container';
+import { Chip, Grid, LinearProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
@@ -110,6 +110,7 @@ export default function ProductShopView() {
             onClose={openFilters.onFalse}
           />
         )}
+
         <ProductLimit
           sort={showLimit}
           onSort={handleShowLimit}
@@ -184,9 +185,17 @@ export default function ProductShopView() {
             {renderFilters}
           </Stack>
 
-          {(notFound || productsEmpty) && renderNotFound}
+          {!loading && (notFound || productsEmpty) && renderNotFound}
 
           <Box sx={{ padding: '10px' }}>
+            {loading ? (
+              <Box sx={{ width: '100%', px: 2, mb: 2 }}>
+                <LinearProgress color="info" />
+              </Box>
+            ) : (
+              ''
+            )}
+
             <ProductList
               products={products}
               pagination={{ currentPage, setCurrentPage, totalProducts, showLimit }}

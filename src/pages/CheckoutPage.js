@@ -20,6 +20,7 @@ export default function CheckoutPage() {
             'Complete your purchase securely with Buildex. Enjoy a seamless checkout experience with various payment options.',
         }}
       />
+
       <CheckoutView />
     </>
   );

@@ -7,4 +7,5 @@ export const colors = {
   themeLightGray: '#F2F2F2', // light grey
   themeGray: '#999', // light grey
   themeOrange: '#EBA337', // orange
+  themeLightBlue: '#DDEAFF', // light blue
 };

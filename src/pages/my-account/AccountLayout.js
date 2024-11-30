@@ -348,7 +348,7 @@ export default function AccountLayout({ children }) {
             )}
           </Grid>
           <Grid item xs={12} sm={12} md={9} lg={9} xl={9}>
-            <Stack width="100%" pl={isMobile ? 0 : 1.5}>
+            <Stack width="100%" sx={{ minHeight: '70vh' }} pb={2} pl={isMobile ? 0 : 1.5}>
               {children}
             </Stack>
           </Grid>
