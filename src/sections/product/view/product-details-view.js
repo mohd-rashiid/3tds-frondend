@@ -267,7 +267,8 @@ export default function ProductShopDetailsView({ id }) {
           sx={{
             fontWeight: 400,
             fontSize: isMobile ? '16px' : '16px',
-            marginBottom: isMobile ? '-4px' : '-2px',
+            // marginBottom: isMobile ? '-4px' : '-2px',
+            lineHeight: '22px',
           }}
         >
           {translateCurrencyText}
@@ -279,8 +280,9 @@ export default function ProductShopDetailsView({ id }) {
           variant="h4"
           sx={{
             fontSize: isMobile && '22px',
-            marginTop: isMobile && '-5px',
-            marginBottom: '-5px',
+            // marginTop: isMobile && '-5px',
+            // marginBottom: '-5px',
+            lineHeight: isMobile ? '25px' : '28px',
           }}
         >
           {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
@@ -292,7 +294,7 @@ export default function ProductShopDetailsView({ id }) {
           <Box
             // component="span"
             sx={{
-              color: 'text.disabled',
+              color: 'text.black',
               textDecoration: 'line-through',
               mr: 0.5,
               lineHeight: 'normal',
@@ -312,12 +314,7 @@ export default function ProductShopDetailsView({ id }) {
 
       {discountPercentage && (
         <m.div variants={childVariants} initial="hidden" animate="visible" custom={5}>
-          <Typography
-            mx={1}
-            variant="subtitle1"
-            color="black"
-            sx={{ color: colors.themeBlack, fontWeight: 700 }}
-          >
+          <Typography mx={1} variant="subtitle1" sx={{ color: colors.themeGreen, fontWeight: 700 }}>
             {discountPercentage}% {getText('off')}
           </Typography>
         </m.div>
