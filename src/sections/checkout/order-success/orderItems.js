@@ -81,20 +81,29 @@ function OrderItems({ orderSingleViewDetails }) {
             </Typography>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
               <Stack direction="row" mb={isMobile && 2}>
-                <Typography variant="subtitle2"> {getText('shipping_method')} : </Typography>
+                <Typography variant="subtitle2" sx={{ minWidth: '130px' }}>
+                  {' '}
+                  {getText('shipping_method')} :{' '}
+                </Typography>
                 <Typography ml={1} variant="body2" display="inline">
                   {deliveryType}{' '}
                 </Typography>
               </Stack>
               <Stack direction="row" mb={isMobile && 2}>
-                <Typography variant="subtitle2"> {getText('shipping_address')} : </Typography>
+                <Typography variant="subtitle2" sx={{ minWidth: '130px' }}>
+                  {' '}
+                  {getText('shipping_address')} :{' '}
+                </Typography>
                 <Stack ml={1}>
                   <AddressCard addressData={orderSingleViewDetails?.shipping_address} />
                 </Stack>
               </Stack>
 
               <Stack direction="row">
-                <Typography variant="subtitle2"> {getText('billing_address')} : </Typography>
+                <Typography variant="subtitle2" sx={{ minWidth: '130px' }}>
+                  {' '}
+                  {getText('billing_address')} :{' '}
+                </Typography>
                 {orderSingleViewDetails?.is_billing_same_as_shipping === true ? (
                   <Stack ml={1}>
                     <AddressCard addressData={orderSingleViewDetails?.shipping_address} />

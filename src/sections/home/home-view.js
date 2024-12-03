@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
 
 import { Box, Stack, Container } from '@mui/system';
+import { Typography, CircularProgress } from '@mui/material';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
@@ -152,10 +153,16 @@ export default function HomeView() {
 
       <div style={{ marginTop: '30px', marginBottom: '50px' }}>
         <InfiniteScroll
-          scrollThreshold={0.6}
+          scrollThreshold={0.8}
           dataLength={filteredFinalGp?.length ?? 0}
           next={HandleFetchNextPage}
           hasMore={pages < allPages}
+          loader={
+            <Stack alignItems="center" spacing={1} justifyContent="center" sx={{ my: 10 }}>
+              <Typography variant="body2">Hang on, loading inventory</Typography>
+              <CircularProgress color="success" size={20} />
+            </Stack>
+          }
         >
           <Stack spacing={5}>
             {orderedList?.map((group, idx) => (

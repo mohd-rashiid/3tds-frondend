@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { Helmet } from 'react-helmet-async';
 import VimeoPlayer from 'react-player/vimeo';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { useRef, useState, useEffect } from 'react';
@@ -86,7 +87,7 @@ const Banners = ({ bannerData }) => {
             return '550px';
           };
           return (
-            <SwiperSlide>
+            <SwiperSlide key={key}>
               <Box
                 sx={{
                   height: getHightTop(),
@@ -245,18 +246,24 @@ const ImageComp = ({ item, isMobile }) => {
   const transformedImage = useImageTransformation(item?.image?.url, 'w_1600', true);
 
   return (
-    <Image
-      alt="banner"
-      src={transformedImage}
-      sx={{}}
-      imageStyle={{
-        height: isMobile ? 'unset' : '550px',
-        objectFit: 'cover',
-        borderRadius: !isMobile && '15px',
-        aspectRatio: isMobile ? 'unset' : '16/9',
-      }}
-      // priority
-    />
+    <>
+      <Helmet>
+        <link rel="preload" as="image" href={transformedImage} />
+      </Helmet>
+      <Image
+        alt="banner"
+        src={transformedImage}
+        sx={{}}
+        loading="eager"
+        imageStyle={{
+          height: isMobile ? 'unset' : '550px',
+          objectFit: 'cover',
+          borderRadius: !isMobile && '15px',
+          aspectRatio: isMobile ? 'unset' : '16/9',
+        }}
+        // priority
+      />
+    </>
   );
 };
 

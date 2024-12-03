@@ -85,6 +85,7 @@ export const OrderSuccess = () => {
               {getText('go_to_my_orders')}
             </Button>
           </OspLink>
+
           <OspLink href={paths.public.home}>
             <Button
               size="large"

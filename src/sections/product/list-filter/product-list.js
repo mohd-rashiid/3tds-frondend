@@ -8,7 +8,7 @@ import Pagination, { paginationClasses } from '@mui/material/Pagination';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
 import ProductCardOne from '../cards/product-card-one';
-import { ProductItemSkeleton } from '../common/product-skeleton';
+import ProductListLoading from '../common/product-list-loading';
 
 // ----------------------------------------------------------------------
 
@@ -24,13 +24,7 @@ export default function ProductList({ isLarge, products, pagination, loading, ..
 
   const totalPages = Math.ceil(totalProducts / showLimit);
 
-  const renderSkeleton = (
-    <>
-      {[...Array(16)].map((_, index) => (
-        <ProductItemSkeleton key={index} />
-      ))}
-    </>
-  );
+  const renderSkeleton = <ProductListLoading />;
 
   const renderList = (
     <>
@@ -86,21 +80,27 @@ export default function ProductList({ isLarge, products, pagination, loading, ..
   return (
     <>
       {screenWidth > 400 ? (
-        <Box
-          gap={{ xs: 1.5, md: 3 }}
-          display="grid"
-          gridTemplateColumns={{
-            xs: 'repeat(2, 1fr)',
-            sm: 'repeat(3, 1fr)',
-            md: 'repeat(4, 1fr)',
-            lg: isLarge ? 'repeat(6, 1fr)' : 'repeat(5, 1fr)',
-            xl: 'repeat(6, 1fr)',
-          }}
-          width="100%"
-          {...other}
-        >
-          {loading ? renderSkeleton : renderList}
-        </Box>
+        <>
+          {loading ? (
+            renderSkeleton
+          ) : (
+            <Box
+              gap={{ xs: 1.5, md: 3 }}
+              display="grid"
+              gridTemplateColumns={{
+                xs: 'repeat(2, 1fr)',
+                sm: 'repeat(3, 1fr)',
+                md: 'repeat(4, 1fr)',
+                lg: isLarge ? 'repeat(6, 1fr)' : 'repeat(5, 1fr)',
+                xl: 'repeat(6, 1fr)',
+              }}
+              width="100%"
+              {...other}
+            >
+              {renderList}
+            </Box>
+          )}
+        </>
       ) : (
         <>{loading ? renderSkeleton : renderListMobile}</>
       )}

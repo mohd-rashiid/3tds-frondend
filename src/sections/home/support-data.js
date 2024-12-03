@@ -10,6 +10,7 @@ import Image from 'src/components/image';
 export default function Supports() {
   const getText = useLocalizedText();
   const { isMobile } = useScreenWidth();
+
   const featureData = [
     {
       logo: '/assets/images/home/img8.png',
@@ -32,6 +33,7 @@ export default function Supports() {
       description: getText('give_the_perfect_gift'),
     },
   ];
+
   return (
     <Grid
       item
