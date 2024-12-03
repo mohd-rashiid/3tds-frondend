@@ -260,12 +260,16 @@ export default function ProductShopDetailsView({ id }) {
   };
 
   const renderPriceBox = (
-    <Stack
-      sx={{ flexDirection: 'row', alignItems: 'center' }}
-      spacing={screenWidth < 600 ? 0.5 : 1}
-    >
+    <Stack sx={{ flexDirection: 'row', alignItems: 'end' }} spacing={screenWidth < 600 ? 0.5 : 1}>
       <m.div variants={childVariants} animate="visible" initial="hidden" custom={0}>
-        <Typography variant="h4" sx={{ fontWeight: 400, fontSize: isMobile && '16px' }}>
+        <Typography
+          variant="subtitle2"
+          sx={{
+            fontWeight: 400,
+            fontSize: isMobile ? '16px' : '16px',
+            marginBottom: isMobile ? '-4px' : '-2px',
+          }}
+        >
           {translateCurrencyText}
         </Typography>
       </m.div>
@@ -276,6 +280,7 @@ export default function ProductShopDetailsView({ id }) {
           sx={{
             fontSize: isMobile && '22px',
             marginTop: isMobile && '-5px',
+            marginBottom: '-5px',
           }}
         >
           {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
@@ -285,7 +290,7 @@ export default function ProductShopDetailsView({ id }) {
       {offerPrice && offerPrice < product?.price && (
         <m.div variants={childVariants} initial="hidden" animate="visible" custom={4}>
           <Box
-            component="span"
+            // component="span"
             sx={{
               color: 'text.disabled',
               textDecoration: 'line-through',
@@ -307,7 +312,7 @@ export default function ProductShopDetailsView({ id }) {
 
       {discountPercentage && (
         <m.div variants={childVariants} initial="hidden" animate="visible" custom={5}>
-          <Typography mx={1} variant="subtitle1" color="#26883A" sx={{ fontWeight: 700 }}>
+          <Typography mx={1} variant="subtitle1" sx={{ color: colors.themeBlack, fontWeight: 700 }}>
             {discountPercentage}% {getText('off')}
           </Typography>
         </m.div>
