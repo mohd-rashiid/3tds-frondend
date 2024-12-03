@@ -312,7 +312,12 @@ export default function ProductShopDetailsView({ id }) {
 
       {discountPercentage && (
         <m.div variants={childVariants} initial="hidden" animate="visible" custom={5}>
-          <Typography mx={1} variant="subtitle1" sx={{ color: colors.themeBlack, fontWeight: 700 }}>
+          <Typography
+            mx={1}
+            variant="subtitle1"
+            color="black"
+            sx={{ color: colors.themeBlack, fontWeight: 700 }}
+          >
             {discountPercentage}% {getText('off')}
           </Typography>
         </m.div>
