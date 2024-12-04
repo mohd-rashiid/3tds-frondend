@@ -8,10 +8,10 @@ export const paths = {
   contactUs: '/contact-us',
   faq: '/faq',
   legal: {
-    returnPolicy: `/${ROOTS.Legal}/return-policy`,
-    termsAndConditions: `/${ROOTS.Legal}/terms-and-conditions`,
-    privacyPolicy: `/${ROOTS.Legal}/privacy-policy`,
-    shippingPolicy: `/${ROOTS.Legal}/shipping-policy`,
+    returnPolicy: `/return-policy`,
+    termsAndConditions: `/terms-and-conditions`,
+    privacyPolicy: `/privacy-policy`,
+    shippingPolicy: `/shipping-policy`,
   },
 
   comingSoon: '/coming-soon',
