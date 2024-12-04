@@ -14,8 +14,8 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 import { colors } from 'src/utils/colors';
 
 import { fetchBanners } from 'src/server/slice/bannerSlice';
-import { fetchAllProducts, productFilterObjectState } from 'src/server/slice/productSlice';
 import { fetchCategoryDetail, fetchCategoriesByHierarchy } from 'src/server/slice/categorySlice';
+import { fetchAllCategoryProducts, productFilterObjectState } from 'src/server/slice/productSlice';
 import { getBannerState, getProductState, getCategoriesState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
@@ -23,6 +23,7 @@ import EmptyContent from 'src/components/empty-content';
 
 import Banners from 'src/sections/home/banners';
 import ProductList from 'src/sections/product/list-filter/product-list';
+import ProductListLoading from 'src/sections/product/common/product-list-loading';
 
 import { CategoryItemSkeleton } from '../category-skeleton';
 
@@ -37,13 +38,14 @@ const CategorySingleView = ({ params }) => {
     categoryDetails,
     categoriesByHierarchy: serverCategoriesByHierarchy,
   } = useSelector(getCategoriesState);
+
   const categoryId = categoryDetails?.uid;
 
   const categoriesByHierarchy = serverCategoriesByHierarchy;
 
   const {
-    products: productsByCategory,
-    loading,
+    categoryProducts: productsByCategory,
+    categoryProdLoading,
     productFilterObject,
   } = useSelector(getProductState);
 
@@ -137,30 +139,32 @@ const CategorySingleView = ({ params }) => {
     if (!modifiedObject?.price) delete modifiedObject.price;
 
     return modifiedObject;
-  }, [productFilterObject]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [productFilterObject?.filter_data?.categories]);
 
   useEffect(() => {
-    const fetchProducts = async () => {
-      const credentials = {
-        page: currentPage,
-        search: productFilterObject?.search,
-        limit: showLimit,
-        state: {
-          filter_data: modifiedFilterData,
-          sort_data: productFilterObject?.sort_data,
-        },
+    if (productFilterObject?.filter_data?.categories) {
+      const fetchProducts = async () => {
+        const credentials = {
+          page: currentPage,
+          search: '',
+          limit: 30,
+          state: {
+            filter_data: modifiedFilterData,
+            // sort_data: productFilterObject?.sort_data,
+          },
+        };
+        dispatch(fetchAllCategoryProducts(credentials));
       };
-      dispatch(fetchAllProducts(credentials));
-    };
 
-    fetchProducts();
+      fetchProducts();
+    }
   }, [
     currentPage,
     dispatch,
     modifiedFilterData,
-    productFilterObject?.search,
-    productFilterObject?.sort_data,
-    showLimit,
+    productFilterObject.categories,
+    productFilterObject?.filter_data?.categories,
   ]);
 
   // category filter
@@ -261,9 +265,52 @@ const CategorySingleView = ({ params }) => {
     visible: { opacity: 1, x: 0 },
   };
 
+  const [showNotFound, setShowNotFound] = useState(false);
+
+  // useEffect(() => {
+  //   if (products?.length <= 0) {
+  //     const timer = setTimeout(() => {
+  //       setShowNotFound(true);
+  //     }, 3000);
+
+  //     // Cleanup function
+  //     return () => clearTimeout(timer);
+  //   }
+
+  //   // Explicitly return undefined for clarity and to satisfy linting
+  //   return undefined;
+
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [productsByCategory?.products]);
+
+  useEffect(() => {
+    let timer;
+
+    if (products?.length <= 0) {
+      timer = setTimeout(() => {
+        setShowNotFound(true);
+      }, 3000);
+    }
+
+    return () => {
+      if (timer) {
+        clearTimeout(timer);
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [productsByCategory?.products]);
+
+  const renderNotFountContent = () => {
+    if (showNotFound) {
+      return renderNotFound;
+    }
+
+    return <ProductListLoading />;
+  };
+
   return (
     <Stack mb={screenWidth < 600 && 15} mt={handleMarginTop()}>
-      {categoryLoading ? (
+      {!categoryName && categoryLoading ? (
         <CategoryItemSkeleton />
       ) : (
         <Box sx={{ mb: 4 }}>
@@ -426,13 +473,20 @@ const CategorySingleView = ({ params }) => {
                 </Stack>
               )}
             </Grid>
-            {products?.length <= 0 && renderNotFound}
-            <ProductList
-              isLarge
-              products={products}
-              pagination={{ currentPage, setCurrentPage, totalProducts, showLimit }}
-              loading={loading}
-            />
+
+            {/* {!categoryLoading && categoryName && products?.length <= 0 && renderNotFound} */}
+            {products?.length ? (
+              <Stack sx={{ minHeight: '500px' }}>
+                <ProductList
+                  isLarge
+                  products={products}
+                  pagination={{ currentPage, setCurrentPage, totalProducts, showLimit }}
+                  loading={categoryProdLoading}
+                />
+              </Stack>
+            ) : (
+              renderNotFountContent()
+            )}
           </Container>
         </Box>
       )}

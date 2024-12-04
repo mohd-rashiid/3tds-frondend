@@ -64,7 +64,7 @@ export default function Supports() {
               }}
             />
 
-            <Stack ml={isMobile ? 1 : 2} sx={isMobile && { flex: 1 }}>
+            <Stack ml={isMobile ? 1 : 2} sx={isMobile ? { flex: 1 } : {}}>
               <Typography color="black" fontSize={isMobile ? 13 : 18} fontWeight={500}>
                 {item?.title}
               </Typography>
