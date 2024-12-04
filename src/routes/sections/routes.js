@@ -53,9 +53,9 @@ const publicRoutes = [
 
       { path: 'cart', element: <CartPage /> },
 
-      { path: 'legal/privacy-policy', element: <PrivacyPolicyPage /> },
-      { path: 'legal/terms-and-conditions', element: <TeamsAndCondition /> },
-      { path: 'legal/shipping-policy', element: <PrivacyPolicyPage /> },
+      { path: 'privacy-policy', element: <PrivacyPolicyPage /> },
+      { path: 'terms-and-conditions', element: <TeamsAndCondition /> },
+      { path: 'shipping-policy', element: <PrivacyPolicyPage /> },
 
       { path: 'login', element: <LoginPage /> },
     ],
