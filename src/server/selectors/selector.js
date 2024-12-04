@@ -81,6 +81,8 @@ export const getProductState = createSelector([selectProduct], (product) => ({
   productGroups: product.productGroups,
   checkProductPurchaseStatus: product.checkProductPurchaseStatus,
   searchedProduct: product.searchedProduct,
+  categoryProducts: product.categoryProducts,
+  categoryProdLoading: product.categoryProdLoading,
 }));
 
 export const getGroupState = createSelector([selectGroup], (group) => ({
