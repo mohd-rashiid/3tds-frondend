@@ -55,6 +55,24 @@ export const fetchAllProducts = createAsyncThunk(
   }
 );
 
+export const fetchAllCategoryProducts = createAsyncThunk(
+  'product/fetchCategoryProducts',
+  async ({ page, search, limit, state }, { rejectWithValue }) => {
+    try {
+      const response = await post(
+        `/product/user/all?page=${page}&search=${search}&limit=${limit}`,
+        state
+      );
+      if (response.status === 2000) {
+        return response.data;
+      }
+      return rejectWithValue(response.message || 'Something went wrong');
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.message || 'Network Error');
+    }
+  }
+);
+
 // get product details
 export const fetchProductDetails = createAsyncThunk(
   'product/fetchProductDetails',
@@ -157,6 +175,8 @@ const productSlice = createSlice({
     relatedProductLoading: false,
     error: null,
     products: [],
+    categoryProducts: [],
+    categoryProdLoading: false,
     productFilterObject: defaultFilterState,
     productDetails: {},
     productGroups: [],
@@ -302,6 +322,20 @@ const productSlice = createSlice({
       })
       .addCase(fetchAllProducts.rejected, (state, action) => {
         state.loading = false;
+        state.error = action.error.message;
+      });
+    builder
+      .addCase(fetchAllCategoryProducts.pending, (state) => {
+        state.categoryProdLoading = true;
+      })
+      // cache
+      .addCase(fetchAllCategoryProducts.fulfilled, (state, action) => {
+        state.categoryProdLoading = false;
+        state.categoryProducts = action.payload;
+        state.error = null;
+      })
+      .addCase(fetchAllCategoryProducts.rejected, (state, action) => {
+        state.categoryProdLoading = false;
         state.error = action.error.message;
       });
     builder

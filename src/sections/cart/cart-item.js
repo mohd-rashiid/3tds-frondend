@@ -7,9 +7,6 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { IconButton, Typography } from '@mui/material';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 
-import { paths } from 'src/routes/paths';
-import { useRouter } from 'src/routes/hooks';
-
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import { useGetToken } from 'src/hooks/useHandleSessions';
@@ -22,6 +19,7 @@ import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCa
 import { TOKEN_PREFIX } from 'src/server/http';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 import { fetchWishListUpdate } from 'src/server/slice/userSlice';
+import { triggerLoginPopup } from 'src/server/slice/authentication';
 
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
@@ -38,7 +36,6 @@ export default function CartProductList({ cartItem }) {
   const { isSuccess, token } = useGetToken(TOKEN_PREFIX);
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  const route = useRouter();
   const isSmallDevice = screenWidth < 670;
 
   const product = cartItem?.product;
@@ -79,7 +76,7 @@ export default function CartProductList({ cartItem }) {
       };
       dispatch(fetchWishListUpdate(credentials));
     } else {
-      route.push(paths.public.login);
+      dispatch(triggerLoginPopup({ state: true }));
     }
   };
 

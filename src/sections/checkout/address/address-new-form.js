@@ -284,7 +284,7 @@ export default function AddressForm({
     reset,
     formState: { isSubmitting },
     control,
-    // watch,
+    watch,
   } = methods;
 
   const handleClose = () => {
@@ -383,40 +383,9 @@ export default function AddressForm({
 
   const handleInputName = (name) => name.toLowerCase();
 
-  // state
-  const [stateSearchText, setStateSearchText] = useState('');
-  const stateClicked = useBoolean(false);
-
-  useEffect(() => {
-    if (stateClicked.value) {
-      const credentials = {
-        state: {
-          filter_data: {
-            is_deleted: false,
-            is_active: true,
-          },
-        },
-        page: 1,
-        search: stateSearchText,
-        limit: 10,
-      };
-      dispatch(fetchStates(credentials));
-    }
-  }, [dispatch, stateClicked.value, stateSearchText]);
-
-  const stateOptions = states?.states
-    ? states?.states?.map((item) => {
-        // eslint-disable-next-line react-hooks/rules-of-hooks
-        const label = useTranslatedText(item?.title);
-        return {
-          ...item,
-          label,
-          value: item?.uid,
-        };
-      })
-    : [];
-
   // country
+  const selectedCountry = watch('country');
+
   const [countrySearchText, setCountrySearchText] = useState('');
   const countryClicked = useBoolean(false);
 
@@ -449,6 +418,41 @@ export default function AddressForm({
     [country?.countries]
   );
 
+  // state
+  const selectedState = watch('state');
+  const [stateSearchText, setStateSearchText] = useState('');
+  const stateClicked = useBoolean(false);
+
+  useEffect(() => {
+    if (stateClicked.value) {
+      const credentials = {
+        state: {
+          filter_data: {
+            is_deleted: false,
+            is_active: true,
+            country: selectedCountry?.value,
+          },
+        },
+        page: 1,
+        search: stateSearchText,
+        limit: 10,
+      };
+      dispatch(fetchStates(credentials));
+    }
+  }, [dispatch, selectedCountry, stateClicked.value, stateSearchText]);
+
+  const stateOptions = states?.states
+    ? states?.states?.map((item) => {
+        // eslint-disable-next-line react-hooks/rules-of-hooks
+        const label = useTranslatedText(item?.title);
+        return {
+          ...item,
+          label,
+          value: item?.uid,
+        };
+      })
+    : [{ label: 'Loading...', value: 'loading' }];
+
   // district
   const [districtSearchText, setDistrictSearchText] = useState('');
   const districtClicked = useBoolean(false);
@@ -460,6 +464,7 @@ export default function AddressForm({
           filter_data: {
             is_deleted: false,
             is_active: true,
+            state: selectedState?.value,
           },
         },
         page: 1,
@@ -468,7 +473,7 @@ export default function AddressForm({
       };
       dispatch(fetchDistrict(credentials));
     }
-  }, [dispatch, districtClicked?.value, districtSearchText]);
+  }, [dispatch, districtClicked?.value, districtSearchText, selectedState?.value]);
 
   const districtOptions = district?.districts
     ? district?.districts?.map((item) => {
@@ -480,7 +485,7 @@ export default function AddressForm({
           value: item?.uid,
         };
       })
-    : [];
+    : [{ label: 'Loading...', value: 'loading' }];
 
   const handleRenderInputs = (input) => {
     const span = isMobile ? 'span 2' : 'span 1';
@@ -518,6 +523,7 @@ export default function AddressForm({
                       InputLabelProps={{ shrink: true }}
                     />
                   )}
+                  getOptionDisabled={(option) => option.value === 'loading'}
                 />
               )}
             />
@@ -557,6 +563,7 @@ export default function AddressForm({
                       InputLabelProps={{ shrink: true }}
                     />
                   )}
+                  getOptionDisabled={(option) => option.value === 'loading'}
                 />
               )}
             />

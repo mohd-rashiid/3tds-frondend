@@ -51,6 +51,7 @@ export const getAuthState = createSelector([selectAuth], (auth) => ({
   loading: auth.loading,
   guestUserLoading: auth.guestUserLoading,
   otpData: auth.otpData,
+  loginPopup: auth.loginPopup,
 }));
 
 export const getOrderSingleViewState = createSelector(
@@ -81,6 +82,8 @@ export const getProductState = createSelector([selectProduct], (product) => ({
   productGroups: product.productGroups,
   checkProductPurchaseStatus: product.checkProductPurchaseStatus,
   searchedProduct: product.searchedProduct,
+  categoryProducts: product.categoryProducts,
+  categoryProdLoading: product.categoryProdLoading,
 }));
 
 export const getGroupState = createSelector([selectGroup], (group) => ({

@@ -82,8 +82,6 @@ export default function CheckoutView() {
         },
       };
 
-      console.log(credentials);
-
       dispatch(updateOrder(credentials));
       dispatch(handleOrderLocalData(credentials));
     }

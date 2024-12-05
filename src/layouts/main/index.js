@@ -23,6 +23,8 @@ import {
 
 import { SplashScreen } from 'src/components/loading-screen';
 
+import LoginPopup from 'src/sections/authentication/loginPopup';
+
 import Header from './header';
 import Footer from './footer';
 import MobileHeader from './mobileHeader';
@@ -94,6 +96,8 @@ export default function MainLayout({ children }) {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: 1, paddingBottom: '20px' }}>
+      <LoginPopup />
+
       {isMobile ? <MobileHeader /> : <Header />}
 
       <Box

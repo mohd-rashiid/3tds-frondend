@@ -14,9 +14,6 @@ import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import { IconButton, Typography, useMediaQuery } from '@mui/material';
 import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
 
-import { paths } from 'src/routes/paths';
-import { useRouter } from 'src/routes/hooks';
-
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import { useGetToken } from 'src/hooks/useHandleSessions';
 import useTranslatedText from 'src/hooks/useTranslatedText';
@@ -24,6 +21,7 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 
 import { TOKEN_PREFIX } from 'src/server/http';
 import { getProfileState } from 'src/server/selectors/selector';
+import { triggerLoginPopup } from 'src/server/slice/authentication';
 import { fetchWishListUpdate, fetchIsWishlistCheck } from 'src/server/slice/userSlice';
 
 import Label from 'src/components/label';
@@ -60,7 +58,6 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const { isSuccess, token } = useGetToken(TOKEN_PREFIX);
-  const route = useRouter();
   const { isWishList } = useSelector(getProfileState);
 
   const refWishList = useRef();
@@ -145,7 +142,7 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
       };
       dispatch(fetchWishListUpdate(credentials));
     } else {
-      route.push(paths.public.login);
+      dispatch(triggerLoginPopup({ state: true }));
     }
   };
 
