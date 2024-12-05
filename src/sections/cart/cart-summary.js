@@ -228,7 +228,7 @@ export default function CartSummary({ priceDetails }) {
         ''
       )}
 
-      {total_discount && !token && (
+      {total_discount && !token ? (
         <Stack direction="row" justifyContent="space-between">
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             Total Discount
@@ -243,6 +243,8 @@ export default function CartSummary({ priceDetails }) {
             )}
           </Typography>
         </Stack>
+      ) : (
+        ''
       )}
     </>
   );
