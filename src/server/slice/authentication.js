@@ -125,10 +125,14 @@ const authenticationSlice = createSlice({
     loginData: {},
     otpData: {},
     guestUserLoading: false,
+    loginPopup: false,
   },
   reducers: {
     clearBannerState: (state) => {
       state.banners = [];
+    },
+    triggerLoginPopup: (state, action) => {
+      state.loginPopup = action.payload.state;
     },
   },
   extraReducers: (builder) => {
@@ -176,6 +180,6 @@ const authenticationSlice = createSlice({
   },
 });
 
-export const { clearBannerState } = authenticationSlice.actions;
+export const { clearBannerState, triggerLoginPopup } = authenticationSlice.actions;
 
 export default authenticationSlice.reducer;

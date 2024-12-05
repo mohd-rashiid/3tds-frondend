@@ -13,6 +13,10 @@ import FormHelperText from '@mui/material/FormHelperText';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
+import Iconify from 'src/components/iconify';
+
+import PaymentNewCardDialog from './payment-new-card-dialog';
+
 // ----------------------------------------------------------------------
 
 export default function CheckoutPaymentMethods({ options, cardOptions, ...other }) {

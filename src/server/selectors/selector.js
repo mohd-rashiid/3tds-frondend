@@ -51,6 +51,7 @@ export const getAuthState = createSelector([selectAuth], (auth) => ({
   loading: auth.loading,
   guestUserLoading: auth.guestUserLoading,
   otpData: auth.otpData,
+  loginPopup: auth.loginPopup,
 }));
 
 export const getOrderSingleViewState = createSelector(

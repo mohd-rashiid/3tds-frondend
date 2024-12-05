@@ -72,13 +72,28 @@ const useHandleCart = ({ product }) => {
     }
 
     updatedCart.items_price = 0;
+    updatedCart.total_discount = 0;
+
     updatedCart.cart_items.forEach((item) => {
-      // eslint-disable-next-line react-hooks/rules-of-hooks
-      const itemPrice = useProductOfferPriceCalculator(item).offerPrice || item.product?.price || 0;
+      const itemPrice = item.product?.offer_price || item.product?.price || 0;
+      const originalPrice = item.product?.price || 0;
+
       updatedCart.items_price += itemPrice * item.quantity;
+      if (item.product?.offer_price) {
+        updatedCart.total_discount += (originalPrice - itemPrice) * item.quantity;
+      }
     });
 
-    updatedCart.total_price = (updatedCart?.items_price ?? 0) - (updatedCart.total_discount ?? 0);
+    updatedCart.total_price = updatedCart.items_price;
+
+    // updatedCart.items_price = 0;
+    // updatedCart.cart_items.forEach((item) => {
+    //   // eslint-disable-next-line react-hooks/rules-of-hooks
+    //   const itemPrice = useProductOfferPriceCalculator(item).offerPrice || item.product?.price || 0;
+    //   updatedCart.items_price += itemPrice * item.quantity;
+    // });
+
+    // updatedCart.total_price = (updatedCart?.items_price ?? 0) - (updatedCart.total_discount ?? 0);
 
     const credentials = {
       state: {
