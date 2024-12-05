@@ -88,11 +88,11 @@ export default function CheckoutBillingAddress({
         },
         page: 1,
         search: pickupSearchText,
-        limit: 10,
+        limit: pickupLocations?.total || 10,
       };
       dispatch(fetchPickupLocation(credentials));
     }
-  }, [deliveryType, dispatch, pickupSearchText]);
+  }, [deliveryType, dispatch, pickupLocations?.total, pickupSearchText]);
 
   const pickupOptions = pickupLocations?.pickupLocations?.map((item) => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -514,8 +514,8 @@ export default function CheckoutBillingAddress({
                         <TextField
                           size="small"
                           {...params}
-                          label={getText('choose_pickup_point')}
-                          placeholder={getText('choose_pickup_point')}
+                          label={getText('search_pickup_point')}
+                          placeholder={getText('search_pickup_point')}
                           required
                           onChange={(e) => setPickupSearchText(e.target.value)}
                         />

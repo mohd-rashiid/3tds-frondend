@@ -1,10 +1,10 @@
 import * as Yup from 'yup';
+import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
 import { useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
-// import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
 
 import { LoadingButton } from '@mui/lab';
 import EastIcon from '@mui/icons-material/East';
@@ -29,10 +29,9 @@ import { loginUser, verifyOtp, guestUserLogin } from 'src/server/slice/authentic
 
 import OspLink from 'src/components/link/osp-link';
 import FormProvider, { RHFCode } from 'src/components/hook-form';
-// import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 import RHFPhoneField from 'src/components/hook-form/rhf-phone-input-new';
 
-const LoginView = () => {
+const LoginView = ({ type = 'normal' }) => {
   const dispatch = useDispatch();
   const route = useRouter();
   const getText = useLocalizedText();
@@ -169,7 +168,11 @@ const LoginView = () => {
 
   const renderHead = (
     <Stack spacing={2} sx={{ mb: 4 }}>
-      <Typography variant="h4">{getText('login_to_buildex')}</Typography>
+      {type === 'normal' ? (
+        <Typography variant="h4">{getText('login_to_buildex')}</Typography>
+      ) : (
+        <Typography variant="subtitle1">{getText('login_to_buildex')}</Typography>
+      )}
       {otp && (
         <Typography component="div" display="flex" alignItems="center" gap={0.5} variant="body2">
           {`${getText('otp_Sent_to')} ${mobileNumber}`}
@@ -262,7 +265,7 @@ const LoginView = () => {
         <Box>
           <LoadingButton
             fullWidth
-            size="large"
+            size={type === 'normal' ? 'large' : 'medium'}
             type="submit"
             variant="contained"
             loading={loading || isSubmitting}
@@ -274,13 +277,24 @@ const LoginView = () => {
           >
             {otp ? `${getText('verify')}` : `${getText('get_otp')}`}
           </LoadingButton>
-          <Typography variant="subtitle1" textAlign="center" py={0.5}>
-            {getText('or')}
-          </Typography>
+          {type === 'normal' ? (
+            <Typography variant="subtitle1" textAlign="center" py={0.5}>
+              {getText('or')}
+            </Typography>
+          ) : (
+            <p
+              style={{
+                height: '0px',
+                margin: '5px',
+              }}
+            >
+              &nbsp;
+            </p>
+          )}
           <LoadingButton
             fullWidth
             variant="outlined"
-            size="large"
+            size={type === 'normal' ? 'large' : 'medium'}
             type="button"
             loading={guestUserLoading}
             onClick={handleGuestLogin}
@@ -299,40 +313,52 @@ const LoginView = () => {
     return 0;
   };
 
+  const mainContent = (
+    <>
+      {renderHead}
+      <Stack spacing={2.5}>
+        {renderForm}
+        <Typography variant="caption" fontSize={13} textAlign="center" color="text.disabled">
+          {getText('by_signing_up_i_agree_to')}{' '}
+          <OspLink href={paths.legal.termsAndConditions}>
+            <Typography
+              color="#1C252E"
+              variant="caption"
+              fontSize={13}
+              sx={{ textDecoration: 'underline', cursor: 'pointer' }}
+            >
+              {getText('terms_of_use_login')}
+            </Typography>{' '}
+          </OspLink>
+          {getText('and')}{' '}
+          <OspLink href={paths.legal.privacyPolicy}>
+            <Typography
+              color="#1C252E"
+              variant="caption"
+              fontSize={13}
+              sx={{ textDecoration: 'underline', cursor: 'pointer' }}
+            >
+              {getText('privacy_policy')}
+            </Typography>
+          </OspLink>
+        </Typography>
+      </Stack>
+    </>
+  );
+
+  if (type === 'popup') {
+    return mainContent;
+  }
+
   return (
     <Stack direction="row" justifyContent="center" mt={getMarginTop()}>
-      <Card sx={{ my: 15, p: '16px', width: 420, minHeight: 400 }}>
-        {renderHead}
-        <Stack spacing={2.5}>
-          {renderForm}
-          <Typography variant="caption" fontSize={13} textAlign="center" color="text.disabled">
-            {getText('by_signing_up_i_agree_to')}{' '}
-            <OspLink href={paths.legal.termsAndConditions}>
-              <Typography
-                color="#1C252E"
-                variant="caption"
-                fontSize={13}
-                sx={{ textDecoration: 'underline', cursor: 'pointer' }}
-              >
-                {getText('terms_of_use_login')}
-              </Typography>{' '}
-            </OspLink>
-            {getText('and')}{' '}
-            <OspLink href={paths.legal.privacyPolicy}>
-              <Typography
-                color="#1C252E"
-                variant="caption"
-                fontSize={13}
-                sx={{ textDecoration: 'underline', cursor: 'pointer' }}
-              >
-                {getText('privacy_policy')}
-              </Typography>
-            </OspLink>
-          </Typography>
-        </Stack>
-      </Card>
+      <Card sx={{ my: 15, p: '16px', width: 420, minHeight: 400 }}>{mainContent}</Card>
     </Stack>
   );
 };
 
 export default LoginView;
+
+LoginView.propTypes = {
+  type: PropTypes.any,
+};

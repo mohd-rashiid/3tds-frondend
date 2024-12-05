@@ -58,15 +58,17 @@ export default function CartSummary({ priceDetails }) {
     items_price,
     total_coupon_discount,
     coupon_code,
-    // cod_charge,
+    cod_charge,
     total_shipping_price,
     // shipping_price,
     // shipping_discount,
     // tax_summary,
     // tax_value,
-    // total_discount,
+    total_discount,
     // total_offer_discount,
   } = priceDetails;
+
+  console.log(priceDetails);
 
   const [discountCode, setDiscountCode] = useState('');
 
@@ -165,14 +167,19 @@ export default function CartSummary({ priceDetails }) {
         </Typography>
       </Stack>
 
-      {/* <Stack direction="row" justifyContent="space-between">
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          {getText('cod_charge')}
-        </Typography>
-        <Typography variant="subtitle2">
-          {translateCurrencyText} {cod_charge}
-        </Typography>
-      </Stack> */}
+      {cod_charge && (
+        <Stack direction="row" justifyContent="space-between">
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            {getText('cod_charge')}{' '}
+            <Tooltip title="This can be adjusted in the payment section">
+              <span style={{ cursor: 'pointer' }}>*</span>
+            </Tooltip>
+          </Typography>
+          <Typography variant="subtitle2">
+            {translateCurrencyText} {cod_charge}
+          </Typography>
+        </Stack>
+      )}
 
       <Divider sx={{ borderStyle: 'dashed' }} />
 
@@ -221,20 +228,24 @@ export default function CartSummary({ priceDetails }) {
         ''
       )}
 
-      {/* <Stack direction="row" justifyContent="space-between">
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          Total Discount
-        </Typography>
-        <Typography variant="subtitle2" sx={{ color: 'green' }}>
-          {total_discount ? (
-            <>
-              - {translateCurrencyText} {total_discount}
-            </>
-          ) : (
-            '-'
-          )}
-        </Typography>
-      </Stack> */}
+      {total_discount && !token ? (
+        <Stack direction="row" justifyContent="space-between">
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            Total Discount
+          </Typography>
+          <Typography variant="subtitle2" sx={{ color: 'green' }}>
+            {total_discount ? (
+              <>
+                - {translateCurrencyText} {total_discount}
+              </>
+            ) : (
+              '-'
+            )}
+          </Typography>
+        </Stack>
+      ) : (
+        ''
+      )}
     </>
   );
 
@@ -312,9 +323,10 @@ export default function CartSummary({ priceDetails }) {
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
               {getText('shipping_fee')}{' '}
               <Tooltip title={`Exact ${getText('shipping_charge_calculated_at_checkout')}`}>
-                <span>*</span>
+                <span style={{ cursor: 'pointer' }}>*</span>
               </Tooltip>
             </Typography>
+
             {total_shipping_price ? (
               <Typography variant="subtitle2">
                 {translateCurrencyText}&nbsp;

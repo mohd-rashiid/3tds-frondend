@@ -301,6 +301,7 @@
   "choose_state": "Choose State",
   "select_your_state": "Select state",
   "choose_pickup_point": "Choose Pickup Point",
+  "search_pickup_point": "Search Pickup Point",
   "shop_now": "Shop now",
   "local_cart_syncing_to_server": "Local cart syncing to server",
   "cart_is_Empty_add_some_product": "Cart is Empty, add some product",
