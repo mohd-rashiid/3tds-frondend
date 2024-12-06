@@ -2,6 +2,8 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 import { useClearToken } from 'src/hooks/useHandleSessions';
 
+import { saveToCookies, getFromCookies } from 'src/utils/cookies';
+
 import { get, post, TOKEN_PREFIX } from '../http';
 
 // Thunk to fetchSeo
@@ -25,14 +27,24 @@ export const fetchCurrency = createAsyncThunk(
   'product/fetchCurrency',
   async ({ page, search, limit, state }, { rejectWithValue }) => {
     try {
-      const response = await post(
-        `/currency/user/all?page=${page}&search=${search}&limit=${limit}`,
-        state
-      );
-      if (response.status === 2000) {
-        return response.data;
+      const cachedData = getFromCookies('currency');
+
+      if (!cachedData?.timestamp) {
+        const response = await post(
+          `/currency/user/all?page=${page}&search=${search}&limit=${limit}`,
+          state
+        );
+        if (response.status === 2000) {
+          saveToCookies('currency', response.data);
+          return response.data;
+        }
+        return rejectWithValue(response.message || 'Something went wrong');
       }
-      return rejectWithValue(response.message || 'Something went wrong');
+
+      if (cachedData?.timestamp) {
+        return cachedData;
+      }
+      return '';
     } catch (error) {
       return rejectWithValue(error.response?.data?.message || 'Network Error');
     }
@@ -59,19 +71,30 @@ export const fetchPickupLocation = createAsyncThunk(
 );
 
 // Thunk to fetchPickupLocation
+// type : /all /basic /shipping /payment /legal
 export const fetchSettings = createAsyncThunk(
   'settings/all',
   async ({ type }, { rejectWithValue }) => {
-    // type : /all /basic /shipping /payment /legal
     try {
-      const response = await get(`/settings/user/${type}`);
-      if (response.status === 2000) {
-        return { ...response.data, uid: 123123123123, type };
+      const cachedData = getFromCookies(type);
+
+      if (!cachedData?.timestamp) {
+        const response = await get(`/settings/user/${type}`);
+        if (response.status === 2000) {
+          const finalData = { ...response.data, type };
+          saveToCookies(type, finalData);
+          return finalData;
+        }
+        if (response.message === 'Invalid token, Access denied!') {
+          useClearToken(TOKEN_PREFIX);
+        }
+        return rejectWithValue(response.message || 'Something went wrong');
       }
-      if (response.message === 'Invalid token, Access denied!') {
-        useClearToken(TOKEN_PREFIX);
+
+      if (cachedData?.timestamp) {
+        return cachedData;
       }
-      return rejectWithValue(response.message || 'Something went wrong');
+      return '';
     } catch (error) {
       return rejectWithValue(error.response?.data?.message || 'Network Error');
     }

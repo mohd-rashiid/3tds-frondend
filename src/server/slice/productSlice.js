@@ -1,6 +1,8 @@
 // store/productSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
+import { saveToCookies, getFromCookies } from 'src/utils/cookies';
+
 import { get, post } from '../http';
 // import { covertToJSON } from "../../util/stateToJson";
 
@@ -78,12 +80,21 @@ export const fetchProductDetails = createAsyncThunk(
   'product/fetchProductDetails',
   async ({ productName }, { rejectWithValue }) => {
     try {
-      const response = await get(`/product/user/single/${productName}`);
+      const cachedData = getFromCookies(productName);
 
-      if (response.status === 2000) {
-        return response.data;
+      if (!cachedData?.timestamp) {
+        const response = await get(`/product/user/single/${productName}`);
+
+        if (response.status === 2000) {
+          saveToCookies(productName, response.data);
+          return response.data;
+        }
+        return rejectWithValue(response.message || 'Something went wrong');
       }
-      return rejectWithValue(response.message || 'Something went wrong');
+      if (cachedData?.timestamp) {
+        return cachedData;
+      }
+      return '';
     } catch (error) {
       return rejectWithValue(error.response?.data?.message || 'Network Error');
     }
