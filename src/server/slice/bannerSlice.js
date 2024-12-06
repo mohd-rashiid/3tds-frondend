@@ -1,6 +1,8 @@
 // store/bannerSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
+import { saveToCookies, getFromCookies } from 'src/utils/cookies';
+
 import { post } from '../http';
 
 // Thunk to fetch banners
@@ -8,14 +10,24 @@ export const fetchBanners = createAsyncThunk(
   'banner/fetchBanners',
   async ({ page, search, limit, state }, { rejectWithValue }) => {
     try {
-      const response = await post(
-        `/banner/user/module/all?page=${page}&search=${search}&limit=${limit}`,
-        state
-      );
-      if (response.status === 2000) {
-        return response.data;
+      const module = state?.module;
+      const cachedData = getFromCookies(module);
+
+      if (!cachedData?.timestamp) {
+        const response = await post(
+          `/banner/user/module/all?page=${page}&search=${search}&limit=${limit}`,
+          state
+        );
+        if (response.status === 2000) {
+          saveToCookies(module, response.data);
+          return response.data;
+        }
+        return rejectWithValue(response.message || 'Something went wrong');
       }
-      return rejectWithValue(response.message || 'Something went wrong');
+      if (cachedData?.timestamp) {
+        return cachedData;
+      }
+      return '';
     } catch (error) {
       return rejectWithValue(error.response?.data?.message || 'Network Error');
     }

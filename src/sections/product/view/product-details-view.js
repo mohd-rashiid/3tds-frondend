@@ -147,6 +147,20 @@ export default function ProductShopDetailsView({ id }) {
     }
   };
 
+  useEffect(() => {
+    let timeoutId;
+
+    if (buyLoading) {
+      timeoutId = setTimeout(() => {
+        setBuyLoading(false);
+      }, 5000);
+    }
+
+    return () => {
+      clearTimeout(timeoutId);
+    };
+  }, [buyLoading]);
+
   const renderInventoryType = (
     <Box
       component="span"

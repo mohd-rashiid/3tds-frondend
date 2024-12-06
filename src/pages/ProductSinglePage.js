@@ -26,7 +26,7 @@ export default function ProductSinglePage() {
 
   useEffect(() => {
     const credentials = {
-      state: { module: 'COLLECTION', module_name: id },
+      state: { module: 'PRODUCT', module_name: id },
     };
 
     dispatch(fetchSEO(credentials));

@@ -68,8 +68,6 @@ export default function CartSummary({ priceDetails }) {
     // total_offer_discount,
   } = priceDetails;
 
-  console.log(priceDetails);
-
   const [discountCode, setDiscountCode] = useState('');
 
   const onApplyDiscount = () => {
@@ -158,6 +156,25 @@ export default function CartSummary({ priceDetails }) {
         </Stack>
       )}
 
+      {total_discount && !token ? (
+        <Stack direction="row" justifyContent="space-between">
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            {getText('offer_discount')}
+          </Typography>
+          <Typography variant="subtitle2" sx={{ color: 'green' }}>
+            {total_discount ? (
+              <>
+                - {translateCurrencyText} {total_discount?.toFixed(3)}
+              </>
+            ) : (
+              '-'
+            )}
+          </Typography>
+        </Stack>
+      ) : (
+        ''
+      )}
+
       <Stack direction="row" justifyContent="space-between">
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           {getText('sub_total')}
@@ -218,25 +235,6 @@ export default function CartSummary({ priceDetails }) {
             {total_coupon_discount ? (
               <>
                 - {translateCurrencyText} {currencyConvertedTotalCouponDiscount}
-              </>
-            ) : (
-              '-'
-            )}
-          </Typography>
-        </Stack>
-      ) : (
-        ''
-      )}
-
-      {total_discount && !token ? (
-        <Stack direction="row" justifyContent="space-between">
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Total Discount
-          </Typography>
-          <Typography variant="subtitle2" sx={{ color: 'green' }}>
-            {total_discount ? (
-              <>
-                - {translateCurrencyText} {total_discount}
               </>
             ) : (
               '-'
