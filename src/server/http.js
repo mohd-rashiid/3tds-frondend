@@ -15,6 +15,7 @@ export const env = 'prod';
 
 export const DEV_BASE_URL = 'https://booking.buildex.osperb.com';
 export const PRO_BASE_URL = 'https://booking.buildexstores.com';
+export const ONE_HOUR = 2 * 60 * 60 * 1000;
 
 const axios = axiosApi.create({
   baseURL: env === 'dev' ? DEV_BASE_URL : PRO_BASE_URL,

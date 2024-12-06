@@ -4,6 +4,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { useGetToken, useClearToken } from 'src/hooks/useHandleSessions';
 
 import { covertToJSON } from 'src/utils/stateToJson';
+import { saveToCookies, getFromCookies } from 'src/utils/cookies';
 
 // eslint-disable-next-line import/no-cycle
 import { logOutUser } from './authentication';
@@ -168,25 +169,36 @@ export const makeDefaultAddress = createAsyncThunk(
     }
   }
 );
+
 export const fetchUser = createAsyncThunk('user/me', async (_, { rejectWithValue }) => {
   const { isSuccess, token } = useGetToken(TOKEN_PREFIX);
   try {
     if (isSuccess && token) {
-      const response = await get(`/user/me`);
-      if (response.status === 2000) {
-        return response.data;
+      const cachedData = getFromCookies('loginData');
+
+      if (!cachedData?.timestamp) {
+        const response = await get(`/user/me`);
+        if (response.status === 2000) {
+          saveToCookies('loginData', response.data);
+          return response.data;
+        }
+        if (response.message === 'Invalid token, Access denied!') {
+          useClearToken(TOKEN_PREFIX);
+          window.reload();
+        }
+        return rejectWithValue(response.message || 'Something went wrong');
       }
-      if (response.message === 'Invalid token, Access denied!') {
-        useClearToken(TOKEN_PREFIX);
-        window.reload();
+
+      if (cachedData?.timestamp) {
+        return cachedData;
       }
-      return rejectWithValue(response.message || 'Something went wrong');
     }
     return '';
   } catch (error) {
     return rejectWithValue(error.response?.data?.message || 'Network Error');
   }
 });
+
 export const updateUser = createAsyncThunk(
   'user/update',
   async ({ state, enqueueSnackbar, dispatch, handleClose, handleClear }, { rejectWithValue }) => {

@@ -68,8 +68,6 @@ export default function CartSummary({ priceDetails }) {
     // total_offer_discount,
   } = priceDetails;
 
-  console.log(priceDetails);
-
   const [discountCode, setDiscountCode] = useState('');
 
   const onApplyDiscount = () => {
@@ -236,7 +234,7 @@ export default function CartSummary({ priceDetails }) {
           <Typography variant="subtitle2" sx={{ color: 'green' }}>
             {total_discount ? (
               <>
-                - {translateCurrencyText} {total_discount}
+                - {translateCurrencyText} {total_discount?.toFixed(3)}
               </>
             ) : (
               '-'

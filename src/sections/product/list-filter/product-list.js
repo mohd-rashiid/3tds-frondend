@@ -63,7 +63,10 @@ export default function ProductList({ isLarge, products, pagination, loading, ..
     <>
       {totalProducts > showLimit && (
         <Pagination
-          onChange={(e, newPage) => setCurrentPage(newPage)}
+          onChange={(e, newPage) => {
+            setCurrentPage(newPage);
+            window.scrollTo(0, 0);
+          }}
           count={totalPages || 8}
           page={currentPage}
           sx={{
