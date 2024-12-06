@@ -26,7 +26,7 @@ export const saveToCookies = (key, data) => {
  */
 
 export const getFromCookies = (key) => {
-  const expiryThreshold = 2 * 60 * 60 * 1000;
+  const expiryThreshold = 60 * 60 * 1000;
   const cookie = Cookies.get(key);
   if (!cookie) return null;
 

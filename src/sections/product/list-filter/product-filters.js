@@ -337,8 +337,8 @@ export default function ProductFilters({ open, onOpen, onClose, isStatic }) {
 
     if (value) {
       updateProductFilterObject('price', {
-        $gte: type === 'min' ? value?.toNumber() : priceRange.$gte,
-        $lte: type === 'max' ? value.toNumber() : priceRange.$lte,
+        $gte: type === 'min' ? Number(value) : priceRange.$gte,
+        $lte: type === 'max' ? Number(value) : priceRange.$lte,
       });
     }
   };
@@ -748,7 +748,7 @@ function InputRange({ type, value, onFilters }) {
 InputRange.propTypes = {
   onFilters: PropTypes.func,
   type: PropTypes.oneOf(['min', 'max']),
-  value: PropTypes.arrayOf(PropTypes.number),
+  value: PropTypes.any,
 };
 
 // ----------------------------------------------------------------------

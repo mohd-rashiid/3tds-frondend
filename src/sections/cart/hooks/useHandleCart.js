@@ -8,9 +8,8 @@ import { useRouter } from 'src/routes/hooks';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetToken } from 'src/hooks/useHandleSessions';
 import useTranslatedText from 'src/hooks/useTranslatedText';
-import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCalculator';
 
-import { TOKEN_PREFIX } from 'src/server/http';
+import { timeZone, TOKEN_PREFIX } from 'src/server/http';
 import { getCartSate } from 'src/server/selectors/selector';
 import { updateMyCart, updateLocalCart } from 'src/server/slice/cartOrderSlice';
 
@@ -21,7 +20,6 @@ const useHandleCart = ({ product }) => {
   const router = useRouter();
   const { enqueueSnackbar } = useSnackbar();
   const { isSuccess, token } = useGetToken(TOKEN_PREFIX);
-  const { offerPrice } = useProductOfferPriceCalculator(product);
 
   const { cart } = useSelector(getCartSate);
 
@@ -29,6 +27,32 @@ const useHandleCart = ({ product }) => {
   const outOfStock = product?.stock <= 0;
 
   const cartUpdateSuccess = useBoolean();
+
+  const useProductOfferPriceCalculator = () => {
+    const oldPrice = product?.price;
+    const currentPrice = product?.offer_price;
+
+    const diff = Math.abs(oldPrice - currentPrice);
+
+    const currentDateNormalDate = new Date();
+    const currentDate = new Date(currentDateNormalDate.toLocaleString('en-US', { timeZone }));
+
+    const offerStartDate = new Date(product?.offer_start_date);
+    const offerEndDate = new Date(product?.offer_end_date);
+
+    const offerPrice =
+      currentDate >= offerStartDate && currentDate <= offerEndDate ? currentPrice : null;
+
+    const discountPercentage =
+      (oldPrice ?? 0) > currentPrice ? Math.floor((diff / oldPrice) * 100) : '';
+
+    return {
+      discountPercentage: offerPrice !== null && discountPercentage,
+      offerPrice,
+    };
+  };
+
+  const { offerPrice } = useProductOfferPriceCalculator(product);
 
   const handleAddItemToLocalCart = (quantity, action) => {
     const updatedCart = {
@@ -54,7 +78,7 @@ const useHandleCart = ({ product }) => {
       const updatedCartItem = {
         ...existingCartItem,
         quantity: existingCartItem.quantity + quantity,
-        product_price: productPrice,
+        product_price: offerPrice || productPrice || 0,
       };
 
       updatedCart.cart_items = [
@@ -66,7 +90,7 @@ const useHandleCart = ({ product }) => {
       updatedCart?.cart_items?.push({
         product,
         quantity,
-        product_price: productPrice,
+        product_price: offerPrice || product?.price || 0,
         is_out_of_stock: false,
       });
     }
@@ -75,25 +99,19 @@ const useHandleCart = ({ product }) => {
     updatedCart.total_discount = 0;
 
     updatedCart.cart_items.forEach((item) => {
-      const itemPrice = item.product?.offer_price || item.product?.price || 0;
+      // eslint-disable-next-line react-hooks/rules-of-hooks
+      const { offerPrice: itemOfferPrice } = useProductOfferPriceCalculator(item.product);
+
+      const itemPrice = itemOfferPrice || item.product?.price || 0;
       const originalPrice = item.product?.price || 0;
 
       updatedCart.items_price += itemPrice * item.quantity;
-      if (item.product?.offer_price) {
+      if (itemOfferPrice) {
         updatedCart.total_discount += (originalPrice - itemPrice) * item.quantity;
       }
     });
 
     updatedCart.total_price = updatedCart.items_price;
-
-    // updatedCart.items_price = 0;
-    // updatedCart.cart_items.forEach((item) => {
-    //   // eslint-disable-next-line react-hooks/rules-of-hooks
-    //   const itemPrice = useProductOfferPriceCalculator(item).offerPrice || item.product?.price || 0;
-    //   updatedCart.items_price += itemPrice * item.quantity;
-    // });
-
-    // updatedCart.total_price = (updatedCart?.items_price ?? 0) - (updatedCart.total_discount ?? 0);
 
     const credentials = {
       state: {
@@ -191,12 +209,22 @@ const useHandleCart = ({ product }) => {
       }
 
       updatedCart.items_price = 0;
+      updatedCart.total_discount = 0;
+
       updatedCart.cart_items.forEach((item) => {
-        const itemPrice = item.product?.offer_price ?? item.product?.price ?? 0;
+        // eslint-disable-next-line react-hooks/rules-of-hooks
+        const { offerPrice: itemOfferPrice } = useProductOfferPriceCalculator(item.product);
+
+        const itemPrice = itemOfferPrice || item.product?.price || 0;
+        const originalPrice = item.product?.price || 0;
+
         updatedCart.items_price += itemPrice * item.quantity;
+        if (item.product?.offer_price) {
+          updatedCart.total_discount += (originalPrice - itemPrice) * item.quantity;
+        }
       });
 
-      updatedCart.total_price = (updatedCart.items_price ?? 0) - (updatedCart.total_discount ?? 0);
+      updatedCart.total_price = (updatedCart.items_price || 0) - (updatedCart.total_discount || 0);
 
       const credentials = {
         state: {
@@ -261,3 +289,17 @@ const useHandleCart = ({ product }) => {
 };
 
 export default useHandleCart;
+
+// updatedCart.items_price = 0;
+// updatedCart.cart_items.forEach((item) => {
+//   // eslint-disable-next-line react-hooks/rules-of-hooks
+//   const itemPrice = useProductOfferPriceCalculator(item).offerPrice || item.product?.price || 0;
+//   updatedCart.items_price += itemPrice * item.quantity;
+// });
+// updatedCart.total_price = (updatedCart?.items_price ?? 0) - (updatedCart.total_discount ?? 0);
+
+// updatedCart.items_price = 0;
+// updatedCart.cart_items.forEach((item) => {
+//   const itemPrice = item.product?.offer_price || item.product?.price || 0;
+//   updatedCart.items_price += itemPrice * item.quantity;
+// });

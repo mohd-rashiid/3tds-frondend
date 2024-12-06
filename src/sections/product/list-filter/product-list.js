@@ -65,7 +65,7 @@ export default function ProductList({ isLarge, products, pagination, loading, ..
         <Pagination
           onChange={(e, newPage) => {
             setCurrentPage(newPage);
-            window.scrollTo(0, 0);
+            window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
           }}
           count={totalPages || 8}
           page={currentPage}
