@@ -2,9 +2,9 @@ import { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box } from '@mui/system';
+import { Box, Stack } from '@mui/system';
 import Container from '@mui/material/Container';
-import { Card, Grid, Typography } from '@mui/material';
+import { Card, Grid, Button, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/paths';
 
@@ -14,6 +14,8 @@ import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
+import { colors } from 'src/utils/colors';
+
 import { useLocales } from 'src/locales';
 import { getCollectionState } from 'src/server/selectors/selector';
 import { fetchCollections } from 'src/server/slice/collectionSlice';
@@ -21,6 +23,7 @@ import { fetchCollections } from 'src/server/slice/collectionSlice';
 import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 import TextMaxLine from 'src/components/text-max-line';
+import EmptyContent from 'src/components/empty-content';
 import { useSettingsContext } from 'src/components/settings';
 
 import { CollectionItemSkeleton } from './collection-skeleton';
@@ -75,38 +78,72 @@ export default function CollectionListView() {
       }}
     >
       <Grid container spacing={2}>
-        {collectionData?.map((item, key) => {
-          const collectionName = item?.title?.english.replace(/ /g, '-');
+        {collectionData?.length >= 1 ? (
+          <>
+            {collectionData?.map((item, key) => {
+              const collectionName = item?.title?.english.replace(/ /g, '-');
 
-          return (
-            <Grid item key={key} xs={4} sm={3} md={3} lg={1.5} xl={1.5}>
-              <OspLink
-                sx={{ '&:hover': { textDecoration: 'none' } }}
-                href={`${paths.public.collectionView(collectionName)}?uid=${item?.uid}&lang=${
-                  currentLang?.value
-                }`}
+              return (
+                <Grid item key={key} xs={4} sm={3} md={3} lg={1.5} xl={1.5}>
+                  <OspLink
+                    sx={{ '&:hover': { textDecoration: 'none' } }}
+                    href={`${paths.public.collectionView(collectionName)}?uid=${item?.uid}&lang=${
+                      currentLang?.value
+                    }`}
+                  >
+                    <Card
+                      sx={{
+                        p: isMobile ? 1.5 : 3,
+                        display: 'flex',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        textAlign: 'center',
+                        borderRadius: 2,
+                        cursor: 'pointer',
+                        aspectRatio: '1 / 1',
+                        width: '100%',
+                        boxShadow: 'none',
+                        border: '1px solid #E5E5E5',
+                      }}
+                    >
+                      <CollectionImages item={item} />
+                    </Card>
+                  </OspLink>
+                </Grid>
+              );
+            })}
+          </>
+        ) : (
+          <Stack
+            sx={{
+              height: '50vh',
+              width: '100%',
+              textAlign: 'center',
+              maxWidth: '300px',
+              margin: 'auto',
+            }}
+          >
+            <EmptyContent />
+            <Typography variant="subtitle2" sx={{ my: 2 }}>
+              There is no collections
+            </Typography>
+            <OspLink href={paths.public.home}>
+              <Button
+                size="large"
+                sx={{
+                  px: 6,
+                  borderRadius: '4px',
+                  width: '100%',
+                  backgroundColor: colors.themePrimary,
+                  '&:hover': { backgroundColor: '#1968e9' },
+                }}
+                variant="contained"
               >
-                <Card
-                  sx={{
-                    p: isMobile ? 1.5 : 3,
-                    display: 'flex',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    textAlign: 'center',
-                    borderRadius: 2,
-                    cursor: 'pointer',
-                    aspectRatio: '1 / 1',
-                    width: '100%',
-                    boxShadow: 'none',
-                    border: '1px solid #E5E5E5',
-                  }}
-                >
-                  <CollectionImages item={item} />
-                </Card>
-              </OspLink>
-            </Grid>
-          );
-        })}
+                {getText('back_to_shopping')}{' '}
+              </Button>
+            </OspLink>
+          </Stack>
+        )}
       </Grid>
     </Container>
   );
