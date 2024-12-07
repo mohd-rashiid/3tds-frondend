@@ -1,6 +1,8 @@
 // store/productSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
+import { saveToStorage, getFromStorage } from 'src/utils/local-storage';
+
 import { get, post } from '../http';
 
 // Thunk to fetch all category
@@ -46,11 +48,20 @@ export const fetchCategoryDetail = createAsyncThunk(
   'category/single',
   async ({ categoryId, state }, { rejectWithValue }) => {
     try {
-      const response = await get(`/category/user/single/${categoryId}`, state);
-      if (response.status === 2000) {
-        return response.data;
+      const cachedData = getFromStorage(categoryId);
+
+      if (!cachedData?.timestamp) {
+        const response = await get(`/category/user/single/${categoryId}`, state);
+        if (response.status === 2000) {
+          saveToStorage(categoryId, response.data);
+          return response.data;
+        }
+        return rejectWithValue(response.message || 'Something went wrong');
       }
-      return rejectWithValue(response.message || 'Something went wrong');
+      if (cachedData?.timestamp) {
+        return cachedData;
+      }
+      return '';
     } catch (error) {
       return rejectWithValue(error.response?.data?.message || 'Network Error');
     }

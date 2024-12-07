@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 import { useClearToken } from 'src/hooks/useHandleSessions';
 
-import { saveToCookies, getFromCookies } from 'src/utils/cookies';
+import { saveToStorage, getFromStorage } from 'src/utils/local-storage';
 
 import { get, post, TOKEN_PREFIX } from '../http';
 
@@ -27,7 +27,7 @@ export const fetchCurrency = createAsyncThunk(
   'product/fetchCurrency',
   async ({ page, search, limit, state }, { rejectWithValue }) => {
     try {
-      const cachedData = getFromCookies('currency');
+      const cachedData = getFromStorage('currency');
 
       if (!cachedData?.timestamp) {
         const response = await post(
@@ -35,7 +35,7 @@ export const fetchCurrency = createAsyncThunk(
           state
         );
         if (response.status === 2000) {
-          saveToCookies('currency', response.data);
+          saveToStorage('currency', response.data);
           return response.data;
         }
         return rejectWithValue(response.message || 'Something went wrong');
@@ -72,17 +72,18 @@ export const fetchPickupLocation = createAsyncThunk(
 
 // Thunk to fetchPickupLocation
 // type : /all /basic /shipping /payment /legal
+
 export const fetchSettings = createAsyncThunk(
   'settings/all',
   async ({ type }, { rejectWithValue }) => {
     try {
-      const cachedData = getFromCookies(type);
+      const cachedData = getFromStorage(type);
 
       if (!cachedData?.timestamp) {
         const response = await get(`/settings/user/${type}`);
         if (response.status === 2000) {
           const finalData = { ...response.data, type };
-          saveToCookies(type, finalData);
+          saveToStorage(type, finalData);
           return finalData;
         }
         if (response.message === 'Invalid token, Access denied!') {

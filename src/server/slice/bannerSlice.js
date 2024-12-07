@@ -1,7 +1,7 @@
 // store/bannerSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-import { saveToCookies, getFromCookies } from 'src/utils/cookies';
+import { saveToStorage, getFromStorage } from 'src/utils/local-storage';
 
 import { post } from '../http';
 
@@ -11,7 +11,9 @@ export const fetchBanners = createAsyncThunk(
   async ({ page, search, limit, state }, { rejectWithValue }) => {
     try {
       const module = state?.module;
-      const cachedData = getFromCookies(module);
+      const cachedData = getFromStorage(module);
+
+      console.log(cachedData);
 
       if (!cachedData?.timestamp) {
         const response = await post(
@@ -19,7 +21,7 @@ export const fetchBanners = createAsyncThunk(
           state
         );
         if (response.status === 2000) {
-          saveToCookies(module, response.data);
+          saveToStorage(module, response.data);
           return response.data;
         }
         return rejectWithValue(response.message || 'Something went wrong');
