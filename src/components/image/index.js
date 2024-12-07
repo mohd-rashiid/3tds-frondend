@@ -6,7 +6,7 @@ import { Box } from '@mui/material';
 // ----------------------------------------------------------------------
 
 const Image = forwardRef(
-  ({ alt, src, loading = 'lazy', sx, width = 100, height = 100, className, imageStyle }, ref) => (
+  ({ alt, src, loading = 'lazy', sx, width = 100, height = 100, className, imageStyle }) => (
     <Box
       sx={{
         width: '100%',
@@ -17,7 +17,6 @@ const Image = forwardRef(
       className={className}
     >
       <img
-        ref={ref}
         alt={alt}
         src={src}
         loading={loading} // eager

@@ -21,6 +21,7 @@ import ProductSort from '../list-filter/product-sort';
 import ProductList from '../list-filter/product-list';
 import ProductLimit from '../list-filter/product-limit';
 import ProductFilters from '../list-filter/product-filters';
+import ProductListLoading from '../common/product-list-loading';
 
 export const PRODUCT_LIMIT_OPTIONS = [
   { value: '2', label: '2' },
@@ -82,8 +83,8 @@ export default function ProductShopView() {
 
   const products = productData?.products || [];
   const totalProducts = productData?.total;
-  const productsEmpty = totalProducts <= 0;
-  const notFound = products.length === 0;
+  // const productsEmpty = totalProducts <= 0;
+  // const notFound = products.length === 0;
 
   const renderFilters = (
     <Stack
@@ -160,6 +161,30 @@ export default function ProductShopView() {
     return 2;
   };
 
+  const [showNotFound, setShowNotFound] = useState(false);
+
+  useEffect(() => {
+    if (products?.length <= 0) {
+      const timer = setTimeout(() => {
+        setShowNotFound(true);
+      }, 4000);
+
+      return () => clearTimeout(timer);
+    }
+
+    return setShowNotFound(false);
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [productData?.products]);
+
+  const renderNotFountContent = () => {
+    if (showNotFound) {
+      return renderNotFound;
+    }
+
+    return <ProductListLoading />;
+  };
+
   return (
     <Container
       maxWidth={settings.themeStretch ? false : 'xl'}
@@ -189,8 +214,6 @@ export default function ProductShopView() {
             {renderFilters}
           </Stack>
 
-          {!loading && (notFound || productsEmpty) && renderNotFound}
-
           <Box sx={{ padding: '10px' }}>
             {loading ? (
               <Box sx={{ width: '100%', px: 2, mb: 2 }}>
@@ -200,11 +223,17 @@ export default function ProductShopView() {
               ''
             )}
 
-            <ProductList
-              products={products}
-              pagination={{ currentPage, setCurrentPage, totalProducts, showLimit }}
-              loading={loading}
-            />
+            {products?.length ? (
+              <Stack sx={{ minHeight: '500px' }}>
+                <ProductList
+                  products={products}
+                  pagination={{ currentPage, setCurrentPage, totalProducts, showLimit }}
+                  loading={loading}
+                />
+              </Stack>
+            ) : (
+              renderNotFountContent()
+            )}
           </Box>
         </Grid>
       </Grid>
