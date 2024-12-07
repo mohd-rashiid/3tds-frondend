@@ -16,21 +16,20 @@ const Image = forwardRef(
       }}
       className={className}
     >
-      <picture>
-        <img
-          alt={alt}
-          src={src}
-          loading={loading} // eager
-          width={width}
-          height={height}
-          style={{
-            width: '100%',
-            height: 'auto',
-            objectFit: 'contain',
-            ...imageStyle,
-          }}
-        />
-      </picture>
+      <img
+        ref={ref}
+        alt={alt}
+        src={src}
+        loading={loading} // eager
+        width={width}
+        height={height}
+        style={{
+          width: '100%',
+          height: 'auto',
+          objectFit: 'contain',
+          ...imageStyle,
+        }}
+      />
     </Box>
   )
 );
