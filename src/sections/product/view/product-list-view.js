@@ -121,7 +121,11 @@ export default function ProductShopView() {
     </Stack>
   );
 
-  const renderNotFound = <EmptyContent filled title="No Data" sx={{ py: 10 }} />;
+  const renderNotFound = (
+    <Box>
+      <EmptyContent filled title="No Data" sx={{ py: 10 }} />
+    </Box>
+  );
 
   const renderFilterWeb = !isMdDown && (
     <Grid
