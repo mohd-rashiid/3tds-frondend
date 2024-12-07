@@ -3,7 +3,6 @@ import { List, ListItem } from '@mui/material';
 import Typography from '@mui/material/Typography';
 
 import Logo from 'src/components/logo';
-import Image from 'src/components/image';
 
 // ----------------------------------------------------------------------
 
@@ -17,25 +16,6 @@ export default function OfflinePage() {
         <Typography variant="h3" sx={{ mb: 2 }}>
           You Are Offline
         </Typography>
-
-        <Box
-          component="div"
-          sx={{
-            width: 300,
-            height: 300,
-            display: 'inline-flex',
-          }}
-        >
-          <Image
-            alt="buildex-logo"
-            src="/assets/illustrations/offline.webp"
-            disabledEffect
-            imageStyle={{
-              borderRadius: 1,
-              aspectRatio: 1 / 1,
-            }}
-          />
-        </Box>
 
         <Typography sx={{ color: 'text.secondary' }}>
           It seems that you have lost your internet connection.

@@ -1,7 +1,7 @@
 // store/bannerSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-import { saveToStorage, getFromStorage } from 'src/utils/local-storage';
+import { saveToStorage, getFromStorage } from 'src/utils/cache-storage';
 
 import { post } from '../http';
 
