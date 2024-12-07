@@ -74,9 +74,6 @@ export default function BrandDetailsView({ id }) {
 
   useEffect(() => {
     const credentials = {
-      page: 1,
-      search: '',
-      limit: 10,
       state: {
         module: 'BRAND',
         module_id: brandSingleViewData?.uid,

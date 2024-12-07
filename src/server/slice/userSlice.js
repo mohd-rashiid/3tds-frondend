@@ -4,7 +4,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { useGetToken, useClearToken } from 'src/hooks/useHandleSessions';
 
 import { covertToJSON } from 'src/utils/stateToJson';
-import { saveToStorage, getFromStorage } from 'src/utils/local-storage';
+import { saveToStorage, getFromStorage } from 'src/utils/cache-storage';
 
 // eslint-disable-next-line import/no-cycle
 import { logOutUser } from './authentication';

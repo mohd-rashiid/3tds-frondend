@@ -67,7 +67,7 @@ export default function MobileHeader() {
           <OspLink href={paths.public.home} sx={{ display: 'contents' }}>
             <Image
               alt="buildex-logo"
-              src="/assets/images/logs/logo.png"
+              src="/assets/images/logs/logo.webp"
               disabledEffect
               sx={{ borderRadius: 1, maxWidth: screenWidth <= 400 ? 220 : 235, maxHeight: 40 }}
             />

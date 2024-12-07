@@ -1,4 +1,3 @@
-import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
 
@@ -17,25 +16,24 @@ const Image = forwardRef(
       }}
       className={className}
     >
-      <m.img
-        ref={ref}
-        alt={alt}
-        src={src}
-        loading={loading} // eager
-        width={width}
-        height={height}
-        style={{
-          width: '100%',
-          height: 'auto',
-          objectFit: 'contain',
-          ...imageStyle,
-        }}
-      />
+      <picture>
+        <img
+          alt={alt}
+          src={src}
+          loading={loading} // eager
+          width={width}
+          height={height}
+          style={{
+            width: '100%',
+            height: 'auto',
+            objectFit: 'contain',
+            ...imageStyle,
+          }}
+        />
+      </picture>
     </Box>
   )
 );
-
-Image.displayName = 'CustomImage';
 
 Image.propTypes = {
   alt: PropTypes.string.isRequired,
