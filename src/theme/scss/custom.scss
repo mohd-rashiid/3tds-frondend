@@ -39,6 +39,16 @@ $themeSecondary: #af291f;
   background-color: white;
   left: 20px;
 }
+.custom-list {
+  &::-webkit-scrollbar {
+    width: 2px !important;
+    background-color: #f2f2f2 !important;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #232b35 !important;
+  }
+}
 
 @media screen and (max-width: 768px) {
   .sub-brand-slider-container .swiper-wrapper {
