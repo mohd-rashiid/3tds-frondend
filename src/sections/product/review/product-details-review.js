@@ -95,7 +95,7 @@ export default function ProductDetailsReview({ totalRatings, totalReviews, produ
       <Typography variant="h2">{totalRatings?.toFixed(1)}</Typography>
       <Rating readOnly value={totalRatings} precision={0.1} />
       {totalReviews > 0 && (
-        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+        <Typography variant="caption" component="h2" sx={{ color: 'text.secondary' }}>
           ({fShortenNumber(totalReviews)} reviews)
         </Typography>
       )}
