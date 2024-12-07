@@ -1,7 +1,7 @@
 // store/productSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-import { saveToCookies, getFromCookies } from 'src/utils/cookies';
+import { saveToStorage, getFromStorage } from 'src/utils/local-storage';
 
 import { get, post } from '../http';
 // import { covertToJSON } from "../../util/stateToJson";
@@ -80,13 +80,13 @@ export const fetchProductDetails = createAsyncThunk(
   'product/fetchProductDetails',
   async ({ productName }, { rejectWithValue }) => {
     try {
-      const cachedData = getFromCookies(productName);
+      const cachedData = getFromStorage(productName);
 
       if (!cachedData?.timestamp) {
         const response = await get(`/product/user/single/${productName}`);
 
         if (response.status === 2000) {
-          saveToCookies(productName, response.data);
+          saveToStorage(productName, response.data);
           return response.data;
         }
         return rejectWithValue(response.message || 'Something went wrong');
