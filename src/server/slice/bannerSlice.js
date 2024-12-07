@@ -8,18 +8,15 @@ import { post } from '../http';
 // Thunk to fetch banners
 export const fetchBanners = createAsyncThunk(
   'banner/fetchBanners',
-  async ({ page, search, limit, state }, { rejectWithValue }) => {
+  async ({ state }, { rejectWithValue }) => {
     try {
-      const module = state?.module;
+      console.log(state);
+
+      const module = `${state?.module}${state?.module_id ? state?.module_id : ''}`;
       const cachedData = getFromStorage(module);
 
-      console.log(cachedData);
-
       if (!cachedData?.timestamp) {
-        const response = await post(
-          `/banner/user/module/all?page=${page}&search=${search}&limit=${limit}`,
-          state
-        );
+        const response = await post(`/banner/user/module/all`, state);
         if (response.status === 2000) {
           saveToStorage(module, response.data);
           return response.data;

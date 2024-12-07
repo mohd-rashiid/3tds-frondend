@@ -85,9 +85,6 @@ const CategorySingleView = ({ params }) => {
 
   useEffect(() => {
     const credentials = {
-      page: 1,
-      search: '',
-      limit: 10,
       state: {
         module: 'CATEGORY',
         module_id: categoryId,
