@@ -50,6 +50,8 @@ export const SpecialSellCarousal = ({ groupDetail }) => {
     return groupDetail?.products;
   };
 
+  const finalGroupWithActiveProducts = handleProductData()?.filter((item) => item?.is_active);
+
   useEffect(() => {
     if (groupDetail?.is_live) {
       const credentials = {
@@ -166,7 +168,7 @@ export const SpecialSellCarousal = ({ groupDetail }) => {
           lg: `repeat(2, 1fr)`,
         }}
       >
-        {handleProductData()?.map((item, key) => (
+        {finalGroupWithActiveProducts?.map((item, key) => (
           <Fragment key={key}>
             {screenWidth < 1250 ? (
               <ProductCardThreeMobile product={item} />

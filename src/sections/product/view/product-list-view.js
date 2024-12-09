@@ -39,7 +39,7 @@ export default function ProductShopView() {
   const { productFilterObject, loading, products: productData } = useSelector(getProductState);
   const openFilters = useBoolean();
 
-  const [showLimit, setShowLimit] = useState('30');
+  const [showLimit, setShowLimit] = useState('20');
   const [currentPage, setCurrentPage] = useState(1);
 
   const handleShowLimit = useCallback((newValue) => setShowLimit(newValue), []);
@@ -71,14 +71,20 @@ export default function ProductShopView() {
     };
 
     fetchProducts();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     currentPage,
     dispatch,
-    modifiedFilterData,
+    modifiedFilterData?.brands,
+    modifiedFilterData?.categories,
+    modifiedFilterData?.price,
+    modifiedFilterData?.average_rating,
     productFilterObject?.search,
     productFilterObject?.sort_data,
     showLimit,
   ]);
+
+  console.log(modifiedFilterData);
 
   const products = productData?.products || [];
   const totalProducts = productData?.total;
@@ -155,6 +161,9 @@ export default function ProductShopView() {
 
     return 2;
   };
+
+  console.log(products);
+  console.log(productFilterObject);
 
   return (
     <Container
