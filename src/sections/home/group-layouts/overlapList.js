@@ -42,6 +42,8 @@ export const OverlapList = ({ groupDetail }) => {
     return groupDetail?.products;
   };
 
+  const finalGroupWithActiveProducts = handleProductData()?.filter((item) => item?.is_active);
+
   useEffect(() => {
     if (groupDetail?.is_live) {
       const credentials = {
@@ -139,11 +141,9 @@ export const OverlapList = ({ groupDetail }) => {
             lg: 'repeat(6, 1fr)',
           }}
         >
-          {handleProductData()
-            ?.slice(0, handleHeight()?.show)
-            ?.map((item, key) => (
-              <ProductCardOne isMinimal key={key} product={item} />
-            ))}
+          {finalGroupWithActiveProducts?.slice(0, handleHeight()?.show)?.map((item, key) => (
+            <ProductCardOne isMinimal key={key} product={item} />
+          ))}
         </Box>
       </Box>
     </Stack>
