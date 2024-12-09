@@ -24,7 +24,7 @@ import MyAccountPage from 'src/pages/my-account/MyAccountPage';
 import AccountLayout from 'src/pages/my-account/AccountLayout';
 import CollectionSinglePage from 'src/pages/CollectionSinglePage';
 import PrivacyPolicyPage from 'src/pages/legal/PrivacyPolicyPage';
-import TeamsAndCondition from 'src/pages/legal/TeamsAndCondition';
+import TermsAndConditions from 'src/pages/legal/TeamsAndCondition';
 import OrderSinglePageScreen from 'src/pages/my-account/OrderSinglePage';
 
 import { SplashScreen } from 'src/components/loading-screen';
@@ -54,7 +54,7 @@ const publicRoutes = [
       { path: 'cart', element: <CartPage /> },
 
       { path: 'privacy-policy', element: <PrivacyPolicyPage /> },
-      { path: 'terms-and-conditions', element: <TeamsAndCondition /> },
+      { path: 'terms-and-conditions', element: <TermsAndConditions /> },
       { path: 'shipping-policy', element: <PrivacyPolicyPage /> },
 
       { path: 'login', element: <LoginPage /> },
