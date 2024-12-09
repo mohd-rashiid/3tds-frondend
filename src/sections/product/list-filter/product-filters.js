@@ -364,10 +364,10 @@ export default function ProductFilters({ open, onOpen, onClose, isStatic }) {
       </Stack>
 
       <Slider
-        defaultValue={[0, 500]}
+        defaultValue={[0, 1000]}
         value={[
           productFilterObject?.filter_data?.price?.$gte,
-          productFilterObject?.filter_data?.price?.$lte || 500,
+          productFilterObject?.filter_data?.price?.$lte || 1000,
         ]}
         min={0}
         max={1000}
@@ -716,7 +716,7 @@ function InputRange({ type, value, onFilters }) {
         onChange={(e) =>
           type === 'min' ? onFilters(e.target.value, 'min') : onFilters(e.target.value, 'max')
         }
-        defaultValue={type === 'min' ? 0 : 500}
+        defaultValue={type === 'min' ? 0 : 1000}
         // onBlur={}
 
         inputProps={{

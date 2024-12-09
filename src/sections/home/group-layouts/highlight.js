@@ -45,6 +45,10 @@ export default function Highlight({ groupDetail }) {
     return groupDetail?.products;
   };
 
+  const finalGroupWithActiveProducts = handleProductData()?.filter((item) => item?.is_active);
+
+  // .product?.filter((i) => i.is_active) : '';
+
   const categories = groupDetail?.type === 'SINGLE_CATEGORY' && groupDetail?.categories[0]?.uid;
   const brands = groupDetail?.type === 'SINGLE_BRAND' && groupDetail?.brands[0]?.uid;
   const collections = groupDetail?.type === 'SINGLE_COLLECTION' && groupDetail?.collections[0]?.uid;
@@ -234,29 +238,27 @@ export default function Highlight({ groupDetail }) {
             </OspLink>
           )}
           <Grid item container spacing={1}>
-            {handleProductData()
-              ?.slice(0, 8)
-              ?.map((item, key) => (
-                <Grid
-                  item
+            {finalGroupWithActiveProducts?.slice(0, 8)?.map((item, key) => (
+              <Grid
+                item
+                key={key}
+                xl={!transformedImage ? 2 : 3}
+                md={3}
+                sm={4}
+                xs={6}
+                className="mb-4"
+              >
+                <m.div
                   key={key}
-                  xl={!transformedImage ? 2 : 3}
-                  md={3}
-                  sm={4}
-                  xs={6}
-                  className="mb-4"
+                  variants={cardVariants}
+                  initial="hidden"
+                  animate="visible"
+                  transition={{ duration: 0.4, delay: key * 0.1 }}
                 >
-                  <m.div
-                    key={key}
-                    variants={cardVariants}
-                    initial="hidden"
-                    animate="visible"
-                    transition={{ duration: 0.4, delay: key * 0.1 }}
-                  >
-                    <ProductCardOne product={item} />
-                  </m.div>
-                </Grid>
-              ))}
+                  <ProductCardOne product={item} />
+                </m.div>
+              </Grid>
+            ))}
           </Grid>
         </Grid>
       </Grid>
