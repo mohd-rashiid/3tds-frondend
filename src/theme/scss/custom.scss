@@ -39,6 +39,16 @@ $themeSecondary: #af291f;
   background-color: white;
   left: 20px;
 }
+.custom-list {
+  &::-webkit-scrollbar {
+    width: 2px !important;
+    background-color: #f2f2f2 !important;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #232b35 !important;
+  }
+}
 
 @media screen and (max-width: 768px) {
   .sub-brand-slider-container .swiper-wrapper {
@@ -180,22 +190,23 @@ $themeSecondary: #af291f;
     transition: all ease-in-out 0.3s;
   }
 
-  &:hover .hover-image {
-    opacity: 1;
-    visibility: visible;
-  }
-
   .hover-image-available {
     opacity: 1;
     visibility: visible;
     transition: all ease-in-out 0.3s;
   }
 
-  &:hover .hover-image-available {
-    opacity: 0;
-    visibility: hidden;
-  }
+  @media screen and (min-width: 768px) {
+    &:hover .hover-image {
+      opacity: 1;
+      visibility: visible;
+    }
 
+    &:hover .hover-image-available {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
   .out-of-stock-container {
     position: absolute;
     top: 50%;
@@ -272,21 +283,21 @@ $themeSecondary: #af291f;
   padding: 0 10px;
 }
 
-.bg-cart-icon:hover {
-  background-color: $themeprimary;
-}
+@media screen and (min-width: 768px) {
+  .bg-cart-icon:hover {
+    background-color: $themeprimary;
+  }
+  .bg-cart-icon:hover .cart-icon-svg path {
+    fill: #fff;
+  }
+  .bg-wish-list {
+    &:hover {
+      background-color: #f3f3fc;
 
-.bg-cart-icon:hover .cart-icon-svg path {
-  fill: #fff;
-}
-
-.bg-wish-list {
-  &:hover {
-    background-color: #f3f3fc;
-
-    // svg {
-    //   // transform: scale(1.01);
-    // }
+      // svg {
+      //   // transform: scale(1.01);
+      // }
+    }
   }
 }
 
@@ -569,7 +580,7 @@ $themeSecondary: #af291f;
   }
 }
 
-footer div div{
+footer div div {
   background-color: #242b35 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -589,9 +600,9 @@ footer div div{
 
 .custom-phone-input {
   .css-gcgov3-MuiOutlinedInput-notchedOutline {
-   border: none;
-  //  border-left: 1px solid #efefef;
-  //  border-radius: 0;
+    border: none;
+    //  border-left: 1px solid #efefef;
+    //  border-radius: 0;
   }
   .css-v49clp {
     border: none;

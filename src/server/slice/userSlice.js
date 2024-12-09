@@ -4,7 +4,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { useGetToken, useClearToken } from 'src/hooks/useHandleSessions';
 
 import { covertToJSON } from 'src/utils/stateToJson';
-import { saveToCookies, getFromCookies } from 'src/utils/cookies';
+import { saveToStorage, getFromStorage } from 'src/utils/cache-storage';
 
 // eslint-disable-next-line import/no-cycle
 import { logOutUser } from './authentication';
@@ -174,12 +174,12 @@ export const fetchUser = createAsyncThunk('user/me', async (_, { rejectWithValue
   const { isSuccess, token } = useGetToken(TOKEN_PREFIX);
   try {
     if (isSuccess && token) {
-      const cachedData = getFromCookies('loginData');
+      const cachedData = getFromStorage('loginData');
 
       if (!cachedData?.timestamp) {
         const response = await get(`/user/me`);
         if (response.status === 2000) {
-          saveToCookies('loginData', response.data);
+          saveToStorage('loginData', response.data);
           return response.data;
         }
         if (response.message === 'Invalid token, Access denied!') {

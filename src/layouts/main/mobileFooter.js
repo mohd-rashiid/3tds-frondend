@@ -188,7 +188,7 @@ export default function MobileFooter() {
             <OspLink href={paths.public.home}>
               <Image
                 alt="footer-logo"
-                src="/assets/images/logs/footer-logo.png"
+                src="/assets/images/logs/footer-logo.webp"
                 sx={{}}
                 imageStyle={{
                   width: 170,

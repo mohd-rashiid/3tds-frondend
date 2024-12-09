@@ -1,5 +1,7 @@
 import Cookies from 'js-cookie';
 
+import { frontEndUrl } from 'src/server/http';
+
 /**
  * Save data to cookies with a timestamp.
  * @param {string} key - The key to store in the cookie.
@@ -12,7 +14,11 @@ export const saveToCookies = (key, data) => {
     const payload = { ...data, timestamp }; // Combine data with timestamp
 
     const TWO_HOURS_IN_DAYS = 2 / 24; // Two hours as days
-    Cookies.set(key, JSON.stringify(payload), { expires: TWO_HOURS_IN_DAYS }); // Set the cookie
+    Cookies.set(key, JSON.stringify(payload), {
+      expires: TWO_HOURS_IN_DAYS,
+      domain: frontEndUrl,
+      secure: true,
+    }); // Set the cookie
   } catch (error) {
     console.error('Error saving cookie:', error);
   }

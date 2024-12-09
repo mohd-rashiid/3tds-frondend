@@ -1,25 +1,24 @@
 // store/bannerSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-import { saveToCookies, getFromCookies } from 'src/utils/cookies';
+import { saveToStorage, getFromStorage } from 'src/utils/cache-storage';
 
 import { post } from '../http';
 
 // Thunk to fetch banners
 export const fetchBanners = createAsyncThunk(
   'banner/fetchBanners',
-  async ({ page, search, limit, state }, { rejectWithValue }) => {
+  async ({ state }, { rejectWithValue }) => {
     try {
-      const module = state?.module;
-      const cachedData = getFromCookies(module);
+      console.log(state);
+
+      const module = `${state?.module}${state?.module_id ? state?.module_id : ''}`;
+      const cachedData = getFromStorage(module);
 
       if (!cachedData?.timestamp) {
-        const response = await post(
-          `/banner/user/module/all?page=${page}&search=${search}&limit=${limit}`,
-          state
-        );
+        const response = await post(`/banner/user/module/all`, state);
         if (response.status === 2000) {
-          saveToCookies(module, response.data);
+          saveToStorage(module, response.data);
           return response.data;
         }
         return rejectWithValue(response.message || 'Something went wrong');

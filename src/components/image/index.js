@@ -1,4 +1,3 @@
-import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
 
@@ -7,7 +6,7 @@ import { Box } from '@mui/material';
 // ----------------------------------------------------------------------
 
 const Image = forwardRef(
-  ({ alt, src, loading = 'lazy', sx, width = 100, height = 100, className, imageStyle }, ref) => (
+  ({ alt, src, loading = 'lazy', sx, width = 100, height = 100, className, imageStyle }) => (
     <Box
       sx={{
         width: '100%',
@@ -17,8 +16,7 @@ const Image = forwardRef(
       }}
       className={className}
     >
-      <m.img
-        ref={ref}
+      <img
         alt={alt}
         src={src}
         loading={loading} // eager
@@ -34,8 +32,6 @@ const Image = forwardRef(
     </Box>
   )
 );
-
-Image.displayName = 'CustomImage';
 
 Image.propTypes = {
   alt: PropTypes.string.isRequired,
