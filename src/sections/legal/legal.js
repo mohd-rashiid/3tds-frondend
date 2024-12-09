@@ -35,11 +35,11 @@ export default function LegalPage() {
         return (
           <Stack sx={{ p: 4 }}>
             <MotionContainer>
-              <m.div variants={varBounce().inLeft}>
+              {/* <m.div variants={varBounce().inLeft}>
                 <Typography variant="h3" sx={{ mb: 2 }}>
-                  Teams And Condition
+                  Terms and Conditions
                 </Typography>
-              </m.div>
+              </m.div> */}
 
               <m.div variants={varBounce().inLeft}>
                 {legalSettings?.legal?.terms && (
@@ -55,11 +55,11 @@ export default function LegalPage() {
         return (
           <Stack sx={{ p: 4 }}>
             <MotionContainer>
-              <m.div variants={varBounce().inLeft}>
+              {/* <m.div variants={varBounce().inLeft}>
                 <Typography variant="h3" sx={{ mb: 2 }}>
                   Shipping policy
                 </Typography>
-              </m.div>
+              </m.div> */}
 
               <m.div variants={varBounce().inLeft}>
                 {legalSettings?.legal?.shipping_policy && (
@@ -75,11 +75,11 @@ export default function LegalPage() {
         return (
           <Stack sx={{ p: 4 }}>
             <MotionContainer>
-              <m.div variants={varBounce().inLeft}>
+              {/* <m.div variants={varBounce().inLeft}>
                 <Typography variant="h3" sx={{ mb: 2 }}>
                   Privacy policy
                 </Typography>
-              </m.div>
+              </m.div> */}
 
               <m.div variants={varBounce().inLeft}>
                 {legalSettings?.legal?.privacy_policy && (
