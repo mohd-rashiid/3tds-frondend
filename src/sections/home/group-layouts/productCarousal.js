@@ -54,6 +54,8 @@ export const ProductCarousal = ({ groupDetail }) => {
     return groupDetail?.products;
   };
 
+  const finalGroupWithActiveProducts = handleProductData()?.filter((item) => item?.is_active);
+
   useEffect(() => {
     if (groupDetail?.is_live) {
       const credentials = {
@@ -215,7 +217,7 @@ export const ProductCarousal = ({ groupDetail }) => {
             },
           }}
         >
-          {handleProductData()?.map((item, key) => (
+          {finalGroupWithActiveProducts?.map((item, key) => (
             <SwiperSlide key={key}>
               <ProductCardOne key={key} product={item} />
             </SwiperSlide>
