@@ -30,20 +30,16 @@ export const fetchCollectionSingleView = createAsyncThunk(
   async ({ name, state }, { rejectWithValue }) => {
     try {
       const cachedData = getFromStorage(name);
-
-      if (!cachedData?.timestamp) {
-        const response = await get(`/collection/user/single/${name}`, state);
-        if (response.status === 2000) {
-          saveToStorage(name, response.data);
-
-          return response.data;
-        }
-        return rejectWithValue(response.message || 'Something went wrong');
-      }
       if (cachedData?.timestamp) {
         return cachedData;
       }
-      return '';
+      const response = await get(`/collection/user/single/${name}`, state);
+      if (response.status === 2000) {
+        saveToStorage(name, response.data);
+
+        return response.data;
+      }
+      return rejectWithValue(response.message || 'Something went wrong');
     } catch (error) {
       return rejectWithValue(error.response?.data?.message || 'Network Error');
     }
