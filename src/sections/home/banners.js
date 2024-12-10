@@ -68,6 +68,7 @@ const Banners = ({ bannerData }) => {
           prevEl: '.custom_prev_i1',
           nextEl: '.custom_next_i1',
         }}
+        onP
         autoplay
         className="banner-container"
       >
