@@ -9,7 +9,7 @@
 import Storage from './localStorage';
 
 export const saveToStorage = (key, value) => {
-  const timestamp = new Date().getTime() + 3600000;
+  const timestamp = new Date().getTime() + 600000;
   const payload = { ...value, timestamp };
 
   try {
