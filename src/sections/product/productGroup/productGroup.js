@@ -13,18 +13,23 @@ import { useRouter } from 'src/routes/hooks';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
+import { useGetToken } from 'src/hooks/useHandleSessions';
 import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 
 import { colors } from 'src/utils/colors';
 
+import { TOKEN_PREFIX } from 'src/server/http';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 import { getProductState } from 'src/server/selectors/selector';
 import { uploadBulkCart } from 'src/server/slice/cartOrderSlice';
+import { triggerLoginPopup } from 'src/server/slice/authentication';
 
 import ProductGroupCard from './product-group-card';
 
 function ProductGroup({ product }) {
   const { isMobile, screenWidth } = useScreenWidth();
+  const { token } = useGetToken(TOKEN_PREFIX);
+
   const { currency } = useCurrency();
   const getText = useLocalizedText();
   const dispatch = useDispatch();
@@ -83,18 +88,22 @@ function ProductGroup({ product }) {
 
   const handleAddGroupProductToCart = () => {
     console.log(productGroupSelectedProducts);
-    const credentials = {
-      state: {
-        cart_items: productGroupSelectedProducts?.map((i) => ({
-          quantity: i.quantity,
-          product: i.product,
-        })),
-      },
-      path: paths.public.cart,
-      route,
-      enqueueSnackbar,
-    };
-    dispatch(uploadBulkCart(credentials));
+    if (token) {
+      const credentials = {
+        state: {
+          cart_items: productGroupSelectedProducts?.map((i) => ({
+            quantity: i.quantity,
+            product: i.product,
+          })),
+        },
+        path: paths.public.cart,
+        route,
+        enqueueSnackbar,
+      };
+      dispatch(uploadBulkCart(credentials));
+    } else {
+      dispatch(triggerLoginPopup({ state: true }));
+    }
   };
 
   return (
