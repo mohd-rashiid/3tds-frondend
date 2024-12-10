@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 import { useClearToken } from 'src/hooks/useHandleSessions';
 
-import { saveToStorage, getFromStorage } from 'src/utils/local-storage';
+import { saveToStorage, getFromStorage } from 'src/utils/cache-storage';
 
 import { get, post, TOKEN_PREFIX } from '../http';
 

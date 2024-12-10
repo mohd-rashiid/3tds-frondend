@@ -81,9 +81,6 @@ export default function HomeViewMobile() {
 
   useEffect(() => {
     const credentials = {
-      page: 1,
-      search: '',
-      limit: 10,
       state: {
         module: DefaultModule,
         filter_data: {

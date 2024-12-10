@@ -5,7 +5,6 @@
  * @param {number} ttl - Time to live in milliseconds (e.g., 3600000 for 1 hour).
  * @param {boolean} useSession - Use sessionStorage instead of localStorage.
  */
-
 import Storage from './localStorage';
 
 export const saveToStorage = (key, value) => {

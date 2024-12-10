@@ -39,6 +39,16 @@ $themeSecondary: #af291f;
   background-color: white;
   left: 20px;
 }
+.custom-list {
+  &::-webkit-scrollbar {
+    width: 2px !important;
+    background-color: #f2f2f2 !important;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #232b35 !important;
+  }
+}
 
 @media screen and (max-width: 768px) {
   .sub-brand-slider-container .swiper-wrapper {
@@ -597,6 +607,21 @@ footer div div {
   .css-v49clp {
     border: none;
   }
+}
+
+.ql-align-center {
+  text-align: center !important;
+  overflow-wrap: break-word;
+}
+
+.ql-align-right {
+  text-align: right !important;
+  overflow-wrap: break-word;
+}
+
+.ql-align-justify {
+  text-align: justify !important;
+  overflow-wrap: break-word;
 }
 
 // shibili end //

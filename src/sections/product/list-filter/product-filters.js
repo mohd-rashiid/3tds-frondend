@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
-import { useState, useEffect } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
+import { useRef, useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Box } from '@mui/system';
@@ -279,7 +279,7 @@ export default function ProductFilters({ open, onOpen, onClose, isStatic }) {
     const credentials = {
       page: 1,
       search: '',
-      limit: 20,
+      limit: brandsByHierarchy?.total || 5,
       state: {
         filter_data: {
           is_deleted: false,
@@ -290,7 +290,32 @@ export default function ProductFilters({ open, onOpen, onClose, isStatic }) {
       },
     };
     dispatch(fetchBrandsByHierarchy(credentials));
-  }, [dispatch]);
+  }, [brandsByHierarchy?.total, dispatch]);
+
+  // scroll
+  const listRef = useRef(null);
+
+  const handleScroll = (direction) => {
+    const list = listRef.current;
+
+    if (list) {
+      const scrollDistance = 50; // Total pixels to scroll
+      const scrollStep = 5; // Pixels per step
+      const scrollDirection = direction; // Direction: 1 for down, -1 for up
+      let scrolled = 0;
+
+      const animateScroll = () => {
+        if (scrolled >= scrollDistance) return;
+
+        list.scrollTop += scrollStep * scrollDirection;
+        scrolled += scrollStep;
+
+        requestAnimationFrame(animateScroll);
+      };
+
+      requestAnimationFrame(animateScroll);
+    }
+  };
 
   const renderBrands = (
     <Stack>
@@ -304,7 +329,20 @@ export default function ProductFilters({ open, onOpen, onClose, isStatic }) {
       </Typography>
 
       {toggleAllBrands?.value && (
-        <List sx={{ pt: 0, m: 0 }}>
+        <List
+          ref={listRef}
+          sx={{
+            pt: 0,
+            m: 0,
+            maxHeight: '200px',
+            overflowY: 'scroll',
+            position: 'relative',
+            transition: 'opacity 0.3s',
+          }}
+          className="custom-list"
+          onMouseEnter={() => handleScroll(1)}
+          onMouseLeave={() => handleScroll(-1)}
+        >
           <AnimatePresence>
             {nestedBrand?.map((item, key) => (
               <BrandMenuItem
@@ -364,10 +402,10 @@ export default function ProductFilters({ open, onOpen, onClose, isStatic }) {
       </Stack>
 
       <Slider
-        defaultValue={[0, 500]}
+        defaultValue={[0, 1000]}
         value={[
           productFilterObject?.filter_data?.price?.$gte,
-          productFilterObject?.filter_data?.price?.$lte || 500,
+          productFilterObject?.filter_data?.price?.$lte || 1000,
         ]}
         min={0}
         max={1000}
@@ -716,7 +754,7 @@ function InputRange({ type, value, onFilters }) {
         onChange={(e) =>
           type === 'min' ? onFilters(e.target.value, 'min') : onFilters(e.target.value, 'max')
         }
-        defaultValue={type === 'min' ? 0 : 500}
+        defaultValue={type === 'min' ? 0 : 1000}
         // onBlur={}
 
         inputProps={{

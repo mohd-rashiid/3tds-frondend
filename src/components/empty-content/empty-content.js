@@ -5,6 +5,7 @@ import Stack from '@mui/material/Stack';
 import { alpha } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
+import contentImage from 'src/assets/icons/ic_content.svg';
 // ----------------------------------------------------------------------
 
 export default function EmptyContent({ title, imgUrl, action, filled, description, sx, ...other }) {
@@ -28,7 +29,7 @@ export default function EmptyContent({ title, imgUrl, action, filled, descriptio
       <Box
         component="img"
         alt="empty content"
-        src={imgUrl || '/assets/icons/empty/ic_content.svg'}
+        src={imgUrl || contentImage}
         sx={{ width: 1, maxWidth: 160 }}
       />
 

@@ -14,12 +14,12 @@ import OspLink from '../link/osp-link';
 const Logo = forwardRef(({ isFooter, isFav, disabledLink = false, sx, ...other }, ref) => {
   const getImageSrc = () => {
     if (isFooter) {
-      return '/assets/images/logs/footer-logo.png';
+      return '/assets/images/logs/footer-logo.webp';
     }
     if (isFav) {
       return '/assets/images/logs/favIcon.png';
     }
-    return '/assets/images/logs/logo.png';
+    return '/assets/images/logs/logo.webp';
   };
 
   const logo = (

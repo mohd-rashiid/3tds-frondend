@@ -1,7 +1,7 @@
 // store/brandSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-import { saveToStorage, getFromStorage } from 'src/utils/local-storage';
+import { saveToStorage, getFromStorage } from 'src/utils/cache-storage';
 
 import { get, post } from '../http';
 

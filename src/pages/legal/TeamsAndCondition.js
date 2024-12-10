@@ -1,5 +1,5 @@
 import LegalPage from 'src/sections/legal/legal';
 
-export default function TeamsAndCondition() {
+export default function TermsAndConditions() {
   return <LegalPage />;
 }

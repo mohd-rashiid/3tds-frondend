@@ -21,6 +21,7 @@ import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
 import { colors } from 'src/utils/colors';
 
+import emptyImage from 'src/assets/icons/ic_cart.svg';
 import { getCartSate, getOrderState, getProductState } from 'src/server/selectors/selector';
 
 import Iconify from 'src/components/iconify';
@@ -119,7 +120,7 @@ export default function CartView() {
                 <EmptyContent
                   title={getText('cart_is_empty!')}
                   description={getText('look_like_you_have_no_items_in_your_shopping_cart.')}
-                  imgUrl="/assets/icons/empty/ic_cart.svg"
+                  imgUrl={emptyImage}
                   sx={{ pt: 5, pb: 10 }}
                 />
               ) : (

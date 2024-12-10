@@ -399,6 +399,7 @@ export default function ProductShopDetailsView({ id }) {
               <Box sx={{ width: '100%' }}>
                 <Typography
                   variant="h5"
+                  component="h1"
                   sx={{
                     fontSize: isMobile ? '16px' : '18px',
                     fontWeight: 400,
@@ -745,6 +746,7 @@ export default function ProductShopDetailsView({ id }) {
         <Grid xs={12} md={12} lg={12} mt={0}>
           <Typography
             variant="h6"
+            component="h2"
             mb={3}
             sx={{ position: 'relative', fontSize: isMobile && '16px' }}
           >
