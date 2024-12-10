@@ -625,7 +625,12 @@ export default function ProductShopDetailsView({ id }) {
                 aria-controls="panel3-content"
                 id="panel3-header"
               >
-                <Typography variant="subtitle1" gutterBottom sx={{ fontWeight: 700 }}>
+                <Typography
+                  variant="subtitle1"
+                  component="h2"
+                  gutterBottom
+                  sx={{ fontWeight: 700 }}
+                >
                   {getText('specifications')}
                 </Typography>
               </AccordionSummary>
@@ -646,6 +651,7 @@ export default function ProductShopDetailsView({ id }) {
                 expandIcon={<ExpandMoreIcon />}
                 aria-controls="panel4-content"
                 id="panel4-header"
+                component="h2"
               >
                 <Typography variant="subtitle1" gutterBottom sx={{ fontWeight: 700 }}>
                   {getText('warranty_policy')}
@@ -670,6 +676,7 @@ export default function ProductShopDetailsView({ id }) {
                 expandIcon={<ExpandMoreIcon />}
                 aria-controls="panel5-content"
                 id="panel5-header"
+                component="h2"
               >
                 <Typography variant="subtitle1" gutterBottom sx={{ fontWeight: 700 }}>
                   {getText('exchange_policy')}
@@ -688,7 +695,7 @@ export default function ProductShopDetailsView({ id }) {
         <Grid container sx={{ width: '100%', margin: 0 }} spacing={{ xs: 3, md: 5, lg: 8 }}>
           {(product?.dimension || product?.weight || specifications?.length > 0) && (
             <Grid xs={12} md={6} lg={6}>
-              <Typography variant="h6" gutterBottom>
+              <Typography variant="h6" gutterBottom component="h2">
                 {getText('specifications')}
               </Typography>
               {ProductSpecificationTable(product, getText, specifications)}

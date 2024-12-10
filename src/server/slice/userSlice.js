@@ -176,22 +176,20 @@ export const fetchUser = createAsyncThunk('user/me', async (_, { rejectWithValue
     if (isSuccess && token) {
       const cachedData = getFromStorage('loginData');
 
-      if (!cachedData?.timestamp) {
-        const response = await get(`/user/me`);
-        if (response.status === 2000) {
-          saveToStorage('loginData', response.data);
-          return response.data;
-        }
-        if (response.message === 'Invalid token, Access denied!') {
-          useClearToken(TOKEN_PREFIX);
-          window.reload();
-        }
-        return rejectWithValue(response.message || 'Something went wrong');
-      }
-
       if (cachedData?.timestamp) {
         return cachedData;
       }
+
+      const response = await get(`/user/me`);
+      if (response.status === 2000) {
+        saveToStorage('loginData', response.data);
+        return response.data;
+      }
+      if (response.message === 'Invalid token, Access denied!') {
+        useClearToken(TOKEN_PREFIX);
+        window.reload();
+      }
+      return rejectWithValue(response.message || 'Something went wrong');
     }
     return '';
   } catch (error) {
