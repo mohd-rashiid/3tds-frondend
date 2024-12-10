@@ -14,7 +14,7 @@ import useTranslatedText from 'src/hooks/useTranslatedText';
 
 import { colors } from 'src/utils/colors';
 
-import { fetchCategoriesByHierarchy } from 'src/server/slice/categorySlice';
+import { fetchCategoriesByHierarchyHome } from 'src/server/slice/categorySlice';
 import { getSettingsState, getCategoriesState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
@@ -26,7 +26,8 @@ export default function TopSlider() {
   const dispatch = useDispatch();
   const openMenu = useBoolean(false);
 
-  const { categoriesByHierarchy: serverCategoriesByHierarchy } = useSelector(getCategoriesState);
+  const { categoriesByHierarchyHome: serverCategoriesByHierarchy } =
+    useSelector(getCategoriesState);
 
   const categoriesByHierarchy = serverCategoriesByHierarchy;
 
@@ -53,7 +54,7 @@ export default function TopSlider() {
       limit: 10,
       state: {},
     };
-    dispatch(fetchCategoriesByHierarchy(credentials));
+    dispatch(fetchCategoriesByHierarchyHome(credentials));
     // }
   }, [dispatch]);
 
@@ -86,7 +87,7 @@ export default function TopSlider() {
                 position: 'absolute',
                 top: 33,
                 left: 0,
-                zIndex: 3,
+                zIndex: 100,
                 width: '100%',
               }}
             >
