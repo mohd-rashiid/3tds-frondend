@@ -41,6 +41,7 @@ export const getCouponState = createSelector([selectCoupon], (couponState) => ({
 
 export const getCategoriesState = createSelector([selectCategories], (categoryState) => ({
   categoriesByHierarchy: categoryState.categoriesByHierarchy,
+  categoriesByHierarchyHome: categoryState.categoriesByHierarchyHome,
   categories: categoryState.categories,
   loading: categoryState.loading,
   categoryDetails: categoryState.categoryDetails,

@@ -51,6 +51,33 @@ export const fetchCategoriesByHierarchy = createAsyncThunk(
   }
 );
 
+// Thunk to fetch All Categories By Hierarchy
+export const fetchCategoriesByHierarchyHome = createAsyncThunk(
+  'category/fetchCategoryByHierarchy-home',
+  async ({ page, search, limit, state }, { rejectWithValue }) => {
+    try {
+      const cacheKey = `category_hierarchy_home_${page}`;
+      const cachedData = getFromStorage(cacheKey);
+
+      if (cachedData?.timestamp) {
+        return cachedData;
+      }
+
+      const response = await post(
+        `/category/user/hierarchy/all?page=${page}&search=${search}&limit=${limit}`,
+        state
+      );
+      if (response.status === 2000) {
+        saveToStorage(cacheKey, response.data);
+        return response.data;
+      }
+      return rejectWithValue(response.message || 'Something went wrong');
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.message || 'Network Error');
+    }
+  }
+);
+
 // Thunk to fetch single category
 export const fetchCategoryDetail = createAsyncThunk(
   'category/single',
@@ -80,6 +107,7 @@ const categorySlice = createSlice({
     error: null,
     categories: [],
     categoriesByHierarchy: [],
+    categoriesByHierarchyHome: [],
     categoryDetails: {},
     cache: {},
   },
@@ -113,6 +141,20 @@ const categorySlice = createSlice({
         state.error = null;
       })
       .addCase(fetchCategoriesByHierarchy.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      });
+    builder
+      .addCase(fetchCategoriesByHierarchyHome.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(fetchCategoriesByHierarchyHome.fulfilled, (state, action) => {
+        state.loading = false;
+        state.categoriesByHierarchyHome = action.payload;
+
+        state.error = null;
+      })
+      .addCase(fetchCategoriesByHierarchyHome.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
       });
