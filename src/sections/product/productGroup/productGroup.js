@@ -104,6 +104,7 @@ function ProductGroup({ product }) {
     } else {
       dispatch(triggerLoginPopup({ state: true }));
     }
+    // TODO: bulk upload in local
   };
 
   return (
