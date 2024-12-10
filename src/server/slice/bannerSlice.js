@@ -15,18 +15,16 @@ export const fetchBanners = createAsyncThunk(
       const module = `${state?.module}${state?.module_id ? state?.module_id : ''}`;
       const cachedData = getFromStorage(module);
 
-      if (!cachedData?.timestamp) {
-        const response = await post(`/banner/user/module/all`, state);
-        if (response.status === 2000) {
-          saveToStorage(module, response.data);
-          return response.data;
-        }
-        return rejectWithValue(response.message || 'Something went wrong');
-      }
       if (cachedData?.timestamp) {
         return cachedData;
       }
-      return '';
+
+      const response = await post(`/banner/user/module/all`, state);
+      if (response.status === 2000) {
+        saveToStorage(module, response.data);
+        return response.data;
+      }
+      return rejectWithValue(response.message || 'Something went wrong');
     } catch (error) {
       return rejectWithValue(error.response?.data?.message || 'Network Error');
     }

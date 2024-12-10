@@ -3,7 +3,6 @@ import { useState, useEffect, useCallback } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
 
 import { Box, Stack, Container } from '@mui/system';
-import { Typography, CircularProgress } from '@mui/material';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
@@ -35,7 +34,7 @@ export default function HomeView() {
   const DefaultModule = 'HOME';
   const mainBannerData = banners?.banners?.filter((item) => item.position === 'MAIN');
 
-  const limit = 3;
+  const limit = 5;
   const total = groups?.total;
   const allPages = Math.ceil(total / limit);
 
@@ -64,12 +63,13 @@ export default function HomeView() {
 
   const filteredFinalGp = allGroups.filter(({ uid }, index) => !ids.includes(uid, index + 1));
 
-  const orderedList = filteredFinalGp?.sort((a, b) => a.priority - b.priority);
+  // const orderedList = filteredFinalGp?.sort((a, b) => a.priority - b.priority);
+
+  console.log(filteredFinalGp);
 
   useEffect(() => {
     const credentials = {
       page: pages,
-      search: '',
       limit,
       state: {
         filter_data: {
@@ -150,19 +150,19 @@ export default function HomeView() {
 
       <div style={{ marginTop: '30px', marginBottom: '50px' }}>
         <InfiniteScroll
-          scrollThreshold={0.8}
-          dataLength={filteredFinalGp?.length ?? 0}
+          scrollThreshold={0}
+          dataLength={filteredFinalGp?.length || 0}
           next={HandleFetchNextPage}
           hasMore={pages < allPages}
-          loader={
-            <Stack alignItems="center" spacing={1} justifyContent="center" sx={{ my: 10 }}>
-              <Typography variant="body2">Hang on, loading inventory</Typography>
-              <CircularProgress color="success" size={20} />
-            </Stack>
-          }
+          // loader={
+          //   <Stack alignItems="center" spacing={1} justifyContent="center" sx={{ my: 10 }}>
+          //     <Typography variant="body2">Hang on, loading inventory</Typography>
+          //     <CircularProgress color="success" size={20} />
+          //   </Stack>
+          // }
         >
           <Stack spacing={5}>
-            {orderedList?.map((group, idx) => (
+            {filteredFinalGp?.map((group, idx) => (
               <Container key={idx} maxWidth="xl" sx={{ px: 2 }}>
                 <Box>{groupTypeHandler(group)}</Box>
               </Container>
