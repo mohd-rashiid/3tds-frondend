@@ -57,19 +57,16 @@ export const fetchCategoryDetail = createAsyncThunk(
   async ({ categoryId, state }, { rejectWithValue }) => {
     try {
       const cachedData = getFromStorage(categoryId);
-
-      if (!cachedData?.timestamp) {
-        const response = await get(`/category/user/single/${categoryId}`, state);
-        if (response.status === 2000) {
-          saveToStorage(categoryId, response.data);
-          return response.data;
-        }
-        return rejectWithValue(response.message || 'Something went wrong');
-      }
       if (cachedData?.timestamp) {
         return cachedData;
       }
-      return '';
+
+      const response = await get(`/category/user/single/${categoryId}`, state);
+      if (response.status === 2000) {
+        saveToStorage(categoryId, response.data);
+        return response.data;
+      }
+      return rejectWithValue(response.message || 'Something went wrong');
     } catch (error) {
       return rejectWithValue(error.response?.data?.message || 'Network Error');
     }

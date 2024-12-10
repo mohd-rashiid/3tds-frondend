@@ -29,22 +29,19 @@ export const fetchCurrency = createAsyncThunk(
     try {
       const cachedData = getFromStorage('currency');
 
-      if (!cachedData?.timestamp) {
-        const response = await post(
-          `/currency/user/all?page=${page}&search=${search}&limit=${limit}`,
-          state
-        );
-        if (response.status === 2000) {
-          saveToStorage('currency', response.data);
-          return response.data;
-        }
-        return rejectWithValue(response.message || 'Something went wrong');
-      }
-
       if (cachedData?.timestamp) {
         return cachedData;
       }
-      return '';
+
+      const response = await post(
+        `/currency/user/all?page=${page}&search=${search}&limit=${limit}`,
+        state
+      );
+      if (response.status === 2000) {
+        saveToStorage('currency', response.data);
+        return response.data;
+      }
+      return rejectWithValue(response.message || 'Something went wrong');
     } catch (error) {
       return rejectWithValue(error.response?.data?.message || 'Network Error');
     }

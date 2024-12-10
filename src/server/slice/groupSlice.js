@@ -1,7 +1,7 @@
 // store/groupSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-import { saveToStorage, getFromStorage } from 'src/utils/local-storage';
+import { saveToStorage, getFromStorage } from 'src/utils/cache-storage';
 
 import { post } from '../http';
 
@@ -33,6 +33,7 @@ export const fetchGroups = createAsyncThunk(
     }
   }
 );
+
 // export const fetchGroups = createAsyncThunk(
 //   'group/fetchGroups',
 //   async ({ page, limit, state }, { rejectWithValue }) => {
