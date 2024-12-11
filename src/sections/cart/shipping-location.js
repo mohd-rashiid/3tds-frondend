@@ -43,10 +43,11 @@ export default function ShippingLocation({ weighCategory }) {
       },
       page: 1,
       search: stateSearchText,
-      limit: 10,
+      limit: states?.total || 10,
     };
+
     dispatch(fetchStates(credentials));
-  }, [dispatch, stateSearchText]);
+  }, [dispatch, stateSearchText, states?.total]);
 
   const stateOptions = states?.states?.map((item) => {
     // eslint-disable-next-line react-hooks/rules-of-hooks

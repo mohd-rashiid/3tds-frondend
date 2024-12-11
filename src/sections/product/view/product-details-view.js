@@ -701,6 +701,7 @@ export default function ProductShopDetailsView({ id }) {
               {ProductSpecificationTable(product, getText, specifications)}
             </Grid>
           )}
+
           <Grid xs={12} md={6} lg={6} mt={0}>
             {(translatedWarrantyNote || translatedWarrantyNote) && (
               <Stack spacing={6} flexDirection="row" alignItems="center">

@@ -14,7 +14,6 @@ import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
-import { useLocales } from 'src/locales';
 import { fetchBrands } from 'src/server/slice/brandSlice';
 import { getBrandSate } from 'src/server/selectors/selector';
 
@@ -29,7 +28,6 @@ export default function BrandListView() {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
   const getText = useLocalizedText();
-  const { currentLang } = useLocales();
 
   const mdDown = useResponsive('down', 'md');
   const { isMobile, screenWidth } = useScreenWidth();
@@ -86,7 +84,7 @@ export default function BrandListView() {
               <OspLink
                 sx={{ '&:hover': { textDecoration: 'none' } }}
                 key={paths.public.brandView(brandName)}
-                href={`${paths.public.brandView(brandName)}?lang=${currentLang?.value}`}
+                href={`${paths.public.brandView(brandName)}`}
               >
                 <Card
                   sx={{

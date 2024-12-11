@@ -16,7 +16,6 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 
 import { colors } from 'src/utils/colors';
 
-import { useLocales } from 'src/locales';
 import { getCollectionState } from 'src/server/selectors/selector';
 import { fetchCollections } from 'src/server/slice/collectionSlice';
 
@@ -31,7 +30,6 @@ import { CollectionItemSkeleton } from './collection-skeleton';
 export default function CollectionListView() {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
-  const { currentLang } = useLocales();
 
   const getText = useLocalizedText();
 
@@ -87,9 +85,7 @@ export default function CollectionListView() {
                 <Grid item key={key} xs={4} sm={3} md={3} lg={1.5} xl={1.5}>
                   <OspLink
                     sx={{ '&:hover': { textDecoration: 'none' } }}
-                    href={`${paths.public.collectionView(collectionName)}?uid=${item?.uid}&lang=${
-                      currentLang?.value
-                    }`}
+                    href={`${paths.public.collectionView(collectionName)}`}
                   >
                     <Card
                       sx={{
