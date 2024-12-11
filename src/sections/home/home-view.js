@@ -65,8 +65,6 @@ export default function HomeView() {
 
   // const orderedList = filteredFinalGp?.sort((a, b) => a.priority - b.priority);
 
-  console.log(filteredFinalGp);
-
   useEffect(() => {
     const credentials = {
       page: pages,

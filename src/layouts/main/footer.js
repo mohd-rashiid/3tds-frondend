@@ -250,9 +250,11 @@ export default function Footer() {
             ©2024 {siteName}
             <Typography variant="caption">
               Designed & Developed by
-              <Typography variant="caption" color="#2948db" pl={0.5}>
-                osperb
-              </Typography>
+              <OspLink href="https://osperb.com/" type="EXTERNAL">
+                <Typography variant="caption" color="#2948db" pl={0.5}>
+                  osperb
+                </Typography>
+              </OspLink>
             </Typography>
           </Typography>
 

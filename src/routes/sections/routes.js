@@ -48,7 +48,7 @@ const publicRoutes = [
       { path: 'brand', element: <BrandPage /> },
       { path: 'brand/:id', element: <BrandSinglePage /> },
 
-      { path: 'product', element: <ProductPage /> },
+      { path: 'products', element: <ProductPage /> },
       { path: 'product/:id', element: <ProductSinglePage /> },
 
       { path: 'cart', element: <CartPage /> },
