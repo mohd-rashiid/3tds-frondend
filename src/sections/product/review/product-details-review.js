@@ -7,6 +7,7 @@ import { Grid, Stack, Button, Typography, Pagination, paginationClasses } from '
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
+import { useGetToken } from 'src/hooks/useHandleSessions';
 
 import { fShortenNumber } from 'src/utils/format-number';
 
@@ -26,6 +27,7 @@ export default function ProductDetailsReview({ totalRatings, totalReviews, produ
   const dispatch = useDispatch();
   const { screenWidth, isMobile } = useScreenWidth();
   const getText = useLocalizedText();
+  const { token } = useGetToken();
 
   const [currentPage, setCurrentPage] = useState(1);
   const [limit, setLimit] = useState(3);
@@ -76,12 +78,12 @@ export default function ProductDetailsReview({ totalRatings, totalReviews, produ
   };
 
   useEffect(() => {
-    if (productId) {
+    if (productId && token) {
       const credentials = { productId };
       dispatch(checkProductPurchase(credentials));
     }
     // eslint-disable-next-line no-sparse-arrays
-  }, [, dispatch, productId]);
+  }, [dispatch, productId, token]);
 
   const renderSummary = (
     <Stack

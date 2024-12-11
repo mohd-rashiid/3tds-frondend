@@ -10,8 +10,6 @@ export const fetchBanners = createAsyncThunk(
   'banner/fetchBanners',
   async ({ state }, { rejectWithValue }) => {
     try {
-      console.log(state);
-
       const module = `${state?.module}${state?.module_id ? state?.module_id : ''}`;
       const cachedData = getFromStorage(module);
 
