@@ -41,11 +41,11 @@ const publicRoutes = [
     ),
     children: [
       { path: '', element: <HomePage /> },
-      { path: 'collection', element: <CollectionPage /> },
+      { path: 'collections', element: <CollectionPage /> },
       { path: 'collection/:id', element: <CollectionSinglePage /> },
       { path: 'category/:id', element: <CategorySinglePage /> },
 
-      { path: 'brand', element: <BrandPage /> },
+      { path: 'brands', element: <BrandPage /> },
       { path: 'brand/:id', element: <BrandSinglePage /> },
 
       { path: 'products', element: <ProductPage /> },

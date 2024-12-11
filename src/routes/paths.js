@@ -33,10 +33,10 @@ export const paths = {
 
     categoryView: (slug) => `/category/${slug}`,
 
-    brands: '/brand',
+    brands: '/brands',
     brandView: (slug) => `/brand/${slug}`,
 
-    collections: '/collection',
+    collections: '/collections',
     collectionView: (slug) => `/collection/${slug}`,
 
     pages: '/pages',

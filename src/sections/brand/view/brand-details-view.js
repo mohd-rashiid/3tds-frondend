@@ -92,22 +92,27 @@ export default function BrandDetailsView({ id }) {
   const mainBanner = banners?.banners?.filter((item) => item.position === 'MAIN');
   const productData = brandProduct?.products || [];
 
+  console.log(brandSingleViewData?.uid);
+
   useEffect(() => {
-    const credentials = {
-      page: '',
-      search: '',
-      limit: '',
-      state: {
-        filter_data: {
-          is_deleted: false,
-          brands: brandSingleViewData?.uid,
+    if (brandSingleViewData?.uid) {
+      const credentials = {
+        page: '',
+        search: '',
+        limit: '',
+        state: {
+          filter_data: {
+            is_deleted: false,
+            brands: { $in: [brandSingleViewData?.uid] },
+            // {/* brands: brandSingleViewData?.uid, */}
+          },
+          sort_data: {
+            createdAt: -1,
+          },
         },
-        sort_data: {
-          createdAt: -1,
-        },
-      },
-    };
-    dispatch(fetchAllBrandProducts(credentials));
+      };
+      dispatch(fetchAllBrandProducts(credentials));
+    }
   }, [brandSingleViewData?.uid, dispatch]);
 
   useEffect(() => {

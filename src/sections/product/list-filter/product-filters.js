@@ -396,19 +396,19 @@ export default function ProductFilters({ open, onOpen, onClose, isStatic }) {
         <Typography variant="caption">To</Typography>
         <InputRange
           type="max"
-          value={productFilterObject?.filter_data?.price?.$lte}
+          value={productFilterObject?.filter_data?.price?.$lte || 5000}
           onFilters={handleChangePriceRangeInput}
         />
       </Stack>
 
       <Slider
-        defaultValue={[0, 1000]}
+        defaultValue={[0, 5000]}
         value={[
           productFilterObject?.filter_data?.price?.$gte,
-          productFilterObject?.filter_data?.price?.$lte || 1000,
+          productFilterObject?.filter_data?.price?.$lte || 5000,
         ]}
         min={0}
-        max={1000}
+        max={5000}
         onChange={handleChangePriceRange}
         step={50}
         // marks={[{ label: 'ameen', value: 12 }]}
