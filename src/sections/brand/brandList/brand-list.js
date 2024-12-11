@@ -38,7 +38,7 @@ export default function BrandListView() {
     const credentials = {
       page: 1,
       search: '',
-      limit: 20,
+      limit: brands?.total || 20,
       state: {
         filter_data: {
           is_deleted: false,
@@ -50,7 +50,8 @@ export default function BrandListView() {
       },
     };
     dispatch(fetchBrands(credentials));
-  }, [dispatch]);
+  }, [brands?.total, dispatch]);
+
   const brandData = brands?.brands;
 
   const renderSkeleton = (
