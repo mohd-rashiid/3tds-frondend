@@ -28,7 +28,7 @@ export const paths = {
   public: {
     home: '/',
     login: '/login',
-    products: '/product',
+    products: '/products',
     productView: (slug) => `/product/${slug}`,
 
     categoryView: (slug) => `/category/${slug}`,

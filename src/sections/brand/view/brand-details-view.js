@@ -14,7 +14,6 @@ import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
-import { useLocales } from 'src/locales';
 import { fetchBanners } from 'src/server/slice/bannerSlice';
 import { fetchAllBrandProducts } from 'src/server/slice/productSlice';
 import { fetchBrands, fetchBrandSingleView } from 'src/server/slice/brandSlice';
@@ -38,7 +37,6 @@ export default function BrandDetailsView({ id }) {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
   const width = useScreenWidth();
-  const { currentLang } = useLocales();
   const { isMobile, screenWidth } = useScreenWidth();
   const isBellowTab = width < 768;
   const removeArrow = id?.replaceAll('-', ' ');
@@ -254,9 +252,7 @@ export default function BrandDetailsView({ id }) {
               <OspLink
                 sx={{ '&:hover': { textDecoration: 'none' } }}
                 key={paths.public.brandView(item?.name?.english?.replace(/ /g, '-'))}
-                href={`${paths.public.brandView(item?.name?.english?.replace(/ /g, '-'))}?lang=${
-                  currentLang?.value
-                }`}
+                href={`${paths.public.brandView(item?.name?.english?.replace(/ /g, '-'))}`}
               >
                 <Stack
                   sx={{ padding: '5px' }}
