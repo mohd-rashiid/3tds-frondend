@@ -1,11 +1,9 @@
-
-
-// ----------------------------------------------------------------------
+import React from "react";
 
 import MetaHead from "src/utils/metaHead";
 
-import Home from "src/sections/home";
-
+// import Home from "src/sections/home";
+const Home = React.lazy(() => import('src/sections/home'));
 
 export default function HomePage() {
   return (
