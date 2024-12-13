@@ -11,7 +11,15 @@ const HomeView = React.lazy(() => import('./home-view'));
 function Home() {
   const { screenWidth } = useScreenWidth();
 
-  return screenWidth < 700 ? <HomeViewMobile /> : <HomeView />;
+  return screenWidth < 700 ? (
+    <React.Suspense fallback={<div>loading...</div>}>
+      <HomeViewMobile />
+    </React.Suspense>
+  ) : (
+    <React.Suspense fallback={<div>loading...</div>}>
+      <HomeView />
+    </React.Suspense>
+  );
 }
 
 export default Home;
