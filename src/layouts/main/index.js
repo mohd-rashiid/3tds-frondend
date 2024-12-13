@@ -107,6 +107,7 @@ export default function MainLayout({ children }) {
           ...(!homePage && {
             pt: { xs: 0, md: 10 },
           }),
+          minHeight: '500px',
         }}
       >
         {children}
