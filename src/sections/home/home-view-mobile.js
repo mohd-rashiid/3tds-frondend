@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { useState, useEffect, useCallback } from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
+import React, { useState, useEffect, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import { Stack, Container } from '@mui/material';
@@ -9,16 +9,23 @@ import { fetchGroups } from 'src/server/slice/groupSlice';
 import { fetchBanners } from 'src/server/slice/bannerSlice';
 import { getGroupState, getBannerState } from 'src/server/selectors/selector';
 
-import Supports from './support-data';
-import HeroSlider from './hero-slider';
-import ImageGrid from './group-layouts/imageGrid';
-import Highlight from './group-layouts/highlight';
-import IconCarousal from './group-layouts/IconCarousal';
+// import Supports from './support-data';
+// import HeroSlider from './hero-slider';
+// import ImageGrid from './group-layouts/imageGrid';
+// import Highlight from './group-layouts/highlight';
+// import IconCarousal from './group-layouts/IconCarousal';
+
 import { OverlapList } from './group-layouts/overlapList';
 import { BannerCarousal } from './group-layouts/bannerCarousal';
 import { ListHorizontal } from './group-layouts/listHorrizontal';
 import { ProductCarousal } from './group-layouts/productCarousal';
 import { SpecialSellCarousal } from './group-layouts/specialSellCarousal';
+
+const Supports = React.lazy(() => import('./support-data'));
+const HeroSlider = React.lazy(() => import('./hero-slider'));
+const Highlight = React.lazy(() => import('./group-layouts/highlight'));
+const ImageGrid = React.lazy(() => import('./group-layouts/imageGrid'));
+const IconCarousal = React.lazy(() => import('./group-layouts/IconCarousal'));
 
 export default function HomeViewMobile() {
   // const { scrollYProgress } = useScroll();
