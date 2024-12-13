@@ -1,33 +1,60 @@
-import { Suspense } from 'react';
+import React, { Suspense } from 'react';
 import { Outlet, Navigate } from 'react-router-dom';
 
-import MainLayout from 'src/layouts/main';
-import HomePage from 'src/pages/HomePage';
-import CartPage from 'src/pages/CartPage';
 import { AuthGuard } from 'src/auth/guard';
-import BrandPage from 'src/pages/BrandPage';
-import LoginPage from 'src/pages/LoginPage';
-import SearchPage from 'src/pages/SearchPage';
-import Page403 from 'src/pages/error/Page403';
-import Page500 from 'src/pages/error/Page500';
-import Page404 from 'src/pages/error/Page404';
-import ProductPage from 'src/pages/ProductPage';
-import CheckoutPage from 'src/pages/CheckoutPage';
-import OrderFailPage from 'src/pages/OrderFailPage';
-import CollectionPage from 'src/pages/CollectionPage';
-import OfflinePage from 'src/pages/error/OfflinePage';
-import BrandSinglePage from 'src/pages/BrandSinglePage';
-import OrderSuccessPage from 'src/pages/OrderSuccessPage';
-import ProductSinglePage from 'src/pages/ProductSinglePage';
-import CategorySinglePage from 'src/pages/CategorySinglePage';
-import MyAccountPage from 'src/pages/my-account/MyAccountPage';
-import AccountLayout from 'src/pages/my-account/AccountLayout';
-import CollectionSinglePage from 'src/pages/CollectionSinglePage';
-import PrivacyPolicyPage from 'src/pages/legal/PrivacyPolicyPage';
-import TermsAndConditions from 'src/pages/legal/TeamsAndCondition';
-import OrderSinglePageScreen from 'src/pages/my-account/OrderSinglePage';
+
+// import MainLayout from 'src/layouts/main';
+// import HomePage from 'src/pages/HomePage';
+// import CartPage from 'src/pages/CartPage';
+// import { AuthGuard } from 'src/auth/guard';
+// import BrandPage from 'src/pages/BrandPage';
+// import LoginPage from 'src/pages/LoginPage';
+// import SearchPage from 'src/pages/SearchPage';
+// import Page403 from 'src/pages/error/Page403';
+// import Page500 from 'src/pages/error/Page500';
+// import Page404 from 'src/pages/error/Page404';
+// import ProductPage from 'src/pages/ProductPage';
+// import CheckoutPage from 'src/pages/CheckoutPage';
+// import OrderFailPage from 'src/pages/OrderFailPage';
+// import CollectionPage from 'src/pages/CollectionPage';
+// import OfflinePage from 'src/pages/error/OfflinePage';
+// import BrandSinglePage from 'src/pages/BrandSinglePage';
+// import OrderSuccessPage from 'src/pages/OrderSuccessPage';
+// import ProductSinglePage from 'src/pages/ProductSinglePage';
+// import CategorySinglePage from 'src/pages/CategorySinglePage';
+// import MyAccountPage from 'src/pages/my-account/MyAccountPage';
+// import AccountLayout from 'src/pages/my-account/AccountLayout';
+// import CollectionSinglePage from 'src/pages/CollectionSinglePage';
+// import PrivacyPolicyPage from 'src/pages/legal/PrivacyPolicyPage';
+// import TermsAndConditions from 'src/pages/legal/TeamsAndCondition';
+// import OrderSinglePageScreen from 'src/pages/my-account/OrderSinglePage';
 
 import { SplashScreen } from 'src/components/loading-screen';
+
+const MainLayout = React.lazy(() => import('src/layouts/main'));
+const HomePage = React.lazy(() => import('src/pages/HomePage'));
+const CartPage = React.lazy(() => import('src/pages/CartPage'));
+const BrandPage = React.lazy(() => import('src/pages/BrandPage'));
+const LoginPage = React.lazy(() => import('src/pages/LoginPage'));
+const SearchPage = React.lazy(() => import('src/pages/SearchPage'));
+const Page403 = React.lazy(() => import('src/pages/error/Page403'));
+const Page500 = React.lazy(() => import('src/pages/error/Page500'));
+const Page404 = React.lazy(() => import('src/pages/error/Page404'));
+const ProductPage = React.lazy(() => import('src/pages/ProductPage'));
+const CheckoutPage = React.lazy(() => import('src/pages/CheckoutPage'));
+const OrderFailPage = React.lazy(() => import('src/pages/OrderFailPage'));
+const CollectionPage = React.lazy(() => import('src/pages/CollectionPage'));
+const OfflinePage = React.lazy(() => import('src/pages/error/OfflinePage'));
+const BrandSinglePage = React.lazy(() => import('src/pages/BrandSinglePage'));
+const OrderSuccessPage = React.lazy(() => import('src/pages/OrderSuccessPage'));
+const ProductSinglePage = React.lazy(() => import('src/pages/ProductSinglePage'));
+const CategorySinglePage = React.lazy(() => import('src/pages/CategorySinglePage'));
+const MyAccountPage = React.lazy(() => import('src/pages/my-account/MyAccountPage'));
+const AccountLayout = React.lazy(() => import('src/pages/my-account/AccountLayout'));
+const CollectionSinglePage = React.lazy(() => import('src/pages/CollectionSinglePage'));
+const PrivacyPolicyPage = React.lazy(() => import('src/pages/legal/PrivacyPolicyPage'));
+const TermsAndConditions = React.lazy(() => import('src/pages/legal/TeamsAndCondition'));
+const OrderSinglePageScreen = React.lazy(() => import('src/pages/my-account/OrderSinglePage'));
 
 const publicRoutes = [
   {
