@@ -119,7 +119,7 @@ const CategorySingleView = ({ params }) => {
 
   // products
   const products = productsByCategory?.products || [];
-  const totalProducts = products?.length;
+  const totalProducts = productsByCategory?.total;
 
   const showLimit = '30';
   const [currentPage, setCurrentPage] = useState(1);
@@ -129,11 +129,15 @@ const CategorySingleView = ({ params }) => {
     const modifiedObject = { ...productFilterObject?.filter_data, is_active: true };
 
     // Remove empty filter conditions
-    if (!modifiedObject?.categories?.$in?.length) delete modifiedObject.categories;
+    if (modifiedObject?.categories?.$in[0] === undefined || !modifiedObject.categories.$in.length) {
+      delete modifiedObject.categories;
+    }
     if (!modifiedObject?.brands?.$in?.length) delete modifiedObject.brands;
     if (modifiedObject?.average_rating?.$gte === 0) delete modifiedObject.average_rating;
     if (!modifiedObject?.is_free_delivery_product) delete modifiedObject.is_free_delivery_product;
     if (!modifiedObject?.price) delete modifiedObject.price;
+
+    console.log(modifiedObject);
 
     return modifiedObject;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -141,20 +145,18 @@ const CategorySingleView = ({ params }) => {
 
   useEffect(() => {
     if (productFilterObject?.filter_data?.categories) {
-      const fetchProducts = async () => {
-        const credentials = {
-          page: currentPage,
-          search: '',
-          limit: 30,
-          state: {
-            filter_data: modifiedFilterData,
-            // sort_data: productFilterObject?.sort_data,
-          },
-        };
-        dispatch(fetchAllCategoryProducts(credentials));
+      const credentials = {
+        page: currentPage,
+        search: '',
+        limit: 30,
+        state: {
+          filter_data: modifiedFilterData,
+          // sort_data: productFilterObject?.sort_data,
+        },
       };
-
-      fetchProducts();
+      setTimeout(() => {
+        dispatch(fetchAllCategoryProducts(credentials));
+      }, 2000);
     }
   }, [
     currentPage,

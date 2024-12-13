@@ -29,19 +29,11 @@ export const fetchCategoriesByHierarchy = createAsyncThunk(
   'category/fetchCategoryByHierarchy',
   async ({ page, search, limit, state }, { rejectWithValue }) => {
     try {
-      const cacheKey = `category_hierarchy_page_${page}`;
-      const cachedData = getFromStorage(cacheKey);
-
-      if (cachedData?.timestamp) {
-        return cachedData;
-      }
-
       const response = await post(
         `/category/user/hierarchy/all?page=${page}&search=${search}&limit=${limit}`,
         state
       );
       if (response.status === 2000) {
-        saveToStorage(cacheKey, response.data);
         return response.data;
       }
       return rejectWithValue(response.message || 'Something went wrong');
@@ -83,14 +75,8 @@ export const fetchCategoryDetail = createAsyncThunk(
   'category/single',
   async ({ categoryId, state }, { rejectWithValue }) => {
     try {
-      const cachedData = getFromStorage(categoryId);
-      if (cachedData?.timestamp) {
-        return cachedData;
-      }
-
       const response = await get(`/category/user/single/${categoryId}`, state);
       if (response.status === 2000) {
-        saveToStorage(categoryId, response.data);
         return response.data;
       }
       return rejectWithValue(response.message || 'Something went wrong');
