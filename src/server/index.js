@@ -9,6 +9,7 @@ import authReducer from './slice/authentication';
 import orderReducer from './slice/cartOrderSlice';
 import productReducer from './slice/productSlice';
 import settingsReducer from './slice/settingsSlice';
+import pagesReducer from './slice/pageSectionSlice';
 import categoriesReducer from './slice/categorySlice';
 import collectionReducer from './slice/collectionSlice';
 
@@ -26,6 +27,7 @@ export function initializeStore(initialState) {
       auth: authReducer,
       profile: userReducer,
       order: orderReducer,
+      pages: pagesReducer,
     },
     preloadedState: initialState,
   });
