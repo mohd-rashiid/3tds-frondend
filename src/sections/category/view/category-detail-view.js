@@ -41,6 +41,8 @@ const CategorySingleView = ({ params }) => {
 
   const categoryId = categoryDetails?.uid;
 
+  const categoryLogo = categoryDetails?.logo?.url;
+
   const categoriesByHierarchy = serverCategoriesByHierarchy;
 
   const {
@@ -347,7 +349,7 @@ const CategorySingleView = ({ params }) => {
                   onClick={handleListAllProduct}
                 >
                   <Image
-                    src="/assets/images/default/default.png"
+                    src={categoryLogo || '/assets/images/default/icon.webp'}
                     alt="default Image"
                     sx={{
                       maxWidth: '72px',
@@ -518,7 +520,7 @@ const CategorySubItem = ({ setSelectItem, item }) => {
       onClick={onHandleClickItem}
     >
       <Image
-        src={image || '/assets/images/default/default.png'}
+        src={image || '/assets/images/default/icon.webp'}
         alt="default Image"
         sx={{
           maxWidth: '72px',
