@@ -16,7 +16,7 @@ import { HomeIcon } from 'src/assets/icon/HomeIcon';
 import { CartIcon } from 'src/assets/icon/CartIcon';
 import { UserIcon } from 'src/assets/icon/UserIcon';
 import { ProductIcon } from 'src/assets/icon/ProductIcon';
-import { getCartSate } from 'src/server/selectors/selector';
+import { getCartState } from 'src/server/selectors/selector';
 import { HomeActiveIcon } from 'src/assets/icon/HomeActiveIcon';
 import { CartActiveIcon } from 'src/assets/icon/CartActiveIcon';
 import { UserActiveIcon } from 'src/assets/icon/UserActiveIcon';
@@ -29,7 +29,7 @@ const MobileFooterBar = () => {
   const getText = useLocalizedText();
   const { token, isSuccess } = useGetToken(TOKEN_PREFIX);
 
-  const { cart } = useSelector(getCartSate);
+  const { cart } = useSelector(getCartState);
 
   const footerData = [
     {

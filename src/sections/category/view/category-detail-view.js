@@ -143,8 +143,6 @@ const CategorySingleView = ({ params }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productFilterObject?.filter_data?.categories]);
 
-  console.log(modifiedFilterData);
-
   useEffect(() => {
     const categoriesIn = modifiedFilterData?.categories?.$in;
 

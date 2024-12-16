@@ -15,7 +15,7 @@ import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
 import { fetchBrands } from 'src/server/slice/brandSlice';
-import { getBrandSate } from 'src/server/selectors/selector';
+import { getBrandState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
@@ -32,7 +32,7 @@ export default function BrandListView() {
   const mdDown = useResponsive('down', 'md');
   const { isMobile, screenWidth } = useScreenWidth();
 
-  const { brands, loading } = useSelector(getBrandSate);
+  const { brands, loading } = useSelector(getBrandState);
 
   useEffect(() => {
     const credentials = {

@@ -22,7 +22,7 @@ import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import { colors } from 'src/utils/colors';
 
 import emptyImage from 'src/assets/icons/ic_cart.svg';
-import { getCartSate, getOrderState, getProductState } from 'src/server/selectors/selector';
+import { getCartState, getOrderState, getProductState } from 'src/server/selectors/selector';
 
 import Iconify from 'src/components/iconify';
 import OspLink from 'src/components/link/osp-link';
@@ -54,7 +54,7 @@ const checkoutButtonMobileStyles = {
 
 export default function CartView() {
   const { products } = useSelector(getProductState);
-  const { cart } = useSelector(getCartSate);
+  const { cart } = useSelector(getCartState);
   const { cartUpdateLoading, loading } = useSelector(getOrderState);
   const checkoutButtonLoading = useBoolean();
 

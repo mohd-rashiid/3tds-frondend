@@ -20,7 +20,7 @@ import useTranslatedText from 'src/hooks/useTranslatedText';
 import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 
 import { useCurrency } from 'src/providers/CurrencyProvider';
-import { getCartSate, getOrderState } from 'src/server/selectors/selector';
+import { getCartState, getOrderState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
 import Scrollbar from 'src/components/scrollbar';
@@ -38,7 +38,7 @@ export default function CheckoutSummary({ notShowShipping }) {
 
   const translateCurrencyText = useTranslatedText(currency?.title);
 
-  const { cart } = useSelector(getCartSate);
+  const { cart } = useSelector(getCartState);
   const { bulkLoading, localState } = useSelector(getOrderState);
 
   const {
