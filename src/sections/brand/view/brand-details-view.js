@@ -50,6 +50,7 @@ export default function BrandDetailsView({ id }) {
   }, [dispatch, removeArrow]);
 
   const brandSingleViewData = brandSingleView;
+
   useEffect(() => {
     const credentials = {
       page: 1,
@@ -92,8 +93,6 @@ export default function BrandDetailsView({ id }) {
   const mainBanner = banners?.banners?.filter((item) => item.position === 'MAIN');
   const productData = brandProduct?.products || [];
 
-  console.log(brandSingleViewData?.uid);
-
   useEffect(() => {
     if (brandSingleViewData?.uid) {
       const credentials = {
@@ -118,6 +117,9 @@ export default function BrandDetailsView({ id }) {
   useEffect(() => {
     dispatch(fetchBrandSingleView({ name: removeArrow }));
   }, [dispatch, removeArrow]);
+
+  const translatedBrandName = useTranslatedText(brandSingleViewData?.name);
+  const brandLogo = useImageTransformation(brandSingleViewData?.logo?.url, 'w_600');
 
   const renderSkeleton = <BrandItemSkeleton />;
 
@@ -146,44 +148,40 @@ export default function BrandDetailsView({ id }) {
       ))}
     </>
   );
-  const renderBrand = brandSingleViewData?.uid && (
-    <>
-      <Box px={{ xs: 0, md: 2 }} mt={{ xs: 0, md: 4 }}>
-        <Banners bannerData={mainBanner} />
-      </Box>
-      <Grid container spacing={2} className="null-margin-calculate">
-        <Grid xs={12} md={12} lg={12} mt={{ xs: 0.5, md: 0 }} px={{ xs: 1, md: 2 }}>
-          <SubBannerCarousel bannerData={subBanner} />
-        </Grid>
-
-        <Box
-          px={3}
-          gap={3}
-          display="grid"
-          width="100%"
-          gridTemplateColumns={{
-            xs: 'repeat(2, 1fr)',
-            sm: 'repeat(3, 1fr)',
-            md: 'repeat(4, 1fr)',
-            lg: 'repeat(6, 1fr)',
-          }}
-        >
-          {brandProductLoading ? (
-            renderProductSkeleton
-          ) : (
-            <>
-              {productData?.map((product, key) => (
-                <ProductCardOne key={key} product={product} />
-              ))}
-            </>
-          )}
-        </Box>
-      </Grid>
-    </>
+  const renderNotFound = (
+    <EmptyContent filled title={`Product not found in ${translatedBrandName}`} sx={{ py: 10 }} />
   );
 
-  const translatedBrandName = useTranslatedText(brandSingleViewData?.name);
-  const brandLogo = useImageTransformation(brandSingleViewData?.logo?.url, 'w_600');
+  const renderBrand = brandSingleViewData?.uid && (
+    <Grid container spacing={2} className="null-margin-calculate">
+      <Grid xs={12} md={12} lg={12} mt={{ xs: 0.5, md: 0 }} px={{ xs: 1, md: 2 }}>
+        <SubBannerCarousel bannerData={subBanner} />
+      </Grid>
+
+      <Box
+        px={3}
+        gap={3}
+        display="grid"
+        width="100%"
+        gridTemplateColumns={{
+          xs: 'repeat(2, 1fr)',
+          sm: 'repeat(3, 1fr)',
+          md: 'repeat(4, 1fr)',
+          lg: 'repeat(6, 1fr)',
+        }}
+      >
+        {brandProductLoading ? (
+          renderProductSkeleton
+        ) : (
+          <>
+            {productData?.map((product, key) => (
+              <ProductCardOne key={key} product={product} />
+            ))}
+          </>
+        )}
+      </Box>
+    </Grid>
+  );
 
   const getMarginTop = () => {
     if (isMobile) return 0;
@@ -192,87 +190,96 @@ export default function BrandDetailsView({ id }) {
     return 0;
   };
 
-  return (
-    <>
-      <Container maxWidth="xl" className="custom-padding-brand">
-        <Stack
-          className="sub-Brand "
-          direction={{ xs: 'column', md: 'row' }}
-          alignItems="center"
-          justifyContent="space-between"
-          spacing={{ xs: 3, md: 15 }}
-          mt={getMarginTop()}
-          sx={{
-            backgroundColor: '#F3F3FC',
-            padding: { xs: '0px 15px 16px 15px', lg: '0px 15px 16px 30px' },
-          }}
-        >
-          <Stack flex={3}>
-            <Box
-              sx={{
-                backgroundColor: '#fff',
-                height: isBellowTab ? '110px' : '140px',
-                width: isBellowTab ? '110px' : '140px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: 'rgba(0, 0, 0, 0.04) 0px 3px 5px',
-              }}
-            >
-              {brandSingleViewData?.logo?.url ? (
-                <Image
-                  alt={brandSingleViewData?.logo?.public_id}
-                  src={brandLogo}
-                  sx={{ padding: '12px' }}
-                  imageStyle={{
-                    aspectRatio: 1 / 1,
-                  }}
-                />
-              ) : (
-                <Stack sx={{ p: isMobile ? 1 : 2 }}>
-                  <Box component="div">
-                    <TextMaxLine variant="subtitle1" line={2}>
-                      {translatedBrandName}
-                    </TextMaxLine>
-                  </Box>
-                </Stack>
-              )}
-            </Box>
-          </Stack>
+  const handleBannerHeader = () => {
+    if (subBrands?.brands?.length <= 0 && mainBanner?.length >= 1) {
+      return 'banner';
+    }
 
+    return '';
+  };
+
+  return (
+    <Box mt={getMarginTop()}>
+      {handleBannerHeader() !== 'banner' && (
+        <Container maxWidth="xl" className="custom-padding-brand">
           <Stack
+            className="sub-Brand "
+            direction={{ xs: 'column', md: 'row' }}
+            alignItems="center"
+            justifyContent="space-between"
+            spacing={{ xs: 3, md: 15 }}
             sx={{
-              alignItems: 'center',
-              justifyContent: 'start',
-              flexDirection: 'row',
-              gap: 2,
-              overflowX: 'scroll',
-              '&::-webkit-scrollbar': {
-                display: 'none',
-              },
-              maxWidth: '100%',
+              backgroundColor: '#F3F3FC',
+              padding: { xs: '0px 15px 16px 15px', lg: '0px 15px 16px 30px' },
             }}
           >
-            {subBrands?.brands?.map((item, key) => (
-              <OspLink
-                sx={{ '&:hover': { textDecoration: 'none' } }}
-                key={paths.public.brandView(item?.name?.english?.replace(/ /g, '-'))}
-                href={`${paths.public.brandView(item?.name?.english?.replace(/ /g, '-'))}`}
+            <Stack flex={3}>
+              <Box
+                sx={{
+                  backgroundColor: '#fff',
+                  height: isBellowTab ? '110px' : '140px',
+                  width: isBellowTab ? '110px' : '140px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  boxShadow: 'rgba(0, 0, 0, 0.04) 0px 3px 5px',
+                }}
               >
-                <Stack
-                  sx={{ padding: '5px' }}
-                  alignItems="center"
-                  justifyContent="center"
-                  spacing={0.5}
+                {brandSingleViewData?.logo?.url ? (
+                  <Image
+                    alt={brandSingleViewData?.logo?.public_id}
+                    src={brandLogo}
+                    sx={{ padding: '12px' }}
+                    imageStyle={{
+                      aspectRatio: 1 / 1,
+                    }}
+                  />
+                ) : (
+                  <Stack sx={{ p: isMobile ? 1 : 2 }}>
+                    <Box component="div">
+                      <TextMaxLine variant="subtitle1" line={2}>
+                        {translatedBrandName}
+                      </TextMaxLine>
+                    </Box>
+                  </Stack>
+                )}
+              </Box>
+            </Stack>
+
+            <Stack
+              sx={{
+                alignItems: 'center',
+                justifyContent: 'start',
+                flexDirection: 'row',
+                gap: 2,
+                overflowX: 'scroll',
+                '&::-webkit-scrollbar': {
+                  display: 'none',
+                },
+                maxWidth: '100%',
+              }}
+            >
+              {subBrands?.brands?.map((item, key) => (
+                <OspLink
+                  sx={{ '&:hover': { textDecoration: 'none' } }}
+                  key={paths.public.brandView(item?.name?.english?.replace(/ /g, '-'))}
+                  href={`${paths.public.brandView(item?.name?.english?.replace(/ /g, '-'))}`}
                 >
-                  <SubBrandLogoImage item={item} />
-                  {TranslateSubBrandName(item?.name)}
-                </Stack>
-              </OspLink>
-            ))}
+                  <Stack
+                    sx={{ padding: '5px' }}
+                    alignItems="center"
+                    justifyContent="center"
+                    spacing={0.5}
+                  >
+                    <SubBrandLogoImage item={item} />
+                    {TranslateSubBrandName(item?.name)}
+                  </Stack>
+                </OspLink>
+              ))}
+            </Stack>
           </Stack>
-        </Stack>
-      </Container>
+        </Container>
+      )}
 
       <Container
         className="padding-zero"
@@ -280,15 +287,26 @@ export default function BrandDetailsView({ id }) {
         sx={{
           mt: { xs: 0, md: 1, sm: 3 },
           mb: 15,
+          minHeight: '500px',
         }}
       >
         {brandLoading && renderSkeleton}
 
         {!brandLoading && !brandSingleViewData?.uid && renderError}
 
+        {handleBannerHeader() === 'banner' && (
+          <Box px={{ xs: 0, md: 2 }} mt={{ xs: 0, md: 4 }}>
+            <Banners bannerData={mainBanner} />
+          </Box>
+        )}
+
+        {productData?.length <= 0 && (
+          <Box sx={{ width: '100%', margin: 'auto' }}>{renderNotFound}</Box>
+        )}
+
         {!brandLoading && brandSingleViewData?.uid && renderBrand}
       </Container>
-    </>
+    </Box>
   );
 }
 BrandDetailsView.displayName = 'BrandDetailsView';
