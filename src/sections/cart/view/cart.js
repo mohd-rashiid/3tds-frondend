@@ -45,7 +45,7 @@ const checkoutButtonMobileStyles = {
   backgroundColor: colors.themePrimary,
   '&:hover': { backgroundColor: '#1968e9' },
   position: 'fixed',
-  bottom: '57px',
+  bottom: '74px',
   left: 0,
   borderRadius: 0,
   height: '60px',

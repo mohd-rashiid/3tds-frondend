@@ -2,6 +2,8 @@ import React from 'react';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
+import { SplashScreen } from 'src/components/loading-screen';
+
 // import HomeView from './home-view';
 // import HomeViewMobile from './home-view-mobile';
 
@@ -12,11 +14,11 @@ function Home() {
   const { screenWidth } = useScreenWidth();
 
   return screenWidth < 700 ? (
-    <React.Suspense fallback={<div>loading...</div>}>
+    <React.Suspense fallback={<SplashScreen />}>
       <HomeViewMobile />
     </React.Suspense>
   ) : (
-    <React.Suspense fallback={<div>loading...</div>}>
+    <React.Suspense fallback={<SplashScreen />}>
       <HomeView />
     </React.Suspense>
   );
