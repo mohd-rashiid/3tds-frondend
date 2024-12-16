@@ -253,7 +253,7 @@ export const CategoryLogo = ({ imageData }) => {
       ) : (
         <Image
           alt=""
-          src="/assets/images/default/default.png"
+          src="/assets/images/default/icon.webp"
           height={40}
           width={40}
           sx={{
