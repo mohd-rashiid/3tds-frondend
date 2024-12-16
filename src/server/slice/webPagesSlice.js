@@ -53,8 +53,8 @@ export const fetchAllSectionForPage = createAsyncThunk(
   }
 );
 
-const pageSectionSlice = createSlice({
-  name: 'pageSection',
+const webPagesSlice = createSlice({
+  name: 'webPages',
   initialState: {
     loading: false,
     error: null,
@@ -114,9 +114,9 @@ const pageSectionSlice = createSlice({
   },
 });
 
-export const { clearPageState } = pageSectionSlice.actions;
+export const { clearPageState } = webPagesSlice.actions;
 
-export default pageSectionSlice.reducer;
+export default webPagesSlice.reducer;
 
 // {
 //   "status": 2000,

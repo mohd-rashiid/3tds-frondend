@@ -28,7 +28,7 @@ import { colors } from 'src/utils/colors';
 
 import { fetchBrandsByHierarchy } from 'src/server/slice/brandSlice';
 import { fetchCategoriesByHierarchy } from 'src/server/slice/categorySlice';
-import { getBrandSate, getProductState, getCategoriesState } from 'src/server/selectors/selector';
+import { getBrandState, getProductState, getCategoriesState } from 'src/server/selectors/selector';
 import {
   productFilterObjectState,
   removeProductFilterObjectState,
@@ -52,7 +52,7 @@ export default function ProductFilters({ open, onOpen, onClose, isStatic }) {
   const { productFilterObject } = useSelector(getProductState);
   const { categoriesByHierarchy } = useSelector(getCategoriesState);
 
-  const { brandsByHierarchy } = useSelector(getBrandSate);
+  const { brandsByHierarchy } = useSelector(getBrandState);
 
   // Remove filter
   const handleRemoveFilter = (type, item) => {

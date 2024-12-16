@@ -14,7 +14,7 @@ import { fetchUser } from 'src/server/slice/userSlice';
 import { fetchMyCart, getLocalCart } from 'src/server/slice/cartOrderSlice';
 import { fetchCurrency, fetchSettings } from 'src/server/slice/settingsSlice';
 import {
-  getCartSate,
+  getCartState,
   getCouponState,
   getProfileState,
   getCurrencyState,
@@ -48,7 +48,7 @@ export default function MainLayout({ children }) {
   }, []);
 
   const { user } = useSelector(getProfileState);
-  const { cart } = useSelector(getCartSate);
+  const { cart } = useSelector(getCartState);
   const { basicSettings } = useSelector(getSettingsState);
   const { currency } = useSelector(getCurrencyState);
 

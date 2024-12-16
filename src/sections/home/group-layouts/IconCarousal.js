@@ -16,7 +16,7 @@ import { fetchBrands } from 'src/server/slice/brandSlice';
 import { fetchCategories } from 'src/server/slice/categorySlice';
 import { fetchCollections } from 'src/server/slice/collectionSlice';
 import {
-  getBrandSate,
+  getBrandState,
   getCategoriesState,
   getCollectionState,
 } from 'src/server/selectors/selector';
@@ -36,7 +36,7 @@ const IconCarousal = ({ groupDetail }) => {
 
   const { collections } = useSelector(getCollectionState);
   const { categories } = useSelector(getCategoriesState);
-  const { brands } = useSelector(getBrandSate);
+  const { brands } = useSelector(getBrandState);
 
   const translatedTitle = useTranslatedText(groupDetail?.title);
   const brandData = groupDetail?.brands?.filter((item) => item?.logo?.url);

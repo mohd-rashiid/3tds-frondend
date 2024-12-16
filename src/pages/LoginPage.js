@@ -5,6 +5,25 @@ import MetaHead from 'src/utils/metaHead';
 import LoginView from 'src/sections/authentication/login';
 
 export default function LoginPage() {
+  // const { isSuccess, token } = useGetToken(TOKEN_PREFIX);
+  // const loginPathname = useLoginPathname();
+  // const searchParams = useSearchParams();
+  // const router = useRouter();
+
+  // const check = useCallback(() => {
+  //   if (isSuccess && token) {
+  //     const href = searchParams.get('returnTo') || paths.public.home;
+  //     console.log(href);
+
+  //     // router.replace(href);
+  //   }
+  // }, [isSuccess, searchParams, token]);
+
+  // useEffect(() => {
+  //   check();
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, []);
+
   return (
     <>
       <MetaHead

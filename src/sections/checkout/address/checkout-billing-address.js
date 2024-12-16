@@ -39,7 +39,7 @@ import { removeAddress, fetchAllAddress } from 'src/server/slice/userSlice';
 import { fetchSettings, fetchPickupLocation } from 'src/server/slice/settingsSlice';
 import { updateOrder, handleOrderLocalData } from 'src/server/slice/cartOrderSlice';
 import {
-  getCartSate,
+  getCartState,
   getOrderState,
   getProfileState,
   getSettingsState,
@@ -66,7 +66,7 @@ export default function CheckoutBillingAddress({
 
   const { address, loading, createAddressLoading } = useSelector(getProfileState);
   const { localState } = useSelector(getOrderState);
-  const { cart } = useSelector(getCartSate);
+  const { cart } = useSelector(getCartState);
   const { pickupLocations, shippingSettings } = useSelector(getSettingsState);
 
   const getText = useLocalizedText();

@@ -10,7 +10,7 @@ import { useGetToken } from 'src/hooks/useHandleSessions';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 
 import { timeZone, TOKEN_PREFIX } from 'src/server/http';
-import { getCartSate } from 'src/server/selectors/selector';
+import { getCartState } from 'src/server/selectors/selector';
 import { updateMyCart, updateLocalCart } from 'src/server/slice/cartOrderSlice';
 
 import TextMaxLine from 'src/components/text-max-line';
@@ -21,7 +21,7 @@ const useHandleCart = ({ product }) => {
   const { enqueueSnackbar } = useSnackbar();
   const { isSuccess, token } = useGetToken(TOKEN_PREFIX);
 
-  const { cart } = useSelector(getCartSate);
+  const { cart } = useSelector(getCartState);
 
   const translatedProductName = useTranslatedText(product?.name ? product?.name : '');
   const outOfStock = product?.stock <= 0;

@@ -3,6 +3,7 @@ import { createSelector } from 'reselect';
 // Input selector
 const selectProductDetails = (state) => state.product;
 const selectBrand = (state) => state.brand;
+const selectWebPages = (state) => state.pages;
 const selectCoupon = (state) => state.order.coupon;
 const selectCategories = (state) => state.categories;
 const selectAuth = (state) => state.auth;
@@ -24,15 +25,22 @@ export const getProductDetailsSate = createSelector([selectProductDetails], (pro
   detailLoading: product?.detailLoading,
 }));
 
-export const getCartSate = createSelector([selectCart], (cart) => ({
+export const getCartState = createSelector([selectCart], (cart) => ({
   cart,
 }));
 
-export const getBrandSate = createSelector([selectBrand], (brand) => ({
+export const getBrandState = createSelector([selectBrand], (brand) => ({
   brands: brand.brands,
   loading: brand.loading,
   brandSingleView: brand.brandSingleView,
   brandsByHierarchy: brand.brandsByHierarchy,
+}));
+
+export const getWebPageState = createSelector([selectWebPages], (pages) => ({
+  pages: pages.pages,
+  loading: pages.loading,
+  singlePage: pages.singlePage,
+  sections: pages.sections,
 }));
 
 export const getCouponState = createSelector([selectCoupon], (couponState) => ({

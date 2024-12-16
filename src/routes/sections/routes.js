@@ -29,6 +29,8 @@ import { AuthGuard } from 'src/auth/guard';
 // import TermsAndConditions from 'src/pages/legal/TeamsAndCondition';
 // import OrderSinglePageScreen from 'src/pages/my-account/OrderSinglePage';
 
+import WebPageList from 'src/pages/WebPageList';
+
 import { SplashScreen } from 'src/components/loading-screen';
 
 const MainLayout = React.lazy(() => import('src/layouts/main'));
@@ -83,6 +85,9 @@ const publicRoutes = [
       { path: 'privacy-policy', element: <PrivacyPolicyPage /> },
       { path: 'terms-and-conditions', element: <TermsAndConditions /> },
       { path: 'shipping-policy', element: <PrivacyPolicyPage /> },
+
+      { path: 'pages', element: <WebPageList /> },
+      { path: 'page/:id', element: <PrivacyPolicyPage /> },
 
       { path: 'login', element: <LoginPage /> },
     ],

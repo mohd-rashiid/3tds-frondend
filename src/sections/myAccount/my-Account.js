@@ -7,7 +7,7 @@ import Container from '@mui/material/Container';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
 import { fetchBrands } from 'src/server/slice/brandSlice';
-import { getBrandSate } from 'src/server/selectors/selector';
+import { getBrandState } from 'src/server/selectors/selector';
 
 import { useSettingsContext } from 'src/components/settings';
 
@@ -19,7 +19,7 @@ export default function OrderListView() {
 
   const { isMobile } = useScreenWidth();
 
-  const { loading } = useSelector(getBrandSate);
+  const { loading } = useSelector(getBrandState);
 
   useEffect(() => {
     const credentials = {

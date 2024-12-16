@@ -17,7 +17,7 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 import { fetchBanners } from 'src/server/slice/bannerSlice';
 import { fetchAllBrandProducts } from 'src/server/slice/productSlice';
 import { fetchBrands, fetchBrandSingleView } from 'src/server/slice/brandSlice';
-import { getBrandSate, getBannerState, getProductState } from 'src/server/selectors/selector';
+import { getBrandState, getBannerState, getProductState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
@@ -41,7 +41,7 @@ export default function BrandDetailsView({ id }) {
   const isBellowTab = width < 768;
   const removeArrow = id?.replaceAll('-', ' ');
 
-  const { brands: subBrands, loading: brandLoading, brandSingleView } = useSelector(getBrandSate);
+  const { brands: subBrands, loading: brandLoading, brandSingleView } = useSelector(getBrandState);
   const { banners } = useSelector(getBannerState);
   const { brandProduct, brandProductLoading } = useSelector(getProductState);
 
@@ -330,7 +330,7 @@ const SubBrandLogoImage = ({ item }) => {
 
   const { isMobile } = useScreenWidth();
 
-  const { brandSingleView } = useSelector(getBrandSate);
+  const { brandSingleView } = useSelector(getBrandState);
 
   const brandSingleViewData = brandSingleView;
   const TranslatedText = useTranslatedText(brandSingleViewData?.name);
