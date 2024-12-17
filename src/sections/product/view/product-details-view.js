@@ -1,7 +1,7 @@
+import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 import parse from 'html-react-parser';
 import { FormProvider } from 'react-hook-form';
-import { m, AnimatePresence } from 'framer-motion';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -12,12 +12,10 @@ import BoltIcon from '@mui/icons-material/Bolt';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
 import LocalFireDepartmentRoundedIcon from '@mui/icons-material/LocalFireDepartmentRounded';
 import {
   Box,
-  Card,
   Paper,
   Table,
   Rating,
@@ -27,7 +25,6 @@ import {
   TableCell,
   Accordion,
   Typography,
-  IconButton,
   TableContainer,
   AccordionSummary,
   AccordionDetails,
@@ -35,12 +32,10 @@ import {
 
 import { paths } from 'src/routes/paths';
 
-import { useBoolean } from 'src/hooks/use-boolean';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import useTranslatedText from 'src/hooks/useTranslatedText';
-import { useProductPathname } from 'src/hooks/useProductPathname';
 import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCalculator';
 
@@ -48,7 +43,6 @@ import { colors } from 'src/utils/colors';
 import { fShortenNumber } from 'src/utils/format-number';
 
 import { useLocales } from 'src/locales';
-import { frontEndUrl } from 'src/server/http';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 import { getProductState, getProductDetailsSate } from 'src/server/selectors/selector';
 import { fetchProductDetails, fetchRelatedProduct } from 'src/server/slice/productSlice';
@@ -62,6 +56,7 @@ import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import useHandleCart from 'src/sections/cart/hooks/useHandleCart';
 import ShippingLocation from 'src/sections/cart/shipping-location';
 
+import SocialShare from './social-share';
 import ProductGroupWrapper from './product-group-wrapper';
 import IncrementorButton from '../common/incrementer-button';
 import { product_label_layouts } from '../cards/product-card-one';
@@ -105,7 +100,6 @@ export default function ProductShopDetailsView({ id }) {
   const translatedProductDescription = useTranslatedText(product?.description);
   const translatedWarrantyNote = useTranslatedText(product?.warranty_note);
   const translatedExchangeNote = useTranslatedText(product?.exchange_policy_note);
-  const { productRoute } = useProductPathname(product);
 
   const { discountPercentage, offerPrice } = useProductOfferPriceCalculator(product);
 
@@ -366,39 +360,6 @@ export default function ProductShopDetailsView({ id }) {
     </Stack>
   );
 
-  // product share
-  const openMenu = useBoolean(false);
-  const socialProductUrl = `${frontEndUrl}/${productRoute}`;
-
-  // Share options
-  const shareOptions = [
-    {
-      title: 'WhatsApp',
-      link: `https://api.whatsapp.com/send?text=Check out this product: ${translatedProductName} ${socialProductUrl}`,
-      icon: <Iconify icon="logos:whatsapp-icon" />,
-    },
-    {
-      title: 'Instagram',
-      link: `https://www.instagram.com/?url=${socialProductUrl}`,
-      icon: <Iconify icon="skill-icons:instagram" />,
-    },
-    {
-      title: 'Facebook',
-      link: `https://www.facebook.com/sharer/sharer.php?u=${socialProductUrl}`,
-      icon: <Iconify icon="logos:facebook" />,
-    },
-    {
-      title: 'Copy Link',
-      link: `${socialProductUrl}`,
-      icon: <ContentCopyIcon fontSize="small" sx={{ color: 'gray' }} />,
-    },
-  ];
-
-  const handleCopyLink = (link) => {
-    navigator.clipboard.writeText(link);
-    alert('Link copied to clipboard!');
-  };
-
   const renderProductStickyEle = product?.uid && (
     <Grid
       container
@@ -431,77 +392,12 @@ export default function ProductShopDetailsView({ id }) {
       </Grid>
 
       <Grid xs={12} md={6} lg={6} sx={{ pt: 0 }}>
-        <Stack direction="row" alignItems="center" justifyContent="space-between">
-          {!isMobile && ProductBreadcrumb(product, getText, rtl)}
-
-          <Stack direction="row" spacing={3} justifyContent="center">
-            <Button
-              variant="text"
-              display="flex"
-              sx={{
-                '&:hover': { backgroundColor: 'transparent' },
-                cursor: 'pointer',
-                color: 'black',
-                backgroundColor: 'transparent',
-                alignItems: 'center',
-              }}
-              onMouseEnter={() => openMenu.onTrue()}
-              onMouseLeave={() => openMenu.onFalse()}
-            >
-              <Iconify icon={rtl ? 'bxs:share' : 'ooui:share'} width={16} sx={{ mr: 1 }} />
-              {getText('share')}
-
-              {openMenu.value === true && (
-                <Card
-                  sx={{
-                    position: 'absolute',
-                    top: '33px',
-                    padding: '15px 25px 15px 15px',
-                    borderRadius: '6px',
-                    gap: '7px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    transition: 'all ease-in-out',
-                    alignItems: 'flex-start',
-                    zIndex: 2,
-                  }}
-                >
-                  <AnimatePresence>
-                    {shareOptions?.map((item, key) => (
-                      <m.div
-                        key={key}
-                        variants={subCategoryVariants}
-                        initial="hidden"
-                        animate="visible"
-                        exit="hidden"
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '2px',
-                        }}
-                      >
-                        <IconButton>{item.icon}</IconButton>
-                        <Typography
-                          variant="body2"
-                          sx={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 1 }}
-                          onClick={() => {
-                            if (item.title === 'Copy Link') {
-                              handleCopyLink(item.link);
-                            } else {
-                              window.open(item.link, '_blank');
-                            }
-                          }}
-                        >
-                          {item.title}
-                        </Typography>
-                      </m.div>
-                    ))}
-                  </AnimatePresence>
-                </Card>
-              )}
-            </Button>
+        {!isMobile && (
+          <Stack direction="row" alignItems="center" justifyContent="space-between">
+            {ProductBreadcrumb(product, getText, rtl)}
+            <SocialShare product={product} />
           </Stack>
-        </Stack>
+        )}
 
         <FormProvider>
           <Stack spacing={3} sx={{ pt: 1 }}>
@@ -954,11 +850,6 @@ function ProductBreadcrumb(product, getText, rtl) {
     </Stack>
   );
 }
-
-const subCategoryVariants = {
-  hidden: { opacity: 0, y: -20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
-};
 
 const ProductActionButtons = ({ handleAddToCart, getText, buyLoading }) => (
   <Stack

@@ -1,0 +1,163 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import { m, AnimatePresence } from 'framer-motion';
+
+import { Stack } from '@mui/system';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import { Card, Button, Typography, IconButton, ClickAwayListener } from '@mui/material';
+
+import { useBoolean } from 'src/hooks/use-boolean';
+import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
+import useLocalizedText from 'src/hooks/useLocalizedText';
+import useTranslatedText from 'src/hooks/useTranslatedText';
+import { useProductPathname } from 'src/hooks/useProductPathname';
+
+import { frontEndUrl } from 'src/server/http';
+
+import Iconify from 'src/components/iconify';
+
+function SocialShare({ product, isMobile }) {
+  const rtl = useLayoutStyle();
+  const getText = useLocalizedText();
+  const { productRoute } = useProductPathname(product);
+  const translatedProductName = useTranslatedText(product?.name ? product?.name : '');
+
+  // product share
+  const openMenu = useBoolean(false);
+  const socialProductUrl = `${frontEndUrl}/${productRoute}`;
+
+  // Share options
+  const shareOptions = [
+    {
+      title: 'WhatsApp',
+      link: `https://api.whatsapp.com/send?text=Check out this product: ${translatedProductName} ${socialProductUrl}`,
+      icon: <Iconify icon="logos:whatsapp-icon" />,
+    },
+    {
+      title: 'Instagram',
+      link: `https://www.instagram.com/?url=${socialProductUrl}`,
+      icon: <Iconify icon="skill-icons:instagram" />,
+    },
+    {
+      title: 'Facebook',
+      link: `https://www.facebook.com/sharer/sharer.php?u=${socialProductUrl}`,
+      icon: <Iconify icon="logos:facebook" />,
+    },
+    {
+      title: 'Copy Link',
+      link: `${socialProductUrl}`,
+      icon: <ContentCopyIcon fontSize="small" sx={{ color: 'gray' }} />,
+    },
+  ];
+
+  const handleCopyLink = (link) => {
+    navigator.clipboard.writeText(link);
+    alert('Link copied to clipboard!');
+  };
+
+  return (
+    <Stack
+      direction="row"
+      spacing={3}
+      justifyContent="center"
+      sx={{
+        width: '48px',
+        height: '48px',
+      }}
+    >
+      <Button
+        variant="text"
+        display="flex"
+        sx={{
+          '&:hover': { backgroundColor: 'transparent' },
+          cursor: 'pointer',
+          color: 'black',
+          backgroundColor: isMobile ? '#fff' : 'transparent',
+          alignItems: 'center',
+          minWidth: '48px',
+          minHeight: '48px',
+          borderRadius: '50%',
+          mt: 1,
+        }}
+        onMouseEnter={() => openMenu.onTrue()}
+        onMouseLeave={() => openMenu.onFalse()}
+        onClick={() => openMenu.onTrue()}
+      >
+        {isMobile ? (
+          <IconButton sx={{}}>
+            <Iconify icon="ooui:share" width={20} />
+          </IconButton>
+        ) : (
+          <Iconify icon={rtl ? 'bxs:share' : 'ooui:share'} width={16} sx={{ mr: 1 }} />
+        )}
+
+        {!isMobile && getText('share')}
+
+        {openMenu.value === true && (
+          <ClickAwayListener onClickAway={() => openMenu.onFalse()}>
+            <Card
+              sx={{
+                position: 'absolute',
+                top: isMobile ? '55px' : '33px',
+                padding: isMobile ? '10px' : '15px 25px 15px 15px',
+                borderRadius: isMobile ? '10px' : '6px',
+                gap: '7px',
+                display: 'flex',
+                flexDirection: 'column',
+                transition: 'all ease-in-out',
+                alignItems: 'flex-start',
+                zIndex: 2,
+              }}
+            >
+              <AnimatePresence>
+                {shareOptions?.map((item, key) => (
+                  <m.div
+                    key={key}
+                    variants={subCategoryVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="hidden"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '2px',
+                    }}
+                    onClick={() => {
+                      if (item.title === 'Copy Link') {
+                        handleCopyLink(item.link);
+                      } else {
+                        window.open(item.link, '_blank');
+                      }
+                    }}
+                  >
+                    <IconButton>{item.icon}</IconButton>
+                    {!isMobile && (
+                      <Typography
+                        variant="body2"
+                        sx={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 1 }}
+                      >
+                        {item.title}
+                      </Typography>
+                    )}
+                  </m.div>
+                ))}
+              </AnimatePresence>
+            </Card>
+          </ClickAwayListener>
+        )}
+      </Button>
+    </Stack>
+  );
+}
+
+export default SocialShare;
+
+SocialShare.propTypes = {
+  product: PropTypes.any,
+  isMobile: PropTypes.bool,
+};
+
+const subCategoryVariants = {
+  hidden: { opacity: 0, y: -20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
+};
