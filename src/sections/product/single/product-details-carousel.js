@@ -26,9 +26,10 @@ import { fetchWishListUpdate, fetchIsWishlistCheck } from 'src/server/slice/user
 
 import Label from 'src/components/label';
 import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
 import Lightbox, { useLightBox } from 'src/components/lightbox';
 import Carousel, { useCarousel, CarouselArrowIndex } from 'src/components/carousel';
+
+import SocialShare from '../view/social-share';
 
 // ----------------------------------------------------------------------
 
@@ -227,12 +228,7 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
             <FavoriteBorderIcon fontSize="large" color="disabled" />
           </IconButton>
         )}
-
-        {isMobile && (
-          <IconButton sx={{}}>
-            <Iconify icon="ooui:share" width={16} />
-          </IconButton>
-        )}
+        {isMobile && <SocialShare product={product} isMobile />}
       </Stack>
 
       <Stack
