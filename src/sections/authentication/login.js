@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
 import { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -13,7 +14,7 @@ import { Box, Card, Stack, Typography } from '@mui/material';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 
 import { paths } from 'src/routes/paths';
-import { useRouter, useSearchParams } from 'src/routes/hooks';
+import { useRouter } from 'src/routes/hooks';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
@@ -37,7 +38,8 @@ const LoginView = ({ type = 'normal' }) => {
   const getText = useLocalizedText();
   const rtl = useLayoutStyle();
   const { enqueueSnackbar } = useSnackbar();
-  const searchParams = useSearchParams();
+  const [searchParams] = useSearchParams();
+
   const { token } = useGetToken(TOKEN_PREFIX);
   const { screenWidth, isMobile } = useScreenWidth();
   const { loginData, loading, guestUserLoading, otpData } = useSelector(getAuthState);

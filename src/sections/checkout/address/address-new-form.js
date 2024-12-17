@@ -313,10 +313,17 @@ export default function AddressForm({
   // };
 
   const onHandleSubmit = async (data) => {
+    console.log(data);
+
     if (isBillingAddress === true) {
       setDataOption((prev) => ({
         ...prev,
-        billing_address: data,
+        billing_address: {
+          ...data,
+          country: data?.country?.value,
+          state: data?.state?.value,
+          district: data?.district?.value,
+        },
       }));
       enqueueSnackbar('Billing address saved', { variant: 'success' });
     } else {

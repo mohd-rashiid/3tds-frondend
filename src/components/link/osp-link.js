@@ -2,13 +2,14 @@ import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 
-const OspLink = forwardRef(({ type = 'INTERNAL', href, children, sx, ...props }, ref) => {
+const OspLink = forwardRef(({ type = 'INTERNAL', href, children, state, sx, ...props }, ref) => {
   if (type === 'INTERNAL') {
     if (typeof href === 'string') {
       return (
         <RouterLink
           to={href}
           ref={ref}
+          state={state}
           style={{
             textDecoration: 'none',
             '&:hover': { textDecoration: 'none' },
@@ -50,6 +51,7 @@ OspLink.propTypes = {
   href: PropTypes.any.isRequired,
   children: PropTypes.any,
   sx: PropTypes.object,
+  state: PropTypes.any,
   type: PropTypes.string, // EXTERNAL // INTERNAL
 };
 

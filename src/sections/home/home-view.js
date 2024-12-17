@@ -1,6 +1,6 @@
+import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import InfiniteScroll from 'react-infinite-scroll-component';
-import React, { useState, useEffect, useCallback } from 'react';
 
 import { Box, Stack, Container } from '@mui/system';
 
@@ -57,21 +57,17 @@ export default function HomeView() {
 
   const paginatedGp = groups?.groups;
 
-  const handleGroupData = useCallback(() => {
-    const commonData = paginatedGp?.filter((item) => item?.platform === 'COMMON') || [];
-    const webData = paginatedGp?.filter((item) => item?.platform === 'WEB') || [];
-    return [...commonData, ...webData];
-  }, [paginatedGp]);
-
   useEffect(() => {
-    setAllGroups((prevGroups) => [...prevGroups, ...handleGroupData()]);
-  }, [pages, handleGroupData]);
-
-  const ids = allGroups?.map((o) => o.uid);
-
-  const filteredFinalGp = allGroups.filter(({ uid }, index) => !ids.includes(uid, index + 1));
-
-  // const orderedList = filteredFinalGp?.sort((a, b) => a.priority - b.priority);
+    if (paginatedGp?.length) {
+      setAllGroups((prevGroups) => {
+        const combinedGroups = [...prevGroups, ...paginatedGp];
+        const uniqueGroups = combinedGroups.filter(
+          (group, index, self) => index === self.findIndex((g) => g.uid === group.uid)
+        );
+        return uniqueGroups;
+      });
+    }
+  }, [pages, paginatedGp]);
 
   useEffect(() => {
     const credentials = {
@@ -81,6 +77,7 @@ export default function HomeView() {
         filter_data: {
           is_deleted: false,
           is_active: true,
+          platform: { $in: ['COMMON', 'WEB'] },
         },
         sort_data: {
           priority: 1,
@@ -157,7 +154,7 @@ export default function HomeView() {
       <div style={{ marginTop: '30px', marginBottom: '50px' }}>
         <InfiniteScroll
           scrollThreshold={0}
-          dataLength={filteredFinalGp?.length || 0}
+          dataLength={allGroups?.length || 0}
           next={HandleFetchNextPage}
           hasMore={pages < allPages}
           // loader={
@@ -168,7 +165,7 @@ export default function HomeView() {
           // }
         >
           <Stack spacing={5}>
-            {filteredFinalGp?.map((group, idx) => (
+            {allGroups?.map((group, idx) => (
               <Container key={idx} maxWidth="xl" sx={{ px: 2 }}>
                 <Box>{groupTypeHandler(group)}</Box>
               </Container>

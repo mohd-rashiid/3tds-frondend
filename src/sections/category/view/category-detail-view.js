@@ -139,14 +139,14 @@ const CategorySingleView = ({ params }) => {
     if (!modifiedObject?.is_free_delivery_product) delete modifiedObject.is_free_delivery_product;
     if (!modifiedObject?.price) delete modifiedObject.price;
 
-    console.log(modifiedObject);
-
     return modifiedObject;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productFilterObject?.filter_data?.categories]);
 
   useEffect(() => {
-    if (productFilterObject?.filter_data?.categories) {
+    const categoriesIn = modifiedFilterData?.categories?.$in;
+
+    if (Array.isArray(categoriesIn) && categoriesIn.length > 0) {
       const credentials = {
         page: currentPage,
         search: '',
@@ -156,16 +156,13 @@ const CategorySingleView = ({ params }) => {
           // sort_data: productFilterObject?.sort_data,
         },
       };
-      setTimeout(() => {
-        dispatch(fetchAllCategoryProducts(credentials));
-      }, 2000);
+      dispatch(fetchAllCategoryProducts(credentials));
     }
   }, [
     currentPage,
     dispatch,
     modifiedFilterData,
-    productFilterObject.categories,
-    productFilterObject?.filter_data?.categories,
+    productFilterObject?.filter_data?.categories?.$in,
   ]);
 
   // category filter

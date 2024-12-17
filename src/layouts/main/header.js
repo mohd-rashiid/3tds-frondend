@@ -26,7 +26,7 @@ import { useLoginPathname } from 'src/hooks/useLoginPathname';
 
 import { TOKEN_PREFIX } from 'src/server/http';
 import { useLocales, useTranslate } from 'src/locales';
-import { getCartSate, getProfileState } from 'src/server/selectors/selector';
+import { getCartState, getProfileState } from 'src/server/selectors/selector';
 
 import Logo from 'src/components/logo';
 import OspLink from 'src/components/link/osp-link';
@@ -50,7 +50,7 @@ export default function Header() {
   const loginPathname = useLoginPathname();
 
   const { user } = useSelector(getProfileState);
-  const { cart } = useSelector(getCartSate);
+  const { cart } = useSelector(getCartState);
 
   const { isSuccess, token } = useGetToken(TOKEN_PREFIX);
 

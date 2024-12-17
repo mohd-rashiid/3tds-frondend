@@ -1,8 +1,8 @@
 import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 import parse from 'html-react-parser';
-import { useState, useEffect } from 'react';
 import { FormProvider } from 'react-hook-form';
+import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Stack } from '@mui/system';
@@ -56,6 +56,7 @@ import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import useHandleCart from 'src/sections/cart/hooks/useHandleCart';
 import ShippingLocation from 'src/sections/cart/shipping-location';
 
+import SocialShare from './social-share';
 import ProductGroupWrapper from './product-group-wrapper';
 import IncrementorButton from '../common/incrementer-button';
 import { product_label_layouts } from '../cards/product-card-one';
@@ -391,7 +392,12 @@ export default function ProductShopDetailsView({ id }) {
       </Grid>
 
       <Grid xs={12} md={6} lg={6} sx={{ pt: 0 }}>
-        {!isMobile && ProductBreadcrumb(product, getText, rtl)}
+        {!isMobile && (
+          <Stack direction="row" alignItems="center" justifyContent="space-between">
+            {ProductBreadcrumb(product, getText, rtl)}
+            <SocialShare product={product} />
+          </Stack>
+        )}
 
         <FormProvider>
           <Stack spacing={3} sx={{ pt: 1 }}>
@@ -841,21 +847,6 @@ function ProductBreadcrumb(product, getText, rtl) {
         activeLast
         sx={{ mb: 0 }}
       />
-      {/* <Stack direction="row" spacing={3} justifyContent="center">
-        <OspLink
-          variant="subtitle2"
-          sx={{
-            // color: 'text.secondary',
-            display: 'inline-flex',
-            alignItems: 'center',
-            flexDirection: rtl ? 'row-reverse' : 'row',
-          }}
-          href={paths.public.home}
-        >
-          <Iconify icon={rtl ? 'bxs:share' : 'ooui:share'} width={16} sx={{ mr: 1 }} />
-          {getText('share')}
-        </OspLink>
-      </Stack> */}
     </Stack>
   );
 }
