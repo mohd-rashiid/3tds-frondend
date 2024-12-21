@@ -46,7 +46,11 @@ export default function ProductShopView() {
   const handleShowLimit = useCallback((newValue) => setShowLimit(newValue), []);
 
   const modifiedFilterData = useMemo(() => {
-    const modifiedObject = { ...productFilterObject?.filter_data, is_active: true };
+    const modifiedObject = {
+      ...productFilterObject?.filter_data,
+      is_active: true,
+      is_variant: false,
+    };
 
     if (!modifiedObject?.categories?.$in?.length) delete modifiedObject.categories;
     if (!modifiedObject?.brands?.$in?.length) delete modifiedObject.brands;
@@ -84,8 +88,6 @@ export default function ProductShopView() {
     productFilterObject?.sort_data,
     showLimit,
   ]);
-
-  console.log(modifiedFilterData);
 
   const products = productData?.products || [];
   const totalProducts = productData?.total;
@@ -167,10 +169,6 @@ export default function ProductShopView() {
     return 2;
   };
 
-
-  console.log(products);
-  console.log(productFilterObject);
-
   const [showNotFound, setShowNotFound] = useState(false);
 
   useEffect(() => {
@@ -194,7 +192,6 @@ export default function ProductShopView() {
 
     return <ProductListLoading />;
   };
-
 
   return (
     <Container

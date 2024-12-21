@@ -45,6 +45,7 @@ export const Wishlist = () => {
         filter_data: {
           is_deleted: false,
           is_active: true,
+          is_variant: false,
         },
       },
     };
