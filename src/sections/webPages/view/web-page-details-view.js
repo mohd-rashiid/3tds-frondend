@@ -102,6 +102,7 @@ export default function BrandDetailsView({ id }) {
         state: {
           filter_data: {
             is_deleted: false,
+            is_variant: false,
             brands: { $in: [brandSingleViewData?.uid] },
             // {/* brands: brandSingleViewData?.uid, */}
           },
