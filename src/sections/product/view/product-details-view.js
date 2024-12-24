@@ -86,7 +86,7 @@ export default function ProductShopDetailsView({ id }) {
   const { relatedProduct } = useSelector(getProductState);
 
   const {
-    product,
+    product: serverProduct,
     // detailLoading,
     // variantLoading,
     mainProductDetails,
@@ -95,8 +95,14 @@ export default function ProductShopDetailsView({ id }) {
 
   const product_variants = variantList?.total >= 1 ? variantList?.product_variants : [];
 
-  console.log(product);
+  console.log(serverProduct);
+
   console.log(mainProductDetails);
+  // if product is variant
+
+  const product = {
+    // name : serverProduct? serverProduct?.name : mainProductDetails?.name ||'',
+  };
 
   // api call for product details
   useEffect(() => {
