@@ -91,6 +91,8 @@ export default function ProductShopDetailsView({ id }) {
   const product_variants = variantList?.total >= 1 ? variantList?.product_variants : [];
   const product = useProductDetails();
 
+  console.log(product);
+
   // api call for product details
   useEffect(() => {
     if (product?.is_variant) {
@@ -253,6 +255,7 @@ export default function ProductShopDetailsView({ id }) {
     });
   };
 
+  console.log(selectedVariant);
   useEffect(() => {
     const { matches: newMatches } = findMatchingVariant(modifiedVariantList, selectedVariant);
     setMatches(newMatches);
