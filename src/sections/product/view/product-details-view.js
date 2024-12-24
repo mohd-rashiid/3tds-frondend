@@ -31,6 +31,7 @@ import {
 } from '@mui/material';
 
 import { paths } from 'src/routes/paths';
+import useProductDetails from 'src/routes/hooks/useProductDetails';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -85,18 +86,12 @@ export default function ProductShopDetailsView({ id }) {
   const { currentLang } = useLocales();
   const { relatedProduct } = useSelector(getProductState);
 
-  const {
-    product,
-    // detailLoading,
-    // variantLoading,
-    mainProductDetails,
-    variantList,
-  } = useSelector(getProductDetailsSate);
+  const { mainProductDetails, variantList } = useSelector(getProductDetailsSate);
 
   const product_variants = variantList?.total >= 1 ? variantList?.product_variants : [];
+  const product = useProductDetails();
 
   console.log(product);
-  console.log(mainProductDetails);
 
   // api call for product details
   useEffect(() => {
@@ -260,6 +255,7 @@ export default function ProductShopDetailsView({ id }) {
     });
   };
 
+  console.log(selectedVariant);
   useEffect(() => {
     const { matches: newMatches } = findMatchingVariant(modifiedVariantList, selectedVariant);
     setMatches(newMatches);
