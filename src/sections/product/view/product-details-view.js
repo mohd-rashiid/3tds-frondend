@@ -31,6 +31,7 @@ import {
 } from '@mui/material';
 
 import { paths } from 'src/routes/paths';
+import useProductDetails from 'src/routes/hooks/useProductDetails';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -85,24 +86,10 @@ export default function ProductShopDetailsView({ id }) {
   const { currentLang } = useLocales();
   const { relatedProduct } = useSelector(getProductState);
 
-  const {
-    product: serverProduct,
-    // detailLoading,
-    // variantLoading,
-    mainProductDetails,
-    variantList,
-  } = useSelector(getProductDetailsSate);
+  const { mainProductDetails, variantList } = useSelector(getProductDetailsSate);
 
   const product_variants = variantList?.total >= 1 ? variantList?.product_variants : [];
-
-  console.log(serverProduct);
-
-  console.log(mainProductDetails);
-  // if product is variant
-
-  const product = {
-    // name : serverProduct? serverProduct?.name : mainProductDetails?.name ||'',
-  };
+  const product = useProductDetails();
 
   // api call for product details
   useEffect(() => {
