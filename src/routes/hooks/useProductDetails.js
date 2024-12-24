@@ -7,7 +7,7 @@ const useProductDetails = () => {
     useSelector(getProductDetailsSate);
 
   const product = Object.keys({ ...serverProduct, ...mainProductDetails }).reduce((acc, key) => {
-    console.log(key);
+    // console.log(key);
 
     const serverValue = serverProduct[key];
     const defaultValue = mainProductDetails[key];
@@ -21,8 +21,12 @@ const useProductDetails = () => {
       } else {
         acc[key] = [];
       }
+    } else if (typeof serverValue === 'boolean') {
+      acc[key] = serverValue; // Directly assign the boolean value from serverProduct
+    } else if (typeof defaultValue === 'boolean') {
+      acc[key] = defaultValue; // Fallback to the boolean value from mainProductDetails
     } else {
-      acc[key] = serverValue || defaultValue;
+      acc[key] = serverValue || defaultValue; // Fallback for other types
     }
 
     return acc;

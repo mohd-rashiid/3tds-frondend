@@ -75,7 +75,7 @@ import ProductDetailsReview from '../review/product-details-review';
 import ProductDetailsCarousel from '../single/product-details-carousel';
 import ProductDetailsDescription from '../common/product-details-description';
 
-export default function ProductShopDetailsView({ id }) {
+export default function ProductShopDetailsView({ id: productName }) {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
   // const navigate = useNavigate();
@@ -86,12 +86,17 @@ export default function ProductShopDetailsView({ id }) {
   const { currentLang } = useLocales();
   const { relatedProduct } = useSelector(getProductState);
 
-  const { mainProductDetails, variantList } = useSelector(getProductDetailsSate);
+  const {
+    mainProductDetails,
+    variantList,
+    product: serverProduct,
+  } = useSelector(getProductDetailsSate);
 
   const product_variants = variantList?.total >= 1 ? variantList?.product_variants : [];
   const product = useProductDetails();
 
-  console.log(product);
+  console.log('mainProductDetails', mainProductDetails);
+  console.log('serverProduct', serverProduct);
 
   // api call for product details
   useEffect(() => {
@@ -100,11 +105,11 @@ export default function ProductShopDetailsView({ id }) {
         const credentials = { productName: product?.name?.english };
         dispatch(fetchProductDetails(credentials));
       }
-    } else if (id) {
-      const credentials = { productName: id };
+    } else if (productName) {
+      const credentials = { productName };
       dispatch(fetchProductDetails(credentials));
     }
-  }, [dispatch, id, product?.is_variant, product?.name?.english]);
+  }, [dispatch, productName, product?.is_variant, product?.name?.english]);
 
   // api call for product details if the product is variant
   useEffect(() => {
@@ -256,55 +261,74 @@ export default function ProductShopDetailsView({ id }) {
   };
 
   console.log(selectedVariant);
+
   useEffect(() => {
     const { matches: newMatches } = findMatchingVariant(modifiedVariantList, selectedVariant);
     setMatches(newMatches);
-    // setFilteredList(newFilteredList);
+
+    console.log(newMatches);
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedVariant]);
 
+  // // set default variant as first element of product variant list
+  // useEffect(() => {
+  //   const defaultVariant = variantList?.total >= 1 ? variantList?.product_variants : [];
+  //   setMatches(defaultVariant);
+  // }, [variantList?.product_variants, variantList?.total]);
+
   // console.log(variation_list);
 
-  // useEffect(() => {
-  //   const defaultSelectedVariant = variation_list
-  //     ?.map((variation) => {
-  //       const firstValue = variation?.product_variation_values?.[0];
-  //       return firstValue
-  //         ? {
-  //             variantId: firstValue.uid,
-  //             value: firstValue.value.english,
-  //             variationId: variation.product_variation.uid,
-  //             variation: variation.product_variation.title.english,
-  //           }
-  //         : null;
-  //     })
-  //     ?.filter(Boolean);
+  useEffect(() => {
+    const defaultSelectedVariant = variation_list
+      ?.map((variation) => {
+        const firstValue = variation?.product_variation_values?.[0];
+        return firstValue
+          ? {
+              variantId: firstValue.uid,
+              value: firstValue.value.english,
+              variationId: variation.product_variation.uid,
+              variation: variation.product_variation.title.english,
+            }
+          : null;
+      })
+      ?.filter(Boolean);
 
-  //   setSelectedVariant(defaultSelectedVariant || []);
-  // }, [variation_list]);
+    setSelectedVariant(defaultSelectedVariant || []);
+  }, [variation_list]);
 
   // update selected variant to the state
 
   useEffect(() => {
     if (isNavigated.value && matches?.length === variation_list?.length) {
       const productId = matches[0]?.productId;
-
       const filteredProduct = product_variants?.filter((item) => item?.uid === productId)[0];
 
       if (filteredProduct?.uid) {
         dispatch(updateProductDetailsWithVariantId(filteredProduct));
       }
-
-      // console.log(matches);
-      // console.log(filteredProduct);
-      // dispatch(updateProductDetailsWithVariantId(filteredProduct));
-      // eslint-disable-next-line react-hooks/rules-of-hooks
-      // const { productRoute } = useProductPathname(filteredProduct);
-      // // navigate(productRoute);
       isNavigated.onFalse();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dispatch, id, matches, variation_list?.length]);
+  }, [dispatch, productName, matches, variation_list]);
+
+  useEffect(() => {
+    if (serverProduct?.has_variants === true) {
+      const filteredProduct = variantList?.total >= 1 ? variantList?.product_variants[0] : [];
+
+      if (filteredProduct?.uid) {
+        dispatch(updateProductDetailsWithVariantId(filteredProduct));
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [variantList]);
+
+  // console.log(matches);
+  // console.log(filteredProduct);
+  // dispatch(updateProductDetailsWithVariantId(filteredProduct));
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  // const { productRoute } = useProductPathname(filteredProduct);
+  // // navigate(productRoute);
 
   // render sub components ⬇️ ////////
   // render sub components ⬇️ ////////
@@ -911,6 +935,7 @@ export default function ProductShopDetailsView({ id }) {
       }}
     >
       {/* {(detailLoading || !product?.uid) && renderSkeleton} */}
+
       {renderProductStickyEle}
       {renderProduct}
     </Container>

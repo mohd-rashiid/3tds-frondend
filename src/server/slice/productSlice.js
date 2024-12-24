@@ -334,6 +334,8 @@ const productSlice = createSlice({
       }
     },
     updateProductDetailsWithVariantId: (state, action) => {
+      console.log('action.payload', action.payload);
+
       state.productDetails = action.payload;
     },
   },
