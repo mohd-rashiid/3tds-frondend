@@ -70,6 +70,7 @@ export function findMatchingVariant(variantList, selectedVariant) {
     filteredList,
   };
 }
+
 export function findMatchingVariantOld(variantList, selectedVariant) {
   // console.log(variantList, selectedVariant);
 
