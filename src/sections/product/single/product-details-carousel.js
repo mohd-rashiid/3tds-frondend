@@ -63,10 +63,6 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
 
   const refWishList = useRef();
 
-  // const offset = useOffSetTop(5, {
-  //   container: refWishList,
-  // });
-
   useEffect(() => {
     if (product?.uid) {
       const credentials = { productId: product?.uid };
@@ -89,6 +85,10 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
     },
   ];
 
+  const handleThumbnailClick = (index) => {
+    setSelectedSlide(index);
+  };
+
   const totalActiveSlideItemLength = slides?.filter((item) => item.isVideo !== false)?.length;
   const activeSlideItemList = slides?.filter((item) => item.isVideo !== false);
 
@@ -98,6 +98,15 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
     rtl: theme.direction === 'rtl',
     draggable: false,
     adaptiveHeight: true,
+    onNext: () => {
+      const nextIndex = (carouselLarge.currentIndex + 1) % activeSlideItemList.length;
+      handleThumbnailClick(nextIndex);
+    },
+    onPrev: () => {
+      const prevIndex =
+        (carouselLarge.currentIndex - 1 + activeSlideItemList.length) % activeSlideItemList.length;
+      handleThumbnailClick(prevIndex);
+    },
   });
 
   const carouselThumb = useCarousel({
@@ -147,9 +156,9 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
     }
   };
 
-  const handleThumbnailClick = (index) => {
-    setSelectedSlide(index);
-  };
+  useEffect(() => {
+    handleThumbnailClick(carouselLarge.currentIndex);
+  }, [carouselLarge.currentIndex]);
 
   const renderLargeImg = (
     <Box
@@ -208,8 +217,16 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
       <CarouselArrowIndex
         index={carouselLarge.currentIndex}
         total={totalActiveSlideItemLength}
-        onNext={carouselThumb.onNext}
-        onPrev={carouselThumb.onPrev}
+        // onNext={carouselThumb.onNext}
+        // onPrev={carouselThumb.onPrev}
+        onNext={() => {
+          carouselLarge.onNext();
+          handleThumbnailClick(carouselLarge.currentIndex + 1);
+        }}
+        onPrev={() => {
+          carouselLarge.onPrev();
+          handleThumbnailClick(carouselLarge.currentIndex - 1);
+        }}
       />
 
       <Stack

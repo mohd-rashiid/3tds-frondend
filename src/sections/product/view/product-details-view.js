@@ -92,7 +92,12 @@ export default function ProductShopDetailsView({ id: productName }) {
     product: serverProduct,
   } = useSelector(getProductDetailsSate);
 
-  const product_variants = variantList?.total >= 1 ? variantList?.product_variants : [];
+  console.log('data :', variantList);
+
+  const product_variants =
+    variantList?.total >= 1
+      ? variantList?.product_variants?.filter((variant) => variant.is_active !== false)
+      : [];
   const product = useProductDetails();
 
   console.log('mainProductDetails', mainProductDetails);
