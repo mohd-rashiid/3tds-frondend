@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 import ReactPlayer from 'react-player';
 import { useSnackbar } from 'notistack';
+import { useRef, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useRef, Fragment, useState, useEffect } from 'react';
 
 import Box from '@mui/material/Box';
 import { Stack } from '@mui/system';
@@ -30,6 +30,7 @@ import Lightbox, { useLightBox } from 'src/components/lightbox';
 import Carousel, { useCarousel, CarouselArrowIndex } from 'src/components/carousel';
 
 import SocialShare from '../view/social-share';
+import { ThumbSkeleton } from '../common/product-skeleton';
 
 // ----------------------------------------------------------------------
 
@@ -70,8 +71,6 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
     }
   }, [dispatch, product?.uid]);
 
-  const [selectedSlide, setSelectedSlide] = useState(null);
-
   const slides = [
     ...(product?.images?.map((img) => ({
       src: img ?? {},
@@ -85,10 +84,6 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
     },
   ];
 
-  const handleThumbnailClick = (index) => {
-    setSelectedSlide(index);
-  };
-
   const totalActiveSlideItemLength = slides?.filter((item) => item.isVideo !== false)?.length;
   const activeSlideItemList = slides?.filter((item) => item.isVideo !== false);
 
@@ -98,15 +93,6 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
     rtl: theme.direction === 'rtl',
     draggable: false,
     adaptiveHeight: true,
-    onNext: () => {
-      const nextIndex = (carouselLarge.currentIndex + 1) % activeSlideItemList.length;
-      handleThumbnailClick(nextIndex);
-    },
-    onPrev: () => {
-      const prevIndex =
-        (carouselLarge.currentIndex - 1 + activeSlideItemList.length) % activeSlideItemList.length;
-      handleThumbnailClick(prevIndex);
-    },
   });
 
   const carouselThumb = useCarousel({
@@ -156,79 +142,8 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
     }
   };
 
-  useEffect(() => {
-    handleThumbnailClick(carouselLarge.currentIndex);
-  }, [carouselLarge.currentIndex]);
-
-  const renderLargeImg = (
-    <Box
-      sx={{
-        mb: 3,
-        p: isMobile ? 2 : 0,
-        borderRadius: 2,
-        overflow: 'hidden',
-        position: 'relative',
-        width: '100%',
-      }}
-      ref={refWishList}
-    >
-      <Carousel
-        {...carouselLarge.carouselSettings}
-        asNavFor={carouselThumb.nav}
-        ref={carouselLarge.carouselRef}
-      >
-        {activeSlideItemList?.map((slide, key) => (
-          <Fragment key={key}>
-            {slide?.isVideo && selectedSlide === key ? (
-              <div
-                style={{
-                  width: '100%',
-                  height: '540px',
-                  position: 'relative',
-                  overflow: 'hidden',
-                  borderRadius: '10px',
-                }}
-                className="product-detail-vimeo-view-box"
-              >
-                <ReactPlayer
-                  url={`https://www.youtube.com/watch?v=${slide?.src?.url}`}
-                  playing
-                  loop
-                  muted
-                  controls={false}
-                  width="100%"
-                  height="100%"
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    pointerEvents: 'none',
-                    objectFit: 'cover',
-                  }}
-                />
-              </div>
-            ) : (
-              <ProductDetailsCarouselImage slide={slide} lightbox={lightbox} />
-            )}
-          </Fragment>
-        ))}
-      </Carousel>
-
-      <CarouselArrowIndex
-        index={carouselLarge.currentIndex}
-        total={totalActiveSlideItemLength}
-        // onNext={carouselThumb.onNext}
-        // onPrev={carouselThumb.onPrev}
-        onNext={() => {
-          carouselLarge.onNext();
-          handleThumbnailClick(carouselLarge.currentIndex + 1);
-        }}
-        onPrev={() => {
-          carouselLarge.onPrev();
-          handleThumbnailClick(carouselLarge.currentIndex - 1);
-        }}
-      />
-
+  const renderStaticActions = (
+    <>
       <Stack
         sx={{
           position: 'absolute',
@@ -307,6 +222,89 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
           </Label>
         )}
       </Stack>
+    </>
+  );
+
+  const renderLargeImg = (
+    <Box
+      sx={{
+        mb: 3,
+        p: isMobile ? 2 : 0,
+        borderRadius: 2,
+        overflow: 'hidden',
+        position: 'relative',
+        width: '100%',
+      }}
+      ref={refWishList}
+    >
+      <Carousel
+        {...carouselLarge.carouselSettings}
+        asNavFor={carouselThumb.nav}
+        ref={carouselLarge.carouselRef}
+      >
+        {activeSlideItemList?.map((slide, key) => (
+          <Fragment key={key}>
+            {slide?.isVideo === true && slide?.src?.url ? (
+              <div
+                style={{
+                  width: '100%',
+                  height: '540px',
+                  position: 'relative',
+                  overflow: 'hidden',
+                  borderRadius: '10px',
+                }}
+                className="product-detail-vimeo-view-box"
+              >
+                <ReactPlayer
+                  url={`https://www.youtube.com/watch?v=${slide?.src?.url}`}
+                  playing
+                  loop
+                  muted
+                  controls={false}
+                  width="100%"
+                  height="100%"
+                  style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    pointerEvents: 'none',
+                    objectFit: 'cover',
+                  }}
+                />
+              </div>
+            ) : (
+              <>
+                {slide?.src?.url ? (
+                  <ProductDetailsCarouselImage slide={slide} lightbox={lightbox} />
+                ) : (
+                  <Image
+                    alt="product"
+                    src="/assets/images/default/product.png"
+                    sx={{
+                      cursor: 'zoom-in',
+                      borderRadius: !isMobile && '15px',
+                      border: !isMobile && '1px solid #e9e9e9',
+                    }}
+                    imageStyle={{
+                      aspectRatio: 1 / 1,
+                      objectFit: 'contain',
+                    }}
+                  />
+                )}
+              </>
+            )}
+          </Fragment>
+        ))}
+      </Carousel>
+
+      <CarouselArrowIndex
+        index={carouselLarge.currentIndex}
+        total={totalActiveSlideItemLength}
+        onNext={carouselThumb.onNext}
+        onPrev={carouselThumb.onPrev}
+      />
+
+      {renderStaticActions}
     </Box>
   );
 
@@ -324,11 +322,7 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
         {activeSlideItemList?.map((item, index) => (
           <Fragment key={index}>
             {item?.isVideo === true && item?.src?.url ? (
-              <Box
-                sx={{ px: 0.5, position: 'relative' }}
-                mb={2}
-                onClick={() => handleThumbnailClick(index)}
-              >
+              <Box sx={{ px: 0.5, position: 'relative' }} mb={2}>
                 <Avatar
                   alt="alt"
                   src={`https://img.youtube.com/vi/${item?.src?.url || ''}/maxresdefault.jpg`}
@@ -376,6 +370,16 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
     </StyledThumbnailsContainer>
   );
 
+  if (activeSlideItemList?.length === 0) {
+    return (
+      <Box width="100%">
+        <ThumbSkeleton />
+      </Box>
+    );
+  }
+
+  console.log(activeSlideItemList.length);
+
   return (
     <Box
       sx={{
@@ -390,7 +394,6 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
       {isNonMobile && renderThumbnails}
 
       {renderLargeImg}
-
       <Lightbox
         index={lightbox.selected}
         slides={activeSlideItemList}
@@ -411,12 +414,13 @@ ProductDetailsCarousel.propTypes = {
 const ProductDetailsCarouselImage = ({ slide, lightbox }) => {
   const { isMobile } = useScreenWidth();
   const transformedImage = useImageTransformation(slide?.src?.url, 'w_600');
+
   return (
     <Image
       // priority
       key={slide?.scr?.public_id}
       alt={useTranslatedText(slide.src?.alt_text)}
-      src={transformedImage}
+      src={transformedImage || '/assets/images/default/product.png'}
       onClick={() => lightbox.onOpen(slide?.src)}
       sx={{
         cursor: 'zoom-in',

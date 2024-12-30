@@ -96,7 +96,7 @@ export default function ProductShopDetailsView({ id: productName }) {
 
   const product_variants =
     variantList?.total >= 1
-      ? variantList?.product_variants?.filter((variant) => variant.is_active !== false)
+      ? variantList?.product_variants?.filter((item) => item?.is_active !== false)
       : [];
   const product = useProductDetails();
 
@@ -265,13 +265,26 @@ export default function ProductShopDetailsView({ id: productName }) {
     });
   };
 
-  console.log(selectedVariant);
+  console.log('selectedVariant', selectedVariant);
 
   useEffect(() => {
-    const { matches: newMatches } = findMatchingVariant(modifiedVariantList, selectedVariant);
-    setMatches(newMatches);
+    const fetchMatches = async () => {
+      try {
+        const { matches: newMatches } = await findMatchingVariant(
+          modifiedVariantList,
+          selectedVariant
+        );
 
-    console.log(newMatches);
+        if (newMatches) {
+          setMatches(newMatches);
+          console.log('newMatches', newMatches);
+        }
+      } catch (error) {
+        console.error('Error finding matching variant:', error);
+      }
+    };
+
+    fetchMatches();
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedVariant]);
@@ -725,9 +738,6 @@ export default function ProductShopDetailsView({ id: productName }) {
                       selectedVariant={selectedVariant}
                     />
                   ))}
-
-                {/* {productVariants(`${getText('size')}`)} */}
-                {/* {screenWidth > 600 ? <Divider sx={{ my: '16px' }} /> : <Box sx={{ my: '8px' }} />} */}
               </Stack>
 
               {/* <Stack sx={{ width: '100%' }}>

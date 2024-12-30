@@ -1,64 +1,69 @@
 export function findMatchingVariant(variantList, selectedVariant) {
-  // console.log(variantList, selectedVariant);
+  console.log('input', variantList, selectedVariant);
 
   // Step 1: Find the productId of the first match
-  const firstMatch = selectedVariant.find((item) => {
-    const variationCategory = variantList.find((variant) => variant.uid === item.variationId);
+  const firstMatch = selectedVariant?.find((item) => {
+    const variationCategory = variantList?.find((variant) => variant?.uid === item?.variationId);
 
     if (variationCategory) {
-      const variationKey = Object.keys(variationCategory).find(
+      const variationKey = Object.keys(variationCategory)?.find(
         (key) => key !== 'uid' && key !== 'title'
       );
       return variationCategory[variationKey]?.some(
-        (variant) => variant.uid === item.variantId && variant.value.english === item.value
+        (variant) => variant?.uid === item?.variantId && variant?.value?.english === item.value
       );
     }
     return false;
   });
 
-  // console.log('firstMatch', firstMatch);
+  console.log('firstMatch', firstMatch);
 
   if (!firstMatch) return [];
 
-  const variationCategory = variantList.find((variant) => variant.uid === firstMatch.variationId);
-  const variationKey = Object.keys(variationCategory).find(
+  const variationCategory = variantList?.find(
+    (variant) => variant?.uid === firstMatch?.variationId
+  );
+  const variationKey = Object.keys(variationCategory)?.find(
     (key) => key !== 'uid' && key !== 'title'
   );
   const matchedVariant = variationCategory[variationKey]?.find(
-    (variant) => variant.uid === firstMatch.variantId && variant.value.english === firstMatch.value
+    (variant) =>
+      variant?.uid === firstMatch?.variantId && variant?.value?.english === firstMatch?.value
   );
 
-  // console.log(matchedVariant);
+  console.log('matchedVariant', matchedVariant);
 
   if (!matchedVariant) return [];
 
-  const commonProductId = matchedVariant.productId;
+  const commonProductId = matchedVariant?.productId;
 
   // Step 2: Filter variantList by commonProductId
-  const filteredList = variantList.map((variant) => {
-    const variationKey1 = Object.keys(variant).find((key) => key !== 'uid' && key !== 'title');
+  const filteredList = variantList?.map((variant) => {
+    const variationKey1 = Object.keys(variant)?.find((key) => key !== 'uid' && key !== 'title');
     return {
       ...variant,
-      [variationKey1]: variant[variationKey1]?.filter((item) => item.productId === commonProductId),
+      [variationKey1]: variant[variationKey1]?.filter(
+        (item) => item?.productId === commonProductId
+      ),
     };
   });
 
-  // console.log(filteredList);
+  console.log('filteredList', filteredList);
 
   // Step 3: Match selectedVariant items against the filtered list
-  const matches = selectedVariant.map((item) => {
-    const variationCategory1 = filteredList.find((variant) => variant.uid === item.variationId);
+  const matches = selectedVariant?.map((item) => {
+    const variationCategory1 = filteredList?.find((variant) => variant?.uid === item?.variationId);
     if (variationCategory1) {
-      const variationKey2 = Object.keys(variationCategory1).find(
+      const variationKey2 = Object.keys(variationCategory1)?.find(
         (key) => key !== 'uid' && key !== 'title'
       );
       const match = variationCategory1[variationKey2]?.find(
-        (variant) => variant.uid === item.variantId && variant.value.english === item.value
+        (variant) => variant.uid === item?.variantId && variant?.value?.english === item?.value
       );
       if (match) {
         return {
           ...item,
-          productId: commonProductId, // Include productId in the result
+          productId: commonProductId,
         };
       }
     }

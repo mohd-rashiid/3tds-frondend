@@ -120,3 +120,24 @@ export function ProductDetailsSkeleton() {
     </Grid>
   );
 }
+
+export const ThumbSkeleton = () => (
+  <Grid xs={12} md={12} lg={12}>
+    <Box sx={{ position: 'relative', height: '500px', display: 'flex', gap: 2 }}>
+      <Stack direction="column" spacing={2} sx={{ mt: 2, mb: '20px' }}>
+        {[...Array(4)].map((_, index) => (
+          <Skeleton
+            key={index}
+            variant="rectangular"
+            sx={{
+              width: 100,
+              minHeight: 100,
+              borderRadius: 1,
+            }}
+          />
+        ))}
+      </Stack>
+      <Skeleton variant="rectangular" height="500px" width="100%" />
+    </Box>
+  </Grid>
+);
