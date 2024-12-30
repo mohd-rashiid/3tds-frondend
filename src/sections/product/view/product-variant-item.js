@@ -44,7 +44,9 @@ function ProductVariantItem({ item, handleSelectedVariant, selectedVariant }) {
           );
         })}
       </Stack>
-      {screenWidth > 600 ? <Divider sx={{ my: '16px' }} /> : <Box sx={{ my: '8px' }} />}
+      {item?.product_variation_values?.length > 0 && (
+        <>{screenWidth > 600 ? <Divider sx={{ my: '16px' }} /> : <Box sx={{ my: '8px' }} />}</>
+      )}
     </div>
   );
 }
