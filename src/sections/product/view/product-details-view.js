@@ -31,7 +31,9 @@ import {
 } from '@mui/material';
 
 import { paths } from 'src/routes/paths';
+import useProductDetails from 'src/routes/hooks/useProductDetails';
 
+import { useBoolean } from 'src/hooks/use-boolean';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
@@ -41,11 +43,18 @@ import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCa
 
 import { colors } from 'src/utils/colors';
 import { fShortenNumber } from 'src/utils/format-number';
+import { findMatchingVariant, transformProductListToDesiredData } from 'src/utils/variantUtils';
 
 import { useLocales } from 'src/locales';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 import { getProductState, getProductDetailsSate } from 'src/server/selectors/selector';
-import { fetchProductDetails, fetchRelatedProduct } from 'src/server/slice/productSlice';
+import {
+  fetchProductDetails,
+  fetchRelatedProduct,
+  fetchMainProductDetails,
+  fetchAllVariantsOfMainProduct,
+  updateProductDetailsWithVariantId,
+} from 'src/server/slice/productSlice';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -57,54 +66,95 @@ import useHandleCart from 'src/sections/cart/hooks/useHandleCart';
 import ShippingLocation from 'src/sections/cart/shipping-location';
 
 import SocialShare from './social-share';
+import ProductVariantItem from './product-variant-item';
 import ProductGroupWrapper from './product-group-wrapper';
 import IncrementorButton from '../common/incrementer-button';
 import { product_label_layouts } from '../cards/product-card-one';
 import RelatedProductCarousel from '../cards/related-product-card';
 import ProductDetailsReview from '../review/product-details-review';
-import { ProductDetailsSkeleton } from '../common/product-skeleton';
 import ProductDetailsCarousel from '../single/product-details-carousel';
 import ProductDetailsDescription from '../common/product-details-description';
 
-export default function ProductShopDetailsView({ id }) {
+export default function ProductShopDetailsView({ id: productName }) {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
+  // const navigate = useNavigate();
   const { currency } = useCurrency();
   const getText = useLocalizedText();
   const rtl = useLayoutStyle();
   const { isMobile, screenWidth } = useScreenWidth();
-  const { product: serverProduct, detailLoading } = useSelector(getProductDetailsSate);
-
   const { currentLang } = useLocales();
-
   const { relatedProduct } = useSelector(getProductState);
 
-  const product = serverProduct;
+  const {
+    mainProductDetails,
+    variantList,
+    product: serverProduct,
+  } = useSelector(getProductDetailsSate);
 
-  // api call
+  console.log('ameen', variantList);
+
+  const product_variants =
+    variantList?.total > 0
+      ? variantList?.product_variants?.filter((item) => item?.is_active === true)
+      : [];
+  const product = useProductDetails();
+
+  console.log('mainProductDetails', mainProductDetails);
+  console.log('serverProduct', serverProduct);
+
+  // api call for product details
   useEffect(() => {
-    if (id) {
-      const credentials = { productName: id };
+    if (product?.is_variant) {
+      if (product?.name?.english) {
+        const credentials = { productName: product?.name?.english };
+        dispatch(fetchProductDetails(credentials));
+      }
+    } else if (productName) {
+      const credentials = { productName };
       dispatch(fetchProductDetails(credentials));
     }
-  }, [dispatch, id]);
+  }, [dispatch, productName, product?.is_variant, product?.name?.english]);
 
+  // api call for product details if the product is variant
+  useEffect(() => {
+    if (product?.is_variant) {
+      const credentials = {
+        productName: product?.main_product?.name?.english,
+      };
+      dispatch(fetchMainProductDetails(credentials));
+    }
+  }, [dispatch, product?.is_variant, product?.main_product?.name?.english]);
+
+  // api call for related products
   useEffect(() => {
     if (product?.uid) {
-      const credentials = { productId: product?.uid };
+      const credentials = {
+        productId: product?.uid,
+        state: {
+          filter_data: {
+            is_deleted: false,
+            is_active: true,
+            is_variant: false,
+          },
+        },
+      };
       dispatch(fetchRelatedProduct(credentials));
     }
   }, [dispatch, product?.uid]);
+
+  const isOutOfStock = product?.stock <= 0;
+  const isLowStock = product?.stock <= 5 && product?.stock !== 0;
 
   const translatedProductName = useTranslatedText(product?.name ? product?.name : '');
   const translatedProductDescription = useTranslatedText(product?.description);
   const translatedWarrantyNote = useTranslatedText(product?.warranty_note);
   const translatedExchangeNote = useTranslatedText(product?.exchange_policy_note);
+  const translateCurrencyText = useTranslatedText(currency?.title);
 
   const { discountPercentage, offerPrice } = useProductOfferPriceCalculator(product);
 
   const currencyConversionOfferPrice = useCurrencyConversion(offerPrice);
-
   const currencyConversionPrice = useCurrencyConversion(product?.price);
 
   const productLabels = product_label_layouts?.map((layout) =>
@@ -122,6 +172,7 @@ export default function ProductShopDetailsView({ id }) {
 
   const [isExpanded, setIsExpanded] = useState(false);
   const [buyLoading, setBuyLoading] = useState(false);
+  const [quantity, setQuantity] = useState(1);
 
   const handleReadMoreClick = () => {
     if (isExpanded) {
@@ -131,14 +182,7 @@ export default function ProductShopDetailsView({ id }) {
     }
   };
 
-  const translateCurrencyText = useTranslatedText(currency?.title);
-
-  const renderSkeleton = <ProductDetailsSkeleton />;
-
-  const isOutOfStock = product?.stock <= 0;
-  const isLowStock = product?.stock <= 5 && product?.stock !== 0;
-
-  // cart functions
+  // cart functions start
   const { handleAddCart } = useHandleCart({ product });
 
   const handleAddToCart = (action) => {
@@ -161,6 +205,157 @@ export default function ProductShopDetailsView({ id }) {
       clearTimeout(timeoutId);
     };
   }, [buyLoading]);
+  // cart functions end
+
+  // product variant start
+  useEffect(() => {
+    if (product?.is_variant && product?.main_product?.uid) {
+      const credentials = {
+        productId: product?.main_product?.uid,
+      };
+      dispatch(fetchAllVariantsOfMainProduct(credentials));
+    } else if (product?.uid) {
+      const credentials = {
+        productId: product?.uid,
+      };
+      dispatch(fetchAllVariantsOfMainProduct(credentials));
+    }
+  }, [dispatch, product?.is_variant, product?.main_product?.uid, product?.uid]);
+
+  const descriptionVariants = {
+    expanded: { height: 'auto', opacity: 1 },
+    collapsed: { height: isMobile ? 100 : 100, opacity: 0.8 },
+  };
+
+  console.log('ameen', product_variants);
+
+  const modifiedVariantList = transformProductListToDesiredData(product_variants);
+
+  const variation_list = product?.is_variant
+    ? mainProductDetails?.variation_list
+    : product?.variation_list;
+
+  const [selectedVariant, setSelectedVariant] = useState([]);
+  const [matches, setMatches] = useState([]);
+
+  const isNavigated = useBoolean(false);
+
+  const handleSelectedVariant = (value) => {
+    setSelectedVariant((prevSelected) => {
+      const isAlreadySelected = prevSelected.some((valid) => valid.variantId === value?.uid);
+
+      const modifiedVariant = isAlreadySelected
+        ? prevSelected
+        : [
+            ...prevSelected,
+            {
+              variantId: value?.uid,
+              value: value?.value?.english,
+              variationId: value?.product_variation?.uid,
+              variation: value?.product_variation?.title?.english,
+            },
+          ];
+
+      const uniqueVariants = modifiedVariant?.reduce((acc, curr) => {
+        acc[curr.variationId] = curr;
+        return acc;
+      }, {});
+
+      const finalVariants = Object.values(uniqueVariants);
+      isNavigated.onTrue();
+      return finalVariants;
+    });
+  };
+
+  console.log('selectedVariant', selectedVariant);
+  console.log('ameen', modifiedVariantList);
+
+  useEffect(() => {
+    const fetchMatches = async () => {
+      try {
+        const { matches: newMatches } = await findMatchingVariant(
+          modifiedVariantList,
+          selectedVariant
+        );
+
+        console.log('newMatches', newMatches);
+
+        if (newMatches) {
+          setMatches(newMatches);
+        }
+      } catch (error) {
+        console.error('Error finding matching variant:', error);
+      }
+    };
+
+    fetchMatches();
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedVariant, variantList?.product_variants]);
+
+  // // set default variant as first element of product variant list
+  // useEffect(() => {
+  //   const defaultVariant = variantList?.total >= 1 ? variantList?.product_variants : [];
+  //   setMatches(defaultVariant);
+  // }, [variantList?.product_variants, variantList?.total]);
+
+  // console.log(variation_list);
+
+  useEffect(() => {
+    const defaultSelectedVariant = variation_list
+      ?.map((variation) => {
+        const firstValue = variation?.product_variation_values?.[0];
+        return firstValue
+          ? {
+              variantId: firstValue.uid,
+              value: firstValue.value.english,
+              variationId: variation.product_variation.uid,
+              variation: variation.product_variation.title.english,
+            }
+          : null;
+      })
+      ?.filter(Boolean);
+
+    setSelectedVariant(defaultSelectedVariant || []);
+  }, [variation_list]);
+
+  // update selected variant to the state
+
+  useEffect(() => {
+    if (isNavigated.value && matches?.length === variation_list?.length) {
+      const productId = matches[0]?.productId;
+      const filteredProduct = product_variants?.filter((item) => item?.uid === productId)[0];
+
+      if (filteredProduct?.uid) {
+        dispatch(updateProductDetailsWithVariantId(filteredProduct));
+      }
+      isNavigated.onFalse();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dispatch, productName, matches, variation_list]);
+
+  useEffect(() => {
+    if (serverProduct?.has_variants === true) {
+      const filteredProduct = variantList?.total >= 1 ? variantList?.product_variants[0] : [];
+
+      if (filteredProduct?.uid) {
+        dispatch(updateProductDetailsWithVariantId(filteredProduct));
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [variantList]);
+
+  // console.log(matches);
+  // console.log(filteredProduct);
+  // dispatch(updateProductDetailsWithVariantId(filteredProduct));
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  // const { productRoute } = useProductPathname(filteredProduct);
+  // // navigate(productRoute);
+
+  // render sub components ⬇️ ////////
+  // render sub components ⬇️ ////////
+
+  // const renderSkeleton = <ProductDetailsSkeleton />;
 
   const renderInventoryType = (
     <Box
@@ -174,8 +369,6 @@ export default function ProductShopDetailsView({ id }) {
       In Stock
     </Box>
   );
-
-  const [quantity, setQuantity] = useState(1);
 
   const renderQuantity = (
     <Stack direction="row" alignItems="center" width="fit-content" spacing={3} mt={2.5}>
@@ -221,11 +414,6 @@ export default function ProductShopDetailsView({ id }) {
       </Stack>
     </Stack>
   );
-
-  const descriptionVariants = {
-    expanded: { height: 'auto', opacity: 1 },
-    collapsed: { height: isMobile ? 100 : 100, opacity: 0.8 },
-  };
 
   const renderSubDescription = (
     <Typography component="div" variant="body2" sx={{}}>
@@ -415,9 +603,7 @@ export default function ProductShopDetailsView({ id }) {
                   {translatedProductName}
                 </Typography>
 
-                {/* {product?.brands?.map((item, key) => ( */}
                 <ProductBrands product={product?.brands[0]} />
-                {/* ))} */}
 
                 {(product?.average_rating || productLabelThree) && (
                   <Stack direction="column" alignItems="start" spacing={0}>
@@ -518,51 +704,6 @@ export default function ProductShopDetailsView({ id }) {
 
                 {renderPriceBox}
 
-                {/* <Stack
-                  sx={{ flexDirection: 'row', alignItems: 'center' }}
-                  spacing={screenWidth < 600 ? 0.5 : 1}
-                >
-                  <Typography variant="h4" sx={{ fontWeight: 400, fontSize: isMobile && '16px' }}>
-                    {translateCurrencyText}
-                  </Typography>
-                  <Typography
-                    variant="h4"
-                    sx={{
-                      fontSize: isMobile && '22px',
-                      marginTop: isMobile && '-5px',
-                    }}
-                  >
-                    {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
-                  </Typography>
-
-                  {offerPrice && offerPrice < product?.price && (
-                    <Box
-                      component="span"
-                      sx={{
-                        color: 'text.disabled',
-                        textDecoration: 'line-through',
-                        mr: 0.5,
-                        lineHeight: 'normal',
-                      }}
-                    >
-                      <Typography
-                        variant="subtitle1"
-                        sx={{
-                          fontSize: isMobile && '14px',
-                        }}
-                      >
-                        {currencyConversionPrice}
-                      </Typography>
-                    </Box>
-                  )}
-
-                  {discountPercentage && (
-                    <Typography mx={1} variant="subtitle1" color="#26883A" sx={{ fontWeight: 700 }}>
-                      {discountPercentage}% {getText('off')}
-                    </Typography>
-                  )}
-                </Stack> */}
-
                 {product?.is_free_delivery_product ? (
                   <Typography
                     mt={0.4}
@@ -589,11 +730,18 @@ export default function ProductShopDetailsView({ id }) {
 
               <Stack sx={{ width: '80%' }}>
                 {renderQuantity}
-                {/* <Divider sx={{ my: '16px' }} />
-                {productVariants(`${getText('size')}`)}
-                {screenWidth > 600 ? <Divider sx={{ my: '16px' }} /> : <Box sx={{ my: '8px' }} />}
-                {productVariants(`${getText('width')}`)}
-                {screenWidth > 600 ? <Divider sx={{ my: '16px' }} /> : <Box />} */}
+                <Divider sx={{ my: '16px' }} />
+
+                {variation_list &&
+                  variation_list?.length > 0 &&
+                  variation_list?.map((variant, key) => (
+                    <ProductVariantItem
+                      key={key}
+                      item={variant}
+                      handleSelectedVariant={handleSelectedVariant}
+                      selectedVariant={selectedVariant}
+                    />
+                  ))}
               </Stack>
 
               {/* <Stack sx={{ width: '100%' }}>
@@ -805,7 +953,8 @@ export default function ProductShopDetailsView({ id }) {
         p: isMobile && 0,
       }}
     >
-      {(detailLoading || !product?.uid) && renderSkeleton}
+      {/* {(detailLoading || !product?.uid) && renderSkeleton} */}
+
       {renderProductStickyEle}
       {renderProduct}
     </Container>
@@ -1000,37 +1149,49 @@ function ProductSpecificationTable(product, getText, specifications) {
   );
 }
 
-// const productVariants = (variant) => (
-//   <Stack direction="row" alignItems="center" width="fit-content" spacing={3}>
-//     <Typography variant="subtitle2" sx={{ flexGrow: 1 }}>
-//       {variant || 'Variant'}
-//     </Typography>
+// {
+//   /* <Stack
+//                   sx={{ flexDirection: 'row', alignItems: 'center' }}
+//                   spacing={screenWidth < 600 ? 0.5 : 1}
+//                 >
+//                   <Typography variant="h4" sx={{ fontWeight: 400, fontSize: isMobile && '16px' }}>
+//                     {translateCurrencyText}
+//                   </Typography>
+//                   <Typography
+//                     variant="h4"
+//                     sx={{
+//                       fontSize: isMobile && '22px',
+//                       marginTop: isMobile && '-5px',
+//                     }}
+//                   >
+//                     {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
+//                   </Typography>
 
-//     <Button
-//       variant="contained"
-//       color="inherit"
-//       sx={{
-//         backgroundColor: '#f3f3fc',
-//         color: 'black',
-//         '&:hover': { backgroundColor: '#e4e4e4' },
-//         height: isMobile && '32px',
-//       }}
-//     >
-//       {getText('white')}
-//     </Button>
+//                   {offerPrice && offerPrice < product?.price && (
+//                     <Box
+//                       component="span"
+//                       sx={{
+//                         color: 'text.disabled',
+//                         textDecoration: 'line-through',
+//                         mr: 0.5,
+//                         lineHeight: 'normal',
+//                       }}
+//                     >
+//                       <Typography
+//                         variant="subtitle1"
+//                         sx={{
+//                           fontSize: isMobile && '14px',
+//                         }}
+//                       >
+//                         {currencyConversionPrice}
+//                       </Typography>
+//                     </Box>
+//                   )}
 
-//     <Button
-//       variant="contained"
-//       color="inherit"
-//       sx={{
-//         backgroundColor: '#f3f3fc',
-//         color: '#1F59B8',
-//         border: '1px solid #1F59B8',
-//         '&:hover': { backgroundColor: '#e4e4e4' },
-//         height: isMobile && '32px',
-//       }}
-//     >
-//       {getText('yellow')}
-//     </Button>
-//   </Stack>
-// );
+//                   {discountPercentage && (
+//                     <Typography mx={1} variant="subtitle1" color="#26883A" sx={{ fontWeight: 700 }}>
+//                       {discountPercentage}% {getText('off')}
+//                     </Typography>
+//                   )}
+//                 </Stack> */
+// }

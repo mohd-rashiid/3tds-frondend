@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { enqueueSnackbar } from 'notistack';
 import { m, AnimatePresence } from 'framer-motion';
 
 import { Stack } from '@mui/system';
@@ -52,7 +53,11 @@ function SocialShare({ product, isMobile }) {
 
   const handleCopyLink = (link) => {
     navigator.clipboard.writeText(link);
-    alert('Link copied to clipboard!');
+    enqueueSnackbar(`URL copied!`, {
+      variant: 'success',
+    });
+    openMenu.onFalse();
+
   };
 
   return (
@@ -61,7 +66,7 @@ function SocialShare({ product, isMobile }) {
       spacing={3}
       justifyContent="center"
       sx={{
-        width: '48px',
+        width: isMobile ? '48px' : 'auto',
         height: '48px',
       }}
     >
@@ -76,7 +81,7 @@ function SocialShare({ product, isMobile }) {
           alignItems: 'center',
           minWidth: '48px',
           minHeight: '48px',
-          borderRadius: '50%',
+          borderRadius: isMobile ? '50%' : '8px',
           mt: 1,
         }}
         onMouseEnter={() => openMenu.onTrue()}
@@ -88,7 +93,11 @@ function SocialShare({ product, isMobile }) {
             <Iconify icon="ooui:share" width={20} />
           </IconButton>
         ) : (
-          <Iconify icon={rtl ? 'bxs:share' : 'ooui:share'} width={16} sx={{ mr: 1 }} />
+          <Iconify
+            icon={rtl ? 'bxs:share' : 'ooui:share'}
+            width={16}
+            sx={{ mr: 1, color: 'black' }}
+          />
         )}
 
         {!isMobile && getText('share')}

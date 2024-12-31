@@ -128,7 +128,11 @@ const CategorySingleView = ({ params }) => {
 
   // Memoize product filter object to avoid recalculating on each render
   const modifiedFilterData = useMemo(() => {
-    const modifiedObject = { ...productFilterObject?.filter_data, is_active: true };
+    const modifiedObject = {
+      ...productFilterObject?.filter_data,
+      is_active: true,
+      is_variant: false,
+    };
 
     // Remove empty filter conditions
     if (modifiedObject?.categories?.$in[0] === undefined || !modifiedObject.categories.$in.length) {

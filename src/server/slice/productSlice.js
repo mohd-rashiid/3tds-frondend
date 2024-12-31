@@ -79,15 +79,23 @@ export const fetchProductDetails = createAsyncThunk(
   'product/fetchProductDetails',
   async ({ productName }, { rejectWithValue }) => {
     try {
-      // const cachedData = getFromStorage(productName);
-      // if (cachedData?.timestamp) {
-      //   return cachedData;
-      // }
-
       const response = await get(`/product/user/single/${productName}`);
-
       if (response.status === 2000) {
-        // saveToStorage(productName, response.data);
+        return response.data;
+      }
+      return rejectWithValue(response.message || 'Something went wrong');
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.message || 'Network Error');
+    }
+  }
+);
+
+export const fetchMainProductDetails = createAsyncThunk(
+  'product/fetchMainProductDetails',
+  async ({ productName }, { rejectWithValue }) => {
+    try {
+      const response = await get(`/product/user/single/${productName}`);
+      if (response.status === 2000) {
         return response.data;
       }
       return rejectWithValue(response.message || 'Something went wrong');
@@ -118,9 +126,9 @@ export const fetchProductGroups = createAsyncThunk(
 // get related product
 export const fetchRelatedProduct = createAsyncThunk(
   'product/fetchRelatedProduct',
-  async ({ productId }, { rejectWithValue }) => {
+  async ({ productId, state }, { rejectWithValue }) => {
     try {
-      const response = await post(`/product/user/related/${productId}`);
+      const response = await post(`/product/user/related/${productId}`, state);
 
       if (response.status === 2000) {
         return response.data;
@@ -150,12 +158,32 @@ export const checkProductPurchase = createAsyncThunk(
     }
   }
 );
+
+// get product group
+export const fetchAllVariantsOfMainProduct = createAsyncThunk(
+  'getAllVariant/mainProduct',
+  async ({ productId }, { rejectWithValue }) => {
+    try {
+      const response = await post(`/product/user/variant/all/${productId}`);
+
+      if (response.status === 2000) {
+        return response.data;
+      }
+
+      return rejectWithValue(response.message || 'Something went wrong');
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.message || 'Network Error');
+    }
+  }
+);
+
 const defaultFilterState = {
   search: '',
   limit: 30,
   filter_data: {
     is_deleted: false,
     is_active: true,
+    is_variant: false,
     average_rating: {
       $gte: 0,
     },
@@ -186,6 +214,7 @@ const productSlice = createSlice({
     categoryProdLoading: false,
     productFilterObject: defaultFilterState,
     productDetails: {},
+    mainProductDetails: {},
     productGroups: [],
     relatedProduct: [],
     brandProducts: [],
@@ -193,6 +222,8 @@ const productSlice = createSlice({
     brandProductLoading: true,
     cache: {},
     searchedProduct: [],
+    variantList: [],
+    variantLoading: false,
   },
   reducers: {
     clearProductState: (state) => {
@@ -302,6 +333,11 @@ const productSlice = createSlice({
           break;
       }
     },
+    updateProductDetailsWithVariantId: (state, action) => {
+      console.log('action.payload', action.payload);
+
+      state.productDetails = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -362,15 +398,15 @@ const productSlice = createSlice({
 
     builder
       .addCase(fetchProductDetails.pending, (state) => {
-        state.detailLoading = true;
+        // state.detailLoading = true;
       })
       .addCase(fetchProductDetails.fulfilled, (state, action) => {
-        state.detailLoading = false;
+        // state.detailLoading = false;
         state.productDetails = action.payload;
         state.error = null;
       })
       .addCase(fetchProductDetails.rejected, (state, action) => {
-        state.detailLoading = false;
+        // state.detailLoading = false;
         state.error = action.error.message;
       });
     builder
@@ -412,10 +448,41 @@ const productSlice = createSlice({
         state.checkProductPurchaseLoading = false;
         state.error = action.error.message;
       });
+    builder
+      .addCase(fetchAllVariantsOfMainProduct.pending, (state) => {
+        state.variantLoading = true;
+      })
+      .addCase(fetchAllVariantsOfMainProduct.fulfilled, (state, action) => {
+        state.variantLoading = false;
+        state.variantList = action.payload;
+        state.error = null;
+      })
+      .addCase(fetchAllVariantsOfMainProduct.rejected, (state, action) => {
+        state.variantLoading = false;
+        state.error = action.error.message;
+      });
+
+    builder
+      .addCase(fetchMainProductDetails.pending, (state) => {
+        // state.detailLoading = true;
+      })
+      .addCase(fetchMainProductDetails.fulfilled, (state, action) => {
+        // state.detailLoading = false;
+        state.mainProductDetails = action.payload;
+        state.error = null;
+      })
+      .addCase(fetchMainProductDetails.rejected, (state, action) => {
+        // state.detailLoading = false;
+        state.error = action.error.message;
+      });
   },
 });
 
-export const { clearProductState, productFilterObjectState, removeProductFilterObjectState } =
-  productSlice.actions;
+export const {
+  updateProductDetailsWithVariantId,
+  clearProductState,
+  productFilterObjectState,
+  removeProductFilterObjectState,
+} = productSlice.actions;
 
 export default productSlice.reducer;

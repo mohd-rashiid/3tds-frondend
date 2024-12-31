@@ -54,6 +54,7 @@ export const OverlapList = ({ groupDetail }) => {
           filter_data: {
             is_active: true,
             is_deleted: false,
+            is_variant: false,
             ...(categories && {
               categories: {
                 $in: [categories],
