@@ -291,7 +291,7 @@ export default function ProductShopDetailsView({ id: productName }) {
     fetchMatches();
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedVariant]);
+  }, [selectedVariant, variantList?.product_variants]);
 
   // // set default variant as first element of product variant list
   // useEffect(() => {
