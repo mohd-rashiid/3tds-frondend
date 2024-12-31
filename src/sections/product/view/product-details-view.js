@@ -92,11 +92,11 @@ export default function ProductShopDetailsView({ id: productName }) {
     product: serverProduct,
   } = useSelector(getProductDetailsSate);
 
-  console.log('data :', variantList);
+  console.log('ameen', variantList);
 
   const product_variants =
-    variantList?.total >= 1
-      ? variantList?.product_variants?.filter((item) => item?.is_active !== false)
+    variantList?.total > 0
+      ? variantList?.product_variants?.filter((item) => item?.is_active === true)
       : [];
   const product = useProductDetails();
 
@@ -227,6 +227,8 @@ export default function ProductShopDetailsView({ id: productName }) {
     collapsed: { height: isMobile ? 100 : 100, opacity: 0.8 },
   };
 
+  console.log('ameen', product_variants);
+
   const modifiedVariantList = transformProductListToDesiredData(product_variants);
 
   const variation_list = product?.is_variant
@@ -266,6 +268,7 @@ export default function ProductShopDetailsView({ id: productName }) {
   };
 
   console.log('selectedVariant', selectedVariant);
+  console.log('ameen', modifiedVariantList);
 
   useEffect(() => {
     const fetchMatches = async () => {
@@ -275,9 +278,10 @@ export default function ProductShopDetailsView({ id: productName }) {
           selectedVariant
         );
 
+        console.log('newMatches', newMatches);
+
         if (newMatches) {
           setMatches(newMatches);
-          console.log('newMatches', newMatches);
         }
       } catch (error) {
         console.error('Error finding matching variant:', error);
