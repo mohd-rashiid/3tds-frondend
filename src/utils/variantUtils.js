@@ -33,7 +33,7 @@ export function findMatchingVariant(variantList, selectedVariant) {
 
   console.log('matchedVariant', matchedVariant);
 
-  if (!matchedVariant) return [];
+  // if (!matchedVariant) return [];
 
   const commonProductId = matchedVariant?.productId;
 
