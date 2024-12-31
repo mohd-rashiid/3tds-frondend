@@ -57,6 +57,7 @@ function SocialShare({ product, isMobile }) {
       variant: 'success',
     });
     openMenu.onFalse();
+
   };
 
   return (
