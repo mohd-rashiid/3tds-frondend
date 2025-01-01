@@ -20,6 +20,7 @@ import { BannerCarousal } from './group-layouts/bannerCarousal';
 import { ListHorizontal } from './group-layouts/listHorrizontal';
 import { ProductCarousal } from './group-layouts/productCarousal';
 import { SpecialSellCarousal } from './group-layouts/specialSellCarousal';
+import BrandListCarousel from '../brand/brandListCarousel/brand-list-carousel';
 
 const Supports = React.lazy(() => import('./support-data'));
 const HeroSlider = React.lazy(() => import('./hero-slider'));
@@ -126,7 +127,7 @@ export default function HomeViewMobile() {
       case 'BANNERS':
       case 'PRODUCTS':
       case 'CATEGORIES':
-      case 'BRANDS':
+        // case 'BRANDS':
         return handleLayoutWithProduct(group);
       default:
         return handleLayoutWithProduct(group);
@@ -162,7 +163,9 @@ export default function HomeViewMobile() {
           ))}
         </Stack>
       </InfiniteScroll>
-
+      <Container maxWidth="xl" sx={{ my: 2 }}>
+        <BrandListCarousel />
+      </Container>
       <Supports />
     </Box>
   );

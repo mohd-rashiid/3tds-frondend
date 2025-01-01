@@ -16,6 +16,7 @@ import { BannerCarousal } from './group-layouts/bannerCarousal';
 import { ListHorizontal } from './group-layouts/listHorrizontal';
 import { ProductCarousal } from './group-layouts/productCarousal';
 import { SpecialSellCarousal } from './group-layouts/specialSellCarousal';
+import BrandListCarousel from '../brand/brandListCarousel/brand-list-carousel';
 
 // import TopSlider from './top-slider';
 // import Supports from './support-data';
@@ -130,7 +131,7 @@ export default function HomeView() {
       case 'BANNERS':
       case 'PRODUCTS':
       case 'CATEGORIES':
-      case 'BRANDS':
+        // case 'BRANDS':
         return handleLayoutWithProduct(group);
       default:
         return handleLayoutWithProduct(group);
@@ -150,7 +151,6 @@ export default function HomeView() {
         {loading ? <BannerSkeleton /> : <HeroSlider bannerDetails={mainBannerData} />}
         <Supports />
       </Container>
-
       <div style={{ marginTop: '30px', marginBottom: '50px' }}>
         <InfiniteScroll
           scrollThreshold={0}
@@ -173,6 +173,9 @@ export default function HomeView() {
           </Stack>
         </InfiniteScroll>
       </div>
+      <Container maxWidth="xl">
+        <BrandListCarousel />
+      </Container>
     </Box>
   );
 }
