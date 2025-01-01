@@ -15,16 +15,12 @@ import { colors } from 'src/utils/colors';
 import { fetchBrands } from 'src/server/slice/brandSlice';
 import { fetchCategories } from 'src/server/slice/categorySlice';
 import { fetchCollections } from 'src/server/slice/collectionSlice';
-import {
-  getBrandState,
-  getCategoriesState,
-  getCollectionState,
-} from 'src/server/selectors/selector';
+import { getCategoriesState, getCollectionState } from 'src/server/selectors/selector';
 
 import Iconify from 'src/components/iconify';
 import OspLink from 'src/components/link/osp-link';
 
-import BrandSlider from './subItem/brand-slider';
+// import BrandSlider from './subItem/brand-slider';
 import CategorySlider from './subItem/category-slider';
 import CollectionSlider from './subItem/collection-slider';
 
@@ -36,10 +32,10 @@ const IconCarousal = ({ groupDetail }) => {
 
   const { collections } = useSelector(getCollectionState);
   const { categories } = useSelector(getCategoriesState);
-  const { brands } = useSelector(getBrandState);
+  // const { brands } = useSelector(getBrandState);
 
   const translatedTitle = useTranslatedText(groupDetail?.title);
-  const brandData = groupDetail?.brands?.filter((item) => item?.logo?.url);
+  // const brandData = groupDetail?.brands?.filter((item) => item?.logo?.url);
   const categoryData = groupDetail?.categories;
   const data =
     groupDetail?.type === 'COLLECTIONS' ? groupDetail?.collections : groupDetail?.special_sales;
@@ -104,12 +100,12 @@ const IconCarousal = ({ groupDetail }) => {
     }
   }, [dispatch, groupDetail]);
 
-  const handleBrandData = () => {
-    if (groupDetail?.is_live && groupDetail?.type === 'BRANDS') {
-      return brands?.brands;
-    }
-    return brandData;
-  };
+  // const handleBrandData = () => {
+  //   if (groupDetail?.is_live && groupDetail?.type === 'BRANDS') {
+  //     return brands?.brands;
+  //   }
+  //   return brandData;
+  // };
 
   const handleCategoryData = () => {
     if (groupDetail?.is_live && groupDetail?.type === 'CATEGORIES') {
@@ -126,62 +122,66 @@ const IconCarousal = ({ groupDetail }) => {
   };
 
   return (
-    <Box>
-      {translatedTitle && (
-        <OspLink href={groupDetail?.link} sx={{ '&:hover': { textDecoration: 'none' } }}>
-          <Stack direction="row" justifyContent="space-between" alignItems="flex-end">
-            <Box position="relative">
-              <Typography variant="body1" fontSize={isMobile ? 18 : 20} color="black">
-                {translatedTitle}
-              </Typography>
-              <Box
-                sx={{
-                  backgroundColor: colors.themeSecondary,
-                  height: 2,
-                  width: 150,
-                  position: 'absolute',
-                  bottom: -9,
-                }}
-              />
-            </Box>
-
-            {groupDetail?.link && (
-              <Typography
-                variant="body2"
-                display="flex"
-                alignItems="center"
-                gap={2}
-                color="text.disabled"
-              >
-                {getText('view_all')}
-                <IconButton
-                  sx={{
-                    backgroundColor: colors.themePrimary,
-                    borderRadius: '50%',
-                    p: isMobile ? '5px' : 0.5,
-                    '&:hover': {
-                      backgroundColor: colors.themePrimary,
-                    },
-                  }}
-                >
-                  <Iconify
-                    icon={`solar:alt-arrow-${rtl ? 'left' : 'right'}-outline`}
-                    width={isMobile ? 12 : 20}
-                    color="white"
+    <>
+      {groupDetail?.type !== 'BRANDS' && (
+        <Box>
+          {translatedTitle && (
+            <OspLink href={groupDetail?.link} sx={{ '&:hover': { textDecoration: 'none' } }}>
+              <Stack direction="row" justifyContent="space-between" alignItems="flex-end">
+                <Box position="relative">
+                  <Typography variant="body1" fontSize={isMobile ? 18 : 20} color="black">
+                    {translatedTitle}
+                  </Typography>
+                  <Box
+                    sx={{
+                      backgroundColor: colors.themeSecondary,
+                      height: 2,
+                      width: 150,
+                      position: 'absolute',
+                      bottom: -9,
+                    }}
                   />
-                </IconButton>
-              </Typography>
-            )}
-          </Stack>
-          <Divider sx={{ mb: 2, mt: 1 }} />
-        </OspLink>
+                </Box>
+
+                {groupDetail?.link && (
+                  <Typography
+                    variant="body2"
+                    display="flex"
+                    alignItems="center"
+                    gap={2}
+                    color="text.disabled"
+                  >
+                    {getText('view_all')}
+                    <IconButton
+                      sx={{
+                        backgroundColor: colors.themePrimary,
+                        borderRadius: '50%',
+                        p: isMobile ? '5px' : 0.5,
+                        '&:hover': {
+                          backgroundColor: colors.themePrimary,
+                        },
+                      }}
+                    >
+                      <Iconify
+                        icon={`solar:alt-arrow-${rtl ? 'left' : 'right'}-outline`}
+                        width={isMobile ? 12 : 20}
+                        color="white"
+                      />
+                    </IconButton>
+                  </Typography>
+                )}
+              </Stack>
+              <Divider sx={{ mb: 2, mt: 1 }} />
+            </OspLink>
+          )}
+          {/* {groupDetail?.type === 'BRANDS' && <BrandSlider handleData={handleBrandData} />} */}
+          {groupDetail?.type === 'CATEGORIES' && <CategorySlider handleData={handleCategoryData} />}
+          {(groupDetail?.type === 'COLLECTIONS' || groupDetail?.type === 'SPECIAL_SALES') && (
+            <CollectionSlider handleData={handleData} groupDetail={groupDetail} />
+          )}
+        </Box>
       )}
-      {groupDetail?.type === 'BRANDS' && <BrandSlider handleData={handleBrandData} />}
-      {groupDetail?.type === 'CATEGORIES' && <CategorySlider handleData={handleCategoryData} />}
-      {(groupDetail?.type === 'COLLECTIONS' || groupDetail?.type === 'SPECIAL_SALES') && (
-        <CollectionSlider handleData={handleData} groupDetail={groupDetail} />
-      )}
-    </Box>
+    </>
   );
 };
 
