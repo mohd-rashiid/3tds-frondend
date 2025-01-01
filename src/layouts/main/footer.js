@@ -124,6 +124,7 @@ export default function Footer() {
 
   const mainFooter = (
     <Box
+      mt={2}
       component="footer"
       sx={{
         position: 'relative',

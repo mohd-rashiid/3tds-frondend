@@ -30,7 +30,7 @@ function BrandSlider({ handleData }) {
           slidesPerView: 8,
         },
         1200: {
-          slidesPerView: 11,
+          slidesPerView: 10.5,
         },
       }}
     >
