@@ -412,5 +412,6 @@
   "cancelled": "ملغى",
   "store_pickup": "استلام من المتجر",
   "please_add_some_products_to_your_cart": "يرجى إضافة بعض المنتجات إلى سلة التسوق الخاصة بك لحساب ملخص السعر",
-  "offer_discount_is_calculated_after_logged_in": "يتم حساب خصم العرض بعد تسجيل الدخول"
+  "offer_discount_is_calculated_after_logged_in": "يتم حساب خصم العرض بعد تسجيل الدخول",
+  "top_brands": "أفضل العلامات التجارية"
 }
