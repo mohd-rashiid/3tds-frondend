@@ -25,23 +25,27 @@ function SocialShare({ product, isMobile }) {
 
   // product share
   const openMenu = useBoolean(false);
-  const socialProductUrl = `${frontEndUrl}/${productRoute}`;
+  const socialProductUrl = `${frontEndUrl}${productRoute}`;
 
   // Share options
   const shareOptions = [
     {
       title: 'WhatsApp',
-      link: `https://api.whatsapp.com/send?text=Check out this product: ${translatedProductName} ${socialProductUrl}`,
+      link: `https://api.whatsapp.com/send?text=${encodeURIComponent(
+        `Check out this product: ${translatedProductName}
+        
+  ${socialProductUrl}`
+      )}`,
       icon: <Iconify icon="logos:whatsapp-icon" />,
     },
     {
       title: 'Instagram',
-      link: `https://www.instagram.com/?url=${socialProductUrl}`,
+      link: `https://www.instagram.com/?url=${encodeURIComponent(socialProductUrl)}`,
       icon: <Iconify icon="skill-icons:instagram" />,
     },
     {
       title: 'Facebook',
-      link: `https://www.facebook.com/sharer/sharer.php?u=${socialProductUrl}`,
+      link: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(socialProductUrl)}`,
       icon: <Iconify icon="logos:facebook" />,
     },
     {
@@ -51,8 +55,8 @@ function SocialShare({ product, isMobile }) {
     },
   ];
 
-  const handleCopyLink = (link) => {
-    navigator.clipboard.writeText(link);
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(socialProductUrl);
     enqueueSnackbar(`URL copied!`, {
       variant: 'success',
     });
@@ -131,9 +135,8 @@ function SocialShare({ product, isMobile }) {
                       gap: '2px',
                     }}
                     onClick={() => {
-                      if (item.title === 'Copy Link') {
-                        handleCopyLink(item.link);
-                      } else {
+                      handleCopyLink();
+                      if (item.title !== 'Copy Link') {
                         window.open(item.link, '_blank');
                       }
                     }}
