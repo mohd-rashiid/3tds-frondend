@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 
-import { Stack } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/paths';
 
@@ -15,26 +15,37 @@ const BrandList = ({ brandData }) => {
   const { isMobile } = useScreenWidth();
   const formattedImage = useImageTransformation(brandData?.logo?.url, 'w_500');
   const formattedAltText = useTranslatedText(brandData?.logo?.alt_text);
+  const formattedBrandName = useTranslatedText(brandData?.name);
 
   return (
     <OspLink
       href={paths.public.brandView(brandData?.name?.english.replace(/ /g, '-'))}
       sx={{ '&:hover': { textDecoration: 'none' } }}
     >
-      <Stack>
-        <Image
-          src={formattedImage}
-          alt={formattedAltText}
-          sx={{
-            cursor: 'pointer',
-            maxWidth: isMobile ? 60 : 100,
-          }}
-          imageStyle={{
-            objectFit: 'contain',
-            maxWidth: '100%',
-            aspectRatio: 1 / 1,
-          }}
-        />
+      <Stack
+        height={100}
+        display="flex"
+        justifyContent="center"
+        flexDirection="column"
+        alignItems="center"
+      >
+        {brandData?.logo?.url ? (
+          <Image
+            src={formattedImage}
+            alt={formattedAltText}
+            sx={{
+              cursor: 'pointer',
+              maxWidth: isMobile ? 60 : 100,
+            }}
+            imageStyle={{
+              objectFit: 'contain',
+              maxWidth: '100%',
+              aspectRatio: 1 / 1,
+            }}
+          />
+        ) : (
+          <Typography variant="subtitle1">{formattedBrandName}</Typography>
+        )}
       </Stack>
     </OspLink>
   );
