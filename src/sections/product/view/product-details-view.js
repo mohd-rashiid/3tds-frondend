@@ -301,23 +301,24 @@ export default function ProductShopDetailsView({ id: productName }) {
 
   // console.log(variation_list);
 
-  useEffect(() => {
-    const defaultSelectedVariant = variation_list
-      ?.map((variation) => {
-        const firstValue = variation?.product_variation_values?.[0];
-        return firstValue
-          ? {
-              variantId: firstValue.uid,
-              value: firstValue.value.english,
-              variationId: variation.product_variation.uid,
-              variation: variation.product_variation.title.english,
-            }
-          : null;
-      })
-      ?.filter(Boolean);
+  // update selected variant default value
+  // useEffect(() => {
+  //   const defaultSelectedVariant = variation_list
+  //     ?.map((variation) => {
+  //       const firstValue = variation?.product_variation_values?.[0];
+  //       return firstValue
+  //         ? {
+  //             variantId: firstValue.uid,
+  //             value: firstValue.value.english,
+  //             variationId: variation.product_variation.uid,
+  //             variation: variation.product_variation.title.english,
+  //           }
+  //         : null;
+  //     })
+  //     ?.filter(Boolean);
 
-    setSelectedVariant(defaultSelectedVariant || []);
-  }, [variation_list]);
+  //   setSelectedVariant(defaultSelectedVariant || []);
+  // }, [variation_list]);
 
   // update selected variant to the state
 
