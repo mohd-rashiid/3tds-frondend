@@ -605,6 +605,7 @@ export default function ProductShopDetailsView({ id: productName }) {
                 </Typography>
 
                 <ProductBrands product={product?.brands[0]} />
+                <Typography variant="caption">ID : {product?.sap_id}</Typography>
 
                 {(product?.average_rating || productLabelThree) && (
                   <Stack direction="column" alignItems="start" spacing={0}>
