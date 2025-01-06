@@ -156,10 +156,12 @@ export default function ShippingLocation({ weighCategory }) {
       const todayDeliveryTime = new Date(currentDate);
       todayDeliveryTime.setHours(deliveryStartHour, 0, 0, 0);
 
-      const updateMessage = (timeDiff, remainingDays) => {
+      const updateMessage = (timeDiff, remainingDays, isSameDay) => {
         const hoursLeft = Math.floor(timeDiff / (1000 * 60 * 60)) % 24;
         const minutesLeft = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
         const secondsLeft = Math.floor((timeDiff % (1000 * 60)) / 1000);
+
+        console.log('remainingDays', remainingDays);
 
         if (remainingDays > 1) {
           return (
@@ -175,6 +177,22 @@ export default function ShippingLocation({ weighCategory }) {
             </Box>
           );
         }
+
+        if (isSameDay) {
+          return (
+            <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 0.3 }}>
+              {/* Delivery by
+              <Typography variant="body2" sx={{ fontWeight: 700 }}>
+                tomorrow
+              </Typography>
+              order within */}
+              <Typography variant="body2" color={colors.themePrimary} sx={{ fontWeight: 700 }}>
+                {hoursLeft}h {minutesLeft}m {secondsLeft}s
+              </Typography>
+            </Box>
+          );
+        }
+
         return (
           <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 0.3 }}>
             Delivery by
@@ -192,6 +210,8 @@ export default function ShippingLocation({ weighCategory }) {
       if (currentHour < deliveryStartHour) {
         const timeDiff = todayDeliveryTime - currentDate;
 
+        console.log('productDeliveryDay', productDeliveryDay);
+
         if (productDeliveryDay === 1) {
           setDeliveryMessage(
             <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 0.3 }}>
@@ -199,7 +219,7 @@ export default function ShippingLocation({ weighCategory }) {
                 Same day
               </Typography>
               delivery, order within
-              {updateMessage(timeDiff, productDeliveryDay)}
+              {updateMessage(timeDiff, productDeliveryDay, true)}
             </Box>
           );
         } else {
