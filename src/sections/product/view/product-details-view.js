@@ -103,6 +103,8 @@ export default function ProductShopDetailsView({ id: productName }) {
   console.log('mainProductDetails', mainProductDetails);
   console.log('serverProduct', serverProduct);
 
+  const mainProductId = product?.is_variant ? product?.main_product?.uid : product?.uid;
+
   // api call for product details
   useEffect(() => {
     if (product?.is_variant) {
@@ -128,9 +130,9 @@ export default function ProductShopDetailsView({ id: productName }) {
 
   // api call for related products
   useEffect(() => {
-    if (product?.uid) {
+    if (mainProductId) {
       const credentials = {
-        productId: product?.uid,
+        productId: mainProductId,
         state: {
           filter_data: {
             is_deleted: false,
@@ -141,7 +143,7 @@ export default function ProductShopDetailsView({ id: productName }) {
       };
       dispatch(fetchRelatedProduct(credentials));
     }
-  }, [dispatch, product?.uid]);
+  }, [dispatch, mainProductId]);
 
   const isOutOfStock = product?.stock <= 0;
   const isLowStock = product?.stock <= 5 && product?.stock !== 0;
@@ -605,6 +607,7 @@ export default function ProductShopDetailsView({ id: productName }) {
                 </Typography>
 
                 <ProductBrands product={product?.brands[0]} />
+                <Typography variant="caption">ID : {product?.sap_id}</Typography>
 
                 {(product?.average_rating || productLabelThree) && (
                   <Stack direction="column" alignItems="start" spacing={0}>
@@ -897,11 +900,11 @@ export default function ProductShopDetailsView({ id: productName }) {
         </Grid>
       )}
 
-      {product?.uid && (
+      {mainProductId && (
         <ProductDetailsReview
           totalRatings={product?.average_rating}
           totalReviews={product?.review_count}
-          productId={product?.uid}
+          productId={mainProductId}
         />
       )}
 
