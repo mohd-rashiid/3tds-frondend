@@ -135,6 +135,7 @@ export const getOrderState = createSelector([selectOrder], (order) => ({
   localState: order.localState,
   bulkLoading: order.bulkLoading,
   orderStatusLoading: order.orderStatusLoading,
+  onlineOrderData: order?.onlineOrderData,
 }));
 
 export const getCollectionState = createSelector([selectCollection], (collections) => ({

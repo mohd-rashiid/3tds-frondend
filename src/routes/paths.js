@@ -55,6 +55,7 @@ export const paths = {
 
   private: {
     order_success: (slug) => `/order-success/${slug}`,
+    order_redirect: `/order-redirect`,
     order_fail: `/order-fail`,
     checkout: `/checkout`,
     my_account: {

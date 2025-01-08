@@ -87,9 +87,18 @@ export default function Footer() {
     },
   ];
 
-  const social_links = basicSettings?.social_links;
+  const social_links = companyDetails?.social_links;
 
   const _socials = [
+    {
+      value: 'instagram',
+      name: 'Instagram',
+      icon: 'ant-design:instagram-filled',
+      // color: '#E02D69',
+      color: '#ffffff',
+      path: social_links?.instagram,
+      size: 20,
+    },
     {
       value: 'facebook',
       name: 'FaceBook',
@@ -100,15 +109,14 @@ export default function Footer() {
       size: 20,
     },
     {
-      value: 'instagram',
-      name: 'Instagram',
-      icon: 'ant-design:instagram-filled',
-      // color: '#E02D69',
+      value: 'youtube',
+      name: 'Youtube',
+      icon: 'mdi:youtube',
+      // color: '#00AAEC',
       color: '#ffffff',
-      path: social_links?.instagram,
-      size: 20,
+      path: social_links?.youtube,
+      size: 25,
     },
-
     {
       value: 'twitter',
       name: 'Twitter',
@@ -118,9 +126,47 @@ export default function Footer() {
       path: social_links?.x,
       size: 15,
     },
+    {
+      value: 'whatsApp',
+      name: 'WhatsApp',
+      icon: 'mdi:whatsapp',
+      // color: '#00AAEC',
+      color: '#ffffff',
+      path: social_links?.whatsApp,
+      size: 18,
+    },
+    {
+      value: 'linkedin',
+      name: 'Linkedin',
+      icon: 'mdi:linkedin',
+      // color: '#00AAEC',
+      color: '#ffffff',
+      path: social_links?.linkedin,
+      size: 20,
+    },
+    {
+      value: 'snapchat',
+      name: 'Snapchat',
+      icon: 'mdi:snapchat',
+      // color: '#00AAEC',
+      color: '#ffffff',
+      path: social_links?.snapchat,
+      size: 20,
+    },
+    {
+      value: 'tiktok',
+      name: 'Tiktok',
+      icon: 'iconoir:tiktok-solid',
+      // color: '#00AAEC',
+      color: '#ffffff',
+      path: social_links?.tiktok,
+      size: 20,
+    },
   ];
 
   const siteName = useTranslatedText(companyDetails?.name);
+
+  console.log(_socials);
 
   const mainFooter = (
     <Box
@@ -209,32 +255,46 @@ export default function Footer() {
               ))}
             </Stack>
 
-            <Logo sx={{ objectFit: 'cover' }} isFooter />
+            <Stack sx={{ mb: 3 }}>
+              <Logo sx={{ objectFit: 'cover' }} isFooter />
+            </Stack>
 
             <Typography component="div" sx={{ color: '#878787' }} variant="body2">
               {getText('follow_us_on')}
             </Typography>
             <Stack direction="row" spacing={1.5} mt={1}>
-              {_socials.map((social, key) => (
-                <a href={social?.path} key={key}>
-                  <IconButton
-                    key={social.name}
-                    sx={{
-                      padding: 0,
-                      '&:hover': {
-                        bgcolor: alpha(social.color, 0.08),
-                      },
-                    }}
+              {_socials
+                ?.filter((i) => i.path?.length > 0)
+                ?.map((social, key) => (
+                  <OspLink
+                    key={key}
+                    href={social?.path || ''}
+                    variant="body2"
+                    // target="_blank"
+                    rel="noopener"
+                    type="EXTERNAL"
+                    sx={{ display: 'table' }}
                   >
-                    <Iconify
-                      color={social.color}
-                      icon={social.icon}
-                      width={social?.size}
-                      height={social?.size}
-                    />
-                  </IconButton>
-                </a>
-              ))}
+                    {/* <a href={social?.path} key={key}> */}
+                    <IconButton
+                      key={social?.name}
+                      sx={{
+                        padding: 0,
+                        '&:hover': {
+                          bgcolor: alpha(social.color, 0.08),
+                        },
+                      }}
+                    >
+                      <Iconify
+                        color={social?.color}
+                        icon={social?.icon}
+                        width={social?.size}
+                        height={social?.size}
+                      />
+                    </IconButton>
+                    {/* </a> */}
+                  </OspLink>
+                ))}
             </Stack>
           </Grid>
         </Grid>
