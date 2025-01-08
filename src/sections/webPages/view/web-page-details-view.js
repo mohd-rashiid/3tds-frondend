@@ -1,188 +1,123 @@
 import { useEffect } from 'react';
 import PropTypes from 'prop-types';
+import { useParams } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
-import Button from '@mui/material/Button';
+import { Box, Stack } from '@mui/material';
 import Container from '@mui/material/Container';
-import Grid from '@mui/material/Unstable_Grid2';
-import { Box, Stack, Avatar } from '@mui/material';
-
-import { paths } from 'src/routes/paths';
-import { RouterLink } from 'src/routes/components';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
-import useTranslatedText from 'src/hooks/useTranslatedText';
-import useImageTransformation from 'src/hooks/useImageTransformation';
 
-import { fetchBanners } from 'src/server/slice/bannerSlice';
-import { fetchAllBrandProducts } from 'src/server/slice/productSlice';
-import { fetchBrands, fetchBrandSingleView } from 'src/server/slice/brandSlice';
-import { getBrandState, getBannerState, getProductState } from 'src/server/selectors/selector';
+import { getWebPageState } from 'src/server/selectors/selector';
+import { fetchAllPageSingleView, fetchAllSectionForPage } from 'src/server/slice/webPagesSlice';
 
-import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
-import OspLink from 'src/components/link/osp-link';
-import TextMaxLine from 'src/components/text-max-line';
-import EmptyContent from 'src/components/empty-content';
 import { useSettingsContext } from 'src/components/settings';
 
-import Banners from 'src/sections/home/banners';
-import ProductCardOne from 'src/sections/product/cards/product-card-one';
-import { ProductItemSkeleton } from 'src/sections/product/common/product-skeleton';
-
+// import SubBannerCarousel from '../';
 import { BrandItemSkeleton } from '../webPages-skeleton';
-import SubBannerCarousel from '../sub-banner-carousel';
 
-export default function BrandDetailsView({ id }) {
+export default function PagesDetailsView({ id }) {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
-  const width = useScreenWidth();
+  // const width = useScreenWidth();
   const { isMobile, screenWidth } = useScreenWidth();
-  const isBellowTab = width < 768;
-  const removeArrow = id?.replaceAll('-', ' ');
+  // const isBellowTab = width < 768;
+  // const removeArrow = id?.replaceAll('-', ' ');
+  const params = useParams();
 
-  const { brands: subBrands, loading: brandLoading, brandSingleView } = useSelector(getBrandState);
-  const { banners } = useSelector(getBannerState);
-  const { brandProduct, brandProductLoading } = useSelector(getProductState);
+  console.log(params);
+
+  const { singlePage, loading } = useSelector(getWebPageState);
+
+  console.log(singlePage);
 
   useEffect(() => {
-    dispatch(fetchBrandSingleView({ name: removeArrow }));
-  }, [dispatch, removeArrow]);
+    dispatch(fetchAllPageSingleView({ pageTitle: params?.id }));
+  }, [dispatch, params?.id]);
 
-  const brandSingleViewData = brandSingleView;
+  // const brandSingleViewData = brandSingleView;
 
   useEffect(() => {
     const credentials = {
       page: 1,
       search: '',
-      limit: 10,
+      // limit: 10,
+      pageId: singlePage?.uid,
       state: {
         filter_data: {
           is_deleted: false,
-          main_brand: brandSingleViewData?.uid,
+          // page: params?.id,
         },
         sort_data: {
           priority: 1,
         },
       },
     };
-    if (brandSingleViewData && brandSingleViewData?.uid) {
-      dispatch(fetchBrands(credentials));
-    }
-  }, [brandSingleViewData, dispatch]);
 
-  useEffect(() => {
-    const credentials = {
-      state: {
-        module: 'BRAND',
-        module_id: brandSingleViewData?.uid,
-        filter_data: {
-          is_deleted: false,
-        },
-        sort_data: {
-          priority: 1,
-        },
-      },
-    };
-    if (brandSingleViewData && brandSingleViewData?.uid) {
-      dispatch(fetchBanners(credentials));
-    }
-  }, [brandSingleViewData, dispatch]);
+    dispatch(fetchAllSectionForPage(credentials));
+  }, [dispatch, params.id, singlePage?.uid]);
 
-  const subBanner = banners?.banners?.filter((item) => item.position === 'SUB');
-  const mainBanner = banners?.banners?.filter((item) => item.position === 'MAIN');
-  const productData = brandProduct?.products || [];
-
-  useEffect(() => {
-    if (brandSingleViewData?.uid) {
-      const credentials = {
-        page: '',
-        search: '',
-        limit: '',
-        state: {
-          filter_data: {
-            is_deleted: false,
-            is_variant: false,
-            brands: { $in: [brandSingleViewData?.uid] },
-            // {/* brands: brandSingleViewData?.uid, */}
-          },
-          sort_data: {
-            createdAt: -1,
-          },
-        },
-      };
-      dispatch(fetchAllBrandProducts(credentials));
-    }
-  }, [brandSingleViewData?.uid, dispatch]);
-
-  useEffect(() => {
-    dispatch(fetchBrandSingleView({ name: removeArrow }));
-  }, [dispatch, removeArrow]);
-
-  const translatedBrandName = useTranslatedText(brandSingleViewData?.name);
-  const brandLogo = useImageTransformation(brandSingleViewData?.logo?.url, 'w_600');
+  // const productData = brandProduct?.products || [];
 
   const renderSkeleton = <BrandItemSkeleton />;
 
-  const renderError = (
-    <EmptyContent
-      filled
-      title="Brand not found"
-      action={
-        <Button
-          component={RouterLink}
-          href={paths.public.products}
-          startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
-          sx={{ mt: 3 }}
-        >
-          Back to List
-        </Button>
-      }
-      sx={{ py: 10 }}
-    />
-  );
+  // const renderError = (
+  //   <EmptyContent
+  //     filled
+  //     title="Brand not found"
+  //     action={
+  //       <Button
+  //         component={RouterLink}
+  //         href={paths.public.products}
+  //         startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
+  //         sx={{ mt: 3 }}
+  //       >
+  //         Back to List
+  //       </Button>
+  //     }
+  //     sx={{ py: 10 }}
+  //   />
+  // );
 
-  const renderProductSkeleton = (
-    <>
-      {[...Array(16)].map((_, index) => (
-        <ProductItemSkeleton key={index} />
-      ))}
-    </>
-  );
-  const renderNotFound = (
-    <EmptyContent filled title={`Product not found in ${translatedBrandName}`} sx={{ py: 10 }} />
-  );
+  // const renderProductSkeleton = (
+  //   <>
+  //     {[...Array(16)].map((_, index) => (
+  //       <ProductItemSkeleton key={index} />
+  //     ))}
+  //   </>
+  // );
 
-  const renderBrand = brandSingleViewData?.uid && (
-    <Grid container spacing={2} className="null-margin-calculate">
-      <Grid xs={12} md={12} lg={12} mt={{ xs: 0.5, md: 0 }} px={{ xs: 1, md: 2 }}>
-        <SubBannerCarousel bannerData={subBanner} />
-      </Grid>
+  // const renderBrand = brandSingleViewData?.uid && (
+  //   <Grid container spacing={2} className="null-margin-calculate">
+  //     {/* <Grid xs={12} md={12} lg={12} mt={{ xs: 0.5, md: 0 }} px={{ xs: 1, md: 2 }}>
+  //       <SubBannerCarousel bannerData={subBanner} />
+  //     </Grid> */}
 
-      <Box
-        px={3}
-        gap={3}
-        display="grid"
-        width="100%"
-        gridTemplateColumns={{
-          xs: 'repeat(2, 1fr)',
-          sm: 'repeat(3, 1fr)',
-          md: 'repeat(4, 1fr)',
-          lg: 'repeat(6, 1fr)',
-        }}
-      >
-        {brandProductLoading ? (
-          renderProductSkeleton
-        ) : (
-          <>
-            {productData?.map((product, key) => (
-              <ProductCardOne key={key} product={product} />
-            ))}
-          </>
-        )}
-      </Box>
-    </Grid>
-  );
+  //     <Box
+  //       px={3}
+  //       gap={3}
+  //       display="grid"
+  //       width="100%"
+  //       gridTemplateColumns={{
+  //         xs: 'repeat(2, 1fr)',
+  //         sm: 'repeat(3, 1fr)',
+  //         md: 'repeat(4, 1fr)',
+  //         lg: 'repeat(6, 1fr)',
+  //       }}
+  //     >
+  //       {brandProductLoading ? (
+  //         renderProductSkeleton
+  //       ) : (
+  //         <>
+  //           {productData?.map((product, key) => (
+  //             <ProductCardOne key={key} product={product} />
+  //           ))}
+  //         </>
+  //       )}
+  //     </Box>
+  //   </Grid>
+  // );
+  const renderPagesSection = <Stack>rasid</Stack>;
 
   const getMarginTop = () => {
     if (isMobile) return 0;
@@ -191,17 +126,17 @@ export default function BrandDetailsView({ id }) {
     return 0;
   };
 
-  const handleBannerHeader = () => {
-    if (subBrands?.brands?.length <= 0 && mainBanner?.length >= 1) {
-      return 'banner';
-    }
+  // const handleBannerHeader = () => {
+  //   if (subBrands?.brands?.length <= 0 && mainBanner?.length >= 1) {
+  //     return 'banner';
+  //   }
 
-    return '';
-  };
+  //   return '';
+  // };
 
   return (
     <Box mt={getMarginTop()}>
-      {handleBannerHeader() !== 'banner' && (
+      {/* {handleBannerHeader() !== 'banner' && (
         <Container maxWidth="xl" className="custom-padding-brand">
           <Stack
             className="sub-Brand "
@@ -280,7 +215,7 @@ export default function BrandDetailsView({ id }) {
             </Stack>
           </Stack>
         </Container>
-      )}
+      )} */}
 
       <Container
         className="padding-zero"
@@ -291,104 +226,27 @@ export default function BrandDetailsView({ id }) {
           minHeight: '500px',
         }}
       >
-        {brandLoading && renderSkeleton}
+        {loading && renderSkeleton}
 
-        {!brandLoading && !brandSingleViewData?.uid && renderError}
+        {/* {!brandLoading && !brandSingleViewData?.uid && renderError} */}
 
-        {handleBannerHeader() === 'banner' && (
+        {/* {handleBannerHeader() === 'banner' && (
           <Box px={{ xs: 0, md: 2 }} mt={{ xs: 0, md: 4 }}>
             <Banners bannerData={mainBanner} />
           </Box>
-        )}
+        )} */}
 
-        {productData?.length <= 0 && (
+        {/* {productData?.length <= 0 && (
           <Box sx={{ width: '100%', margin: 'auto' }}>{renderNotFound}</Box>
-        )}
+        )} */}
 
-        {!brandLoading && brandSingleViewData?.uid && renderBrand}
+        {!loading && singlePage?.uid && renderPagesSection}
       </Container>
     </Box>
   );
 }
-BrandDetailsView.displayName = 'BrandDetailsView';
+PagesDetailsView.displayName = 'BrandDetailsView';
 
-BrandDetailsView.propTypes = {
+PagesDetailsView.propTypes = {
   id: PropTypes.string,
-};
-
-function TranslateSubBrandName(item) {
-  const brandName = useTranslatedText(item);
-  return (
-    <TextMaxLine variant="caption" color="black" line={2} sx={{ textAlign: 'center' }}>
-      {brandName}
-    </TextMaxLine>
-  );
-}
-
-const SubBrandLogoImage = ({ item }) => {
-  const BrandLogo = useImageTransformation(item?.logo?.url, 'w_400');
-  const BrandLogoAltText = useTranslatedText(item?.logo?.alt_text);
-
-  const { isMobile } = useScreenWidth();
-
-  const { brandSingleView } = useSelector(getBrandState);
-
-  const brandSingleViewData = brandSingleView;
-  const TranslatedText = useTranslatedText(brandSingleViewData?.name);
-
-  return (
-    <>
-      {item?.logo?.url ? (
-        <Avatar
-          sx={{
-            width: isMobile ? 50 : 70,
-            height: isMobile ? 50 : 70,
-            backgroundColor: 'transparent',
-          }}
-        >
-          <Image
-            src={BrandLogo}
-            alt={BrandLogoAltText}
-            ratio="1/1"
-            sx={{
-              width: 80,
-              height: 80,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-            imageStyle={{
-              width: 80,
-              height: 80,
-            }}
-          />
-        </Avatar>
-      ) : (
-        <Box
-          sx={{
-            width: isMobile ? 50 : 70,
-            height: isMobile ? 50 : 70,
-            backgroundColor: 'white',
-            borderRadius: '50%',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            p: 1,
-          }}
-        >
-          <TextMaxLine
-            variant={isMobile ? 'body2' : 'subtitle2'}
-            line={2}
-            sx={{ fontWeight: 'fontWeightSemiBold', opacity: 0.4, color: 'black' }}
-          >
-            {TranslatedText}
-          </TextMaxLine>
-        </Box>
-      )}
-    </>
-  );
-};
-
-SubBrandLogoImage.propTypes = {
-  item: PropTypes.any.isRequired,
 };
