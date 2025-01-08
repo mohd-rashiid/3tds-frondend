@@ -202,18 +202,20 @@ export const resetCoupon = createAsyncThunk(
     }
   }
 );
-export const createOrder = createAsyncThunk(
+export const createCODOrder = createAsyncThunk(
   'create-order-cod/validate',
   async ({ state, customNotification, route, customLoading }, { rejectWithValue }) => {
     try {
       const response = await post(`order/user/new`, state);
+
       if (response.status === 2000) {
         customNotification('Order created successfully', {
           variant: 'success',
         });
-        route.push(paths.private.order_success(response?.data?.uid));
+        route(paths.private.order_success(response?.data?.uid));
         return response.data;
       }
+
       if (response.status === 2001) {
         customNotification(response.message, {
           variant: 'info',
@@ -221,6 +223,38 @@ export const createOrder = createAsyncThunk(
         customLoading.onFalse();
         return response.message;
       }
+
+      return rejectWithValue(response.message || 'Something went wrong');
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.message || 'Network Error');
+    }
+  }
+);
+
+export const createOnlineOrder = createAsyncThunk(
+  'create-order-online/validate',
+  async ({ state, customNotification, route, customLoading }, { rejectWithValue }) => {
+    try {
+      const response = await post(`order/user/new`, state);
+
+      if (response.status === 2000) {
+        customNotification('Online Order Initiated successfully', {
+          variant: 'success',
+        });
+        if (response.data) {
+          route(paths.private.order_redirect, { state: response.data });
+        }
+        return response.data;
+      }
+
+      if (response.status === 2001) {
+        customNotification(response.message, {
+          variant: 'info',
+        });
+        customLoading.onFalse();
+        return response.message;
+      }
+
       return rejectWithValue(response.message || 'Something went wrong');
     } catch (error) {
       return rejectWithValue(error.response?.data?.message || 'Network Error');
@@ -233,6 +267,8 @@ export const updateOrder = createAsyncThunk(
   async ({ state }, { rejectWithValue }) => {
     try {
       const response = await post(`/order/user/update/data`, state);
+      console.log('credentials', response);
+
       if (response.status === 2000) {
         return response.data;
       }
@@ -312,6 +348,7 @@ const cartOrderSlice = createSlice({
     resetCoupon: {},
     orders: [],
     orderSingleView: {},
+    onlineOrderData: {},
     localState: {
       payment_type: 'COD',
       delivery_type: 'HOME_DELIVERY',
@@ -475,6 +512,19 @@ const cartOrderSlice = createSlice({
         state.error = null;
       })
       .addCase(updateOrder.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      });
+    builder
+      .addCase(createOnlineOrder.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(createOnlineOrder.fulfilled, (state, action) => {
+        state.loading = false;
+        state.onlineOrderData = action.payload;
+        state.error = null;
+      })
+      .addCase(createOnlineOrder.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
       });

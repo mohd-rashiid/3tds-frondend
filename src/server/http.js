@@ -1,8 +1,6 @@
 import axiosApi from 'axios';
 
-import { paths } from 'src/routes/paths';
-
-import { useGetToken, useClearToken } from '../hooks/useHandleSessions';
+import { useGetToken } from '../hooks/useHandleSessions';
 
 // apply base url for axios
 export const TOKEN_PREFIX = 'token';
@@ -11,7 +9,7 @@ export const RESOURCE_BASE_URL = 'https://res.buildex.osperb.com';
 export const frontEndUrl = 'https://buildexstores.com';
 export const timeZone = 'Asia/Muscat';
 
-export const env = 'prod';
+export const env = 'dev';
 
 export const DEV_BASE_URL = 'https://booking.buildex.osperb.com';
 export const PRO_BASE_URL = 'https://booking.buildexstores.com';
@@ -36,11 +34,11 @@ axios.interceptors.response.use(
   (response) => response,
   (err) => {
     console.error(err.response.status);
-    if (err.response.status === 4001) {
-      useClearToken(TOKEN_PREFIX);
-      window.location.replace(paths.public.home);
-      return Promise.reject(err);
-    }
+    // if (err.response.status === 4001) {
+    //   useClearToken(TOKEN_PREFIX);
+    //   window.location.replace(paths.public.home);
+    //   return Promise.reject(err);
+    // }
     return Promise.reject(err);
   }
 );

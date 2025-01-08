@@ -143,8 +143,8 @@ export default function CheckoutSummary({ notShowShipping }) {
           )}
         </Typography>
       </Stack> */}
-
-      {localState?.payment_type === 'COD' && localState?.delivery_type !== 'STORE_PICKUP' && (
+      {/* localState?.delivery_type !== 'STORE_PICKUP' && */}
+      {localState?.payment_type === 'COD' && (
         <Stack direction="row" justifyContent="space-between">
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {getText('cod_charge')}
