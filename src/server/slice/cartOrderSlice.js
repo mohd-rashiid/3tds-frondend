@@ -350,7 +350,7 @@ const cartOrderSlice = createSlice({
     orderSingleView: {},
     onlineOrderData: {},
     localState: {
-      payment_type: 'COD',
+      payment_type: 'ONLINE',
       delivery_type: 'HOME_DELIVERY',
       order_type: 'DIRECT',
     },
