@@ -78,7 +78,7 @@ export default function CheckoutPayment({ onBackStep, dataOption }) {
 
   console.log(localState);
 
-  const payment_type = localState?.payment_type || 'COD';
+  const payment_type = localState?.payment_type || 'ONLINE';
   const deliveryType = localState?.delivery_type;
   const pickupLocation = localState?.pickup_location;
 

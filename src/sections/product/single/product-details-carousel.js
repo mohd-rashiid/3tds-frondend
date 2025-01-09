@@ -1,5 +1,5 @@
+import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
-import ReactPlayer from 'react-player';
 import { useSnackbar } from 'notistack';
 import { useRef, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -9,7 +9,6 @@ import { Stack } from '@mui/system';
 import Avatar from '@mui/material/Avatar';
 import { styled, useTheme } from '@mui/material/styles';
 import FavoriteIcon from '@mui/icons-material/Favorite';
-import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import { IconButton, Typography, useMediaQuery } from '@mui/material';
 import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
@@ -185,11 +184,34 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
               borderRadius: '6px',
               padding: '6px 12px',
               height: isMobile ? '25px' : '27px',
-              with: 'fit-content',
-              background: '#3097AE',
+              width: 'fit-content',
+              position: 'relative', // Required for the shiny effect positioning
+              overflow: 'hidden', // Clip the effect to the label
+              background: 'rgba(48, 151, 174, 0.9)', // Base color with opacity for a glass look
             }}
             className="width-fit-content"
           >
+            <m.div
+              initial={{ x: '-100%' }}
+              animate={{ x: '100%' }}
+              transition={{
+                duration: 1,
+                repeat: Infinity,
+                repeatType: 'loop',
+                ease: 'linear',
+                delay: 1.5, // Delay between iterations
+                repeatDelay: 2.5,
+              }}
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: '100%',
+                background:
+                  'linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)',
+              }}
+            />
             <TrendingUpRoundedIcon
               fontSize="small"
               sx={{
@@ -206,21 +228,23 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
 
         {/* // label group 1 */}
         {productLabelOne && (
-          <Label
-            variant="filled"
-            color="default"
-            sx={{
-              background: '#FF0000',
-              borderRadius: '6px',
-              padding: '6px 12px',
-              height: isMobile ? '25px' : '27px',
-              with: 'fit-content',
-            }}
-          >
-            <Typography sx={{ fontSize: isMobile && '12px' }} variant="subtitle2">
-              {productLabelOne}
-            </Typography>
-          </Label>
+          <m.div whileHover={{ y: -2 }} transition={{ type: 'spring', stiffness: 300 }}>
+            <Label
+              variant="filled"
+              color="default"
+              sx={{
+                background: '#FF0000',
+                borderRadius: '6px',
+                padding: '6px 12px',
+                height: isMobile ? '25px' : '27px',
+                with: 'fit-content',
+              }}
+            >
+              <Typography sx={{ fontSize: isMobile && '12px' }} variant="subtitle2">
+                {productLabelOne}
+              </Typography>
+            </Label>
+          </m.div>
         )}
       </Stack>
     </>
@@ -245,7 +269,7 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
       >
         {activeSlideItemList?.map((slide, key) => (
           <Fragment key={key}>
-            {slide?.isVideo === true && slide?.src?.url ? (
+            {/* {slide?.isVideo === true && slide?.src?.url ? (
               <div
                 style={{
                   width: '100%',
@@ -273,27 +297,27 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
                   }}
                 />
               </div>
-            ) : (
-              <>
-                {slide?.src?.url ? (
-                  <ProductDetailsCarouselImage slide={slide} lightbox={lightbox} />
-                ) : (
-                  <Image
-                    alt="product"
-                    src="/assets/images/default/product.png"
-                    sx={{
-                      cursor: 'zoom-in',
-                      borderRadius: !isMobile && '15px',
-                      border: !isMobile && '1px solid #e9e9e9',
-                    }}
-                    imageStyle={{
-                      aspectRatio: 1 / 1,
-                      objectFit: 'contain',
-                    }}
-                  />
-                )}
-              </>
-            )}
+            ) : ( */}
+            <>
+              {slide?.src?.url ? (
+                <ProductDetailsCarouselImage slide={slide} lightbox={lightbox} />
+              ) : (
+                <Image
+                  alt="product"
+                  src="/assets/images/default/product.png"
+                  sx={{
+                    cursor: 'zoom-in',
+                    borderRadius: !isMobile && '15px',
+                    border: !isMobile && '1px solid #e9e9e9',
+                  }}
+                  imageStyle={{
+                    aspectRatio: 1 / 1,
+                    objectFit: 'contain',
+                  }}
+                />
+              )}
+            </>
+            {/* )} */}
           </Fragment>
         ))}
       </Carousel>
@@ -322,7 +346,7 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
       >
         {activeSlideItemList?.map((item, index) => (
           <Fragment key={index}>
-            {item?.isVideo === true && item?.src?.url ? (
+            {/* {item?.isVideo === true && item?.src?.url ? (
               <Box sx={{ px: 0.5, position: 'relative' }} mb={2}>
                 <Avatar
                   alt="alt"
@@ -355,16 +379,16 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
                   <PlayCircleIcon sx={{ color: '#cb0001' }} />
                 </Box>
               </Box>
-            ) : (
-              <Box key={item?.src?.public_id} sx={{ px: 0.5 }} mb={2}>
-                <ThumbImageComp
-                  item={item}
-                  carouselLarge={carouselLarge}
-                  index={index}
-                  theme={theme}
-                />
-              </Box>
-            )}
+            ) : ( */}
+            <Box key={item?.src?.public_id} sx={{ px: 0.5 }} mb={2}>
+              <ThumbImageComp
+                item={item}
+                carouselLarge={carouselLarge}
+                index={index}
+                theme={theme}
+              />
+            </Box>
+            {/* )} */}
           </Fragment>
         ))}
       </Carousel>

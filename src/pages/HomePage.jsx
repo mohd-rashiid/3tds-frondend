@@ -9,18 +9,18 @@ export default function HomePage() {
   return (
     <>
       <MetaHead
-        title="Home"
-        description="Welcome to Buildex! Shop a wide range of quality products from top brands."
-        keywords="Buildex, e-commerce, online shopping, electronics, fashion"
+        title="Buildex Stores - Your Premier Online Shopping Destination in Oman"
+        description="Shop at Buildex Stores for a wide selection of electronics, gadgets, camping items, kids toys, and tools. Enjoy fast delivery across Oman and unbeatable deals and discounts. Experience seamless online shopping today!"
+        keywords="online shopping in Oman, Buildex Stores, e-commerce, electronics, gadgets, camping items, kids toys, tools, best deals, discounts, delivery across Oman"
         openGraph={{
-          title: 'Home | Buildex E-Commerce Platform',
+          title: 'Buildex Stores - Your Premier Online Shopping Destination in Oman',
           description:
-            'Discover top products from leading brands at Buildex. Shop electronics, fashion, home appliances, and more with unbeatable deals and fast shipping.',
+            'Shop at Buildex Stores for a wide selection of electronics, gadgets, camping items, kids toys, and tools. Enjoy fast delivery across Oman and unbeatable deals and discounts. Experience seamless online shopping today!',
         }}
         twitter={{
-          title: 'Home | Buildex E-Commerce Platform',
+          title: 'Buildex Stores - Your Premier Online Shopping Destination in Oman',
           description:
-            'Discover and shop quality products from top brands at Buildex.',
+            'Shop at Buildex Stores for a wide selection of electronics, gadgets, camping items, kids toys, and tools. Enjoy fast delivery across Oman and unbeatable deals and discounts. Experience seamless online shopping today!',
           image: '/assets/images/logs/favIcon.png',
         }}
       />
