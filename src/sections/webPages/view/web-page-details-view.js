@@ -15,6 +15,7 @@ import { useSettingsContext } from 'src/components/settings';
 
 // import SubBannerCarousel from '../';
 import { BrandItemSkeleton } from '../webPages-skeleton';
+import Carousel from '../sections/carousel';
 
 export default function PagesDetailsView({ id }) {
   const settings = useSettingsContext();
@@ -27,9 +28,9 @@ export default function PagesDetailsView({ id }) {
 
   console.log(params);
 
-  const { singlePage, loading } = useSelector(getWebPageState);
+  const { singlePage, loading,sections } = useSelector(getWebPageState);
 
-  console.log(singlePage);
+  console.log(sections);
 
   useEffect(() => {
     dispatch(fetchAllPageSingleView({ pageTitle: params?.id }));
@@ -41,7 +42,7 @@ export default function PagesDetailsView({ id }) {
     const credentials = {
       page: 1,
       search: '',
-      // limit: 10,
+      limit: 10,
       pageId: singlePage?.uid,
       state: {
         filter_data: {
@@ -117,7 +118,7 @@ export default function PagesDetailsView({ id }) {
   //     </Box>
   //   </Grid>
   // );
-  const renderPagesSection = <Stack>rasid</Stack>;
+  const renderPagesSection = <Stack><Carousel data={sections}/></Stack>;
 
   const getMarginTop = () => {
     if (isMobile) return 0;
@@ -125,6 +126,16 @@ export default function PagesDetailsView({ id }) {
     if (screenWidth < 1200) return 8;
     return 0;
   };
+
+  const handleSections = (section) => {
+    switch (section?.layout) {
+      case 'CAROUSEL':
+        return <Carousel data={section} />
+    
+      default:
+       return ''
+    }
+  }
 
   // const handleBannerHeader = () => {
   //   if (subBrands?.brands?.length <= 0 && mainBanner?.length >= 1) {
@@ -240,7 +251,11 @@ export default function PagesDetailsView({ id }) {
           <Box sx={{ width: '100%', margin: 'auto' }}>{renderNotFound}</Box>
         )} */}
 
-        {!loading && singlePage?.uid && renderPagesSection}
+        {!loading && singlePage?.uid && sections?.sections?.map((item, key)=>(
+          <Stack key={key}>
+            {handleSections(item)}
+          </Stack>
+        ))}
       </Container>
     </Box>
   );
