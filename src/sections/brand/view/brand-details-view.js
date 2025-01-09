@@ -45,6 +45,8 @@ export default function BrandDetailsView({ id }) {
   const { banners } = useSelector(getBannerState);
   const { brandProduct, brandProductLoading } = useSelector(getProductState);
 
+  console.log(brandProduct);
+
   useEffect(() => {
     dispatch(fetchBrandSingleView({ name: removeArrow }));
   }, [dispatch, removeArrow]);
@@ -98,7 +100,7 @@ export default function BrandDetailsView({ id }) {
       const credentials = {
         page: '',
         search: '',
-        limit: '',
+        limit: brandProduct?.total || 10,
         state: {
           filter_data: {
             is_deleted: false,
@@ -113,7 +115,7 @@ export default function BrandDetailsView({ id }) {
       };
       dispatch(fetchAllBrandProducts(credentials));
     }
-  }, [brandSingleViewData?.uid, dispatch]);
+  }, [brandProduct?.total, brandSingleViewData?.uid, dispatch]);
 
   useEffect(() => {
     dispatch(fetchBrandSingleView({ name: removeArrow }));
