@@ -16,10 +16,11 @@ export default function AddressAlertDialog({ onClose, open }) {
       aria-labelledby="alert-dialog-title"
       aria-describedby="alert-dialog-description"
     >
-      <DialogTitle id="alert-dialog-title">Please select delivery address!</DialogTitle>
+      <DialogTitle id="alert-dialog-title">Please Save or select delivery address!</DialogTitle>
       <DialogContent>
         <DialogContentText id="alert-dialog-description">
-          {`Once you've selected your delivery address, you can proceed to payment`}
+          Enter your address or select a delivery option, and remember to save it before proceeding
+          to payment.
         </DialogContentText>
       </DialogContent>
       <DialogActions>
