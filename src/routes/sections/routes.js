@@ -32,6 +32,7 @@ import { AuthGuard } from 'src/auth/guard';
 import WebPageList from 'src/pages/WebPageList';
 
 import { SplashScreen } from 'src/components/loading-screen';
+import PagesDetailsView from 'src/sections/webPages/view/web-page-details-view';
 
 const MainLayout = React.lazy(() => import('src/layouts/main'));
 const HomePage = React.lazy(() => import('src/pages/HomePage'));
@@ -88,7 +89,7 @@ const publicRoutes = [
       { path: 'shipping-policy', element: <PrivacyPolicyPage /> },
 
       { path: 'pages', element: <WebPageList /> },
-      { path: 'page/:id', element: <PrivacyPolicyPage /> },
+      { path: 'page/:id', element: <PagesDetailsView /> },
 
       { path: 'login', element: <LoginPage /> },
     ],
