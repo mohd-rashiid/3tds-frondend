@@ -13,9 +13,10 @@ import { fetchAllPageSingleView, fetchAllSectionForPage } from 'src/server/slice
 
 import { useSettingsContext } from 'src/components/settings';
 
+import Carousel from '../sections/carousel';
+import Highlight from '../sections/highlight';
 // import SubBannerCarousel from '../';
 import { BrandItemSkeleton } from '../webPages-skeleton';
-import Carousel from '../sections/carousel';
 
 export default function PagesDetailsView({ id }) {
   const settings = useSettingsContext();
@@ -118,7 +119,7 @@ export default function PagesDetailsView({ id }) {
   //     </Box>
   //   </Grid>
   // );
-  const renderPagesSection = <Stack><Carousel data={sections}/></Stack>;
+  // const renderPagesSection = <Stack><Carousel data={sections}/></Stack>;
 
   const getMarginTop = () => {
     if (isMobile) return 0;
@@ -131,7 +132,8 @@ export default function PagesDetailsView({ id }) {
     switch (section?.layout) {
       case 'CAROUSEL':
         return <Carousel data={section} />
-    
+        case 'HIGHLIGHT':
+          return <Highlight data={section} />
       default:
        return ''
     }
