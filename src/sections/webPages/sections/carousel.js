@@ -15,18 +15,6 @@ export default function Carousel({ data }) {
   console.log(data);
   const { screenWidth } = useScreenWidth();
 
-  // const styles = {
-  //   typography: 'body2',
-  //   alignItems: 'center',
-  //   // color: 'text.primary',
-  //   display: 'inline-flex',
-  //   ...(disabled &&
-  //     !activeLast && {
-  //       cursor: 'default',
-  //       pointerEvents: 'none',
-  //       color: 'text.disabled',
-  //     }),
-  // };
   const handleWindowSizeVsSliderPreview = () => {
     if (screenWidth < 480) {
       return handlePreviewCount(1);
@@ -87,9 +75,6 @@ export default function Carousel({ data }) {
                 src={item?.url}
                 sx={{ height: 300, width: '100%' }}
                 imageStyle={{
-                  // height: isUpdate?.url && 300,
-                  // width: isUpdate?.url && 400,
-                  // maxHeight: isUpdate?.url && '400px',
                   height: '100%',
                   width: '100%',
                   maxHeight: 400,

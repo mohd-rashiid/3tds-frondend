@@ -13,6 +13,8 @@ import { fetchAllPageSingleView, fetchAllSectionForPage } from 'src/server/slice
 import { useSettingsContext } from 'src/components/settings';
 
 import Carousel from '../sections/carousel';
+import Highlight from '../sections/highlight';
+
 import { BrandItemSkeleton } from '../webPages-skeleton';
 
 export default function PagesDetailsView({ id }) {
