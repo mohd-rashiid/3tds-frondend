@@ -14,7 +14,6 @@ import { useSettingsContext } from 'src/components/settings';
 
 import Carousel from '../sections/carousel';
 import Highlight from '../sections/highlight';
-
 import { BrandItemSkeleton } from '../webPages-skeleton';
 
 export default function PagesDetailsView({ id }) {
@@ -79,8 +78,8 @@ export default function PagesDetailsView({ id }) {
     switch (section?.layout) {
       case 'CAROUSEL':
         return <Carousel data={section} />;
-      // case 'HIGHLIGHT':
-      //   return <Highlight groupDetail={group} />;
+      case 'HIGHLIGHT':
+        return <Highlight data={section} />;
       // case 'ICON_CAROUSEL':
       //   return <IconCarousal groupDetail={group} />;
       // case 'CAROUSEL':
