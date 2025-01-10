@@ -32,6 +32,7 @@ import { AuthGuard } from 'src/auth/guard';
 import WebPageList from 'src/pages/WebPageList';
 
 import { SplashScreen } from 'src/components/loading-screen';
+
 import PagesDetailsView from 'src/sections/webPages/view/web-page-details-view';
 
 const MainLayout = React.lazy(() => import('src/layouts/main'));
