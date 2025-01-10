@@ -143,8 +143,9 @@ export default function CheckoutSummary({ notShowShipping }) {
           )}
         </Typography>
       </Stack> */}
+      {/* localState?.delivery_type !== 'STORE_PICKUP' && */}
 
-      {localState?.payment_type === 'COD' && localState?.delivery_type !== 'STORE_PICKUP' && (
+      {localState?.payment_type === 'COD' && (
         <Stack direction="row" justifyContent="space-between">
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {getText('cod_charge')}
@@ -241,7 +242,7 @@ export default function CheckoutSummary({ notShowShipping }) {
             </Stack>
           )}
 
-          <Scrollbar sx={{ maxHeight: 200, height: '100%', overflowX: 'hidden' }}>
+          <Scrollbar sx={{ maxHeight: 300, height: '100%', overflowX: 'hidden' }}>
             {checkoutItemList?.map((item, key) => (
               <Fragment key={key}>
                 <CheckoutProductList key={key} cartItem={item} />

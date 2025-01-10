@@ -32,6 +32,7 @@ import { AuthGuard } from 'src/auth/guard';
 import WebPageList from 'src/pages/WebPageList';
 
 import { SplashScreen } from 'src/components/loading-screen';
+
 import PagesDetailsView from 'src/sections/webPages/view/web-page-details-view';
 
 const MainLayout = React.lazy(() => import('src/layouts/main'));
@@ -50,6 +51,7 @@ const CollectionPage = React.lazy(() => import('src/pages/CollectionPage'));
 const OfflinePage = React.lazy(() => import('src/pages/error/OfflinePage'));
 const BrandSinglePage = React.lazy(() => import('src/pages/BrandSinglePage'));
 const OrderSuccessPage = React.lazy(() => import('src/pages/OrderSuccessPage'));
+const OnlineOrderRedirectPage = React.lazy(() => import('src/pages/OnlineOrderRedirectPage'));
 const ProductSinglePage = React.lazy(() => import('src/pages/ProductSinglePage'));
 const CategorySinglePage = React.lazy(() => import('src/pages/CategorySinglePage'));
 const MyAccountPage = React.lazy(() => import('src/pages/my-account/MyAccountPage'));
@@ -155,6 +157,7 @@ const authRoutes = [
       { path: 'checkout', element: <CheckoutPage /> },
       { path: 'order-fail', element: <OrderFailPage /> },
       { path: 'order-success/:id', element: <OrderSuccessPage /> },
+      { path: 'order-redirect', element: <OnlineOrderRedirectPage /> },
     ],
   },
 ];

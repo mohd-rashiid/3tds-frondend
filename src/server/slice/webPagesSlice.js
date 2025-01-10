@@ -36,15 +36,12 @@ export const fetchAllPageSingleView = createAsyncThunk(
 
 export const fetchAllSectionForPage = createAsyncThunk(
   'pages/section',
-  async ({ pageId, page,search, limit, state }, { rejectWithValue }) => {
-    console.log(pageId);
-    
+  async ({ pageId, page, search, limit, state }, { rejectWithValue }) => {
     try {
       const response = await post(
-        `/section/user/page/${pageId}?page=${page}&limit=${limit}&search=${search||''}`,
+        `/section/user/page/${pageId}?page=${page}&limit=${limit}&search=${search || ''}`,
         state
       );
-
       if (response.status === 2000) {
         return response.data;
       }
