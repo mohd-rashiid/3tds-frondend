@@ -14,6 +14,7 @@ import { useSettingsContext } from 'src/components/settings';
 
 import Carousel from '../sections/carousel';
 import Highlight from '../sections/highlight';
+import WideContent from '../sections/wideContent';
 import { BrandItemSkeleton } from '../webPages-skeleton';
 
 export default function PagesDetailsView({ id }) {
@@ -22,7 +23,7 @@ export default function PagesDetailsView({ id }) {
   const params = useParams();
 
   const { singlePage, loading, sections } = useSelector(getWebPageState);
-
+  console.log(sections);
   const [allSections, setAllSections] = useState([]);
   const [pages, setPages] = useState(1);
   const total = sections?.total;
@@ -80,6 +81,8 @@ export default function PagesDetailsView({ id }) {
         return <Carousel data={section} />;
       case 'HIGHLIGHT':
         return <Highlight data={section} />;
+      case 'WIDE_CONTENT':
+        return <WideContent data={section} />;
       // case 'ICON_CAROUSEL':
       //   return <IconCarousal groupDetail={group} />;
       // case 'CAROUSEL':
