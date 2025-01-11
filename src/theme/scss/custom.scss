@@ -7,6 +7,11 @@ $themeSecondary: #af291f;
 
 // mufeeda
 
+.productVariant {
+  .swiper-wrapper {
+    display: flex !important;
+  }
+}
 
 .null-margin-calculate {
   margin: unset !important;
