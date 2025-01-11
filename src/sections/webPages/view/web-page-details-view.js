@@ -12,9 +12,9 @@ import { fetchAllPageSingleView, fetchAllSectionForPage } from 'src/server/slice
 
 import { useSettingsContext } from 'src/components/settings';
 
+import FAQ from '../sections/faq';
 import Carousel from '../sections/carousel';
 import Highlight from '../sections/highlight';
-import WideContent from '../sections/wideContent';
 import { BrandItemSkeleton } from '../webPages-skeleton';
 
 export default function PagesDetailsView({ id }) {
@@ -81,8 +81,9 @@ export default function PagesDetailsView({ id }) {
         return <Carousel data={section} />;
       case 'HIGHLIGHT':
         return <Highlight data={section} />;
-      case 'WIDE_CONTENT':
-        return <WideContent data={section} />;
+        case 'FAQ_DATA':
+          return <FAQ data={section} />;
+     
       // case 'ICON_CAROUSEL':
       //   return <IconCarousal groupDetail={group} />;
       // case 'CAROUSEL':
