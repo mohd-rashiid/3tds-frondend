@@ -16,6 +16,7 @@ import FAQ from '../sections/faq';
 import Carousel from '../sections/carousel';
 import Highlight from '../sections/highlight';
 import { BrandItemSkeleton } from '../webPages-skeleton';
+import ProductVariant from '../sections/product-variant';
 
 export default function PagesDetailsView({ id }) {
   const settings = useSettingsContext();
@@ -81,9 +82,11 @@ export default function PagesDetailsView({ id }) {
         return <Carousel data={section} />;
       case 'HIGHLIGHT':
         return <Highlight data={section} />;
-        case 'FAQ_DATA':
-          return <FAQ data={section} />;
-     
+      case 'FAQ_DATA':
+        return <FAQ data={section} />;
+      case 'PRODUCT_VARIANT':
+        return <ProductVariant data={section} />;
+
       // case 'ICON_CAROUSEL':
       //   return <IconCarousal groupDetail={group} />;
       // case 'CAROUSEL':
