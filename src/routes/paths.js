@@ -12,6 +12,7 @@ export const paths = {
     termsAndConditions: `/terms-and-conditions`,
     privacyPolicy: `/privacy-policy`,
     shippingPolicy: `/shipping-policy`,
+    faq: `/faq`,
   },
 
   comingSoon: '/coming-soon',
