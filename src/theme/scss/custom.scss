@@ -6,6 +6,13 @@ $themeSecondary: #af291f;
 // button animation
 
 // mufeeda
+
+.productVariant {
+  .swiper-wrapper {
+    display: flex !important;
+  }
+}
+
 .null-margin-calculate {
   margin: unset !important;
 }

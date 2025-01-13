@@ -12,11 +12,13 @@ import { fetchAllPageSingleView, fetchAllSectionForPage } from 'src/server/slice
 
 import { useSettingsContext } from 'src/components/settings';
 
+import FAQ from '../sections/faq';
 import Carousel from '../sections/carousel';
 import Highlight from '../sections/highlight';
 import WideContent from '../sections/wideContent';
 import ShortContent from '../sections/shortContent';
 import { BrandItemSkeleton } from '../webPages-skeleton';
+import ProductVariant from '../sections/product-variant';
 
 export default function SectionView({ id }) {
   const settings = useSettingsContext();
@@ -24,7 +26,7 @@ export default function SectionView({ id }) {
   const params = useParams();
 
   const { singlePage, loading, sections } = useSelector(getWebPageState);
-
+  console.log(sections);
   const [allSections, setAllSections] = useState([]);
   // const [pages, setPages] = useState(1);
   // const total = sections?.total;
@@ -84,6 +86,14 @@ export default function SectionView({ id }) {
         return <Carousel data={section} />;
       case 'HIGHLIGHT':
         return <Highlight data={section} />;
+      case 'FAQ_DATA':
+        return <FAQ data={section} />;
+      case 'PRODUCT_VARIANT':
+        return <ProductVariant data={section} />;
+      // case 'ICON_CAROUSEL':
+      //   return <IconCarousal groupDetail={group} />;
+      // case 'CAROUSEL':
+      //   return <ProductCarousal groupDetail={group} />;
       case 'WIDE_CONTENT':
         return <WideContent data={section} />;
       case 'SHORT_CONTENT':
