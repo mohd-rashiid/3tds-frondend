@@ -13,6 +13,7 @@ import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
+import noImage from 'src/assets/images/product.png';
 import { fetchAllPages } from 'src/server/slice/webPagesSlice';
 import { getWebPageState } from 'src/server/selectors/selector';
 
@@ -150,7 +151,7 @@ export default function WebPagesListView() {
               fontSize: { xs: '20px', md: '35px', lg: '50px' },
             }}
           >
-            Find Products
+            Find Pages
           </Typography>
           <Typography
             variant="h2"
@@ -161,7 +162,7 @@ export default function WebPagesListView() {
               fontWeight: 400,
             }}
           >
-            Over 10,000 Pages all over the world
+            Over {pages?.total} Pages all over the world
           </Typography>
         </Box>
       </Box>
@@ -171,7 +172,10 @@ export default function WebPagesListView() {
   );
 }
 const PageImages = ({ item }) => {
-  const PageImage = useImageTransformation(item?.images[0]?.url, 'w_500');
+  const PageImage = useImageTransformation(
+    item?.images?.length > 0 ? item?.images[0]?.url : noImage,
+    'w_500'
+  );
   const PageAltText = useTranslatedText(item?.images[0]?.alt_text);
   const TranslatedText = useTranslatedText(item?.name);
   const { isMobile } = useScreenWidth();
@@ -188,7 +192,7 @@ const PageImages = ({ item }) => {
       }}
     >
       <Image
-        src={PageImage}
+        src={PageImage || noImage}
         alt={PageAltText}
         style={{
           objectFit: 'contain',
