@@ -14,6 +14,7 @@ import { useSettingsContext } from 'src/components/settings';
 
 import Carousel from '../sections/carousel';
 import Highlight from '../sections/highlight';
+import ImageGrid from '../sections/imageGrid';
 import WideContent from '../sections/wideContent';
 import ShortContent from '../sections/shortContent';
 import { BrandItemSkeleton } from '../webPages-skeleton';
@@ -84,6 +85,10 @@ export default function SectionViewMobile({ id }) {
         return <Carousel data={section} />;
       case 'HIGHLIGHT':
         return <Highlight data={section} />;
+      case 'IMAGE_GRID':
+        return <ImageGrid data={section} />;
+      // case 'CAROUSEL':
+      //   return <ProductCarousal groupDetail={group} />;
       case 'WIDE_CONTENT':
         return <WideContent data={section} />;
       case 'SHORT_CONTENT':
