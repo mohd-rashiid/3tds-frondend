@@ -216,12 +216,20 @@ export default function CheckoutBillingAddress({
     : {};
 
   const handlePickupLocationChange = (event, newValue) => {
+    // const localCredentials = {
+    //   state: {
+    //     ...localState,
+    //     pickup_location: newValue,
+    //   },
+    // };
     const credentials = {
       state: {
         ...localState,
-        pickup_location: newValue,
+        pickup_location: newValue?.uid,
+        is_billing_same_as_shipping: true,
       },
     };
+
     dispatch(updateOrder(credentials));
     dispatch(handleOrderLocalData(credentials));
   };

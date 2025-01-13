@@ -2,6 +2,7 @@ import * as Yup from 'yup';
 import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -19,8 +20,6 @@ import {
   FormControlLabel,
 } from '@mui/material';
 
-import { useRouter } from 'src/routes/hooks';
-
 import { useBoolean } from 'src/hooks/use-boolean';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
@@ -28,7 +27,12 @@ import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import { colors } from 'src/utils/colors';
 
 import { getOrderState } from 'src/server/selectors/selector';
-import { createOrder, updateOrder, handleOrderLocalData } from 'src/server/slice/cartOrderSlice';
+import {
+  updateOrder,
+  createCODOrder,
+  createOnlineOrder,
+  handleOrderLocalData,
+} from 'src/server/slice/cartOrderSlice';
 
 import Iconify from 'src/components/iconify';
 import FormProvider from 'src/components/hook-form';
@@ -45,7 +49,7 @@ export default function CheckoutPayment({ onBackStep, dataOption }) {
   };
   const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
-  const route = useRouter();
+  const navigate = useNavigate();
   const { isMobile } = useScreenWidth();
   const getText = useLocalizedText();
 
@@ -71,7 +75,10 @@ export default function CheckoutPayment({ onBackStep, dataOption }) {
   } = methods;
 
   // const payment_type = localState?.payment_type || 'COD';
-  const payment_type = 'COD';
+
+  console.log(localState);
+
+  const payment_type = localState?.payment_type || 'ONLINE';
   const deliveryType = localState?.delivery_type;
   const pickupLocation = localState?.pickup_location;
 
@@ -88,10 +95,17 @@ export default function CheckoutPayment({ onBackStep, dataOption }) {
         pickup_location: pickupLocation?.uid,
       },
       customNotification: enqueueSnackbar,
-      route,
+      route: navigate,
       customLoading,
     };
-    dispatch(createOrder(credentials));
+
+    console.log('credentials', credentials);
+
+    if (payment_type === 'COD') {
+      dispatch(createCODOrder(credentials));
+    } else {
+      dispatch(createOnlineOrder(credentials));
+    }
   });
 
   const handleChangePayment = (value) => {
@@ -102,6 +116,8 @@ export default function CheckoutPayment({ onBackStep, dataOption }) {
         order_type: 'DIRECT',
       },
     };
+    console.log('credentials', credentials);
+
     dispatch(updateOrder(credentials));
     dispatch(handleOrderLocalData(credentials));
   };
@@ -138,11 +154,11 @@ export default function CheckoutPayment({ onBackStep, dataOption }) {
                 value={payment_type}
                 onChange={(e) => handleChangePayment(e.target.value)}
               >
-                {/* <FormControlLabel
+                <FormControlLabel
                   value="ONLINE"
                   control={<Radio />}
                   label={getText('online_payment')}
-                /> */}
+                />
 
                 <FormControlLabel
                   value="COD"

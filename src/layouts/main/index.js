@@ -95,18 +95,24 @@ export default function MainLayout({ children }) {
   }
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', height: 1, paddingBottom: '20px' }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', paddingBottom: '20px' }}>
       <LoginPopup />
 
       {isMobile ? <MobileHeader /> : <Header />}
 
       <Box
         component="main"
+        className="Ameen"
         sx={{
-          flexGrow: 1,
+          // flexGrow: 1,
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+
           ...(!homePage && {
             pt: { xs: 0, md: 10 },
           }),
+          minHeight: '100vh',
         }}
       >
         {children}

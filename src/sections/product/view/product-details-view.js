@@ -537,11 +537,32 @@ export default function ProductShopDetailsView({ id: productName }) {
             justifyContent: 'start',
             padding: '8px 12px',
             height: isMobile ? '25px' : '28px',
-
+            position: 'relative',
+            overflow: 'hidden',
             color: '#26883A',
           }}
           className="width-fit-content"
         >
+          <m.div
+            initial={{ x: '-100%' }}
+            animate={{ x: '100%' }}
+            transition={{
+              duration: 1,
+              repeat: Infinity,
+              repeatType: 'loop',
+              ease: 'linear',
+              delay: 2.5, // Delay between iterations
+              repeatDelay: 2.5,
+            }}
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              width: '100%',
+              height: '100%',
+              background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)',
+            }}
+          />
           <Iconify icon="tabler:clock-down" width={15} sx={{ mr: 1 }} />
           <Typography variant="subtitle2" sx={{ fontSize: isMobile && '12px' }}>
             {productLabelFive}
@@ -680,30 +701,43 @@ export default function ProductShopDetailsView({ id: productName }) {
               <Stack spacing={0.5}>
                 {/* // label group 4 */}
                 {productLabelFour && (
-                  <Label
-                    variant="soft"
-                    color="error"
-                    sx={{
-                      with: 'fit-content',
-                      color: '#ff0000',
-                      padding: '8px 12px',
-                      height: isMobile ? '25px' : '28px',
-                      marginBottom: '5px',
+                  <m.div
+                    initial={{ x: 0 }} // Start position
+                    animate={{ x: [0, -10, 10, -8, 8, -5, 5, 0] }} // Sequence for head shake
+                    transition={{
+                      duration: 0.6,
+                      repeat: Infinity,
+                      repeatType: 'loop',
+                      ease: 'easeInOut',
+                      repeatDelay: 5,
+                      delay: 5,
                     }}
-                    className="width-fit-content"
                   >
-                    <LocalFireDepartmentRoundedIcon
-                      fontSize="small"
+                    <Label
+                      variant="soft"
+                      color="error"
                       sx={{
-                        mr: 0.6,
-                        height: isMobile ? '15px' : '20px',
-                        width: isMobile ? '15px' : '20px',
+                        with: 'fit-content',
+                        color: '#ff0000',
+                        padding: '8px 12px',
+                        height: isMobile ? '25px' : '28px',
+                        marginBottom: '5px',
                       }}
-                    />
-                    <Typography variant="subtitle2" sx={{ fontSize: isMobile && '12px' }}>
-                      {productLabelFour}
-                    </Typography>
-                  </Label>
+                      className="width-fit-content"
+                    >
+                      <LocalFireDepartmentRoundedIcon
+                        fontSize="small"
+                        sx={{
+                          mr: 0.6,
+                          height: isMobile ? '15px' : '20px',
+                          width: isMobile ? '15px' : '20px',
+                        }}
+                      />
+                      <Typography variant="subtitle2" sx={{ fontSize: isMobile && '12px' }}>
+                        {productLabelFour}
+                      </Typography>
+                    </Label>
+                  </m.div>
                 )}
 
                 {renderPriceBox}
