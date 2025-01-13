@@ -1,0 +1,148 @@
+import PropTypes from 'prop-types';
+import { useParams } from 'react-router';
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+// import InfiniteScroll from 'react-infinite-scroll-component';
+
+import { Box, Stack } from '@mui/material';
+import Container from '@mui/material/Container';
+
+import { getWebPageState } from 'src/server/selectors/selector';
+import { fetchAllPageSingleView, fetchAllSectionForPage } from 'src/server/slice/webPagesSlice';
+
+import { useSettingsContext } from 'src/components/settings';
+
+import Carousel from '../sections/carousel';
+import Highlight from '../sections/highlight';
+import WideContent from '../sections/wideContent';
+import ShortContent from '../sections/shortContent';
+import { BrandItemSkeleton } from '../webPages-skeleton';
+
+export default function SectionViewMobile({ id }) {
+  const settings = useSettingsContext();
+  const dispatch = useDispatch();
+  const params = useParams();
+
+  const { singlePage, loading, sections } = useSelector(getWebPageState);
+
+  const [allSections, setAllSections] = useState([]);
+  // const [pages, setPages] = useState(1);
+  // const total = sections?.total;
+  const limit = 20;
+  // const allPages = Math.ceil(total / limit);
+
+  useEffect(() => {
+    dispatch(fetchAllPageSingleView({ pageTitle: params?.id }));
+  }, [dispatch, params?.id]);
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: '',
+      limit,
+      pageId: singlePage?.uid,
+      state: {
+        filter_data: {
+          is_active: true,
+          is_deleted: false,
+          platform: { $in: ['COMMON', 'MOBILE'] },
+        },
+        sort_data: {
+          priority: 1,
+        },
+      },
+    };
+
+    dispatch(fetchAllSectionForPage(credentials));
+  }, [dispatch, params.id, singlePage?.uid]);
+
+  // const HandleFetchNextPage = () => {
+  //   if (pages < allPages) {
+  //     setPages((prevPages) => prevPages + 1);
+  //   }
+  // };
+
+  const paginatedSection = sections?.sections;
+
+  useEffect(() => {
+    if (paginatedSection?.length) {
+      setAllSections((prevSections) => {
+        const combinedSections = [...prevSections, ...paginatedSection];
+        const uniqueSections = combinedSections?.filter(
+          (section, index, self) => index === self.findIndex((s) => s.uid === section.uid)
+        );
+        return uniqueSections;
+      });
+    }
+  }, [paginatedSection]);
+
+  const renderSkeleton = <BrandItemSkeleton />;
+
+  const handleSections = (section) => {
+    switch (section?.layout) {
+      case 'CAROUSEL':
+        return <Carousel data={section} />;
+      case 'HIGHLIGHT':
+        return <Highlight data={section} />;
+      case 'WIDE_CONTENT':
+        return <WideContent data={section} />;
+      case 'SHORT_CONTENT':
+        return <ShortContent data={section} />;
+      // case 'BANNER':
+      //   return <BannerCarousal groupDetail={group} />;
+      // case 'LIST_HORIZONTAL':
+      //   return <ListHorizontal groupDetail={group} />;
+      // case 'OVERLAP_LIST':
+      //   return <OverlapList groupDetail={group} />;
+      // case 'SPECIAL_SELL_CAROUSEL':
+      //   return <SpecialSellCarousal groupDetail={group} />;
+      default:
+        return '';
+    }
+  };
+
+  return (
+    <Box>
+      <Container
+        className="padding-zero"
+        maxWidth={settings.themeStretch ? false : 'xl'}
+        sx={{
+          mb: 15,
+          minHeight: '500px',
+        }}
+      >
+        {loading && renderSkeleton}
+        <Stack>
+          {/* <InfiniteScroll
+            scrollThreshold={0}
+            dataLength={allSections?.length || 0}
+            next={HandleFetchNextPage}
+            hasMore={pages < allPages}
+            // loader={
+            //   <Stack alignItems="center" spacing={1} justifyContent="center" sx={{ my: 10 }}>
+            //     <Typography variant="body2">Hang on, loading inventory</Typography>
+            //     <CircularProgress color="success" size={20} />
+            //   </Stack>
+            // }
+          >
+            <Stack spacing={0}>
+              {allSections?.map((section, idx) => (
+                <Container key={idx} maxWidth="xl" sx={{ px: 2 }}>
+                  <Box>{handleSections(section)}</Box>
+                </Container>
+              ))}
+            </Stack>
+          </InfiniteScroll> */}
+          {allSections?.map((section, idx) => (
+            <Box key={idx}>{handleSections(section)}</Box>
+          ))}
+        </Stack>
+      </Container>
+    </Box>
+  );
+}
+SectionViewMobile.displayName = 'BrandDetailsView';
+
+SectionViewMobile.propTypes = {
+  id: PropTypes.string,
+};

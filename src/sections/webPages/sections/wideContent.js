@@ -6,6 +6,7 @@ import { Button, Typography } from '@mui/material';
 
 import { RouterLink } from 'src/routes/components';
 
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
@@ -15,6 +16,7 @@ import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 
 export default function WideContent({ data }) {
+  const { screenWidth } = useScreenWidth();
   const translatedTitle = useTranslatedText(data?.title);
   const translatedCTA = useTranslatedText(data?.call_to_action?.text);
   const translatedDescription = useTranslatedText(data?.description);
@@ -22,6 +24,8 @@ export default function WideContent({ data }) {
   const translatedText = useTranslatedText(
     data?.images[0]?.alt_text ? data?.images[0]?.alt_text : {}
   );
+
+  const isMobile = screenWidth < 700;
 
   const handleTextAlign = (textAlign) => {
     switch (textAlign) {
@@ -40,26 +44,26 @@ export default function WideContent({ data }) {
     switch (imagePosition) {
       case 'LEFT':
         return {
-          position: 'row-reverse',
+          position: isMobile ? 'column-reverse' : 'row-reverse',
           px: 3,
-          py: 0,
+          py: isMobile ? 2 : 0,
         };
       case 'RIGHT':
         return {
-          position: 'row',
+          position: isMobile ? 'column' : 'row',
           px: 3,
-          py: 0,
+          py: isMobile ? 2 : 0,
         };
       case 'TOP':
         return {
           position: 'column-reverse',
-          px: 0,
+          px: isMobile ? 3 : 0,
           py: 3,
         };
       case 'BOTTOM':
         return {
           position: 'column',
-          px: 0,
+          px: isMobile ? 3 : 0,
           py: 3,
         };
       default:
@@ -77,7 +81,7 @@ export default function WideContent({ data }) {
         sx={{ backgroundColor: data?.bg_color, color: data?.fg_color }}
       >
         <Box
-          width="50%"
+          width={isMobile ? '100%' : '50%'}
           px={handleImagePosition(data?.image_position)?.px}
           py={handleImagePosition(data?.image_position)?.py}
         >
