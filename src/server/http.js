@@ -34,11 +34,6 @@ axios.interceptors.response.use(
   (response) => response,
   (err) => {
     console.error(err.response.status);
-    // if (err.response.status === 4001) {
-    //   useClearToken(TOKEN_PREFIX);
-    //   window.location.replace(paths.public.home);
-    //   return Promise.reject(err);
-    // }
     return Promise.reject(err);
   }
 );
@@ -93,3 +88,7 @@ export async function del(url, config = {}) {
 
 //   (error) => error
 // );
+// if (err.response.status === 4001) {
+//   window.location.replace(paths.public.home);
+//   return Promise.reject(err);
+// }

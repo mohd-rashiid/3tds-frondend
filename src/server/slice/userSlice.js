@@ -1,7 +1,7 @@
 // store/bannerSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-import { useGetToken, useClearToken } from 'src/hooks/useHandleSessions';
+import { useGetToken } from 'src/hooks/useHandleSessions';
 
 import { covertToJSON } from 'src/utils/stateToJson';
 import { saveToStorage, getFromStorage } from 'src/utils/cache-storage';
@@ -185,10 +185,7 @@ export const fetchUser = createAsyncThunk('user/me', async (_, { rejectWithValue
         saveToStorage('loginData', response.data);
         return response.data;
       }
-      if (response.message === 'Invalid token, Access denied!') {
-        useClearToken(TOKEN_PREFIX);
-        window.reload();
-      }
+
       return rejectWithValue(response.message || 'Something went wrong');
     }
     return '';
