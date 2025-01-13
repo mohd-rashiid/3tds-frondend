@@ -91,6 +91,20 @@ export default function LegalPage() {
             </MotionContainer>
           </Stack>
         );
+      case paths.legal.faq:
+        return (
+          <Stack sx={{ p: 4 }}>
+            <MotionContainer>
+              <m.div variants={varBounce().inLeft}>
+                {legalSettings?.legal?.faq_data && (
+                  <Typography sx={{ color: 'text.secondary' }}>
+                    {parse(legalSettings?.legal?.faq_data)}
+                  </Typography>
+                )}
+              </m.div>
+            </MotionContainer>
+          </Stack>
+        );
 
       default:
         return (

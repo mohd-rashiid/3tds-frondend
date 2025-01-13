@@ -23,10 +23,13 @@ import {
 import { useBoolean } from 'src/hooks/use-boolean';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
+import useTranslatedText from 'src/hooks/useTranslatedText';
+import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 
 import { colors } from 'src/utils/colors';
 
-import { getOrderState } from 'src/server/selectors/selector';
+import { useCurrency } from 'src/providers/CurrencyProvider';
+import { getCartState, getOrderState } from 'src/server/selectors/selector';
 import {
   updateOrder,
   createCODOrder,
@@ -52,8 +55,10 @@ export default function CheckoutPayment({ onBackStep, dataOption }) {
   const navigate = useNavigate();
   const { isMobile } = useScreenWidth();
   const getText = useLocalizedText();
+  const { currency } = useCurrency();
 
   const { localState } = useSelector(getOrderState);
+  const { cart } = useSelector(getCartState);
 
   const PaymentSchema = Yup.object().shape({
     payment_type: Yup.string(),
@@ -73,10 +78,6 @@ export default function CheckoutPayment({ onBackStep, dataOption }) {
     handleSubmit,
     formState: { isSubmitting },
   } = methods;
-
-  // const payment_type = localState?.payment_type || 'COD';
-
-  console.log(localState);
 
   const payment_type = localState?.payment_type || 'ONLINE';
   const deliveryType = localState?.delivery_type;
@@ -133,6 +134,8 @@ export default function CheckoutPayment({ onBackStep, dataOption }) {
   //   dispatch(updateOrder(credentials));
   //   dispatch(handleOrderLocalData(credentials));
   // }, [dispatch, localState]);
+  const translateCurrencyText = useTranslatedText(currency?.title);
+  const currencyConvertedTotalPrice = useCurrencyConversion(cart?.total_price);
 
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
@@ -194,7 +197,9 @@ export default function CheckoutPayment({ onBackStep, dataOption }) {
               loading={isSubmitting || customLoading.value}
               className={isMobile && 'checkout-mobile-button'}
             >
-              {getText('complete_order')}
+              {payment_type === 'ONLINE'
+                ? `Pay ${translateCurrencyText} ${currencyConvertedTotalPrice}`
+                : getText('complete_order')}
             </LoadingButton>
           </Stack>
           <Stack justifyContent="end" alignItems="end" mt={0.5}>

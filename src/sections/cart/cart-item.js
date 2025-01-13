@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
 import { useDispatch } from 'react-redux';
@@ -20,6 +21,7 @@ import { TOKEN_PREFIX } from 'src/server/http';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 import { fetchWishListUpdate } from 'src/server/slice/userSlice';
 import { triggerLoginPopup } from 'src/server/slice/authentication';
+import { fetchMainProductDetails } from 'src/server/slice/productSlice';
 
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
@@ -43,6 +45,7 @@ export default function CartProductList({ cartItem }) {
   const translatedText = useTranslatedText(
     product?.images[0]?.alt_text ? product?.images[0]?.alt_text : {}
   );
+
   const transformedImage = useImageTransformation(product?.images[0]?.url, 'w_400');
 
   const isOutOfStock = product?.stock <= 0;
@@ -79,6 +82,15 @@ export default function CartProductList({ cartItem }) {
       dispatch(triggerLoginPopup({ state: true }));
     }
   };
+
+  useEffect(() => {
+    if (product?.is_variant) {
+      const credentials = {
+        productName: product?.main_product,
+      };
+      dispatch(fetchMainProductDetails(credentials));
+    }
+  }, [dispatch, product?.is_variant, product?.main_product]);
 
   const ProductImage = (
     <Stack sx={{ border: '1px solid #e9e9e9', borderRadius: '10px' }}>

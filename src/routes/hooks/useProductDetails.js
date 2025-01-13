@@ -32,7 +32,21 @@ const useProductDetails = () => {
     return acc;
   }, {});
 
-  return product;
+  const modifiedVariantData = {
+    ...product,
+    offer_end_date: serverProduct?.offer_end_date,
+    offer_price: serverProduct?.offer_price,
+    offer_price_without_tax: serverProduct?.offer_price_without_tax,
+    offer_start_date: serverProduct?.offer_start_date,
+    order_type: serverProduct?.order_type,
+    preorder_advance_amount: serverProduct?.preorder_advance_amount,
+    price: serverProduct?.price,
+    price_without_tax: serverProduct?.price_without_tax,
+    cost: serverProduct?.cost,
+    stock: serverProduct?.stock,
+  };
+
+  return serverProduct?.is_variant ? modifiedVariantData : product;
 };
 
 //   const defaultDetails = mainProductDetails || {};
