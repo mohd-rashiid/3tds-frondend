@@ -6,6 +6,7 @@ import { Grid, Typography } from '@mui/material';
 
 import { RouterLink } from 'src/routes/components';
 
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 
 import Image from 'src/components/image';
@@ -15,6 +16,7 @@ import TextMaxLine from 'src/components/text-max-line';
 export default function Highlight({ data }) {
   console.log(data);
   // const { screenWidth } = useScreenWidth();
+  const {  isMobile } = useScreenWidth();
 
   // const styles = {
   //   typography: 'body2',
@@ -53,7 +55,7 @@ export default function Highlight({ data }) {
       // sx={styles}
     >
       <Box
-        sx={{ backgroundColor: data?.bg_color, width: '100%', display: 'flex', direction: 'row' }}
+        sx={{ backgroundColor: data?.bg_color, width: '100%', display: 'flex', flexDirection: isMobile?'column':'row' }}
       >
         <Grid width="100%" height="100%" textAlign={data?.text_align} px={5}my='auto'>
           <Typography color={data?.fg_color} textAlign={data?.text_align}>{TranslateName(data?.title)}</Typography>

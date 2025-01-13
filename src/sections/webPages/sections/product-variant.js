@@ -5,7 +5,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 
 import { Box } from '@mui/system';
-import {  IconButton, Typography } from '@mui/material';
+import { IconButton, Typography } from '@mui/material';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import KeyboardArrowLeftRoundedIcon from '@mui/icons-material/KeyboardArrowLeftRounded';
 
@@ -30,88 +30,90 @@ export default function ProductVariant({ data }) {
   };
   return (
     <OspLink
-    component={RouterLink}
-    href={data?.link || ''}
-    // sx={styles}
-  >
-              <Typography color={data?.fg_color} textAlign={data?.text_align}>{TranslateName(data?.title)}</Typography>
-
-    <Box sx={{ position: 'relative' }}>
-    <Swiper
-      autoplay={false}
-      modules={[Navigation, Autoplay]}
-      onSwiper={(swiper) => {
-        swiperRef.current = swiper;
-        updateArrowVisibility(swiper);
-      }}
-      spaceBetween={15}
-      navigation={{
-        prevEl: '.custom_prev_sub_banner',
-        nextEl: '.custom_next_sub_banner',
-      }}
-      className="custom-class mt-2"
-      onSlideChange={(swiper) => updateArrowVisibility(swiper)}
-      breakpoints={{
-        300: {
-          slidesPerView: 2,
-        },
-        400: {
-          slidesPerView: 2,
-        },
-        480: {
-          slidesPerView: 4,
-        },
-        640: {
-          slidesPerView: 4,
-        },
-        768: {
-          slidesPerView: 6,
-        },
-        1024: {
-          slidesPerView: 6,
-        },
-        1200: {
-          slidesPerView: 6,
-        },
-      }}
+      component={RouterLink}
+      href={data?.link || ''}
+      // sx={styles}
     >
-      {data?.product_variants?.map((item, key) => (
-        <SwiperSlide key={key}>
-          <ProductCardOne product={item} />
-        </SwiperSlide>
-      ))}
-    </Swiper>
+      <Typography color={data?.fg_color} textAlign={data?.text_align}>
+        {TranslateName(data?.title)}
+      </Typography>
 
-    {showPrevArrow && (
-      <IconButton
-        sx={{
-          position: 'absolute',
-          top: '50%',
-          right: '10px',
-          zIndex: 9,
-          transform: 'translateY(-50%)',
-        }}
-        onClick={() => swiperRef.current?.slidePrev()}
-      >
-        <ChevronRightRoundedIcon />
-      </IconButton>
-    )}
-    {showNextArrow && (
-      <IconButton
-        onClick={() => swiperRef.current?.slideNext()}
-        sx={{
-          position: 'absolute',
-          top: '50%',
-          left: '10px',
-          zIndex: 9,
-          transform: 'translateY(-50%)',
-        }}
-      >
-        <KeyboardArrowLeftRoundedIcon />
-      </IconButton>
-    )}
-  </Box> 
-  </OspLink> 
+      <Box sx={{ position: 'relative' }}>
+        <Swiper
+          autoplay={false}
+          modules={[Navigation, Autoplay]}
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
+            updateArrowVisibility(swiper);
+          }}
+          spaceBetween={15}
+          navigation={{
+            prevEl: '.custom_prev_sub_banner',
+            nextEl: '.custom_next_sub_banner',
+          }}
+          className="custom-class mt-2"
+          onSlideChange={(swiper) => updateArrowVisibility(swiper)}
+          breakpoints={{
+            300: {
+              slidesPerView: 2,
+            },
+            400: {
+              slidesPerView: 2,
+            },
+            480: {
+              slidesPerView: 4,
+            },
+            640: {
+              slidesPerView: 4,
+            },
+            768: {
+              slidesPerView: 6,
+            },
+            1024: {
+              slidesPerView: 6,
+            },
+            1200: {
+              slidesPerView: 6,
+            },
+          }}
+        >
+          {data?.product_variants?.map((item, key) => (
+            <SwiperSlide key={key}>
+              <ProductCardOne product={item} />
+            </SwiperSlide>
+          ))}
+        </Swiper>
+
+        {showPrevArrow && (
+          <IconButton
+            sx={{
+              position: 'absolute',
+              top: '50%',
+              right: '10px',
+              zIndex: 9,
+              transform: 'translateY(-50%)',
+            }}
+            onClick={() => swiperRef.current?.slidePrev()}
+          >
+            <ChevronRightRoundedIcon />
+          </IconButton>
+        )}
+        {showNextArrow && (
+          <IconButton
+            onClick={() => swiperRef.current?.slideNext()}
+            sx={{
+              position: 'absolute',
+              top: '50%',
+              left: '10px',
+              zIndex: 9,
+              transform: 'translateY(-50%)',
+            }}
+          >
+            <KeyboardArrowLeftRoundedIcon />
+          </IconButton>
+        )}
+      </Box>
+    </OspLink>
   );
 }
 ProductVariant.propTypes = {
@@ -120,7 +122,7 @@ ProductVariant.propTypes = {
 function TranslateName(item) {
   const HighlightTitle = useTranslatedText(item);
   return (
-    <TextMaxLine variant="h3" line={2} >
+    <TextMaxLine variant="h3" line={2}>
       {HighlightTitle}
     </TextMaxLine>
   );
