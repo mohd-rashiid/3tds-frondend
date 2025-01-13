@@ -14,6 +14,7 @@ import { useSettingsContext } from 'src/components/settings';
 
 import Carousel from '../sections/carousel';
 import Highlight from '../sections/highlight';
+import ImageGrid from '../sections/imageGrid';
 import { BrandItemSkeleton } from '../webPages-skeleton';
 
 export default function PagesDetailsView({ id }) {
@@ -28,7 +29,7 @@ export default function PagesDetailsView({ id }) {
   const total = sections?.total;
   const limit = 5;
   const allPages = Math.ceil(total / limit);
-
+  // console.log("ImageGrid",)
   useEffect(() => {
     dispatch(fetchAllPageSingleView({ pageTitle: params?.id }));
   }, [dispatch, params?.id]);
@@ -80,8 +81,8 @@ export default function PagesDetailsView({ id }) {
         return <Carousel data={section} />;
       case 'HIGHLIGHT':
         return <Highlight data={section} />;
-      // case 'ICON_CAROUSEL':
-      //   return <IconCarousal groupDetail={group} />;
+      case 'IMAGE_GRID':
+        return <ImageGrid data={section} />;
       // case 'CAROUSEL':
       //   return <ProductCarousal groupDetail={group} />;
       // case 'BANNER':
