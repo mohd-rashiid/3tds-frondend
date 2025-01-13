@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { useParams } from 'react-router';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import InfiniteScroll from 'react-infinite-scroll-component';
+// import InfiniteScroll from 'react-infinite-scroll-component';
 
 import { Box, Stack } from '@mui/material';
 import Container from '@mui/material/Container';
@@ -18,7 +18,7 @@ import WideContent from '../sections/wideContent';
 import ShortContent from '../sections/shortContent';
 import { BrandItemSkeleton } from '../webPages-skeleton';
 
-export default function PagesDetailsView({ id }) {
+export default function SectionView({ id }) {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
   const params = useParams();
@@ -26,10 +26,10 @@ export default function PagesDetailsView({ id }) {
   const { singlePage, loading, sections } = useSelector(getWebPageState);
 
   const [allSections, setAllSections] = useState([]);
-  const [pages, setPages] = useState(1);
-  const total = sections?.total;
-  const limit = 10;
-  const allPages = Math.ceil(total / limit);
+  // const [pages, setPages] = useState(1);
+  // const total = sections?.total;
+  const limit = 20;
+  // const allPages = Math.ceil(total / limit);
 
   useEffect(() => {
     dispatch(fetchAllPageSingleView({ pageTitle: params?.id }));
@@ -37,12 +37,13 @@ export default function PagesDetailsView({ id }) {
 
   useEffect(() => {
     const credentials = {
-      page: pages,
+      page: 1,
       search: '',
       limit,
       pageId: singlePage?.uid,
       state: {
         filter_data: {
+          is_active: true,
           is_deleted: false,
           platform: { $in: ['COMMON', 'WEB'] },
         },
@@ -53,13 +54,13 @@ export default function PagesDetailsView({ id }) {
     };
 
     dispatch(fetchAllSectionForPage(credentials));
-  }, [dispatch, params.id, singlePage?.uid, pages]);
+  }, [dispatch, params.id, singlePage?.uid]);
 
-  const HandleFetchNextPage = () => {
-    if (pages < allPages) {
-      setPages((prevPages) => prevPages + 1);
-    }
-  };
+  // const HandleFetchNextPage = () => {
+  //   if (pages < allPages) {
+  //     setPages((prevPages) => prevPages + 1);
+  //   }
+  // };
 
   const paginatedSection = sections?.sections;
 
@@ -73,7 +74,7 @@ export default function PagesDetailsView({ id }) {
         return uniqueSections;
       });
     }
-  }, [pages, paginatedSection]);
+  }, [paginatedSection]);
 
   const renderSkeleton = <BrandItemSkeleton />;
 
@@ -142,8 +143,8 @@ export default function PagesDetailsView({ id }) {
     </Box>
   );
 }
-PagesDetailsView.displayName = 'BrandDetailsView';
+SectionView.displayName = 'BrandDetailsView';
 
-PagesDetailsView.propTypes = {
+SectionView.propTypes = {
   id: PropTypes.string,
 };
