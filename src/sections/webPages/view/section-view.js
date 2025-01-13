@@ -134,9 +134,7 @@ export default function SectionView({ id }) {
             </Stack>
           </InfiniteScroll> */}
           {allSections?.map((section, idx) => (
-            <Container key={idx} maxWidth="xl" sx={{ px: 2 }}>
-              <Box>{handleSections(section)}</Box>
-            </Container>
+            <Box>{handleSections(section)}</Box>
           ))}
         </Stack>
       </Container>
