@@ -12,7 +12,6 @@ import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 
 export default function Carousel({ data }) {
-  console.log(data);
   const { screenWidth } = useScreenWidth();
 
   const handleWindowSizeVsSliderPreview = () => {
@@ -47,7 +46,7 @@ export default function Carousel({ data }) {
             prevEl: '.custom_prev_cat',
             nextEl: '.custom_next_cat',
           }}
-          spaceBetween={20}
+          spaceBetween={0}
           className="custom-class"
           breakpoints={{
             300: {
@@ -79,6 +78,7 @@ export default function Carousel({ data }) {
                   width: '100%',
                   maxHeight: 400,
                   objectFit: 'cover',
+                  borderRadius: 0,
                 }}
               />
             </SwiperSlide>

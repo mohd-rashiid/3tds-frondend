@@ -1,10 +1,12 @@
 import PropTypes from 'prop-types';
+import parse from 'html-react-parser';
 
 import { Box } from '@mui/system';
 import { Grid, Typography } from '@mui/material';
 
 import { RouterLink } from 'src/routes/components';
 
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 
 import Image from 'src/components/image';
@@ -14,6 +16,7 @@ import TextMaxLine from 'src/components/text-max-line';
 export default function Highlight({ data }) {
   console.log(data);
   // const { screenWidth } = useScreenWidth();
+  const {  isMobile } = useScreenWidth();
 
   // const styles = {
   //   typography: 'body2',
@@ -43,6 +46,7 @@ export default function Highlight({ data }) {
   //   }
   //   return maxCount;
   // };
+  const translatedHighlightDescription = useTranslatedText(data?.description);
 
   return (
     <OspLink
@@ -50,14 +54,18 @@ export default function Highlight({ data }) {
       href={data?.link || ''}
       // sx={styles}
     >
-      <Box sx={{ backgroundColor: data?.bg_color, height: '80px', width: '100%' }}>
-        <Grid>
-          <Typography>{TranslateName(data?.title)}</Typography>
+      <Box
+        sx={{ backgroundColor: data?.bg_color, width: '100%', display: 'flex', flexDirection: isMobile?'column':'row' }}
+      >
+        <Grid width="100%" height="100%" textAlign={data?.text_align} px={5}my='auto'>
+          <Typography color={data?.fg_color} textAlign={data?.text_align}>{TranslateName(data?.title)}</Typography>
+
+          {parse(translatedHighlightDescription)}
         </Grid>
-        <Grid>
+        <Grid width="100%">
           <Image
             alt="highlight"
-            src={data?.url}
+            src={data?.images?.[0]?.url}
             sx={{ height: 300, width: '100%' }}
             imageStyle={{
               height: '100%',
@@ -75,10 +83,10 @@ Highlight.propTypes = {
   data: PropTypes.any,
 };
 function TranslateName(item) {
-  const brandName = useTranslatedText(item);
+  const HighlightTitle = useTranslatedText(item);
   return (
-    <TextMaxLine variant="caption" color="black" line={2} sx={{ textAlign: 'center' }}>
-      {brandName}
+    <TextMaxLine variant="h3" line={2} >
+      {HighlightTitle}
     </TextMaxLine>
   );
 }
