@@ -12,12 +12,14 @@ import { fetchAllPageSingleView, fetchAllSectionForPage } from 'src/server/slice
 
 import { useSettingsContext } from 'src/components/settings';
 
+import FAQ from '../sections/faq';
 import Carousel from '../sections/carousel';
 import Highlight from '../sections/highlight';
 import ImageGrid from '../sections/imageGrid';
 import WideContent from '../sections/wideContent';
 import ShortContent from '../sections/shortContent';
 import { BrandItemSkeleton } from '../webPages-skeleton';
+import ProductVariant from '../sections/product-variant';
 
 export default function SectionViewMobile({ id }) {
   const settings = useSettingsContext();
@@ -85,22 +87,16 @@ export default function SectionViewMobile({ id }) {
         return <Carousel data={section} />;
       case 'HIGHLIGHT':
         return <Highlight data={section} />;
+      case 'FAQ_DATA':
+        return <FAQ data={section} />;
+      case 'PRODUCT_VARIANT':
+        return <ProductVariant data={section} />;
       case 'IMAGE_GRID':
         return <ImageGrid data={section} />;
-      // case 'CAROUSEL':
-      //   return <ProductCarousal groupDetail={group} />;
       case 'WIDE_CONTENT':
         return <WideContent data={section} />;
       case 'SHORT_CONTENT':
         return <ShortContent data={section} />;
-      // case 'BANNER':
-      //   return <BannerCarousal groupDetail={group} />;
-      // case 'LIST_HORIZONTAL':
-      //   return <ListHorizontal groupDetail={group} />;
-      // case 'OVERLAP_LIST':
-      //   return <OverlapList groupDetail={group} />;
-      // case 'SPECIAL_SELL_CAROUSEL':
-      //   return <SpecialSellCarousal groupDetail={group} />;
       default:
         return '';
     }
