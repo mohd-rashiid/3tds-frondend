@@ -15,6 +15,7 @@ import { useSettingsContext } from 'src/components/settings';
 import FAQ from '../sections/faq';
 import Carousel from '../sections/carousel';
 import Highlight from '../sections/highlight';
+import ImageGrid from '../sections/imageGrid';
 import WideContent from '../sections/wideContent';
 import ShortContent from '../sections/shortContent';
 import { BrandItemSkeleton } from '../webPages-skeleton';
@@ -26,7 +27,6 @@ export default function SectionView({ id }) {
   const params = useParams();
 
   const { singlePage, loading, sections } = useSelector(getWebPageState);
-  console.log(sections);
   const [allSections, setAllSections] = useState([]);
   // const [pages, setPages] = useState(1);
   // const total = sections?.total;
@@ -90,22 +90,12 @@ export default function SectionView({ id }) {
         return <FAQ data={section} />;
       case 'PRODUCT_VARIANT':
         return <ProductVariant data={section} />;
-      // case 'ICON_CAROUSEL':
-      //   return <IconCarousal groupDetail={group} />;
-      // case 'CAROUSEL':
-      //   return <ProductCarousal groupDetail={group} />;
+      case 'IMAGE_GRID':
+        return <ImageGrid data={section} />;
       case 'WIDE_CONTENT':
         return <WideContent data={section} />;
       case 'SHORT_CONTENT':
         return <ShortContent data={section} />;
-      // case 'BANNER':
-      //   return <BannerCarousal groupDetail={group} />;
-      // case 'LIST_HORIZONTAL':
-      //   return <ListHorizontal groupDetail={group} />;
-      // case 'OVERLAP_LIST':
-      //   return <OverlapList groupDetail={group} />;
-      // case 'SPECIAL_SELL_CAROUSEL':
-      //   return <SpecialSellCarousal groupDetail={group} />;
       default:
         return '';
     }
