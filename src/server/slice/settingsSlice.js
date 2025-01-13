@@ -1,10 +1,8 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-import { useClearToken } from 'src/hooks/useHandleSessions';
-
 import { saveToStorage, getFromStorage } from 'src/utils/cache-storage';
 
-import { get, post, TOKEN_PREFIX } from '../http';
+import { get, post } from '../http';
 
 // Thunk to fetchSeo
 export const fetchSEO = createAsyncThunk(
@@ -82,9 +80,6 @@ export const fetchSettings = createAsyncThunk(
           const finalData = { ...response.data, type };
           saveToStorage(type, finalData);
           return finalData;
-        }
-        if (response.message === 'Invalid token, Access denied!') {
-          useClearToken(TOKEN_PREFIX);
         }
         return rejectWithValue(response.message || 'Something went wrong');
       }
