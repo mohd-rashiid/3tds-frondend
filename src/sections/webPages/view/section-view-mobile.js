@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { useParams } from 'react-router';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import InfiniteScroll from 'react-infinite-scroll-component';
+// import InfiniteScroll from 'react-infinite-scroll-component';
 
 import { Box, Stack } from '@mui/material';
 import Container from '@mui/material/Container';
@@ -12,24 +12,24 @@ import { fetchAllPageSingleView, fetchAllSectionForPage } from 'src/server/slice
 
 import { useSettingsContext } from 'src/components/settings';
 
-import FAQ from '../sections/faq';
 import Carousel from '../sections/carousel';
 import Highlight from '../sections/highlight';
+import WideContent from '../sections/wideContent';
+import ShortContent from '../sections/shortContent';
 import { BrandItemSkeleton } from '../webPages-skeleton';
-import ProductVariant from '../sections/product-variant';
 
-export default function PagesDetailsView({ id }) {
+export default function SectionViewMobile({ id }) {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
   const params = useParams();
 
   const { singlePage, loading, sections } = useSelector(getWebPageState);
-  console.log(sections);
+
   const [allSections, setAllSections] = useState([]);
-  const [pages, setPages] = useState(1);
-  const total = sections?.total;
-  const limit = 5;
-  const allPages = Math.ceil(total / limit);
+  // const [pages, setPages] = useState(1);
+  // const total = sections?.total;
+  const limit = 20;
+  // const allPages = Math.ceil(total / limit);
 
   useEffect(() => {
     dispatch(fetchAllPageSingleView({ pageTitle: params?.id }));
@@ -39,11 +39,13 @@ export default function PagesDetailsView({ id }) {
     const credentials = {
       page: 1,
       search: '',
-      limit: 10,
+      limit,
       pageId: singlePage?.uid,
       state: {
         filter_data: {
+          is_active: true,
           is_deleted: false,
+          platform: { $in: ['COMMON', 'MOBILE'] },
         },
         sort_data: {
           priority: 1,
@@ -54,11 +56,11 @@ export default function PagesDetailsView({ id }) {
     dispatch(fetchAllSectionForPage(credentials));
   }, [dispatch, params.id, singlePage?.uid]);
 
-  const HandleFetchNextPage = () => {
-    if (pages < allPages) {
-      setPages((prevPages) => prevPages + 1);
-    }
-  };
+  // const HandleFetchNextPage = () => {
+  //   if (pages < allPages) {
+  //     setPages((prevPages) => prevPages + 1);
+  //   }
+  // };
 
   const paginatedSection = sections?.sections;
 
@@ -66,13 +68,13 @@ export default function PagesDetailsView({ id }) {
     if (paginatedSection?.length) {
       setAllSections((prevSections) => {
         const combinedSections = [...prevSections, ...paginatedSection];
-        const uniqueGroups = combinedSections.filter(
+        const uniqueSections = combinedSections?.filter(
           (section, index, self) => index === self.findIndex((s) => s.uid === section.uid)
         );
-        return uniqueGroups;
+        return uniqueSections;
       });
     }
-  }, [pages, paginatedSection]);
+  }, [paginatedSection]);
 
   const renderSkeleton = <BrandItemSkeleton />;
 
@@ -82,15 +84,10 @@ export default function PagesDetailsView({ id }) {
         return <Carousel data={section} />;
       case 'HIGHLIGHT':
         return <Highlight data={section} />;
-      case 'FAQ_DATA':
-        return <FAQ data={section} />;
-      case 'PRODUCT_VARIANT':
-        return <ProductVariant data={section} />;
-
-      // case 'ICON_CAROUSEL':
-      //   return <IconCarousal groupDetail={group} />;
-      // case 'CAROUSEL':
-      //   return <ProductCarousal groupDetail={group} />;
+      case 'WIDE_CONTENT':
+        return <WideContent data={section} />;
+      case 'SHORT_CONTENT':
+        return <ShortContent data={section} />;
       // case 'BANNER':
       //   return <BannerCarousal groupDetail={group} />;
       // case 'LIST_HORIZONTAL':
@@ -116,7 +113,7 @@ export default function PagesDetailsView({ id }) {
       >
         {loading && renderSkeleton}
         <Stack>
-          <InfiniteScroll
+          {/* <InfiniteScroll
             scrollThreshold={0}
             dataLength={allSections?.length || 0}
             next={HandleFetchNextPage}
@@ -128,21 +125,24 @@ export default function PagesDetailsView({ id }) {
             //   </Stack>
             // }
           >
-            <Stack spacing={5}>
+            <Stack spacing={0}>
               {allSections?.map((section, idx) => (
                 <Container key={idx} maxWidth="xl" sx={{ px: 2 }}>
                   <Box>{handleSections(section)}</Box>
                 </Container>
               ))}
             </Stack>
-          </InfiniteScroll>
+          </InfiniteScroll> */}
+          {allSections?.map((section, idx) => (
+            <Box key={idx}>{handleSections(section)}</Box>
+          ))}
         </Stack>
       </Container>
     </Box>
   );
 }
-PagesDetailsView.displayName = 'BrandDetailsView';
+SectionViewMobile.displayName = 'BrandDetailsView';
 
-PagesDetailsView.propTypes = {
+SectionViewMobile.propTypes = {
   id: PropTypes.string,
 };
