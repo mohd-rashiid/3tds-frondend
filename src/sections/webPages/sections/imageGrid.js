@@ -14,13 +14,14 @@
 import PropTypes from 'prop-types';
 
 import { Box } from '@mui/system';
+import { Typography } from '@mui/material';
 
 import { RouterLink } from 'src/routes/components';
 
+import useLocalizedText from 'src/hooks/useLocalizedText';
+
 import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
-import { Typography } from '@mui/material';
-import useLocalizedText from 'src/hooks/useLocalizedText';
 
 export default function ImageGrid({ data }) {
   console.log('ImageGrid', data);
