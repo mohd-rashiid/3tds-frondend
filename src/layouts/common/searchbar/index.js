@@ -47,7 +47,7 @@ function Searchbar({ isFullPage }) {
   const search = useBoolean();
   const getText = useLocalizedText();
   const route = useRouter();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const { productFilterObject, searchedProduct } = useSelector(getProductState);
   const searchQuery = searchParams?.get('search');
 
@@ -70,7 +70,12 @@ function Searchbar({ isFullPage }) {
     (event) => {
       search.onTrue();
       if (searchQuery) {
-        setSearchParams('');
+        dispatch(
+          productFilterObjectState({
+            search: event.target.value,
+            isInputChanged: true,
+          })
+        );
       }
 
       dispatch(
@@ -79,7 +84,7 @@ function Searchbar({ isFullPage }) {
         })
       );
     },
-    [dispatch, search, searchQuery, setSearchParams]
+    [dispatch, search, searchQuery]
   );
 
   useEffect(() => {
