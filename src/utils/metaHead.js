@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 
 const commonMetaData = (title) => ({
   frontendUrl: 'https://buildexstores.com',
-  title: `${title || 'Home'} | Buildex E-Commerce Platform`,
+  title: `${title || 'Home'}`,
   favIcon: '/assets/images/logs/favIcon.png',
   twitterSite: '@Buildex',
   description:
@@ -27,7 +27,7 @@ const MetaHead = ({ title, description, keywords, openGraph, twitter }) => {
   return (
     <Helmet>
       {/* Primary Meta Tags */}
-      <title>{`${title || 'Home'} | Buildex E-Commerce Platform` || defaultMeta.title}</title>
+      <title>{`${title || 'Home'}` || defaultMeta.title}</title>
       <meta name="description" content={description || defaultMeta.description} />
       <meta name="keywords" content={keywords || ''} />
       <meta name="robots" content="index, follow" />
