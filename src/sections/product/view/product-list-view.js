@@ -76,12 +76,16 @@ export default function ProductShopView() {
 
   console.log(productFilterObject?.search);
   console.log(searchQuery);
+  console.log(productFilterObject?.isInputChanged);
 
   useEffect(() => {
     const fetchProducts = async () => {
       const credentials = {
         page: currentPage,
-        search: searchQuery || productFilterObject?.search,
+        search:
+          productFilterObject?.isInputChanged === true
+            ? productFilterObject?.search
+            : searchQuery || productFilterObject?.search,
         limit: showLimit,
         state: {
           filter_data: modifiedFilterData,
@@ -121,7 +125,7 @@ export default function ProductShopView() {
       {!isMobile && (
         <Stack>
           <Chip
-            label={`${getText('show')} ${totalProducts} ${getText('results')}`}
+            label={`${getText('show')} ${totalProducts || 0} ${getText('results')}`}
             variant="outlined"
             sx={{ borderRadius: '20px' }}
           />
