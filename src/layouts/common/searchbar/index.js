@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useSearchParams } from 'react-router-dom';
 import { memo, useEffect, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -17,7 +18,7 @@ import {
   ListItemButton,
 } from '@mui/material';
 
-import { useRouter } from 'src/routes/hooks';
+import { useRouter, usePathname } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -46,8 +47,9 @@ function Searchbar({ isFullPage }) {
   const search = useBoolean();
   const getText = useLocalizedText();
   const route = useRouter();
-
+  const [searchParams, setSearchParams] = useSearchParams();
   const { productFilterObject, searchedProduct } = useSelector(getProductState);
+  const searchQuery = searchParams?.get('search');
 
   const handleClose = useCallback(() => {
     search.onFalse();
@@ -62,9 +64,14 @@ function Searchbar({ isFullPage }) {
     handleClose();
   }, [handleClose]);
 
+  console.log(searchQuery);
+
   const handleSearch = useCallback(
     (event) => {
       search.onTrue();
+      if (searchQuery) {
+        setSearchParams('');
+      }
 
       dispatch(
         productFilterObjectState({
@@ -72,7 +79,7 @@ function Searchbar({ isFullPage }) {
         })
       );
     },
-    [dispatch, search]
+    [dispatch, search, searchQuery, setSearchParams]
   );
 
   useEffect(() => {
@@ -91,7 +98,7 @@ function Searchbar({ isFullPage }) {
       };
       dispatch(fetchSearchProducts(credentials));
     }
-  }, [dispatch, productFilterObject]);
+  }, [dispatch, productFilterObject, productFilterObject?.search]);
 
   const searchedProductList = searchedProduct?.search_products;
 
@@ -101,6 +108,13 @@ function Searchbar({ isFullPage }) {
     route.back();
   };
 
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter') {
+      const searchValue = event.target.value;
+      route.push(`/products?search=${encodeURIComponent(searchValue)}`);
+    }
+  };
+
   const renderSearchBar = (
     <InputBase
       fullWidth
@@ -108,6 +122,7 @@ function Searchbar({ isFullPage }) {
       placeholder={getText('search_for_products')}
       value={productFilterObject?.search || ''}
       onChange={handleSearch}
+      onKeyDown={handleKeyDown}
       endAdornment={
         productFilterObject?.search ? (
           <CancelOutlinedIcon sx={{ cursor: 'pointer' }} onClick={handleClose} fontSize="small" />
@@ -145,11 +160,13 @@ function Searchbar({ isFullPage }) {
     </Stack>
   );
 
+  const path = usePathname();
+
   const renderNormalSearchComp = (
     <Box sx={{ flex: 1, p: 0, px: '10px', position: 'relative' }}>
       {renderSearchBar}
 
-      {productFilterObject?.search && (
+      {productFilterObject?.search && path !== '/products' && (
         <ClickAwayListener onClickAway={handleClose}>
           <Card
             sx={{

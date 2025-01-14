@@ -95,7 +95,7 @@ export default function MainLayout({ children }) {
   }
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', paddingBottom: '20px' }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
       <LoginPopup />
 
       {isMobile ? <MobileHeader /> : <Header />}

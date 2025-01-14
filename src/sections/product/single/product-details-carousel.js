@@ -31,6 +31,7 @@ import Carousel, { useCarousel, CarouselArrowIndex } from 'src/components/carous
 import SocialShare from '../view/social-share';
 import { ThumbSkeleton } from '../common/product-skeleton';
 
+
 // ----------------------------------------------------------------------
 
 const THUMB_SIZE = 85;
