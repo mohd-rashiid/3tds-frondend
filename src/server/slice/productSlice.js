@@ -179,6 +179,7 @@ export const fetchAllVariantsOfMainProduct = createAsyncThunk(
 
 const defaultFilterState = {
   search: '',
+  isInputChanged: false,
   limit: 30,
   filter_data: {
     is_deleted: false,
@@ -187,6 +188,7 @@ const defaultFilterState = {
     average_rating: {
       $gte: 0,
     },
+
     // average_rating: {
     //   $in: [],
     // },
