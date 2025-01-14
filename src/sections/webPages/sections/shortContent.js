@@ -19,14 +19,14 @@ export default function ShortContent({ data }) {
         alignItems="center"
         justifyContent="center"
         height={`${data?.height}vh` || 'unset'}
-        px={10}
-        py={5}
+        // px={isMobile ? 2 : 10}
+        py={10}
         sx={{ backgroundColor: data?.bg_color, color: data?.fg_color }}
       >
         <Box
           gap={3}
           display="grid"
-          width="100%"
+          // width="100%"
           rowGap={6}
           gridTemplateColumns={{
             xs: 'repeat(1, 1fr)',

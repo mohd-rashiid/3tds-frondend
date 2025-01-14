@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { useParams } from 'react-router';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import InfiniteScroll from 'react-infinite-scroll-component';
+// import InfiniteScroll from 'react-infinite-scroll-component';
 
 import { Box, Stack } from '@mui/material';
 import Container from '@mui/material/Container';
@@ -12,13 +12,16 @@ import { fetchAllPageSingleView, fetchAllSectionForPage } from 'src/server/slice
 
 import { useSettingsContext } from 'src/components/settings';
 
+import FAQ from '../sections/faq';
 import Carousel from '../sections/carousel';
 import Highlight from '../sections/highlight';
+import ImageGrid from '../sections/imageGrid';
 import WideContent from '../sections/wideContent';
 import ShortContent from '../sections/shortContent';
 import { BrandItemSkeleton } from '../webPages-skeleton';
+import ProductVariant from '../sections/product-variant';
 
-export default function PagesDetailsView({ id }) {
+export default function SectionViewMobile({ id }) {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
   const params = useParams();
@@ -26,10 +29,10 @@ export default function PagesDetailsView({ id }) {
   const { singlePage, loading, sections } = useSelector(getWebPageState);
 
   const [allSections, setAllSections] = useState([]);
-  const [pages, setPages] = useState(1);
-  const total = sections?.total;
-  const limit = 10;
-  const allPages = Math.ceil(total / limit);
+  // const [pages, setPages] = useState(1);
+  // const total = sections?.total;
+  const limit = 20;
+  // const allPages = Math.ceil(total / limit);
 
   useEffect(() => {
     dispatch(fetchAllPageSingleView({ pageTitle: params?.id }));
@@ -37,14 +40,15 @@ export default function PagesDetailsView({ id }) {
 
   useEffect(() => {
     const credentials = {
-      page: pages,
+      page: 1,
       search: '',
       limit,
       pageId: singlePage?.uid,
       state: {
         filter_data: {
+          is_active: true,
           is_deleted: false,
-          platform: { $in: ['COMMON', 'WEB'] },
+          platform: { $in: ['COMMON', 'MOBILE'] },
         },
         sort_data: {
           priority: 1,
@@ -53,13 +57,13 @@ export default function PagesDetailsView({ id }) {
     };
 
     dispatch(fetchAllSectionForPage(credentials));
-  }, [dispatch, params.id, singlePage?.uid, pages]);
+  }, [dispatch, params.id, singlePage?.uid]);
 
-  const HandleFetchNextPage = () => {
-    if (pages < allPages) {
-      setPages((prevPages) => prevPages + 1);
-    }
-  };
+  // const HandleFetchNextPage = () => {
+  //   if (pages < allPages) {
+  //     setPages((prevPages) => prevPages + 1);
+  //   }
+  // };
 
   const paginatedSection = sections?.sections;
 
@@ -73,7 +77,7 @@ export default function PagesDetailsView({ id }) {
         return uniqueSections;
       });
     }
-  }, [pages, paginatedSection]);
+  }, [paginatedSection]);
 
   const renderSkeleton = <BrandItemSkeleton />;
 
@@ -83,18 +87,16 @@ export default function PagesDetailsView({ id }) {
         return <Carousel data={section} />;
       case 'HIGHLIGHT':
         return <Highlight data={section} />;
+      case 'FAQ_DATA':
+        return <FAQ data={section} />;
+      case 'PRODUCT_VARIANT':
+        return <ProductVariant data={section} />;
+      case 'IMAGE_GRID':
+        return <ImageGrid data={section} />;
       case 'WIDE_CONTENT':
         return <WideContent data={section} />;
       case 'SHORT_CONTENT':
         return <ShortContent data={section} />;
-      // case 'BANNER':
-      //   return <BannerCarousal groupDetail={group} />;
-      // case 'LIST_HORIZONTAL':
-      //   return <ListHorizontal groupDetail={group} />;
-      // case 'OVERLAP_LIST':
-      //   return <OverlapList groupDetail={group} />;
-      // case 'SPECIAL_SELL_CAROUSEL':
-      //   return <SpecialSellCarousal groupDetail={group} />;
       default:
         return '';
     }
@@ -133,17 +135,15 @@ export default function PagesDetailsView({ id }) {
             </Stack>
           </InfiniteScroll> */}
           {allSections?.map((section, idx) => (
-            <Container key={idx} maxWidth="xl" sx={{ px: 2 }}>
-              <Box>{handleSections(section)}</Box>
-            </Container>
+            <Box key={idx}>{handleSections(section)}</Box>
           ))}
         </Stack>
       </Container>
     </Box>
   );
 }
-PagesDetailsView.displayName = 'BrandDetailsView';
+SectionViewMobile.displayName = 'BrandDetailsView';
 
-PagesDetailsView.propTypes = {
+SectionViewMobile.propTypes = {
   id: PropTypes.string,
 };
