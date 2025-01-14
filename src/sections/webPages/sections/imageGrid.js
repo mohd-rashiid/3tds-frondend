@@ -30,48 +30,47 @@ export default function ImageGrid({ data }) {
 
   return (
     <>
-<Typography variant='h4' textAlign="center" py={3}> {getText('customer_snaps')}</Typography>
-        <OspLink component={RouterLink} href={data?.link || ''}>
-
-<Box
-  display="grid"
-  gridTemplateColumns={{
-    xs: `repeat(${gridSize?.sm}, 1fr)`,
-    sm: `repeat(${gridSize?.sm}, 1fr)`,
-    md: `repeat(${gridSize?.lg}, 1fr)`,
-    //   lg: `repeat(${gridSize?.lg || 1}, 1fr)`,
-    // sm: `repeat(${gridSize?.sm || 2}, 1fr)`,
-  }}
->
-  {data?.images?.map((item, key) => (
-    <Box
-      sx={{
-        width: '100%',
-        overflow: 'hidden',
-        display: 'flex',
-        flexDirection: 'row',
-        // flexWrap: 'wrap',
-      }}
-    >
-      <Image
-        alt="image-grid"
-        src={item?.url}
-        // sx={{ width: '100%' }}
-        imageStyle={{
-          height: '100%',
-          width: '100%',
-          maxHeight: 400,
-          objectFit: 'cover',
-        }}
-      />
-    </Box>
-  ))}
-</Box>
-
-
-</OspLink>
+      <Typography variant="h4" textAlign="center" py={3}>
+        {' '}
+        {getText('customer_snaps')}
+      </Typography>
+      <OspLink component={RouterLink} href={data?.link || ''}>
+        <Box
+          display="grid"
+          gridTemplateColumns={{
+            xs: `repeat(${gridSize?.sm}, 1fr)`,
+            sm: `repeat(${gridSize?.sm}, 1fr)`,
+            md: `repeat(${gridSize?.lg}, 1fr)`,
+            //   lg: `repeat(${gridSize?.lg || 1}, 1fr)`,
+            // sm: `repeat(${gridSize?.sm || 2}, 1fr)`,
+          }}
+        >
+          {data?.images?.map((item, key) => (
+            <Box
+              sx={{
+                width: '100%',
+                overflow: 'hidden',
+                display: 'flex',
+                flexDirection: 'row',
+                // flexWrap: 'wrap',
+              }}
+            >
+              <Image
+                alt="image-grid"
+                src={item?.url}
+                // sx={{ width: '100%' }}
+                imageStyle={{
+                  height: '100%',
+                  width: '100%',
+                  maxHeight: 400,
+                  objectFit: 'cover',
+                }}
+              />
+            </Box>
+          ))}
+        </Box>
+      </OspLink>
     </>
-
   );
 }
 ImageGrid.propTypes = {

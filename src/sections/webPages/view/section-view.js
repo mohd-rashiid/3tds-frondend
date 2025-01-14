@@ -18,6 +18,7 @@ import Highlight from '../sections/highlight';
 import ImageGrid from '../sections/imageGrid';
 import WideContent from '../sections/wideContent';
 import ShortContent from '../sections/shortContent';
+import VideoSection from '../sections/videoSection';
 import { BrandItemSkeleton } from '../webPages-skeleton';
 import ProductVariant from '../sections/product-variant';
 
@@ -97,6 +98,8 @@ export default function SectionView({ id }) {
         return <WideContent data={section} />;
       case 'SHORT_CONTENT':
         return <ShortContent data={section} />;
+      case 'VIDEO':
+        return <VideoSection data={section} />;
       default:
         return '';
     }
