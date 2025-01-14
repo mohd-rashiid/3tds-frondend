@@ -1,3 +1,4 @@
+import { useSearchParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { useMemo, useState, useEffect, useCallback } from 'react';
 
@@ -12,7 +13,7 @@ import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 
 import { getProductState } from 'src/server/selectors/selector';
-import { fetchAllProducts } from 'src/server/slice/productSlice';
+import { fetchAllProducts, productFilterObjectState } from 'src/server/slice/productSlice';
 
 import EmptyContent from 'src/components/empty-content';
 import { useSettingsContext } from 'src/components/settings';
@@ -39,11 +40,23 @@ export default function ProductShopView() {
   const getText = useLocalizedText();
   const { productFilterObject, loading, products: productData } = useSelector(getProductState);
   const openFilters = useBoolean();
+  const [searchParams] = useSearchParams();
+  const searchQuery = searchParams?.get('search');
 
   const [showLimit, setShowLimit] = useState('20');
   const [currentPage, setCurrentPage] = useState(1);
 
   const handleShowLimit = useCallback((newValue) => setShowLimit(newValue), []);
+
+  useEffect(() => {
+    if (searchQuery) {
+      dispatch(
+        productFilterObjectState({
+          search: searchQuery,
+        })
+      );
+    }
+  }, [dispatch, searchQuery]);
 
   const modifiedFilterData = useMemo(() => {
     const modifiedObject = {
@@ -61,11 +74,14 @@ export default function ProductShopView() {
     return modifiedObject;
   }, [productFilterObject]);
 
+  console.log(productFilterObject?.search);
+  console.log(searchQuery);
+
   useEffect(() => {
     const fetchProducts = async () => {
       const credentials = {
         page: currentPage,
-        search: productFilterObject?.search,
+        search: searchQuery || productFilterObject?.search,
         limit: showLimit,
         state: {
           filter_data: modifiedFilterData,
@@ -87,6 +103,7 @@ export default function ProductShopView() {
     productFilterObject?.search,
     productFilterObject?.sort_data,
     showLimit,
+    searchQuery,
   ]);
 
   const products = productData?.products || [];
