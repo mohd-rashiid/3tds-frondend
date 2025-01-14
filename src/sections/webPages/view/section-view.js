@@ -38,24 +38,25 @@ export default function SectionView({ id }) {
   }, [dispatch, params?.id]);
 
   useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: '',
-      limit,
-      pageId: singlePage?.uid,
-      state: {
-        filter_data: {
-          is_active: true,
-          is_deleted: false,
-          platform: { $in: ['COMMON', 'WEB'] },
+    if (singlePage?.uid) {
+      const credentials = {
+        page: 1,
+        search: '',
+        limit,
+        pageId: singlePage?.uid,
+        state: {
+          filter_data: {
+            is_active: true,
+            is_deleted: false,
+            platform: { $in: ['COMMON', 'WEB'] },
+          },
+          sort_data: {
+            priority: 1,
+          },
         },
-        sort_data: {
-          priority: 1,
-        },
-      },
-    };
-
-    dispatch(fetchAllSectionForPage(credentials));
+      };
+      dispatch(fetchAllSectionForPage(credentials));
+    }
   }, [dispatch, params.id, singlePage?.uid]);
 
   // const HandleFetchNextPage = () => {
