@@ -34,8 +34,6 @@ import WebPageList from 'src/pages/WebPageList';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
-import PagesDetailsView from 'src/sections/webPages/view/web-page-details-view';
-
 const MainLayout = React.lazy(() => import('src/layouts/main'));
 const HomePage = React.lazy(() => import('src/pages/HomePage'));
 const CartPage = React.lazy(() => import('src/pages/CartPage'));
@@ -61,6 +59,7 @@ const CollectionSinglePage = React.lazy(() => import('src/pages/CollectionSingle
 const PrivacyPolicyPage = React.lazy(() => import('src/pages/legal/PrivacyPolicyPage'));
 const TermsAndConditions = React.lazy(() => import('src/pages/legal/TeamsAndCondition'));
 const OrderSinglePageScreen = React.lazy(() => import('src/pages/my-account/OrderSinglePage'));
+const Section = React.lazy(() => import('src/sections/webPages/view'));
 
 const publicRoutes = [
   {
@@ -92,7 +91,7 @@ const publicRoutes = [
       { path: 'faq', element: <FAQ /> },
 
       { path: 'pages', element: <WebPageList /> },
-      { path: 'page/:id', element: <PagesDetailsView /> },
+      { path: 'page/:id', element: <Section /> },
 
       { path: 'login', element: <LoginPage /> },
     ],
