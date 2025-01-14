@@ -10,6 +10,8 @@ import Grid from '@mui/material/Unstable_Grid2';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
+import { usePathname } from 'src/routes/hooks';
+
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 
@@ -28,6 +30,9 @@ import OspLink from 'src/components/link/osp-link';
 
 export default function Footer() {
   const getText = useLocalizedText();
+  const path = usePathname();
+
+  console.log(path);
 
   const { basicSettings } = useSelector(getSettingsState);
 
@@ -166,24 +171,24 @@ export default function Footer() {
 
   const siteName = useTranslatedText(companyDetails?.name);
 
-  console.log(_socials);
-
   const mainFooter = (
     <>
-      <Stack px={5} pb={3} pt={8}>
-        <Typography component="h1" variant="h6" color="text.secondary">
-          Shop the Best Deals at Buildex Stores - Your Trusted Online Shopping Destination in Oman
-        </Typography>
-        <Typography variant="body1" color="text.secondary" pt={0.5}>
-          Discover a seamless online shopping experience in Oman with Buildex Stores! We offer a
-          wide range of products, including electronics, gadgets, camping items, kids` toys, and
-          tools, all delivered conveniently across Oman (Incl Muscat, Salalah, Sur, Duqm, Nizwa,
-          Ibri, Sohar, Rustaq). We are committed to bringing you the best deals and discounts on
-          high-quality items. Whether you`re looking for everyday essentials or exclusive offers,
-          Buildex Stores has something for everyone. Shop now and enjoy unbeatable convenience and
-          value!
-        </Typography>
-      </Stack>
+      {path === '/' && (
+        <Stack px={5} pb={3} pt={8}>
+          <Typography component="h1" variant="h6" color="text.secondary">
+            Shop the Best Deals at Buildex Stores - Your Trusted Online Shopping Destination in Oman
+          </Typography>
+          <Typography variant="body1" color="text.secondary" pt={0.5}>
+            Discover a seamless online shopping experience in Oman with Buildex Stores! We offer a
+            wide range of products, including electronics, gadgets, camping items, kids` toys, and
+            tools, all delivered conveniently across Oman (Incl Muscat, Salalah, Sur, Duqm, Nizwa,
+            Ibri, Sohar, Rustaq). We are committed to bringing you the best deals and discounts on
+            high-quality items. Whether you`re looking for everyday essentials or exclusive offers,
+            Buildex Stores has something for everyone. Shop now and enjoy unbeatable convenience and
+            value!
+          </Typography>
+        </Stack>
+      )}
       <Box
         mt={2}
         component="footer"
@@ -326,7 +331,7 @@ export default function Footer() {
               <Typography variant="caption">
                 Designed & Developed by
                 <OspLink href="https://osperb.com/" type="EXTERNAL">
-                  <Typography variant="caption" color="#2948db" pl={0.5}>
+                  <Typography variant="caption" color="#fff" pl={0.5}>
                     osperb
                   </Typography>
                 </OspLink>
