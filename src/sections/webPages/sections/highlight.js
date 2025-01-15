@@ -8,7 +8,6 @@ import { LoadingButton } from '@mui/lab';
 import { Typography } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
-import { RouterLink } from 'src/routes/components';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -24,7 +23,6 @@ import { useCurrency } from 'src/providers/CurrencyProvider';
 import { getWebPageState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
-import OspLink from 'src/components/link/osp-link';
 import TextMaxLine from 'src/components/text-max-line';
 
 import useHandleCart from 'src/sections/cart/hooks/useHandleCart';
