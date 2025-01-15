@@ -1,52 +1,103 @@
 import PropTypes from 'prop-types';
 import parse from 'html-react-parser';
+import { useSelector } from 'react-redux';
+import { useState, useEffect } from 'react';
 
-import { Box } from '@mui/system';
-import { Grid, Typography } from '@mui/material';
+import { Box, Stack } from '@mui/system';
+import { LoadingButton } from '@mui/lab';
+import {  Typography } from '@mui/material';
+import ArrowDownwardRoundedIcon from '@mui/icons-material/ArrowDownwardRounded';
 
+import { useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
+import useLocalizedText from 'src/hooks/useLocalizedText';
 import useTranslatedText from 'src/hooks/useTranslatedText';
+import { useProductPathname } from 'src/hooks/useProductPathname';
+import useImageTransformation from 'src/hooks/useImageTransformation';
+import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCalculator';
+
+import { colors } from 'src/utils/colors';
+
+import { getWebPageState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 import TextMaxLine from 'src/components/text-max-line';
 
+import useHandleCart from 'src/sections/cart/hooks/useHandleCart';
+
 export default function Highlight({ data }) {
   console.log(data);
+  const route = useRouter();
+  const getText = useLocalizedText();
+
+  const { singlePage } = useSelector(getWebPageState);
+  const product = singlePage?.product;
+  const { productRoute } = useProductPathname(product);
+  const translatedCTA = useTranslatedText(data?.call_to_action?.text);
+  const transformedImage = useImageTransformation(data?.images[0]?.url, 'w_500');
+  const translatedText = useTranslatedText(
+    data?.images[0]?.alt_text ? data?.images[0]?.alt_text : {}
+  );
+  const { discountPercentage } = useProductOfferPriceCalculator(product);
+
   // const { screenWidth } = useScreenWidth();
-  const {  isMobile } = useScreenWidth();
+  const { isMobile } = useScreenWidth();
+  const [buyLoading, setBuyLoading] = useState(false);
+  useEffect(() => {
+    let timeoutId;
 
-  // const styles = {
-  //   typography: 'body2',
-  //   alignItems: 'center',
-  //   // color: 'text.primary',
-  //   display: 'inline-flex',
-  //   ...(disabled &&
-  //     !activeLast && {
-  //       cursor: 'default',
-  //       pointerEvents: 'none',
-  //       color: 'text.disabled',
-  //     }),
-  // };
-  // const handleWindowSizeVsSliderPreview = () => {
-  //   if (screenWidth < 480) {
-  //     return handlePreviewCount(1);
-  //   }
-  //   if (screenWidth < 640) {
-  //     return handlePreviewCount(2);
-  //   }
-  //   return handlePreviewCount(data?.carousel_count);
-  // };
+    if (buyLoading) {
+      timeoutId = setTimeout(() => {
+        setBuyLoading(false);
+      }, 5000);
+    }
 
-  // const handlePreviewCount = (maxCount) => {
-  //   if (data?.length < maxCount) {
-  //     return data?.length;
-  //   }
-  //   return maxCount;
-  // };
-  const translatedHighlightDescription = useTranslatedText(data?.description);
+    return () => {
+      clearTimeout(timeoutId);
+    };
+  }, [buyLoading]);
+
+  const { handleAddCart } = useHandleCart({ product });
+
+  const isOutOfStock = product?.stock <= 0;
+
+  const handleAddToCart = (action) => {
+    handleAddCart(1, action);
+    if (action === 'buy' && !isOutOfStock) {
+      setBuyLoading(true);
+    }
+  };
+  const handleProductView = () => {
+    route.push(productRoute);
+  };
+  const handleCTAButton = (action) => {
+    switch (action) {
+      case 'CHECKOUT':
+        return handleAddToCart('buy');
+      case 'CART':
+        return handleAddToCart();
+      case 'PRODUCT':
+        return handleProductView();
+      default:
+        return handleProductView();
+    }
+  };
+  const handleTextAlign = (textAlign) => {
+    switch (textAlign) {
+      case 'LEFT':
+        return 'left';
+      case 'RIGHT':
+        return 'right';
+      case 'CENTER':
+        return 'Center';
+      default:
+        return 'LEFT';
+    }
+  };
+  const translatedDescription = useTranslatedText(data?.description);
 
   return (
     <OspLink
@@ -54,28 +105,82 @@ export default function Highlight({ data }) {
       href={data?.link || ''}
       // sx={styles}
     >
-      <Box
-        sx={{ backgroundColor: data?.bg_color, width: '100%', display: 'flex', flexDirection: isMobile?'column':'row' }}
+      <Stack
+        height={`${data?.height}vh` || 'unset'}
+        alignItems="center"
+        gap={2}
+        sx={{
+          backgroundColor: data?.bg_color,
+          width: '100%',
+          display: 'flex',
+          flexDirection: isMobile ? 'column' : 'row',
+          color: data?.fg_color,
+        }}
       >
-        <Grid width="100%" height="100%" textAlign={data?.text_align} px={5}my='auto'>
-          <Typography color={data?.fg_color} textAlign={data?.text_align}>{TranslateName(data?.title)}</Typography>
+        <Box width={isMobile ? '100%' : '50%'}p={2}>
+          <Typography variant="h3" textAlign={handleTextAlign(data?.text_align)}>
+            {TranslateName(data?.title)}
+          </Typography>
+          {data?.description?.english && <Box>{parse(translatedDescription)}</Box>}
 
-          {parse(translatedHighlightDescription)}
-        </Grid>
-        <Grid width="100%">
+          <Stack
+        mt={1}
+        direction="row"
+        alignItems="center"
+        justifyContent="space-between"
+        spacing={0.5}
+      >
+        {discountPercentage && (
+          <Typography
+            variant="subtitle2"
+            color="#30ae4a"
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+            }}
+          >
+            <ArrowDownwardRoundedIcon
+              fontSize="small"
+              sx={{ mr: 0.6, height: '15px', width: '15px' }}
+            />
+            {discountPercentage}% {getText('off')}
+          </Typography>
+        )}
+
+        
+      </Stack>
+          {data?.call_to_action?.is_required && data?.call_to_action?.text?.english && (
+            <LoadingButton
+              loading={buyLoading}
+              disabled={isOutOfStock}
+              onClick={() => handleCTAButton(data?.call_to_action?.action)}
+              sx={{
+                backgroundColor: colors.themePrimary,
+                color: 'white',
+                '&:hover': { backgroundColor: colors.themePrimary },
+                px: 3,
+                py: 1,
+              }}
+            >
+              {translatedCTA}
+            </LoadingButton>
+          )}
+        </Box>
+    
           <Image
-            alt="highlight"
-            src={data?.images?.[0]?.url}
-            sx={{ height: 300, width: '100%' }}
+            alt={translatedText}
+            src={transformedImage}
+            sx={{ width: isMobile?'100%':'50%', height: '100%' }}
             imageStyle={{
               height: '100%',
               width: '100%',
-              maxHeight: 400,
+              // maxHeight: 400,
+              aspectRatio: 1 / 1,
+
               objectFit: 'cover',
             }}
           />
-        </Grid>
-      </Box>
+      </Stack>
     </OspLink>
   );
 }
@@ -85,7 +190,7 @@ Highlight.propTypes = {
 function TranslateName(item) {
   const HighlightTitle = useTranslatedText(item);
   return (
-    <TextMaxLine variant="h3" line={2} >
+    <TextMaxLine variant="h3" line={2}>
       {HighlightTitle}
     </TextMaxLine>
   );
