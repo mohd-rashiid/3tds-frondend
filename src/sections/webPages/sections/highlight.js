@@ -119,7 +119,7 @@ export default function Highlight({ data }) {
           backgroundColor: data?.bg_color,
           width: '100%',
           display: 'flex',
-          flexDirection: isMobile ? 'column' : 'row',
+          flexDirection: isMobile ? 'column-reverse' : 'row',
           color: data?.fg_color,
         }}
       >
@@ -252,6 +252,7 @@ export default function Highlight({ data }) {
                 '&:hover': { backgroundColor: colors.themePrimary },
                 px: 3,
                 py: 1,
+                mt:isMobile?3:1
               }}
             >
               {translatedCTA}
