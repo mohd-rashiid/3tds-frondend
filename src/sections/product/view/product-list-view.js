@@ -13,7 +13,7 @@ import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 
 import { getProductState } from 'src/server/selectors/selector';
-import { fetchAllProducts, productFilterObjectState } from 'src/server/slice/productSlice';
+import { fetchSearchProducts, productFilterObjectState } from 'src/server/slice/productSlice';
 
 import EmptyContent from 'src/components/empty-content';
 import { useSettingsContext } from 'src/components/settings';
@@ -38,10 +38,17 @@ export default function ProductShopView() {
   const isMdDown = useResponsive('down', 'md');
   const { isMobile, screenWidth } = useScreenWidth();
   const getText = useLocalizedText();
-  const { productFilterObject, loading, products: productData } = useSelector(getProductState);
+  const {
+    productFilterObject,
+    loading,
+    // products: productData,
+    searchedProduct,
+  } = useSelector(getProductState);
   const openFilters = useBoolean();
   const [searchParams] = useSearchParams();
   const searchQuery = searchParams?.get('search');
+
+  console.log(searchedProduct);
 
   const [showLimit, setShowLimit] = useState('20');
   const [currentPage, setCurrentPage] = useState(1);
@@ -74,44 +81,64 @@ export default function ProductShopView() {
     return modifiedObject;
   }, [productFilterObject]);
 
-  console.log(productFilterObject?.search);
-  console.log(searchQuery);
-  console.log(productFilterObject?.isInputChanged);
-
   useEffect(() => {
-    const fetchProducts = async () => {
-      const credentials = {
-        page: currentPage,
-        search:
+    const credentials = {
+      page: currentPage,
+      limit: showLimit,
+      state: {
+        search_text:
           productFilterObject?.isInputChanged === true
             ? productFilterObject?.search
             : searchQuery || productFilterObject?.search,
-        limit: showLimit,
-        state: {
-          filter_data: modifiedFilterData,
-          sort_data: productFilterObject?.sort_data,
-        },
-      };
-      dispatch(fetchAllProducts(credentials));
+        filter_data: modifiedFilterData,
+        sort_data: productFilterObject?.sort_data,
+      },
     };
-
-    fetchProducts();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    dispatch(fetchSearchProducts(credentials));
   }, [
     currentPage,
     dispatch,
-    modifiedFilterData?.brands,
-    modifiedFilterData?.categories,
-    modifiedFilterData?.price,
-    modifiedFilterData?.average_rating,
+    modifiedFilterData,
+    productFilterObject,
     productFilterObject?.search,
-    productFilterObject?.sort_data,
-    showLimit,
     searchQuery,
+    showLimit,
   ]);
 
-  const products = productData?.products || [];
-  const totalProducts = productData?.total;
+  // useEffect(() => {
+  //   const fetchProducts = async () => {
+  //     const credentials = {
+  //       page: currentPage,
+  //       search:
+  //         productFilterObject?.isInputChanged === true
+  //           ? productFilterObject?.search
+  //           : searchQuery || productFilterObject?.search,
+  //       limit: showLimit,
+  //       state: {
+  //         filter_data: modifiedFilterData,
+  //         sort_data: productFilterObject?.sort_data,
+  //       },
+  //     };
+  //     dispatch(fetchAllProducts(credentials));
+  //   };
+
+  //   fetchProducts();
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [
+  //   currentPage,
+  //   dispatch,
+  //   modifiedFilterData?.brands,
+  //   modifiedFilterData?.categories,
+  //   modifiedFilterData?.price,
+  //   modifiedFilterData?.average_rating,
+  //   productFilterObject?.search,
+  //   productFilterObject?.sort_data,
+  //   showLimit,
+  //   searchQuery,
+  // ]);
+
+  const products = searchedProduct?.search_products || [];
+  const totalProducts = searchedProduct?.total;
   // const productsEmpty = totalProducts <= 0;
   // const notFound = products.length === 0;
 
@@ -204,7 +231,7 @@ export default function ProductShopView() {
     return setShowNotFound(false);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [productData?.products]);
+  }, [searchedProduct?.search_products]);
 
   const renderNotFountContent = () => {
     if (showNotFound) {
