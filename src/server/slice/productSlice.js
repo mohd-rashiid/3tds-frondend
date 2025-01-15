@@ -19,9 +19,8 @@ export const fetchSearchProducts = createAsyncThunk(
   }
 );
 
-// Thunk to fetch products
-export const fetchAllBrandProducts = createAsyncThunk(
-  'product/brand/fetchProducts',
+export const fetchAllProducts = createAsyncThunk(
+  'product/fetchProducts',
   async ({ page, search, limit, state }, { rejectWithValue }) => {
     try {
       const response = await post(
@@ -38,8 +37,9 @@ export const fetchAllBrandProducts = createAsyncThunk(
   }
 );
 
-export const fetchAllProducts = createAsyncThunk(
-  'product/fetchProducts',
+// Thunk to fetch products
+export const fetchAllBrandProducts = createAsyncThunk(
+  'product/brand/fetchProducts',
   async ({ page, search, limit, state }, { rejectWithValue }) => {
     try {
       const response = await post(
