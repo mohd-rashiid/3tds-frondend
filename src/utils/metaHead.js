@@ -58,7 +58,7 @@ const MetaHead = ({ title, description, keywords, openGraph, twitter }) => {
             name="twitter:description"
             content={twitter.description || defaultMeta.description}
           />
-          <meta name="twitter:image" content={twitter.image || defaultMeta.favIcon} />
+          <meta name="twitter:image" content={twitter?.image?.url || defaultMeta.favIcon} />
         </>
       )}
 
