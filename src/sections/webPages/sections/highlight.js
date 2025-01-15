@@ -250,9 +250,9 @@ export default function Highlight({ data }) {
                 backgroundColor: colors.themePrimary,
                 color: 'white',
                 '&:hover': { backgroundColor: colors.themePrimary },
-                px: 3,
+                px: 6,
                 py: 1,
-                mt:isMobile?3:1
+                mt:isMobile?3:4.5
               }}
             >
               {translatedCTA}
