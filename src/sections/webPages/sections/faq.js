@@ -6,13 +6,12 @@ import PropTypes from 'prop-types';
 import { Box } from '@mui/system';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { Collapse, IconButton, Typography } from '@mui/material';
+import { Stack, Collapse, IconButton, Typography } from '@mui/material';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
 export default function FAQ({ data }) {
-  console.log(data);
   const getText = useLocalizedText();
   const { isMobile } = useScreenWidth();
 
@@ -49,64 +48,62 @@ export default function FAQ({ data }) {
   const [tab, setTab] = useState('');
 
   return (
-    <Box>
-      <Typography variant="h4" component="h2" mb={3} sx={{ fontSize: isMobile && '16px' }}>
-        {getText('frequently_asked_question')}
-      </Typography>
-
-      {/* <Typography variant="h4">Frequently Asked Questions</Typography> */}
-      {map(data?.faq_data, (faq, key) => (
-        <Box
-          key={key}
-          sx={{
-            marginTop: 3,
-            padding: 1,
-            border: '1px solid',
-            borderColor: 'grey.300',
-            borderRadius: 2,
-            boxShadow: 1,
-            backgroundColor: 'background.paper',
-          }}
-        >
+    <Stack px={2}>
+      <Box px={isMobile ? 2 : 0} py={isMobile ? 1 : 2} width="100%">
+        <Typography variant="h3">{getText('frequently_asked_question')}</Typography>
+        {map(data?.faq_data, (faq, key) => (
           <Box
+            key={key}
             sx={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              cursor: 'pointer',
-              padding: 1.5,
-              textTransform: 'none',
-              fontWeight: 'bold',
-              fontSize: '1rem',
-              border: 'none',
-              '&:hover': {
-                border: 'none',
-              },
+              marginTop: 3,
+              padding: 1,
+              border: '1px solid',
+              borderColor: 'grey.300',
+              borderRadius: 2,
+              boxShadow: 1,
+              backgroundColor: 'background.paper',
             }}
-            onClick={() => setTab(key)}
           >
-            <Typography variant="body1" sx={{ fontWeight: 'bold' }}>
-              {faq.question?.english}
-            </Typography>
-            <IconButton size="small">
-              {tab === key ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-            </IconButton>
-          </Box>
-          <Collapse in={tab === key}>
-            <Typography
+            <Box
               sx={{
-                marginTop: 2,
-                padding: 1,
-                fontSize: '0.95rem',
-                color: 'text.secondary',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                cursor: 'pointer',
+                padding: 1.5,
+                textTransform: 'none',
+                fontWeight: 'bold',
+                fontSize: '1rem',
+                border: 'none',
+                '&:hover': {
+                  border: 'none',
+                },
               }}
+              onClick={() => setTab(key)}
             >
-              {faq.answer?.english}
-            </Typography>
-          </Collapse>
-        </Box>
-      ))}
-    </Box>
+              <Typography variant="body1" sx={{ fontWeight: 'bold' }}>
+                {faq.question?.english}
+              </Typography>
+              <IconButton size="small">
+                {tab === key ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+              </IconButton>
+            </Box>
+            <Collapse in={tab === key}>
+              <Typography
+                sx={{
+                  marginTop: 2,
+                  padding: 1,
+                  fontSize: '0.95rem',
+                  color: 'text.secondary',
+                }}
+              >
+                {faq.answer?.english}
+              </Typography>
+            </Collapse>
+          </Box>
+        ))}
+      </Box>
+    </Stack>
   );
 }
 FAQ.propTypes = {

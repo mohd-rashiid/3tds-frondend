@@ -14,7 +14,6 @@ import { RouterLink } from 'src/routes/components';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 
 import OspLink from 'src/components/link/osp-link';
-import TextMaxLine from 'src/components/text-max-line';
 
 import ProductCardOne from 'src/sections/product/cards/product-card-one';
 
@@ -23,10 +22,23 @@ export default function ProductVariant({ data }) {
   const [showPrevArrow, setShowPrevArrow] = useState(false);
   const [showNextArrow, setShowNextArrow] = useState(false);
   const swiperRef = useRef(null);
+  const translatedTitle = useTranslatedText(data?.title);
 
   const updateArrowVisibility = (swiper) => {
     setShowPrevArrow(swiper.activeIndex > 0);
     setShowNextArrow(!swiper.isEnd);
+  };
+  const handleTextAlign = (textAlign) => {
+    switch (textAlign) {
+      case 'LEFT':
+        return 'left';
+      case 'RIGHT':
+        return 'right';
+      case 'CENTER':
+        return 'Center';
+      default:
+        return 'LEFT';
+    }
   };
   return (
     <OspLink
@@ -34,8 +46,9 @@ export default function ProductVariant({ data }) {
       href={data?.link || ''}
       // sx={styles}
     >
-      <Typography color={data?.fg_color} textAlign={data?.text_align}>
-        {TranslateName(data?.title)}
+      <Typography  variant="h4"  py={3} textAlign={handleTextAlign(data?.text_align)}>
+        {translatedTitle}
+
       </Typography>
 
       <Box sx={{ position: 'relative' }}>
@@ -119,11 +132,3 @@ export default function ProductVariant({ data }) {
 ProductVariant.propTypes = {
   data: PropTypes.any,
 };
-function TranslateName(item) {
-  const HighlightTitle = useTranslatedText(item);
-  return (
-    <TextMaxLine variant="h3" line={2}>
-      {HighlightTitle}
-    </TextMaxLine>
-  );
-}

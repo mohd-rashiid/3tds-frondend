@@ -3,17 +3,20 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 
 import { Box } from '@mui/system';
+import { Typography } from '@mui/material';
 
 import { RouterLink } from 'src/routes/components';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
+import useTranslatedText from 'src/hooks/useTranslatedText';
 
 import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 
 export default function Carousel({ data }) {
   const { screenWidth } = useScreenWidth();
-
+  const translatedTitle = useTranslatedText(data?.title);
+  console.log(data);
   const handleWindowSizeVsSliderPreview = () => {
     if (screenWidth < 480) {
       return handlePreviewCount(1);
@@ -30,14 +33,32 @@ export default function Carousel({ data }) {
     }
     return maxCount;
   };
-
+  const handleTextAlign = (textAlign) => {
+    switch (textAlign) {
+      case 'LEFT':
+        return 'left';
+      case 'RIGHT':
+        return 'right';
+      case 'CENTER':
+        return 'Center';
+      default:
+        return 'LEFT';
+    }
+  };
   return (
     <OspLink
       component={RouterLink}
       href={data?.link || ''}
       // sx={styles}
     >
-      <Box className="sub-banner-slider" sx={{ position: 'relative' }}>
+      <Typography variant="h3" py={3} px={2} textAlign={handleTextAlign(data?.text_align)}>
+        {translatedTitle}
+      </Typography>
+      <Box
+        className="sub-banner-slider"
+        height={`${data?.height}vh` || 'unset'}
+        sx={{ position: 'relative' }}
+      >
         <Swiper
           slidesPerView={handleWindowSizeVsSliderPreview()}
           autoplay={false}
