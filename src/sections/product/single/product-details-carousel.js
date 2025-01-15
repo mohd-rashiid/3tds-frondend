@@ -1,5 +1,6 @@
 import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
+import ReactPlayer from 'react-player';
 import { useSnackbar } from 'notistack';
 import { useRef, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -9,6 +10,7 @@ import { Stack } from '@mui/system';
 import Avatar from '@mui/material/Avatar';
 import { styled, useTheme } from '@mui/material/styles';
 import FavoriteIcon from '@mui/icons-material/Favorite';
+import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import { IconButton, Typography, useMediaQuery } from '@mui/material';
 import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
@@ -268,7 +270,7 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
       >
         {activeSlideItemList?.map((slide, key) => (
           <Fragment key={key}>
-            {/* {slide?.isVideo === true && slide?.src?.url ? (
+            {slide?.isVideo === true && slide?.src?.url ? (
               <div
                 style={{
                   width: '100%',
@@ -296,27 +298,27 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
                   }}
                 />
               </div>
-            ) : ( */}
-            <>
-              {slide?.src?.url ? (
-                <ProductDetailsCarouselImage slide={slide} lightbox={lightbox} />
-              ) : (
-                <Image
-                  alt="product"
-                  src="/assets/images/default/product.png"
-                  sx={{
-                    cursor: 'zoom-in',
-                    borderRadius: !isMobile && '15px',
-                    border: !isMobile && '1px solid #e9e9e9',
-                  }}
-                  imageStyle={{
-                    aspectRatio: 1 / 1,
-                    objectFit: 'contain',
-                  }}
-                />
-              )}
-            </>
-            {/* )} */}
+            ) : (
+              <>
+                {slide?.src?.url ? (
+                  <ProductDetailsCarouselImage slide={slide} lightbox={lightbox} />
+                ) : (
+                  <Image
+                    alt="product"
+                    src="/assets/images/default/product.png"
+                    sx={{
+                      cursor: 'zoom-in',
+                      borderRadius: !isMobile && '15px',
+                      border: !isMobile && '1px solid #e9e9e9',
+                    }}
+                    imageStyle={{
+                      aspectRatio: 1 / 1,
+                      objectFit: 'contain',
+                    }}
+                  />
+                )}
+              </>
+            )}
           </Fragment>
         ))}
       </Carousel>
@@ -345,7 +347,7 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
       >
         {activeSlideItemList?.map((item, index) => (
           <Fragment key={index}>
-            {/* {item?.isVideo === true && item?.src?.url ? (
+            {item?.isVideo === true && item?.src?.url ? (
               <Box sx={{ px: 0.5, position: 'relative' }} mb={2}>
                 <Avatar
                   alt="alt"
@@ -378,16 +380,16 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
                   <PlayCircleIcon sx={{ color: '#cb0001' }} />
                 </Box>
               </Box>
-            ) : ( */}
-            <Box key={item?.src?.public_id} sx={{ px: 0.5 }} mb={2}>
-              <ThumbImageComp
-                item={item}
-                carouselLarge={carouselLarge}
-                index={index}
-                theme={theme}
-              />
-            </Box>
-            {/* )} */}
+            ) : (
+              <Box key={item?.src?.public_id} sx={{ px: 0.5 }} mb={2}>
+                <ThumbImageComp
+                  item={item}
+                  carouselLarge={carouselLarge}
+                  index={index}
+                  theme={theme}
+                />
+              </Box>
+            )}
           </Fragment>
         ))}
       </Carousel>
