@@ -12,11 +12,16 @@ export default function BrandPage() {
         openGraph={{
           title: 'Shop Top Brands',
           description: 'Browse top brands and find the best deals on quality products at Buildex.',
+          image: {
+            url: '/assets/images/logs/favIcon.png',
+          },
         }}
         twitter={{
           title: 'Shop Top Brands',
           description: 'Browse top brands and find the best deals on quality products at Buildex.',
-          image: '/assets/images/logs/favIcon.png',
+          image: {
+            url: '/assets/images/logs/favIcon.png',
+          },
         }}
       />
       <BrandListView />

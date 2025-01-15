@@ -16,12 +16,17 @@ export default function HomePage() {
           title: 'Buildex Stores - Your Premier Online Shopping Destination in Oman',
           description:
             'Shop at Buildex Stores for a wide selection of electronics, gadgets, camping items, kids toys, and tools. Enjoy fast delivery across Oman and unbeatable deals and discounts. Experience seamless online shopping today!',
+          image: {
+            url: '/assets/images/logs/favIcon.png',
+          },
         }}
         twitter={{
           title: 'Buildex Stores - Your Premier Online Shopping Destination in Oman',
           description:
             'Shop at Buildex Stores for a wide selection of electronics, gadgets, camping items, kids toys, and tools. Enjoy fast delivery across Oman and unbeatable deals and discounts. Experience seamless online shopping today!',
-          image: '/assets/images/logs/favIcon.png',
+          image: {
+            url: '/assets/images/logs/favIcon.png',
+          },
         }}
       />
       <Home />
