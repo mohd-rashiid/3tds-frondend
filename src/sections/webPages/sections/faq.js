@@ -6,7 +6,7 @@ import PropTypes from 'prop-types';
 import { Box } from '@mui/system';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { Collapse, IconButton, Typography } from '@mui/material';
+import { Stack, Collapse, IconButton, Typography } from '@mui/material';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
@@ -49,7 +49,9 @@ export default function FAQ({ data }) {
   const [tab, setTab] = useState('');
 
   return (
-    <Box>
+    <Stack alignItems='center'>
+
+    <Box px={isMobile ? 2 : 0} py={isMobile?1:2} width={isMobile?'100%':'50%'} >
       <Typography variant="h4" component="h2" mb={3} sx={{ fontSize: isMobile && '16px' }}>
         {getText('frequently_asked_question')}
       </Typography>
@@ -107,6 +109,7 @@ export default function FAQ({ data }) {
         </Box>
       ))}
     </Box>
+    </Stack>
   );
 }
 FAQ.propTypes = {
