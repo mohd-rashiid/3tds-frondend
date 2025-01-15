@@ -12,6 +12,7 @@ import {
   Card,
   List,
   Stack,
+  Button,
   Typography,
   IconButton,
   ListItemText,
@@ -63,8 +64,6 @@ function Searchbar({ isFullPage }) {
   const handleSingleViewClick = useCallback(() => {
     handleClose();
   }, [handleClose]);
-
-  console.log(searchQuery);
 
   const handleSearch = useCallback(
     (event) => {
@@ -118,6 +117,11 @@ function Searchbar({ isFullPage }) {
       const searchValue = event.target.value;
       route.push(`/products?search=${encodeURIComponent(searchValue)}`);
     }
+  };
+
+  const onClickViewAll = () => {
+    const searchValue = productFilterObject?.search;
+    route.push(`/products?search=${encodeURIComponent(searchValue)}`);
   };
 
   const renderSearchBar = (
@@ -181,17 +185,55 @@ function Searchbar({ isFullPage }) {
               width: '97%',
               padding: 0,
               paddingBottom: '10px',
+              borderBottomLeftRadius: ' 20px',
+              borderBottomRightRadius: ' 20px',
             }}
           >
             {notFound ? <SearchNotFound sx={{ p: 2 }} query={productFilterObject?.search} /> : ''}
 
             {search?.value && searchedProductList?.length ? (
-              <List>
-                <Scrollbar sx={{ height: 300, width: '100%', padding: '8px 0' }}>
+              <List sx={{ pb: 0 }}>
+                <Scrollbar sx={{ height: 300, width: '100%', padding: '8px 0', mb: 1 }}>
                   {searchedProductList?.map((result, index) => (
                     <ResultItem handleClick={handleSingleViewClick} product={result} key={index} />
                   ))}
                 </Scrollbar>
+                <Stack
+                  sx={{
+                    display: 'flex',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '10px 15px 0px',
+                    borderTop: '1px solid #919eab33',
+                  }}
+                  onClick={onClickViewAll}
+                >
+                  <Stack
+                    direction="row"
+                    sx={{
+                      alignItems: 'center',
+                    }}
+                  >
+                    <IconButton
+                      onClick={handleBack}
+                      sx={{
+                        mr: '5px',
+                      }}
+                    >
+                      <Iconify
+                        icon="uil:search"
+                        sx={{ color: colors.themeSecondary, height: '18px', width: '18px' }}
+                      />
+                    </IconButton>
+                    <Typography variant="body2">
+                      {`All search results for "${productFilterObject?.search}"`}
+                    </Typography>
+                  </Stack>
+                  <Button disabled variant="text" sx={{ fontWeight: '100' }} size="small">
+                    Press ENTER
+                  </Button>
+                </Stack>
               </List>
             ) : (
               ''
