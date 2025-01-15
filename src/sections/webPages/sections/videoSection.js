@@ -5,49 +5,33 @@ import { Box, Typography } from '@mui/material';
 
 import { RouterLink } from 'src/routes/components';
 
-import useLocalizedText from 'src/hooks/useLocalizedText';
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
+import useTranslatedText from 'src/hooks/useTranslatedText';
 
 import OspLink from 'src/components/link/osp-link';
-// import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
 function VideoSection({ data }) {
-  console.log('videoData', data);
-  const getText = useLocalizedText();
-//   const { isMobile } = useScreenWidth();
+  const { screenWidth } = useScreenWidth();
+  const isMobile = screenWidth < 700;
+  const translatedTitle = useTranslatedText(data?.title);
 
   return (
-    <Box sx={{ margin: '2rem 3rem 5rem 3rem', width: '95%', height: '35rem' }}>
-      <Typography variant="h3" sx={{ mb: '20px' }}>
-        {getText('check_it_out')}
+    <Box px={isMobile ? 2 : 0}>
+      <Typography py={3} variant="h3" textAlign={data?.text_align || 'left'}>
+        {translatedTitle}
       </Typography>
       <OspLink component={RouterLink} href={data?.link || ''}>
-        <Box
-          sx={{
-            width: '60%',
-            height: '70%',
-            borderRadius: '2rem',
-            overflow: 'hidden',
-            aspectRatio: '8 / 3',
-            position: 'relative',
-            cursor: 'pointer',
-            margin: ' 7rem  auto',
-          }}
-        >
+        <Box display="flex" justifyContent="center" mb={5}>
           <Vimeo
-            video={data?.video_id}
+            video={data?.video_id || ''}
             responsive
             muted
             playsInline
             autoplay
             controls
+            className="video-section"
             style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              width: '100%',
-              height: '100%',
-              objectFit: 'contain',
-              pointerEvents: 'none',
+              width: isMobile ? '100%' : '60%',
             }}
           />
         </Box>

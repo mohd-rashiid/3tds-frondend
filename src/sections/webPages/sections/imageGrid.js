@@ -38,31 +38,18 @@ export default function ImageGrid({ data }) {
         <Box
           display="grid"
           gridTemplateColumns={{
-            xs: `repeat(${gridSize?.sm}, 1fr)`,
-            sm: `repeat(${gridSize?.sm}, 1fr)`,
-            md: `repeat(${gridSize?.lg}, 1fr)`,
-            //   lg: `repeat(${gridSize?.lg || 1}, 1fr)`,
-            // sm: `repeat(${gridSize?.sm || 2}, 1fr)`,
+            xs: `repeat(${gridSize?.sm || '2'}, 1fr)`,
+            sm: `repeat(${gridSize?.sm || '2'}, 1fr)`,
+            md: `repeat(${gridSize?.lg || '4'}, 1fr)`,
           }}
         >
           {data?.images?.map((item, key) => (
-            <Box
-              sx={{
-                width: '100%',
-                overflow: 'hidden',
-                display: 'flex',
-                flexDirection: 'row',
-                // flexWrap: 'wrap',
-              }}
-            >
+            <Box key={key}>
               <Image
                 alt="image-grid"
                 src={item?.url}
-                // sx={{ width: '100%' }}
                 imageStyle={{
-                  height: '100%',
-                  width: '100%',
-                  maxHeight: 400,
+                  aspectRatio: 1 / 1,
                   objectFit: 'cover',
                 }}
               />

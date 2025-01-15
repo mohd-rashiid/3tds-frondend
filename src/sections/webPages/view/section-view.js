@@ -7,6 +7,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Box, Stack } from '@mui/material';
 import Container from '@mui/material/Container';
 
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
+
 import { getWebPageState } from 'src/server/selectors/selector';
 import { fetchAllPageSingleView, fetchAllSectionForPage } from 'src/server/slice/webPagesSlice';
 
@@ -26,6 +28,7 @@ export default function SectionView({ id }) {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
   const params = useParams();
+  const { screenWidth } = useScreenWidth();
 
   const { singlePage, loading, sections } = useSelector(getWebPageState);
   const [allSections, setAllSections] = useState([]);
@@ -105,8 +108,13 @@ export default function SectionView({ id }) {
     }
   };
 
+  const getMarginTop = () => {
+    if (screenWidth < 1200) return 10;
+    return 0;
+  };
+
   return (
-    <Box>
+    <Box mt={getMarginTop()}>
       <Container
         className="padding-zero"
         maxWidth={settings.themeStretch ? false : 'xl'}

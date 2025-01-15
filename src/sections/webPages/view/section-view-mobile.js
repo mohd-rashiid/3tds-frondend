@@ -98,8 +98,8 @@ export default function SectionViewMobile({ id }) {
         return <WideContent data={section} />;
       case 'SHORT_CONTENT':
         return <ShortContent data={section} />;
-        case 'VIDEO':
-          return <VideoSection data={section} />;
+      case 'VIDEO':
+        return <VideoSection data={section} />;
       default:
         return '';
     }
