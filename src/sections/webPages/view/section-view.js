@@ -7,6 +7,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Box, Stack } from '@mui/material';
 import Container from '@mui/material/Container';
 
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
+
 import { getWebPageState } from 'src/server/selectors/selector';
 import { fetchAllPageSingleView, fetchAllSectionForPage } from 'src/server/slice/webPagesSlice';
 
@@ -18,6 +20,7 @@ import Highlight from '../sections/highlight';
 import ImageGrid from '../sections/imageGrid';
 import WideContent from '../sections/wideContent';
 import ShortContent from '../sections/shortContent';
+import VideoSection from '../sections/videoSection';
 import { BrandItemSkeleton } from '../webPages-skeleton';
 import ProductVariant from '../sections/product-variant';
 
@@ -25,6 +28,7 @@ export default function SectionView({ id }) {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
   const params = useParams();
+  const { screenWidth } = useScreenWidth();
 
   const { singlePage, loading, sections } = useSelector(getWebPageState);
   const [allSections, setAllSections] = useState([]);
@@ -97,13 +101,20 @@ export default function SectionView({ id }) {
         return <WideContent data={section} />;
       case 'SHORT_CONTENT':
         return <ShortContent data={section} />;
+      case 'VIDEO':
+        return <VideoSection data={section} />;
       default:
         return '';
     }
   };
 
+  const getMarginTop = () => {
+    if (screenWidth < 1200) return 10;
+    return 0;
+  };
+
   return (
-    <Box>
+    <Box mt={getMarginTop()}>
       <Container
         className="padding-zero"
         maxWidth={settings.themeStretch ? false : 'xl'}
