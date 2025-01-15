@@ -1,16 +1,3 @@
-// // import PropTypes from 'prop-types';
-
-// import { Box, Typography } from '@mui/material';
-
-// export default function ImageGrid({ data }) {
-//   console.log('imagegridData', data);
-//   return (
-//     <Box>
-//       <Typography>imageGrid</Typography>
-//     </Box>
-//   );
-// }
-
 import PropTypes from 'prop-types';
 
 import { Box } from '@mui/system';
@@ -24,13 +11,12 @@ import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 
 export default function ImageGrid({ data }) {
-  console.log('ImageGrid', data);
   const getText = useLocalizedText();
   const gridSize = data?.grid_size;
 
   return (
     <>
-      <Typography variant="h4" textAlign="center" py={3}>
+      <Typography variant="h3" py={3} px={2}>
         {' '}
         {getText('customer_snaps')}
       </Typography>

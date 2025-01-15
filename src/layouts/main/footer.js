@@ -166,8 +166,6 @@ export default function Footer() {
 
   const siteName = useTranslatedText(companyDetails?.name);
 
-  console.log(_socials);
-
   const mainFooter = (
     <Box
       mt={2}
