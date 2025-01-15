@@ -13,11 +13,17 @@ export default function CartPage() {
           title: 'Your Shopping Cart - Buildex E-Commerce Platform',
           description:
             'Check out the items in your cart on Buildex. Complete your purchase of top-quality products from leading brands with fast and secure checkout options.',
+          image: {
+            url: '/assets/images/logs/favIcon.png',
+          },
         }}
         twitter={{
           title: 'Your Shopping Cart - Buildex E-Commerce Platform',
           description:
             'Check out the items in your cart on Buildex. Complete your purchase of top-quality products from leading brands with fast and secure checkout options.',
+          image: {
+            url: '/assets/images/logs/favIcon.png',
+          },
         }}
       />
       <CartView />

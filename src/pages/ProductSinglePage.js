@@ -7,7 +7,7 @@ import MetaHead from 'src/utils/metaHead';
 
 import { useLocales } from 'src/locales';
 import { fetchSEO } from 'src/server/slice/settingsSlice';
-import { getSettingsState } from 'src/server/selectors/selector';
+import { getSettingsState, getProductDetailsSate } from 'src/server/selectors/selector';
 
 import { ProductShopDetailsView } from 'src/sections/product/view';
 
@@ -24,6 +24,8 @@ export default function ProductSinglePage() {
 
   const { SEOData } = useSelector(getSettingsState);
 
+  const { product } = useSelector(getProductDetailsSate);
+
   useEffect(() => {
     const credentials = {
       state: { module: 'PRODUCT', module_name: id },
@@ -37,17 +39,19 @@ export default function ProductSinglePage() {
   return (
     <>
       <MetaHead
-        title={SEOData?.title?.[languageKey] || 'Products'}
-        description={SEOData?.description?.[languageKey]}
+        title={SEOData?.title?.[languageKey] || product?.name?.[languageKey]}
+        description={SEOData?.description?.[languageKey] || product?.description?.[languageKey]}
         openGraph={{
-          title: SEOData?.og_tag_title?.[languageKey] || 'Products',
-          description: SEOData?.og_tag_description?.[languageKey],
-          images: SEOData?.og_tag_image?.url,
+          title: SEOData?.og_tag_title?.[languageKey] || product?.name?.[languageKey],
+          description:
+            SEOData?.og_tag_description?.[languageKey] || product?.description?.[languageKey],
+          images: SEOData?.og_tag_image || (product?.images && product?.images[0]),
         }}
         twitter={{
-          title: SEOData?.title?.[languageKey] || 'Products',
-          description: SEOData?.og_tag_description?.[languageKey],
-          image: SEOData?.og_tag_image?.url,
+          title: SEOData?.title?.[languageKey] || product?.name?.[languageKey],
+          description:
+            SEOData?.og_tag_description?.[languageKey] || product?.description?.[languageKey],
+          image: SEOData?.og_tag_image || (product?.images && product?.images[0]),
         }}
       />
       <ProductShopDetailsView id={id} />

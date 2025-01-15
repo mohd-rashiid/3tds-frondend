@@ -45,8 +45,6 @@ export default function BrandDetailsView({ id }) {
   const { banners } = useSelector(getBannerState);
   const { brandProduct, brandProductLoading } = useSelector(getProductState);
 
-  console.log(brandProduct);
-
   useEffect(() => {
     dispatch(fetchBrandSingleView({ name: removeArrow }));
   }, [dispatch, removeArrow]);

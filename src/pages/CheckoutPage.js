@@ -13,11 +13,17 @@ export default function CheckoutPage() {
           title: 'Secure Checkout - Buildex E-Commerce Platform',
           description:
             'Complete your purchase securely with Buildex. Enjoy a seamless checkout experience with various payment options.',
+          image: {
+            url: '/assets/images/logs/favIcon.png',
+          },
         }}
         twitter={{
           title: 'Secure Checkout - Buildex E-Commerce Platform',
           description:
             'Complete your purchase securely with Buildex. Enjoy a seamless checkout experience with various payment options.',
+          image: {
+            url: '/assets/images/logs/favIcon.png',
+          },
         }}
       />
 

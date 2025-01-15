@@ -7,7 +7,7 @@ import MetaHead from 'src/utils/metaHead';
 
 import { useLocales } from 'src/locales';
 import { fetchSEO } from 'src/server/slice/settingsSlice';
-import { getSettingsState } from 'src/server/selectors/selector';
+import { getSettingsState, getCategoriesState } from 'src/server/selectors/selector';
 
 import CategorySingleView from 'src/sections/category/view/category-detail-view';
 
@@ -18,6 +18,8 @@ export default function CategorySinglePage() {
   const { currentLang } = useLocales();
 
   const { SEOData } = useSelector(getSettingsState);
+
+  const { categoryDetails } = useSelector(getCategoriesState);
 
   useEffect(() => {
     const credentials = {
@@ -32,17 +34,21 @@ export default function CategorySinglePage() {
   return (
     <>
       <MetaHead
-        title={SEOData?.title?.[languageKey] || 'Top Categories'}
-        description={SEOData?.description?.[languageKey]}
+        title={SEOData?.title?.[languageKey] || categoryDetails?.name?.[languageKey]}
+        description={
+          SEOData?.description?.[languageKey] || categoryDetails?.description?.[languageKey]
+        }
         openGraph={{
-          title: SEOData?.og_tag_title?.[languageKey] || 'Top Categories',
-          description: SEOData?.og_tag_description?.[languageKey],
-          images: SEOData?.og_tag_image?.url,
+          title: SEOData?.og_tag_title?.[languageKey] || categoryDetails?.name?.[languageKey],
+          description:
+            SEOData?.og_tag_description?.[languageKey] ||
+            categoryDetails?.description?.[languageKey],
+          images: SEOData?.og_tag_image || categoryDetails?.logo,
         }}
         twitter={{
-          title: SEOData?.title?.[languageKey] || 'Top Categories',
+          title: SEOData?.title?.[languageKey] || categoryDetails?.name?.[languageKey],
           description: SEOData?.og_tag_description?.[languageKey],
-          image: SEOData?.og_tag_image?.url,
+          image: SEOData?.og_tag_image || categoryDetails?.logo,
         }}
       />
 
