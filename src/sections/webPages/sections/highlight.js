@@ -5,8 +5,7 @@ import { useState, useEffect } from 'react';
 
 import { Box, Stack } from '@mui/system';
 import { LoadingButton } from '@mui/lab';
-import {  Typography } from '@mui/material';
-import ArrowDownwardRoundedIcon from '@mui/icons-material/ArrowDownwardRounded';
+import { Typography } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
@@ -15,11 +14,13 @@ import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import { useProductPathname } from 'src/hooks/useProductPathname';
+import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCalculator';
 
 import { colors } from 'src/utils/colors';
 
+import { useCurrency } from 'src/providers/CurrencyProvider';
 import { getWebPageState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
@@ -31,20 +32,28 @@ import useHandleCart from 'src/sections/cart/hooks/useHandleCart';
 export default function Highlight({ data }) {
   console.log(data);
   const route = useRouter();
-  const getText = useLocalizedText();
-
   const { singlePage } = useSelector(getWebPageState);
   const product = singlePage?.product;
+  console.log('product', product);
+  const getText = useLocalizedText();
+  const { currency } = useCurrency();
+  const { isMobile, screenWidth } = useScreenWidth();
+
+  const currencyConversionPrice = useCurrencyConversion(product?.price);
+  const { discountPercentage, offerPrice } = useProductOfferPriceCalculator(product);
+  console.log('discountPercentage', discountPercentage);
+  console.log('offerPrice', offerPrice);
+  const currencyConversionOfferPrice = useCurrencyConversion(offerPrice);
+
   const { productRoute } = useProductPathname(product);
   const translatedCTA = useTranslatedText(data?.call_to_action?.text);
   const transformedImage = useImageTransformation(data?.images[0]?.url, 'w_500');
   const translatedText = useTranslatedText(
     data?.images[0]?.alt_text ? data?.images[0]?.alt_text : {}
   );
-  const { discountPercentage } = useProductOfferPriceCalculator(product);
+  const translateCurrencyText = useTranslatedText(currency?.title);
 
   // const { screenWidth } = useScreenWidth();
-  const { isMobile } = useScreenWidth();
   const [buyLoading, setBuyLoading] = useState(false);
   useEffect(() => {
     let timeoutId;
@@ -98,7 +107,6 @@ export default function Highlight({ data }) {
     }
   };
   const translatedDescription = useTranslatedText(data?.description);
-
   return (
     <OspLink
       component={RouterLink}
@@ -117,38 +125,124 @@ export default function Highlight({ data }) {
           color: data?.fg_color,
         }}
       >
-        <Box width={isMobile ? '100%' : '50%'}p={2}>
+        <Box width={isMobile ? '100%' : '50%'} p={2}>
           <Typography variant="h3" textAlign={handleTextAlign(data?.text_align)}>
             {TranslateName(data?.title)}
           </Typography>
           {data?.description?.english && <Box>{parse(translatedDescription)}</Box>}
-
           <Stack
-        mt={1}
-        direction="row"
-        alignItems="center"
-        justifyContent="space-between"
-        spacing={0.5}
-      >
-        {discountPercentage && (
-          <Typography
-            variant="subtitle2"
-            color="#30ae4a"
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-            }}
+            sx={{ flexDirection: 'row', alignItems: 'end' }}
+            spacing={screenWidth < 600 ? 0.5 : 1}
           >
-            <ArrowDownwardRoundedIcon
-              fontSize="small"
-              sx={{ mr: 0.6, height: '15px', width: '15px' }}
-            />
-            {discountPercentage}% {getText('off')}
-          </Typography>
-        )}
+            <Typography
+              variant="subtitle2"
+              sx={{
+                fontWeight: 400,
+                color:'black',
+                fontSize: isMobile ? '16px' : '16px',
+                // marginBottom: isMobile ? '-4px' : '-2px',
+                lineHeight: '22px',
+              }}
+            >
+              {translateCurrencyText}
+            </Typography>
 
-        
-      </Stack>
+            <Typography
+              variant="h4"
+              sx={{
+                color:'black',
+                fontSize: isMobile && '22px',
+                // marginTop: isMobile && '-5px',
+                // marginBottom: '-5px',
+                lineHeight: isMobile ? '25px' : '28px',
+              }}
+            >
+              {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
+            </Typography>
+
+            {offerPrice && offerPrice < product?.price && (
+              <Box
+                // component="span"
+                sx={{
+                  color: 'text.black',
+                  textDecoration: 'line-through',
+                  mr: 0.5,
+                  lineHeight: 'normal',
+                }}
+              >
+                <Typography
+                  variant="subtitle1"
+                  sx={{
+                    fontSize: isMobile && '14px',
+                  }}
+                >
+                  {currencyConversionPrice}
+                </Typography>
+              </Box>
+            )}
+
+            {discountPercentage && (
+              <Typography
+                mx={1}
+                variant="subtitle1"
+                sx={{ color: colors.themeGreen, fontWeight: 700 }}
+              >
+                {discountPercentage}% {getText('off')}
+              </Typography>
+            )}
+          </Stack>
+          {/* <Stack direction="row" alignItems="center" spacing={0.5}>
+            <Typography variant="caption" color="black" sx={{ fontSize: '14px' }}>
+              {translateCurrencyText}
+            </Typography>
+            <Typography
+              variant="subtitle2"
+              color="black"
+              sx={{ fontSize: '16px', fontWeight: 700 }}
+            >
+              {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
+            </Typography>
+
+            {offerPrice && offerPrice < product?.price ? (
+              <Box
+                component="span"
+                sx={{
+                  color: 'text.disabled',
+                  textDecoration: 'line-through',
+                  fontSize: '14px',
+                  fontWeight: 400,
+                }}
+              >
+                {currencyConversionPrice}
+              </Box>
+            ) : (
+              ''
+            )}
+          </Stack>
+          <Stack
+            mt={1}
+            direction="row"
+            alignItems="center"
+            justifyContent="space-between"
+            spacing={0.5}
+          >
+            {discountPercentage && (
+              <Typography
+                variant="subtitle2"
+                color="#30ae4a"
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                }}
+              >
+                <ArrowDownwardRoundedIcon
+                  fontSize="small"
+                  sx={{ mr: 0.6, height: '15px', width: '15px' }}
+                />
+                {discountPercentage}% {getText('off')}
+              </Typography>
+            )}
+          </Stack> */}
           {data?.call_to_action?.is_required && data?.call_to_action?.text?.english && (
             <LoadingButton
               loading={buyLoading}
@@ -166,20 +260,20 @@ export default function Highlight({ data }) {
             </LoadingButton>
           )}
         </Box>
-    
-          <Image
-            alt={translatedText}
-            src={transformedImage}
-            sx={{ width: isMobile?'100%':'50%', height: '100%' }}
-            imageStyle={{
-              height: '100%',
-              width: '100%',
-              // maxHeight: 400,
-              aspectRatio: 1 / 1,
 
-              objectFit: 'cover',
-            }}
-          />
+        <Image
+          alt={translatedText}
+          src={transformedImage}
+          sx={{ width: isMobile ? '100%' : '50%', height: '100%' }}
+          imageStyle={{
+            height: '100%',
+            width: '100%',
+            // maxHeight: 400,
+            aspectRatio: 1 / 1,
+
+            objectFit: 'cover',
+          }}
+        />
       </Stack>
     </OspLink>
   );
