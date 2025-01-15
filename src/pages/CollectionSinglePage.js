@@ -38,12 +38,12 @@ export default function CollectionSinglePage() {
         openGraph={{
           title: SEOData?.og_tag_title?.[languageKey] || 'Top Categories',
           description: SEOData?.og_tag_description?.[languageKey],
-          images: SEOData?.og_tag_image?.url,
+          images: SEOData?.og_tag_image,
         }}
         twitter={{
           title: SEOData?.title?.[languageKey] || 'Top Categories',
           description: SEOData?.og_tag_description?.[languageKey],
-          image: SEOData?.og_tag_image?.url,
+          image: SEOData?.og_tag_image,
         }}
       />
       <CollectionDetailsView id={id} />

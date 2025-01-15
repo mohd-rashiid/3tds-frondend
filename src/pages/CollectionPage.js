@@ -13,11 +13,17 @@ export default function CollectionPage() {
           title: 'Explore Our Collection - Buildex E-Commerce Platform',
           description:
             'Discover a wide range of products in our collection. Find the best deals and enjoy seamless shopping experience with Buildex.',
+          image: {
+            url: '/assets/images/logs/favIcon.png',
+          },
         }}
         twitter={{
           title: 'Explore Our Collection - Buildex E-Commerce Platform',
           description:
             'Discover a wide range of products in our collection. Find the best deals and enjoy seamless shopping experience with Buildex.',
+          image: {
+            url: '/assets/images/logs/favIcon.png',
+          },
         }}
       />
       <CollectionListView />
