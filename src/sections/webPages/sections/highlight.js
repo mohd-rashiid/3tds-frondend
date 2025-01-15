@@ -108,11 +108,11 @@ export default function Highlight({ data }) {
   };
   const translatedDescription = useTranslatedText(data?.description);
   return (
-    <OspLink
-      component={RouterLink}
-      href={data?.link || ''}
-      // sx={styles}
-    >
+    // <OspLink
+    //   component={RouterLink}
+    //   href={data?.link || ''}
+    //   // sx={styles}
+    // >
       <Stack
         height={`${data?.height}vh` || 'unset'}
         alignItems="center"
@@ -275,7 +275,7 @@ export default function Highlight({ data }) {
           }}
         />
       </Stack>
-    </OspLink>
+    // </OspLink>
   );
 }
 Highlight.propTypes = {
