@@ -28,20 +28,17 @@ import TextMaxLine from 'src/components/text-max-line';
 import useHandleCart from 'src/sections/cart/hooks/useHandleCart';
 
 export default function Highlight({ data }) {
-  console.log(data);
   const route = useRouter();
   const { singlePage } = useSelector(getWebPageState);
   const product = singlePage?.product;
-  console.log('product', product);
   const getText = useLocalizedText();
   const { currency } = useCurrency();
   const { isMobile, screenWidth } = useScreenWidth();
 
   const currencyConversionPrice = useCurrencyConversion(product?.price);
   const { discountPercentage, offerPrice } = useProductOfferPriceCalculator(product);
-  console.log('discountPercentage', discountPercentage);
-  console.log('offerPrice', offerPrice);
   const currencyConversionOfferPrice = useCurrencyConversion(offerPrice);
+  const translateCurrencyText = useTranslatedText(currency?.title);
 
   const { productRoute } = useProductPathname(product);
   const translatedCTA = useTranslatedText(data?.call_to_action?.text);
@@ -49,20 +46,16 @@ export default function Highlight({ data }) {
   const translatedText = useTranslatedText(
     data?.images[0]?.alt_text ? data?.images[0]?.alt_text : {}
   );
-  const translateCurrencyText = useTranslatedText(currency?.title);
 
-  // const { screenWidth } = useScreenWidth();
   const [buyLoading, setBuyLoading] = useState(false);
+
   useEffect(() => {
     let timeoutId;
-    // const { screenWidth } = useScreenWidth();
-
     if (buyLoading) {
       timeoutId = setTimeout(() => {
         setBuyLoading(false);
       }, 5000);
     }
-
     return () => {
       clearTimeout(timeoutId);
     };
@@ -251,15 +244,15 @@ export default function Highlight({ data }) {
               backgroundColor: colors.themePrimary,
               color: 'white',
               '&:hover': { backgroundColor: colors.themePrimary },
-              px: 3,
+              px: 6,
               py: 1,
+              mt: isMobile ? 3 : 4.5,
             }}
           >
             {translatedCTA}
           </LoadingButton>
         )}
       </Box>
-
       <Image
         alt={translatedText}
         src={transformedImage}

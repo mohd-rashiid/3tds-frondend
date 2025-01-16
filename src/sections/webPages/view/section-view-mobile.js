@@ -17,6 +17,7 @@ import Carousel from '../sections/carousel';
 import Highlight from '../sections/highlight';
 import ImageGrid from '../sections/imageGrid';
 import WideContent from '../sections/wideContent';
+import Testimonial from '../sections/testimonial';
 import ShortContent from '../sections/shortContent';
 import VideoSection from '../sections/videoSection';
 import { BrandItemSkeleton } from '../webPages-skeleton';
@@ -100,6 +101,8 @@ export default function SectionViewMobile({ id }) {
         return <ShortContent data={section} />;
       case 'VIDEO':
         return <VideoSection data={section} />;
+      case 'TESTIMONIAL':
+        return <Testimonial data={section} />;
       default:
         return '';
     }
