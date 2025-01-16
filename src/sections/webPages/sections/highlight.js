@@ -55,6 +55,7 @@ export default function Highlight({ data }) {
   const [buyLoading, setBuyLoading] = useState(false);
   useEffect(() => {
     let timeoutId;
+    // const { screenWidth } = useScreenWidth();
 
     if (buyLoading) {
       timeoutId = setTimeout(() => {
@@ -111,85 +112,85 @@ export default function Highlight({ data }) {
     //   href={data?.link || ''}
     //   // sx={styles}
     // >
-      <Stack
-        height={`${data?.height}vh` || 'unset'}
-        alignItems="center"
-        gap={2}
-        sx={{
-          backgroundColor: data?.bg_color,
-          width: '100%',
-          display: 'flex',
-          flexDirection: isMobile ? 'column-reverse' : 'row',
-          color: data?.fg_color,
-        }}
-      >
-        <Box width={isMobile ? '100%' : '50%'} p={2}>
-          <Typography variant="h3" textAlign={handleTextAlign(data?.text_align)}>
-            {TranslateName(data?.title)}
-          </Typography>
-          {data?.description?.english && <Box>{parse(translatedDescription)}</Box>}
-          <Stack
-            sx={{ flexDirection: 'row', alignItems: 'end' }}
-            spacing={screenWidth < 600 ? 0.5 : 1}
+    <Stack
+      height={`${data?.height}vh` || 'unset'}
+      alignItems="center"
+      gap={2}
+      sx={{
+        backgroundColor: data?.bg_color,
+        width: '100%',
+        display: 'flex',
+        flexDirection: isMobile ? 'column' : 'row',
+        color: data?.fg_color,
+      }}
+    >
+      <Box width={isMobile ? '100%' : '50%'} p={2}>
+        <Typography variant="h3" textAlign={handleTextAlign(data?.text_align)}>
+          {TranslateName(data?.title)}
+        </Typography>
+        {data?.description?.english && <Box>{parse(translatedDescription)}</Box>}
+        <Stack
+          sx={{ flexDirection: 'row', alignItems: 'end' }}
+          spacing={screenWidth < 600 ? 0.5 : 1}
+        >
+          <Typography
+            variant="subtitle2"
+            sx={{
+              fontWeight: 400,
+              color: 'black',
+              fontSize: isMobile ? '16px' : '16px',
+              // marginBottom: isMobile ? '-4px' : '-2px',
+              lineHeight: '22px',
+            }}
           >
-            <Typography
-              variant="subtitle2"
+            {translateCurrencyText}
+          </Typography>
+
+          <Typography
+            variant="h4"
+            sx={{
+              color: 'black',
+              fontSize: isMobile && '22px',
+              // marginTop: isMobile && '-5px',
+              // marginBottom: '-5px',
+              lineHeight: isMobile ? '25px' : '28px',
+            }}
+          >
+            {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
+          </Typography>
+
+          {offerPrice && offerPrice < product?.price && (
+            <Box
+              // component="span"
               sx={{
-                fontWeight: 400,
-                color:'black',
-                fontSize: isMobile ? '16px' : '16px',
-                // marginBottom: isMobile ? '-4px' : '-2px',
-                lineHeight: '22px',
+                color: 'text.black',
+                textDecoration: 'line-through',
+                mr: 0.5,
+                lineHeight: 'normal',
               }}
             >
-              {translateCurrencyText}
-            </Typography>
-
-            <Typography
-              variant="h4"
-              sx={{
-                color:'black',
-                fontSize: isMobile && '22px',
-                // marginTop: isMobile && '-5px',
-                // marginBottom: '-5px',
-                lineHeight: isMobile ? '25px' : '28px',
-              }}
-            >
-              {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
-            </Typography>
-
-            {offerPrice && offerPrice < product?.price && (
-              <Box
-                // component="span"
+              <Typography
+                variant="subtitle1"
                 sx={{
-                  color: 'text.black',
-                  textDecoration: 'line-through',
-                  mr: 0.5,
-                  lineHeight: 'normal',
+                  fontSize: isMobile && '14px',
                 }}
               >
-                <Typography
-                  variant="subtitle1"
-                  sx={{
-                    fontSize: isMobile && '14px',
-                  }}
-                >
-                  {currencyConversionPrice}
-                </Typography>
-              </Box>
-            )}
-
-            {discountPercentage && (
-              <Typography
-                mx={1}
-                variant="subtitle1"
-                sx={{ color: colors.themeGreen, fontWeight: 700 }}
-              >
-                {discountPercentage}% {getText('off')}
+                {currencyConversionPrice}
               </Typography>
-            )}
-          </Stack>
-          {/* <Stack direction="row" alignItems="center" spacing={0.5}>
+            </Box>
+          )}
+
+          {discountPercentage && (
+            <Typography
+              mx={1}
+              variant="subtitle1"
+              sx={{ color: colors.themeGreen, fontWeight: 700 }}
+            >
+              {discountPercentage}% {getText('off')}
+            </Typography>
+          )}
+        </Stack>
+        {/* <Stack direction="row" alignItems="center" spacing={0.5}>
             <Typography variant="caption" color="black" sx={{ fontSize: '14px' }}>
               {translateCurrencyText}
             </Typography>
@@ -259,21 +260,20 @@ export default function Highlight({ data }) {
             </LoadingButton>
           )}
         </Box>
+      <Image
+        alt={translatedText}
+        src={transformedImage}
+        sx={{ width: isMobile ? '100%' : '50%', height: '100%' }}
+        imageStyle={{
+          height: '100%',
+          width: '100%',
+          // maxHeight: 400,
+          aspectRatio: 1 / 1,
 
-        <Image
-          alt={translatedText}
-          src={transformedImage}
-          sx={{ width: isMobile ? '100%' : '50%', height: '100%' }}
-          imageStyle={{
-            height: '100%',
-            width: '100%',
-            // maxHeight: 400,
-            aspectRatio: 1 / 1,
-
-            objectFit: 'cover',
-          }}
-        />
-      </Stack>
+          objectFit: 'cover',
+        }}
+      />
+    </Stack>
     // </OspLink>
   );
 }

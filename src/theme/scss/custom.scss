@@ -639,4 +639,81 @@ footer div div {
   }
 }
 
+.customerReview {
+  .swiper-wrapper {
+    display: flex !important;
+  }
+}
+
+.customerReview {
+  .swiper-slide-active {
+    .review-slide {
+      // max-height: 340px;
+      background: rgba(123, 0, 99, 0.06);
+      border-radius: 73px;
+      transform: scale(1);
+      @media screen and (max-width: 768px) {
+        border-radius: 40px;
+      }
+    }
+  }
+  // margin-top: 5rem;
+  // margin-bottom: 5rem;
+  h4 {
+    font-family: 'Ding';
+    font-weight: 400;
+    font-size: 38.5939px;
+    line-height: 116.5%;
+    display: flex;
+    align-items: center;
+    letter-spacing: -0.01em;
+    color: #7b0063;
+    margin: 0 8rem;
+    margin-bottom: 5rem;
+    @media screen and (max-width: 768px) {
+      font-size: 38.5939px;
+      text-align: center;
+      width: 90%;
+      margin: auto;
+      margin-bottom: 30px;
+    }
+  }
+  .review-slide {
+    background: rgba(123, 0, 99, 0.06);
+    border-radius: 5%;
+    transform: scale(1);
+    @media screen and (max-width: 768px) {
+      border-radius: 40px;
+    }
+  }
+  .review-slide {
+    background: rgba(244, 244, 244, 0.65);
+    border-radius: 35.0962px;
+    padding: 50px;
+    text-align: center;
+    transform: scale(0.788);
+    transition: all ease-in-out 0.3s;
+    Avathar {
+      width: 70px;
+      height: 70px;
+    }
+
+    @media screen and (max-width: 768px) {
+      h4 {
+        font-size: 13.5px;
+      }
+      p {
+        font-size: 13px;
+      }
+      .review-slide {
+        padding: 20px !important;
+        img {
+          width: 30px;
+          height: 30px;
+        }
+      }
+    }
+  }
+}
+
 // shibili end //
