@@ -23,6 +23,7 @@ import { useRouter, usePathname } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import useLocalizedText from 'src/hooks/useLocalizedText';
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import { useProductPathname } from 'src/hooks/useProductPathname';
 import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
@@ -51,6 +52,7 @@ function Searchbar({ isFullPage }) {
   const [searchParams] = useSearchParams();
   const { productFilterObject, searchedProduct } = useSelector(getProductState);
   const searchQuery = searchParams?.get('search');
+  const { isMobile } = useScreenWidth();
 
   const handleClose = useCallback(() => {
     search.onFalse();
@@ -138,7 +140,11 @@ function Searchbar({ isFullPage }) {
         ) : (
           <Iconify
             icon="uil:search"
-            sx={{ color: colors.themeSecondary, height: '25px', width: '25px' }}
+            sx={{
+              color: colors.themeSecondary,
+              height: isMobile ? '20px' : '25px',
+              width: isMobile ? '20px' : '25px',
+            }}
           />
         )
       }
@@ -148,7 +154,7 @@ function Searchbar({ isFullPage }) {
       sx={{
         backgroundColor: '#fff',
         borderRadius: '4px',
-        padding: '7px 10px',
+        padding: isMobile ? '3px 10px' : '7px 10px',
       }}
     />
   );
@@ -170,6 +176,45 @@ function Searchbar({ isFullPage }) {
   );
 
   const path = usePathname();
+
+  const searchInformation = (
+    <Stack
+      sx={{
+        display: 'flex',
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        padding: '10px 15px 0px',
+        borderTop: '1px solid #919eab33',
+      }}
+      onClick={onClickViewAll}
+    >
+      <Stack
+        direction="row"
+        sx={{
+          alignItems: 'center',
+        }}
+      >
+        <IconButton
+          onClick={handleBack}
+          sx={{
+            mr: '5px',
+          }}
+        >
+          <Iconify
+            icon="uil:search"
+            sx={{ color: colors.themeSecondary, height: '18px', width: '18px' }}
+          />
+        </IconButton>
+        <Typography variant="body2">
+          {`All search results for "${productFilterObject?.search}"`}
+        </Typography>
+      </Stack>
+      <Button disabled variant="text" sx={{ fontWeight: '100' }} size="small">
+        Press ENTER
+      </Button>
+    </Stack>
+  );
 
   const renderNormalSearchComp = (
     <Box sx={{ flex: 1, p: 0, px: '10px', position: 'relative' }}>
@@ -198,42 +243,7 @@ function Searchbar({ isFullPage }) {
                     <ResultItem handleClick={handleSingleViewClick} product={result} key={index} />
                   ))}
                 </Scrollbar>
-                <Stack
-                  sx={{
-                    display: 'flex',
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    padding: '10px 15px 0px',
-                    borderTop: '1px solid #919eab33',
-                  }}
-                  onClick={onClickViewAll}
-                >
-                  <Stack
-                    direction="row"
-                    sx={{
-                      alignItems: 'center',
-                    }}
-                  >
-                    <IconButton
-                      onClick={handleBack}
-                      sx={{
-                        mr: '5px',
-                      }}
-                    >
-                      <Iconify
-                        icon="uil:search"
-                        sx={{ color: colors.themeSecondary, height: '18px', width: '18px' }}
-                      />
-                    </IconButton>
-                    <Typography variant="body2">
-                      {`All search results for "${productFilterObject?.search}"`}
-                    </Typography>
-                  </Stack>
-                  <Button disabled variant="text" sx={{ fontWeight: '100' }} size="small">
-                    Press ENTER
-                  </Button>
-                </Stack>
+                {searchInformation}
               </List>
             ) : (
               ''
@@ -250,9 +260,12 @@ function Searchbar({ isFullPage }) {
         <Box>
           {renderFullPageSearch}
           {productFilterObject?.search && searchedProductList?.length ? (
-            searchedProductList?.map((result, index) => (
-              <ResultItem handleClick={handleSingleViewClick} product={result} key={index} />
-            ))
+            <>
+              {searchedProductList?.map((result, index) => (
+                <ResultItem handleClick={handleSingleViewClick} product={result} key={index} />
+              ))}
+              {searchInformation}
+            </>
           ) : (
             <EmptyContent description="No results were found for this keyword." />
           )}
