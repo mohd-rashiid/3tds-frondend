@@ -242,24 +242,24 @@ export default function Highlight({ data }) {
               </Typography>
             )}
           </Stack> */}
-        {data?.call_to_action?.is_required && data?.call_to_action?.text?.english && (
-          <LoadingButton
-            loading={buyLoading}
-            disabled={isOutOfStock}
-            onClick={() => handleCTAButton(data?.call_to_action?.action)}
-            sx={{
-              backgroundColor: colors.themePrimary,
-              color: 'white',
-              '&:hover': { backgroundColor: colors.themePrimary },
-              px: 3,
-              py: 1,
-            }}
-          >
-            {translatedCTA}
-          </LoadingButton>
-        )}
-      </Box>
-
+          {data?.call_to_action?.is_required && data?.call_to_action?.text?.english && (
+            <LoadingButton
+              loading={buyLoading}
+              disabled={isOutOfStock}
+              onClick={() => handleCTAButton(data?.call_to_action?.action)}
+              sx={{
+                backgroundColor: colors.themePrimary,
+                color: 'white',
+                '&:hover': { backgroundColor: colors.themePrimary },
+                px: 6,
+                py: 1,
+                mt:isMobile?3:4.5
+              }}
+            >
+              {translatedCTA}
+            </LoadingButton>
+          )}
+        </Box>
       <Image
         alt={translatedText}
         src={transformedImage}
