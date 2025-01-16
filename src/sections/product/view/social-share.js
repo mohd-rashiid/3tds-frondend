@@ -33,7 +33,7 @@ function SocialShare({ product, isMobile }) {
       link: `https://api.whatsapp.com/send?text=${encodeURIComponent(
         `Checkout - ${translatedProductName}
         
-  ${socialProductUrl}`
+${socialProductUrl}`
       )}`,
       icon: <Iconify icon="logos:whatsapp-icon" />,
     },
