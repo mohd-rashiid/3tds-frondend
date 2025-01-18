@@ -23,8 +23,8 @@ const selectReview = (state) => state.reviews;
 export const getProductDetailsSate = createSelector([selectProductDetails], (product) => ({
   product: product?.productDetails,
   detailLoading: product?.detailLoading,
-  variantList: product?.variantList,
   variantLoading: product?.variantLoading,
+  variantSummery: product?.variantSummery,
   mainProductDetails: product?.mainProductDetails,
 }));
 

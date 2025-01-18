@@ -161,8 +161,6 @@ export default function ShippingLocation({ weighCategory }) {
         const minutesLeft = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
         const secondsLeft = Math.floor((timeDiff % (1000 * 60)) / 1000);
 
-        console.log('remainingDays', remainingDays);
-
         if (remainingDays > 1) {
           return (
             <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 0.3 }}>
@@ -209,8 +207,6 @@ export default function ShippingLocation({ weighCategory }) {
 
       if (currentHour < deliveryStartHour) {
         const timeDiff = todayDeliveryTime - currentDate;
-
-        console.log('productDeliveryDay', productDeliveryDay);
 
         if (productDeliveryDay === 1) {
           setDeliveryMessage(
