@@ -404,8 +404,6 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
     );
   }
 
-  console.log(activeSlideItemList.length);
-
   return (
     <Box
       sx={{
