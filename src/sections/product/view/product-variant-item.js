@@ -1,15 +1,22 @@
-import React from 'react';
 import PropTypes from 'prop-types';
+import React, { useState } from 'react';
+import { useSelector } from 'react-redux';
 
 import { Box, Stack } from '@mui/system';
-import { Button, Divider, Typography } from '@mui/material';
+import { Button, Divider, Typography, CircularProgress } from '@mui/material';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 
-function ProductVariantItem({ item, handleSelectedVariant, selectedVariant }) {
+import { getProductDetailsSate } from 'src/server/selectors/selector';
+
+function ProductVariantItem({ item, handleSelectedVariant }) {
   const { isMobile, screenWidth } = useScreenWidth();
-  const variantName = useTranslatedText(item?.product_variation?.title);
+  const { variantLoading } = useSelector(getProductDetailsSate);
+
+  const variantName = useTranslatedText(item?.title);
+
+  const [selectedItemId, setSelectedItemId] = useState('');
 
   return (
     <div>
@@ -19,10 +26,9 @@ function ProductVariantItem({ item, handleSelectedVariant, selectedVariant }) {
         </Typography>
 
         <Stack direction="row" flexWrap="wrap" alignItems="center" spacing={1.5}>
-          {item?.product_variation_values?.map((value, key) => {
+          {item?.values?.map((value, key) => {
             // eslint-disable-next-line react-hooks/rules-of-hooks
-            const valueName = useTranslatedText(value?.value);
-            const isSelected = selectedVariant.some((i) => i.variantId === value?.uid);
+            const valueName = useTranslatedText(value?.title);
 
             return (
               <Button
@@ -33,19 +39,27 @@ function ProductVariantItem({ item, handleSelectedVariant, selectedVariant }) {
                   height: isMobile && '32px',
                   backgroundColor: '#f3f3fc',
                   '&:hover': { backgroundColor: '#e4e4e4' },
-                  ...(isSelected ? selectedStyle : unselectedStyle),
+                  ...(value?.is_selected ? selectedStyle : unselectedStyle),
                 }}
-                onClick={() =>
-                  handleSelectedVariant({ ...value, product_variation: item.product_variation })
-                }
+                onClick={() => {
+                  setSelectedItemId(value.uid);
+                  handleSelectedVariant({
+                    ...item,
+                    values: value,
+                  });
+                }}
               >
-                {valueName}
+                {variantLoading && selectedItemId === value?.uid ? (
+                  <CircularProgress size="16px" color="inherit" />
+                ) : (
+                  valueName
+                )}
               </Button>
             );
           })}
         </Stack>
       </Stack>
-      {item?.product_variation_values?.length > 0 && (
+      {item?.values?.length > 0 && (
         <>{screenWidth > 600 ? <Divider sx={{ my: '16px' }} /> : <Box sx={{ my: '8px' }} />}</>
       )}
     </div>
@@ -66,5 +80,4 @@ export default ProductVariantItem;
 ProductVariantItem.propTypes = {
   item: PropTypes.object,
   handleSelectedVariant: PropTypes.func,
-  selectedVariant: PropTypes.array,
 };
