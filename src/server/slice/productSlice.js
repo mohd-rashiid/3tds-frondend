@@ -90,20 +90,20 @@ export const fetchProductDetails = createAsyncThunk(
   }
 );
 
-export const fetchMainProductDetails = createAsyncThunk(
-  'product/fetchMainProductDetails',
-  async ({ productName }, { rejectWithValue }) => {
-    try {
-      const response = await get(`/product/user/single/${productName}`);
-      if (response.status === 2000) {
-        return response.data;
-      }
-      return rejectWithValue(response.message || 'Something went wrong');
-    } catch (error) {
-      return rejectWithValue(error.response?.data?.message || 'Network Error');
-    }
-  }
-);
+// export const fetchMainProductDetails = createAsyncThunk(
+//   'product/fetchMainProductDetails',
+//   async ({ productName }, { rejectWithValue }) => {
+//     try {
+//       const response = await get(`/product/user/single/${productName}`);
+//       if (response.status === 2000) {
+//         return response.data;
+//       }
+//       return rejectWithValue(response.message || 'Something went wrong');
+//     } catch (error) {
+//       return rejectWithValue(error.response?.data?.message || 'Network Error');
+//     }
+//   }
+// );
 
 // get product group
 export const fetchProductGroups = createAsyncThunk(
@@ -160,11 +160,32 @@ export const checkProductPurchase = createAsyncThunk(
 );
 
 // get product group
-export const fetchAllVariantsOfMainProduct = createAsyncThunk(
-  'getAllVariant/mainProduct',
-  async ({ productId }, { rejectWithValue }) => {
+// export const fetchAllVariantsOfMainProduct = createAsyncThunk(
+//   'getAllVariant/mainProduct',
+//   async ({ productId }, { rejectWithValue }) => {
+//     try {
+//       const response = await post(`/product/user/variant/all/${productId}`);
+
+//       if (response.status === 2000) {
+//         return response.data;
+//       }
+
+//       return rejectWithValue(response.message || 'Something went wrong');
+//     } catch (error) {
+//       return rejectWithValue(error.response?.data?.message || 'Network Error');
+//     }
+//   }
+// );
+
+// get product summery
+export const fetchVariantSummery = createAsyncThunk(
+  'getVariantSummery/mainProduct',
+  async ({ mainProductId, newVariationData }, { rejectWithValue }) => {
     try {
-      const response = await post(`/product/user/variant/all/${productId}`);
+      const response = await post(
+        `/product/user/variant/summary/${mainProductId}`,
+        newVariationData
+      );
 
       if (response.status === 2000) {
         return response.data;
@@ -224,7 +245,7 @@ const productSlice = createSlice({
     brandProductLoading: true,
     cache: {},
     searchedProduct: [],
-    variantList: [],
+    variantSummery: [],
     variantLoading: false,
   },
   reducers: {
@@ -450,31 +471,31 @@ const productSlice = createSlice({
         state.checkProductPurchaseLoading = false;
         state.error = action.error.message;
       });
+
+    // builder
+    //   .addCase(fetchMainProductDetails.pending, (state) => {
+    //     // state.detailLoading = true;
+    //   })
+    //   .addCase(fetchMainProductDetails.fulfilled, (state, action) => {
+    //     // state.detailLoading = false;
+    //     state.mainProductDetails = action.payload;
+    //     state.error = null;
+    //   })
+    //   .addCase(fetchMainProductDetails.rejected, (state, action) => {
+    //     // state.detailLoading = false;
+    //     state.error = action.error.message;
+    //   });
     builder
-      .addCase(fetchAllVariantsOfMainProduct.pending, (state) => {
+      .addCase(fetchVariantSummery.pending, (state) => {
         state.variantLoading = true;
       })
-      .addCase(fetchAllVariantsOfMainProduct.fulfilled, (state, action) => {
+      .addCase(fetchVariantSummery.fulfilled, (state, action) => {
         state.variantLoading = false;
-        state.variantList = action.payload;
+        state.variantSummery = action.payload;
         state.error = null;
       })
-      .addCase(fetchAllVariantsOfMainProduct.rejected, (state, action) => {
+      .addCase(fetchVariantSummery.rejected, (state, action) => {
         state.variantLoading = false;
-        state.error = action.error.message;
-      });
-
-    builder
-      .addCase(fetchMainProductDetails.pending, (state) => {
-        // state.detailLoading = true;
-      })
-      .addCase(fetchMainProductDetails.fulfilled, (state, action) => {
-        // state.detailLoading = false;
-        state.mainProductDetails = action.payload;
-        state.error = null;
-      })
-      .addCase(fetchMainProductDetails.rejected, (state, action) => {
-        // state.detailLoading = false;
         state.error = action.error.message;
       });
   },

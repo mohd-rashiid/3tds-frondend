@@ -32,8 +32,6 @@ export default function Footer() {
   const getText = useLocalizedText();
   const path = usePathname();
 
-  console.log(path);
-
   const { basicSettings } = useSelector(getSettingsState);
 
   const footerColumnData = useTranslatedText(basicSettings?.layout);
