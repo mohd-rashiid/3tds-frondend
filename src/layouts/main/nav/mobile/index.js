@@ -95,10 +95,10 @@ export default function NavMobile({ data }) {
     //   name: `${getText('categories')}`,
     //   link: paths.public.c,
     // },
-    {
-      name: `${getText('collections')}`,
-      link: paths.public.collections,
-    },
+    // {
+    //   name: `${getText('collections')}`,
+    //   link: paths.public.collections,
+    // },
     {
       name: `${getText('brands')}`,
       link: paths.public.brands,
@@ -137,10 +137,10 @@ export default function NavMobile({ data }) {
 
             <Image
               alt="nav-logo"
-              src="/assets/images/logs/image.png"
+              src="/assets/images/logs/logo-small.png"
               sx={{}}
               imageStyle={{
-                width: 120,
+                width: 100,
               }}
             />
           </Box>
