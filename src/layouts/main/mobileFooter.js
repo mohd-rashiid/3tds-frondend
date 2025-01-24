@@ -23,36 +23,36 @@ import Iconify from 'src/components/iconify';
 import OspLink from 'src/components/link/osp-link';
 
 // ----------------------------------------------------------------------
-export const _socials = [
-  {
-    value: 'facebook',
-    name: 'FaceBook',
-    icon: 'eva:facebook-fill',
-    color: '#ffffff',
-    // color: '#1877F2',
-    path: 'https://www.facebook.com/caitlyn.kerluke',
-    size: 20,
-  },
-  {
-    value: 'instagram',
-    name: 'Instagram',
-    icon: 'ant-design:instagram-filled',
-    // color: '#E02D69',
-    color: '#ffffff',
-    path: 'https://www.instagram.com/caitlyn.kerluke',
-    size: 20,
-  },
+// export const _socials = [
+//   {
+//     value: 'facebook',
+//     name: 'FaceBook',
+//     icon: 'eva:facebook-fill',
+//     color: '#ffffff',
+//     // color: '#1877F2',
+//     path: 'https://www.facebook.com/caitlyn.kerluke',
+//     size: 20,
+//   },
+//   {
+//     value: 'instagram',
+//     name: 'Instagram',
+//     icon: 'ant-design:instagram-filled',
+//     // color: '#E02D69',
+//     color: '#ffffff',
+//     path: 'https://www.instagram.com/caitlyn.kerluke',
+//     size: 20,
+//   },
 
-  {
-    value: 'twitter',
-    name: 'Twitter',
-    icon: 'prime:twitter',
-    // color: '#00AAEC',
-    color: '#ffffff',
-    path: 'https://www.twitter.com/caitlyn.kerluke',
-    size: 15,
-  },
-];
+//   {
+//     value: 'twitter',
+//     name: 'Twitter',
+//     icon: 'prime:twitter',
+//     // color: '#00AAEC',
+//     color: '#ffffff',
+//     path: 'https://www.twitter.com/caitlyn.kerluke',
+//     size: 15,
+//   },
+// ];
 export default function MobileFooter() {
   const getText = useLocalizedText();
   const pathname = usePathname();
@@ -60,6 +60,8 @@ export default function MobileFooter() {
   const { basicSettings } = useSelector(getSettingsState);
 
   const footerColumnData = useTranslatedText(basicSettings?.layout);
+
+  const social_links = basicSettings?.company?.social_links;
 
   const LINKS = [
     {
@@ -83,6 +85,96 @@ export default function MobileFooter() {
       children: footerColumnData?.footer_column_5_titles || '',
     },
   ];
+
+  const _socials = [];
+
+  if (social_links?.facebook) {
+    _socials.push({
+      value: 'facebook',
+      name: 'FaceBook',
+      icon: 'eva:facebook-fill',
+      color: '#ffffff',
+      path: social_links?.facebook,
+      size: 20,
+    });
+  }
+
+  if (social_links?.instagram) {
+    _socials.push({
+      value: 'instagram',
+      name: 'Instagram',
+      icon: 'ant-design:instagram-filled',
+      color: '#ffffff',
+      path: social_links?.instagram,
+      size: 20,
+    });
+  }
+
+  if (social_links?.linkedin) {
+    _socials.push({
+      value: 'linkedin',
+      name: 'Linkedin',
+      icon: 'mdi:linkedin',
+      color: '#ffffff',
+      path: social_links?.linkedin,
+      size: 20,
+    });
+  }
+
+  if (social_links?.snapchat) {
+    _socials.push({
+      value: 'snapchat',
+      name: 'Snapchat',
+      icon: 'mdi:snapchat',
+      color: '#ffffff',
+      path: social_links?.snapchat,
+      size: 20,
+    });
+  }
+
+  if (social_links?.tiktok) {
+    _socials.push({
+      value: 'tiktok',
+      name: 'Tiktok',
+      icon: 'iconoir:tiktok-solid',
+      color: '#ffffff',
+      path: social_links?.tiktok,
+      size: 20,
+    });
+  }
+
+  if (social_links?.whatsApp) {
+    _socials.push({
+      value: 'whatsApp',
+      name: 'WhatsApp',
+      icon: 'mdi:whatsapp',
+      color: '#ffffff',
+      path: `https://wa.me/${social_links?.whatsApp}`,
+      size: 20,
+    });
+  }
+
+  if (social_links?.x) {
+    _socials.push({
+      value: 'twitter',
+      name: 'Twitter',
+      icon: 'prime:twitter',
+      color: '#ffffff',
+      path: social_links?.x,
+      size: 15,
+    });
+  }
+
+  if (social_links?.youtube) {
+    _socials.push({
+      value: 'youtube',
+      name: 'Youtube',
+      icon: 'mdi:youtube',
+      color: '#ffffff',
+      path: social_links?.youtube,
+      size: 25,
+    });
+  }
 
   const handleFooterPaddingBottom = () => {
     switch (pathname) {
