@@ -22,37 +22,6 @@ import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
 import OspLink from 'src/components/link/osp-link';
 
-// ----------------------------------------------------------------------
-// export const _socials = [
-//   {
-//     value: 'facebook',
-//     name: 'FaceBook',
-//     icon: 'eva:facebook-fill',
-//     color: '#ffffff',
-//     // color: '#1877F2',
-//     path: 'https://www.facebook.com/caitlyn.kerluke',
-//     size: 20,
-//   },
-//   {
-//     value: 'instagram',
-//     name: 'Instagram',
-//     icon: 'ant-design:instagram-filled',
-//     // color: '#E02D69',
-//     color: '#ffffff',
-//     path: 'https://www.instagram.com/caitlyn.kerluke',
-//     size: 20,
-//   },
-
-//   {
-//     value: 'twitter',
-//     name: 'Twitter',
-//     icon: 'prime:twitter',
-//     // color: '#00AAEC',
-//     color: '#ffffff',
-//     path: 'https://www.twitter.com/caitlyn.kerluke',
-//     size: 15,
-//   },
-// ];
 export default function MobileFooter() {
   const getText = useLocalizedText();
   const pathname = usePathname();
@@ -188,6 +157,84 @@ export default function MobileFooter() {
     }
   };
 
+  const companyDetails = basicSettings?.company;
+  const social_links = companyDetails?.social_links;
+
+  const _socials = [
+    {
+      value: 'instagram',
+      name: 'Instagram',
+      icon: 'ant-design:instagram-filled',
+      // color: '#E02D69',
+      color: '#ffffff',
+      path: social_links?.instagram,
+      size: 20,
+    },
+    {
+      value: 'facebook',
+      name: 'FaceBook',
+      icon: 'eva:facebook-fill',
+      color: '#ffffff',
+      // color: '#1877F2',
+      path: social_links?.facebook,
+      size: 20,
+    },
+    {
+      value: 'youtube',
+      name: 'Youtube',
+      icon: 'mdi:youtube',
+      // color: '#00AAEC',
+      color: '#ffffff',
+      path: social_links?.youtube,
+      size: 25,
+    },
+    {
+      value: 'twitter',
+      name: 'Twitter',
+      icon: 'prime:twitter',
+      // color: '#00AAEC',
+      color: '#ffffff',
+      path: social_links?.x,
+      size: 15,
+    },
+    {
+      value: 'whatsApp',
+      name: 'WhatsApp',
+      icon: 'mdi:whatsapp',
+      // color: '#00AAEC',
+      color: '#ffffff',
+      path: social_links?.whatsApp,
+      size: 18,
+    },
+    {
+      value: 'linkedin',
+      name: 'Linkedin',
+      icon: 'mdi:linkedin',
+      // color: '#00AAEC',
+      color: '#ffffff',
+      path: social_links?.linkedin,
+      size: 20,
+    },
+    {
+      value: 'snapchat',
+      name: 'Snapchat',
+      icon: 'mdi:snapchat',
+      // color: '#00AAEC',
+      color: '#ffffff',
+      path: social_links?.snapchat,
+      size: 20,
+    },
+    {
+      value: 'tiktok',
+      name: 'Tiktok',
+      icon: 'iconoir:tiktok-solid',
+      // color: '#00AAEC',
+      color: '#ffffff',
+      path: social_links?.tiktok,
+      size: 20,
+    },
+  ];
+
   const mainFooter = (
     <Box
       component="footer"
@@ -255,24 +302,35 @@ export default function MobileFooter() {
               {getText('follow_us_on')}
             </Typography>
             <Stack direction="row" spacing={1.5} mt={1}>
-              {_socials.map((social) => (
-                <IconButton
-                  key={social.name}
-                  sx={{
-                    padding: 0,
-                    '&:hover': {
-                      bgcolor: alpha(social.color, 0.08),
-                    },
-                  }}
-                >
-                  <Iconify
-                    color={social.color}
-                    icon={social.icon}
-                    width={social?.size}
-                    height={social?.size}
-                  />
-                </IconButton>
-              ))}
+              {_socials
+                ?.filter((i) => i.path?.length > 0)
+                ?.map((social, key) => (
+                  <OspLink
+                    key={key}
+                    href={social?.path || ''}
+                    variant="body2"
+                    rel="noopener"
+                    type="EXTERNAL"
+                    sx={{ display: 'table' }}
+                  >
+                    <IconButton
+                      key={social?.name}
+                      sx={{
+                        padding: 0,
+                        '&:hover': {
+                          bgcolor: alpha(social.color, 0.08),
+                        },
+                      }}
+                    >
+                      <Iconify
+                        color={social?.color}
+                        icon={social?.icon}
+                        width={social?.size}
+                        height={social?.size}
+                      />
+                    </IconButton>
+                  </OspLink>
+                ))}
             </Stack>
           </Box>
           <Box sx={{ backgroundColor: 'text.disabled', width: 1.5, height: 55 }} />
