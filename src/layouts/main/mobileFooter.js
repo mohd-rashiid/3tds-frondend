@@ -157,8 +157,6 @@ export default function MobileFooter() {
     }
   };
 
-  
-
   const mainFooter = (
     <Box
       component="footer"
