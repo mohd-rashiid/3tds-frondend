@@ -20,7 +20,7 @@ const commonMetaData = (title) => ({
   card: 'summary_large_image',
 });
 
-const MetaHead = ({ title, description, keywords, openGraph, twitter }) => {
+const MetaHead = ({ title, description, keywords, openGraph, twitter, canonical }) => {
   const defaultMeta = commonMetaData(title);
   const openGraphImage = openGraph?.images ? openGraph?.images : defaultMeta.images;
 
@@ -31,7 +31,7 @@ const MetaHead = ({ title, description, keywords, openGraph, twitter }) => {
       <meta name="description" content={description || defaultMeta.description} />
       <meta name="keywords" content={keywords || ''} />
       <meta name="robots" content="index, follow" />
-      <link rel="canonical" href={defaultMeta.frontendUrl} />
+      <link rel="canonical" href={defaultMeta.frontendUrl || canonical} />
 
       {/* Open Graph Meta Tags */}
       {openGraph && (
@@ -72,6 +72,8 @@ MetaHead.propTypes = {
   title: PropTypes.string,
   description: PropTypes.string,
   keywords: PropTypes.string,
+  canonical: PropTypes.string,
+
   openGraph: PropTypes.shape({
     title: PropTypes.string,
     description: PropTypes.string,
