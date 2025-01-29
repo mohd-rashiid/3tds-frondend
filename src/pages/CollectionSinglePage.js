@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { useParams } from 'src/routes/hooks';
+import { useParams, usePathname } from 'src/routes/hooks';
 
 import MetaHead from 'src/utils/metaHead';
 
 import { useLocales } from 'src/locales';
+import { frontEndUrl } from 'src/server/http';
 import { fetchSEO } from 'src/server/slice/settingsSlice';
 import { getSettingsState } from 'src/server/selectors/selector';
 
@@ -30,9 +31,12 @@ export default function CollectionSinglePage() {
 
   const languageKey = currentLang.value === 'ar' ? 'arabic' : 'english';
 
+  const path = usePathname();
+  const canonicalUrl = frontEndUrl + path;
   return (
     <>
       <MetaHead
+        canonicalUrl={canonicalUrl}
         title={SEOData?.title?.[languageKey] || 'Top Categories'}
         description={SEOData?.description?.[languageKey]}
         openGraph={{

@@ -89,15 +89,17 @@ function OrderItems({ orderSingleViewDetails }) {
                   {deliveryType}{' '}
                 </Typography>
               </Stack>
-              <Stack direction="row" mb={isMobile && 2}>
-                <Typography variant="subtitle2" sx={{ minWidth: '130px' }}>
-                  {' '}
-                  {getText('shipping_address')} :{' '}
-                </Typography>
-                <Stack ml={1}>
-                  <AddressCard addressData={orderSingleViewDetails?.shipping_address} />
+              {orderSingleViewDetails?.shipping_address?.phone && (
+                <Stack direction="row" mb={isMobile && 2}>
+                  <Typography variant="subtitle2" sx={{ minWidth: '130px' }}>
+                    {' '}
+                    {getText('shipping_address')} :{' '}
+                  </Typography>
+                  <Stack ml={1}>
+                    <AddressCard addressData={orderSingleViewDetails?.shipping_address} />
+                  </Stack>
                 </Stack>
-              </Stack>
+              )}
 
               <Stack direction="row">
                 <Typography variant="subtitle2" sx={{ minWidth: '130px' }}>

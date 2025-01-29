@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { useParams } from 'src/routes/hooks';
+import { useParams, usePathname } from 'src/routes/hooks';
 
 import MetaHead from 'src/utils/metaHead';
 
 import { useLocales } from 'src/locales';
+import { frontEndUrl } from 'src/server/http';
 import { fetchSEO } from 'src/server/slice/settingsSlice';
 import { getSettingsState, getCategoriesState } from 'src/server/selectors/selector';
 
@@ -31,9 +32,12 @@ export default function CategorySinglePage() {
 
   const languageKey = currentLang.value === 'ar' ? 'arabic' : 'english';
 
+  const path = usePathname();
+  const canonicalUrl = frontEndUrl + path;
   return (
     <>
       <MetaHead
+        canonical={canonicalUrl}
         title={SEOData?.title?.[languageKey] || categoryDetails?.name?.[languageKey]}
         description={
           SEOData?.description?.[languageKey] || categoryDetails?.description?.[languageKey]

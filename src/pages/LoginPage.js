@@ -2,13 +2,13 @@ import { useSearchParams } from 'react-router-dom';
 import React, { useEffect, useCallback } from 'react';
 
 import { paths } from 'src/routes/paths';
-import { useRouter } from 'src/routes/hooks';
+import { useRouter, usePathname } from 'src/routes/hooks';
 
 import { useGetToken } from 'src/hooks/useHandleSessions';
 
 import MetaHead from 'src/utils/metaHead';
 
-import { TOKEN_PREFIX } from 'src/server/http';
+import { frontEndUrl, TOKEN_PREFIX } from 'src/server/http';
 
 import LoginView from 'src/sections/authentication/login';
 
@@ -31,9 +31,12 @@ export default function LoginPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const path = usePathname();
+  const canonicalUrl = frontEndUrl + path;
   return (
     <>
       <MetaHead
+        canonicalUrl={canonicalUrl}
         title="Login"
         description="Access your account securely on Buildex E-Commerce Platform. Log in to manage your orders and enjoy a seamless shopping experience."
         keywords="login, account access, e-commerce, Buildex, user login, sign in"
