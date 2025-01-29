@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { useParams } from 'src/routes/hooks';
+import { useParams, usePathname } from 'src/routes/hooks';
 
 import MetaHead from 'src/utils/metaHead';
 
 import { useLocales } from 'src/locales';
+import { frontEndUrl } from 'src/server/http';
 import { fetchSEO } from 'src/server/slice/settingsSlice';
 import { getBrandState, getSettingsState } from 'src/server/selectors/selector';
 
@@ -14,6 +15,9 @@ import BrandDetailsView from 'src/sections/brand/view/brand-details-view';
 export default function BrandSinglePage() {
   const dispatch = useDispatch();
   const params = useParams();
+  const path = usePathname();
+  const canonicalUrl = frontEndUrl + path;
+
   const { currentLang } = useLocales();
   const { id } = params;
 
@@ -34,6 +38,7 @@ export default function BrandSinglePage() {
   return (
     <>
       <MetaHead
+        canonicalUrl={canonicalUrl}
         title={SEOData?.title?.[languageKey] || brandSingleView?.name?.[languageKey]}
         description={
           SEOData?.description?.[languageKey] || brandSingleView?.description?.[languageKey]

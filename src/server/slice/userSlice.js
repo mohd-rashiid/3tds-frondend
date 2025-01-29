@@ -31,7 +31,7 @@ export const fetchAllAddress = createAsyncThunk(
 // Thunk to create user address
 export const createNewAddress = createAsyncThunk(
   'profile/create-address',
-  async ({ state, onClose, enqueueSnackbar, dispatch }, { rejectWithValue }) => {
+  async ({ state, onClose, enqueueSnackbar, dispatch, createOrder }, { rejectWithValue }) => {
     try {
       const response = await post(`/user-shipping-address/user/new`, state);
 
@@ -55,7 +55,7 @@ export const createNewAddress = createAsyncThunk(
         enqueueSnackbar('Address Created Successfully', {
           variant: 'success',
         });
-        return response.data;
+        return { ...response.data, createOrder };
       }
 
       return rejectWithValue(response.message || 'Something went wrong');
@@ -307,6 +307,7 @@ const userSlice = createSlice({
     profile: {},
     address: [],
     logoutLoading: false,
+    createdNewAddress: false,
     cart: [],
     user: {},
     addressDetail: {},
@@ -344,6 +345,8 @@ const userSlice = createSlice({
           ...state.address,
           userShippingAddresses: [action.payload, ...userShippingAddresses],
         };
+        state.addressDetail = action.payload;
+        state.createdNewAddress = action.payload.createOrder;
         state.createAddressLoading = false;
         state.error = null;
       })

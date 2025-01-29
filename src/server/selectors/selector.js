@@ -77,6 +77,7 @@ export const getProfileState = createSelector([selectProfile], (profile) => ({
   user: profile.user,
   logoutLoading: profile.logoutLoading,
   address: profile.address,
+  createdNewAddress: profile.createdNewAddress,
   loading: profile.loading,
   createAddressLoading: profile.createAddressLoading,
   addressDetail: profile.addressDetail,

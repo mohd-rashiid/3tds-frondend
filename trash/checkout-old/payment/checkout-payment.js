@@ -9,16 +9,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Stack } from '@mui/system';
 import Grid from '@mui/material/Unstable_Grid2';
 import LoadingButton from '@mui/lab/LoadingButton';
-import {
-  Card,
-  Radio,
-  Button,
-  RadioGroup,
-  CardHeader,
-  Typography,
-  FormControl,
-  FormControlLabel,
-} from '@mui/material';
+import { Card, Radio, RadioGroup, Typography, FormControl, FormControlLabel } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -30,19 +21,11 @@ import { colors } from 'src/utils/colors';
 
 import { useCurrency } from 'src/providers/CurrencyProvider';
 import { getCartState, getOrderState } from 'src/server/selectors/selector';
-import {
-  updateOrder,
-  createCODOrder,
-  createOnlineOrder,
-  handleOrderLocalData,
-} from 'src/server/slice/cartOrderSlice';
+import { updateOrder, handleOrderLocalData } from 'src/server/slice/cartOrderSlice';
 
-import Iconify from 'src/components/iconify';
 import FormProvider from 'src/components/hook-form';
 
-import CheckoutSummary from '../checkout-summary';
-
-export default function CheckoutPayment({ onBackStep, dataOption }) {
+export default function CheckoutPayment({ dataOption, completeOrder }) {
   const checkout = {
     totalItems: 20,
     items: [],
@@ -86,27 +69,30 @@ export default function CheckoutPayment({ onBackStep, dataOption }) {
   const customLoading = useBoolean(false);
 
   const onSubmit = handleSubmit(async (data) => {
-    customLoading.onTrue();
-    const credentials = {
-      state: {
-        ...dataOption,
-        payment_type,
-        delivery_type: deliveryType,
-        order_type: 'DIRECT',
-        pickup_location: pickupLocation?.uid,
-      },
-      customNotification: enqueueSnackbar,
-      route: navigate,
-      customLoading,
-    };
+    const readyToCreateOrder = completeOrder();
+    console.log('final', readyToCreateOrder);
 
-    console.log('credentials', credentials);
+    // customLoading.onTrue();
+    // const credentials = {
+    //   state: {
+    //     ...dataOption,
+    //     payment_type,
+    //     delivery_type: deliveryType,
+    //     order_type: 'DIRECT',
+    //     pickup_location: pickupLocation?.uid,
+    //   },
+    //   customNotification: enqueueSnackbar,
+    //   route: navigate,
+    //   customLoading,
+    // };
 
-    if (payment_type === 'COD') {
-      dispatch(createCODOrder(credentials));
-    } else {
-      dispatch(createOnlineOrder(credentials));
-    }
+    // console.log('credentials', credentials);
+
+    // if (payment_type === 'COD') {
+    //   dispatch(createCODOrder(credentials));
+    // } else {
+    //   dispatch(createOnlineOrder(credentials));
+    // }
   });
 
   const handleChangePayment = (value) => {
@@ -123,37 +109,19 @@ export default function CheckoutPayment({ onBackStep, dataOption }) {
     dispatch(handleOrderLocalData(credentials));
   };
 
-  // useEffect(() => {
-  //   const credentials = {
-  //     state: {
-  //       ...localState,
-  //       payment_type,
-  //       order_type: 'DIRECT',
-  //     },
-  //   };
-  //   dispatch(updateOrder(credentials));
-  //   dispatch(handleOrderLocalData(credentials));
-  // }, [dispatch, localState]);
   const translateCurrencyText = useTranslatedText(currency?.title);
   const currencyConvertedTotalPrice = useCurrencyConversion(cart?.total_price);
 
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
       <Grid container spacing={3}>
-        <Grid xs={12} md={8}>
-          {isMobile && (
-            <Grid xs={12} md={4}>
-              <CheckoutSummary notShowShipping />
-            </Grid>
-          )}
-          <Card sx={{ mb: 3, mt: { sm: 2, md: 0 } }}>
-            <CardHeader title={getText('payment')} />
-
+        <Grid xs={12} md={12}>
+          <Card sx={{ mb: 3, p: 2, mt: { sm: 2, md: 0 } }}>
             <FormControl>
               <RadioGroup
                 aria-labelledby="demo-radio-buttons-group-label"
                 name="shipping-method-options"
-                sx={{ flexDirection: 'column', padding: 2, px: 4 }}
+                sx={{ flexDirection: 'column' }}
                 value={payment_type}
                 onChange={(e) => handleChangePayment(e.target.value)}
               >
@@ -170,56 +138,68 @@ export default function CheckoutPayment({ onBackStep, dataOption }) {
                 />
               </RadioGroup>
             </FormControl>
-          </Card>
 
-          <Stack direction="row" justifyContent="space-between" alignItems="center">
-            {!isMobile && (
-              <Button
-                size="small"
-                color="inherit"
-                onClick={onBackStep}
-                startIcon={<Iconify icon="eva:arrow-ios-back-fill" />}
-              >
-                {getText('back')}
-              </Button>
-            )}
-
-            <LoadingButton
-              size="medium"
-              type="submit"
-              variant="contained"
-              sx={{
-                px: 8,
-                borderRadius: '4px',
-                backgroundColor: colors.themePrimary,
-                '&:hover': { backgroundColor: '#1968e9' },
-              }}
-              loading={isSubmitting || customLoading.value}
-              className={isMobile && 'checkout-mobile-button'}
+            <Stack
+              mt={2}
+              width="100%"
+              direction="row"
+              justifyContent="space-between"
+              alignItems="center"
             >
-              {payment_type === 'ONLINE'
-                ? `Pay ${translateCurrencyText} ${currencyConvertedTotalPrice}`
-                : getText('complete_order')}
-            </LoadingButton>
-          </Stack>
-          <Stack justifyContent="end" alignItems="end" mt={0.5}>
-            <Typography variant="caption" color="gray">
-              {customLoading.value && getText('gathering_your_order_summary_within_a_few_minuites')}
-            </Typography>
-          </Stack>
+              <LoadingButton
+                size="medium"
+                type="submit"
+                variant="contained"
+                fullWidth
+                sx={{
+                  px: 8,
+                  borderRadius: '4px',
+                  backgroundColor: colors.themePrimary,
+                  '&:hover': { backgroundColor: '#1968e9' },
+                }}
+                loading={isSubmitting || customLoading.value}
+                className={isMobile && 'checkout-mobile-button'}
+              >
+                {payment_type === 'ONLINE'
+                  ? `Pay ${translateCurrencyText} ${currencyConvertedTotalPrice}`
+                  : getText('complete_order')}
+              </LoadingButton>
+            </Stack>
+            <Stack justifyContent="end" alignItems="end" mt={0.5}>
+              <Typography variant="caption" color="gray">
+                {customLoading.value &&
+                  getText('gathering_your_order_summary_within_a_few_minuites')}
+              </Typography>
+            </Stack>
+          </Card>
         </Grid>
-
-        {!isMobile && (
-          <Grid xs={12} md={4}>
-            <CheckoutSummary notShowShipping />
-          </Grid>
-        )}
       </Grid>
     </FormProvider>
   );
 }
 
 CheckoutPayment.propTypes = {
-  onBackStep: PropTypes.any,
+  // onBackStep: PropTypes.any,
   dataOption: PropTypes.any,
+  completeOrder: PropTypes.func,
 };
+
+// {/* {!isMobile && (
+//               <Button
+//                 size="small"
+//                 color="inherit"
+//                 onClick={onBackStep}
+//                 startIcon={<Iconify icon="eva:arrow-ios-back-fill" />}
+//               >
+//                 {getText('back')}
+//               </Button>
+//             )} */}
+//             {/* <Typography variant="subtitle2" sx={{ p: 2 }}>
+//               {' '}
+//               {getText('payment')}
+//             </Typography> */}
+//                  {/* {isMobile && (
+//             <Grid xs={12} md={4}>
+//               <CheckoutSummary notShowShipping />
+//             </Grid>
+//           )} */}
