@@ -79,6 +79,8 @@ export const logOutUser = createAsyncThunk(
         closeAccountData();
       }
       useClearToken(TOKEN_PREFIX);
+      useClearToken('loginData');
+
       dispatch(fetchUser());
       if (route) {
         route.push(paths.public.home);
