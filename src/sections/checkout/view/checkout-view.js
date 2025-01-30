@@ -19,7 +19,6 @@ import {
   Radio,
   Button,
   Divider,
-  Tooltip,
   Checkbox,
   TextField,
   Typography,
@@ -386,6 +385,38 @@ export default function CheckoutView() {
     control,
     watch,
   } = methods;
+
+  // const isFormChanged = useBoolean(false);
+  // const trackChanges = useBoolean(false);
+  // const watchedFields = watch();
+
+  // useEffect(() => {
+  //   console.log(watchedFields);
+
+  //   if (trackChanges.value) {
+  //     const hasShippingAddressChanged = Object.keys(dirtyFields?.shipping_address || {});
+  //     console.log('hasShippingAddressChanged', hasShippingAddressChanged);
+
+  //     if (hasShippingAddressChanged?.length > 0) {
+  //       isFormChanged.onTrue();
+  //     }
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [dirtyFields, watchedFields]);
+
+  // console.log('dirtyFields', dirtyFields);
+  // default selected address
+  useEffect(() => {
+    const defaultAddress = allAddress?.map((i) => i.is_default);
+    const defaultAddressId = defaultAddress ? defaultAddress[0]?.uid : '';
+    const currentAddressId = allAddress?.length > 0 ? allAddress[0]?.uid : '';
+
+    if (defaultAddressId) {
+      setCurrentSelectedAddress(defaultAddressId);
+    } else {
+      setCurrentSelectedAddress(currentAddressId);
+    }
+  }, [allAddress]);
 
   // form data
   const selectedCountry = watch('country');
@@ -754,7 +785,12 @@ export default function CheckoutView() {
 
   const isCartEmpty = !cart?.cart_items || cart.cart_items.length === 0;
 
+  // console.log('isFormChanged', isFormChanged.value);
+
   const onSubmit = handleSubmit(async (data) => {
+    // trackChanges.onTrue();
+    // isFormChanged.onFalse();
+
     const newShippingAddress = data?.shipping_address;
     const payment = data?.payment;
     const newBillingAddress = data?.billing_address;
@@ -909,7 +945,6 @@ export default function CheckoutView() {
         payment_type,
         delivery_type,
         order_type: 'DIRECT',
-        pickup_location: selectedPickup,
         shipping_address: shippingAddress,
         is_billing_same_as_shipping: isBillingSame,
         billing_address: billing_Address,
@@ -961,7 +996,7 @@ export default function CheckoutView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     dispatch,
-    addressDetail?.uid,
+    // addressDetail?.uid,
     createdNewAddress,
     billingAddress,
 
@@ -975,6 +1010,8 @@ export default function CheckoutView() {
     // customLoading,
   ]);
 
+  console.log('ameen', addressDetail);
+
   useEffect(() => {
     const credentials = {
       state: {
@@ -982,13 +1019,22 @@ export default function CheckoutView() {
         delivery_type,
         order_type: 'DIRECT',
         pickup_location: selectedPickup?.uid,
+        shipping_address: currentSelectedAddress,
+        is_billing_same_as_shipping,
       },
     };
     console.log('credentials', payment_type);
 
     dispatch(updateOrder(credentials));
     dispatch(handleOrderLocalData(credentials));
-  }, [delivery_type, dispatch, payment_type, selectedPickup]);
+  }, [
+    delivery_type,
+    dispatch,
+    payment_type,
+    selectedPickup,
+    is_billing_same_as_shipping,
+    currentSelectedAddress,
+  ]);
 
   return (
     <Container
@@ -1278,25 +1324,14 @@ export default function CheckoutView() {
                       control={control}
                       defaultValue
                       render={({ field }) => (
-                        <Tooltip
-                          arrow
-                          placement="top"
-                          title={
-                            !currentSelectedAddress || currentSelectedAddress === null
-                              ? 'First select an delivery address'
-                              : ''
-                          }
-                        >
-                          <FormControlLabel
-                            disabled={!currentSelectedAddress || currentSelectedAddress === null}
-                            control={<Checkbox {...field} color="success" checked={field.value} />}
-                            label={getText('use_the_same_address_for_delivery_and_billing')}
-                            sx={{
-                              width: '100%',
-                              margin: 0,
-                            }}
-                          />
-                        </Tooltip>
+                        <FormControlLabel
+                          control={<Checkbox {...field} color="success" checked={field.value} />}
+                          label={getText('use_the_same_address_for_delivery_and_billing')}
+                          sx={{
+                            width: '100%',
+                            margin: 0,
+                          }}
+                        />
                       )}
                     />
                   )}
