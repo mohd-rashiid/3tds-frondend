@@ -18,6 +18,8 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import DialogContent from '@mui/material/DialogContent';
 import { TextField, Autocomplete } from '@mui/material';
 
+import { usePathname } from 'src/routes/hooks';
+
 import { useBoolean } from 'src/hooks/use-boolean';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
@@ -116,6 +118,7 @@ export default function AddressForm({
   const { enqueueSnackbar } = useSnackbar();
   const { isMobile } = useScreenWidth();
   const theme = useTheme();
+  const path = usePathname();
 
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
 
@@ -657,6 +660,22 @@ export default function AddressForm({
     }
   };
 
+  const getSaveAddressText = () => {
+    if (path === '/my-account') {
+      return getText('add_address');
+    }
+
+    if (variant === 'popup') {
+      return updateDataId ? getText('save_address') : getText('deliver_to_this_address');
+    }
+
+    if (isBillingAddress) {
+      return 'Save billing address';
+    }
+
+    return getText('save_address');
+  };
+
   const FormContent = (
     <>
       {loading ? (
@@ -711,18 +730,7 @@ export default function AddressForm({
               variant="outlined"
               loading={isSubmitting || createAddressLoading}
             >
-              {(() => {
-                if (variant === 'popup') {
-                  if (updateDataId) {
-                    return getText('save_address');
-                  }
-                  return getText('deliver_to_this_address');
-                }
-                if (isBillingAddress) {
-                  return 'Save billing address';
-                }
-                return getText('save_address');
-              })()}
+              {getSaveAddressText()}
             </LoadingButton>
           </Stack>
         </FormProvider>
