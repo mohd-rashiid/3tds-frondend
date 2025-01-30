@@ -13,9 +13,9 @@ class Storage {
   }
 
   static clear(key) {
-    // if (typeof window !== 'undefined') {
-    //   return localStorage.clear(key);
-    // }
+    if (typeof window !== 'undefined') {
+      return localStorage.clear(key);
+    }
     return null;
   }
 }
