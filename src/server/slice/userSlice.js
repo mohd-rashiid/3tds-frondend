@@ -212,7 +212,7 @@ export const updateUser = createAsyncThunk(
         if (handleClear) {
           handleClear();
         }
-
+        saveToStorage('loginData', response.data?.data);
         return response.data;
       }
 
