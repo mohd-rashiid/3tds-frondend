@@ -11,6 +11,7 @@ import { OrderSuccess } from 'src/sections/checkout/order-success/success';
 export default function OrderSuccessPage() {
   const path = usePathname();
   const canonicalUrl = frontEndUrl + path;
+
   return (
     <>
       <MetaHead

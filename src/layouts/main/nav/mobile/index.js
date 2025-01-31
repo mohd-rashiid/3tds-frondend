@@ -77,6 +77,8 @@ export default function NavMobile({ data }) {
   ];
 
   const handleLogOut = () => {
+    console.log('logout1');
+
     const credentials = {
       enqueueSnackbar,
       dispatch,
