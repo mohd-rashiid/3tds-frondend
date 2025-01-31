@@ -74,7 +74,7 @@ function AddressCard({ addressData = {}, addressOnly }) {
       <Typography variant="body2" sx={{ overflowWrap: 'anywhere', whiteSpace: 'normal' }}>
         {address && (
           <Typography variant="body2" component="span">
-            {address}
+            {address},
           </Typography>
         )}
         {street && (

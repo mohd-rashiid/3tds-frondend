@@ -20,10 +20,10 @@ export const useSetRole = (role, name) => {
   }
 };
 
-export const useClearToken = (key) => {
-  Storage.clear(key);
-  Storage.clear('is_guest');
-};
+// export const useClearToken = (key) => {
+//   Storage.clear(key);
+//   Storage.clear('is_guest');
+// };
 
 export const useGetUser = () => {
   const user = Storage.get('user');
@@ -35,6 +35,6 @@ export const useSetEncryptLocalData = (key, value) => {
   Storage.set(key, encrypted);
 };
 
-export const useClearStorage = () => {
-  Storage.clear();
-};
+// export const useClearStorage = () => {
+//   Storage.clear();
+// };
