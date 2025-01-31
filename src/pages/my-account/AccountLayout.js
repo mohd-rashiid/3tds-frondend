@@ -49,6 +49,8 @@ export default function AccountLayout({ children }) {
   const [openProfilePopup, setOpenProfilePopup] = useState(false);
 
   const handleLogOut = () => {
+    console.log('logout3');
+
     dispatch(logOutUser({ enqueueSnackbar, dispatch, route }));
   };
 

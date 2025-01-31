@@ -48,6 +48,8 @@ const AccountData = ({ closeAccountData }) => {
   ];
 
   const handleLogOut = () => {
+    console.log('logout2');
+
     dispatch(logOutUser({ enqueueSnackbar, closeAccountData, dispatch, route }));
   };
 
