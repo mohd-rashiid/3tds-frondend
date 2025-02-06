@@ -404,8 +404,6 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
     );
   }
 
-  console.log(activeSlideItemList.length);
-
   return (
     <Box
       sx={{
@@ -420,6 +418,7 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
       {isNonMobile && renderThumbnails}
 
       {renderLargeImg}
+
       <Lightbox
         index={lightbox.selected}
         slides={activeSlideItemList}

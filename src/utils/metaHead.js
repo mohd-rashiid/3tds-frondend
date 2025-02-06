@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 
 const commonMetaData = (title) => ({
   frontendUrl: 'https://buildexstores.com',
-  title: `${title || 'Home'} | Buildex E-Commerce Platform`,
+  title: `${title || 'Home'}`,
   favIcon: '/assets/images/logs/favIcon.png',
   twitterSite: '@Buildex',
   description:
@@ -20,18 +20,18 @@ const commonMetaData = (title) => ({
   card: 'summary_large_image',
 });
 
-const MetaHead = ({ title, description, keywords, openGraph, twitter }) => {
+const MetaHead = ({ title, description, keywords, openGraph, twitter, canonical }) => {
   const defaultMeta = commonMetaData(title);
   const openGraphImage = openGraph?.images ? openGraph?.images : defaultMeta.images;
 
   return (
     <Helmet>
       {/* Primary Meta Tags */}
-      <title>{`${title || 'Home'} | Buildex E-Commerce Platform` || defaultMeta.title}</title>
+      <title>{`${title || 'Home'}` || defaultMeta.title}</title>
       <meta name="description" content={description || defaultMeta.description} />
       <meta name="keywords" content={keywords || ''} />
       <meta name="robots" content="index, follow" />
-      <link rel="canonical" href={defaultMeta.frontendUrl} />
+      <link rel="canonical" href={defaultMeta.frontendUrl || canonical} />
 
       {/* Open Graph Meta Tags */}
       {openGraph && (
@@ -58,7 +58,7 @@ const MetaHead = ({ title, description, keywords, openGraph, twitter }) => {
             name="twitter:description"
             content={twitter.description || defaultMeta.description}
           />
-          <meta name="twitter:image" content={twitter.image || defaultMeta.favIcon} />
+          <meta name="twitter:image" content={twitter?.image?.url || defaultMeta.favIcon} />
         </>
       )}
 
@@ -72,6 +72,8 @@ MetaHead.propTypes = {
   title: PropTypes.string,
   description: PropTypes.string,
   keywords: PropTypes.string,
+  canonical: PropTypes.string,
+
   openGraph: PropTypes.shape({
     title: PropTypes.string,
     description: PropTypes.string,

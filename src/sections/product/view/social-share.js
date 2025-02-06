@@ -13,8 +13,6 @@ import useLocalizedText from 'src/hooks/useLocalizedText';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import { useProductPathname } from 'src/hooks/useProductPathname';
 
-import { frontEndUrl } from 'src/server/http';
-
 import Iconify from 'src/components/iconify';
 
 function SocialShare({ product, isMobile }) {
@@ -24,17 +22,18 @@ function SocialShare({ product, isMobile }) {
   const translatedProductName = useTranslatedText(product?.name ? product?.name : '');
 
   // product share
+  const shareBaseUrl = 'https://share.buildexstores.com';
   const openMenu = useBoolean(false);
-  const socialProductUrl = `${frontEndUrl}${productRoute}`;
+  const socialProductUrl = `${shareBaseUrl}${productRoute}`;
 
   // Share options
   const shareOptions = [
     {
       title: 'WhatsApp',
       link: `https://api.whatsapp.com/send?text=${encodeURIComponent(
-        `Check out this product: ${translatedProductName}
+        `Checkout - ${translatedProductName}
         
-  ${socialProductUrl}`
+${socialProductUrl}`
       )}`,
       icon: <Iconify icon="logos:whatsapp-icon" />,
     },

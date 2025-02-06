@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { useParams } from 'src/routes/hooks';
+import { useParams, usePathname } from 'src/routes/hooks';
 
 import MetaHead from 'src/utils/metaHead';
 
 import { useLocales } from 'src/locales';
+import { frontEndUrl } from 'src/server/http';
 import { fetchSEO } from 'src/server/slice/settingsSlice';
 import { getSettingsState } from 'src/server/selectors/selector';
 
@@ -30,20 +31,23 @@ export default function CollectionSinglePage() {
 
   const languageKey = currentLang.value === 'ar' ? 'arabic' : 'english';
 
+  const path = usePathname();
+  const canonicalUrl = frontEndUrl + path;
   return (
     <>
       <MetaHead
+        canonicalUrl={canonicalUrl}
         title={SEOData?.title?.[languageKey] || 'Top Categories'}
         description={SEOData?.description?.[languageKey]}
         openGraph={{
           title: SEOData?.og_tag_title?.[languageKey] || 'Top Categories',
           description: SEOData?.og_tag_description?.[languageKey],
-          images: SEOData?.og_tag_image?.url,
+          images: SEOData?.og_tag_image,
         }}
         twitter={{
           title: SEOData?.title?.[languageKey] || 'Top Categories',
           description: SEOData?.og_tag_description?.[languageKey],
-          image: SEOData?.og_tag_image?.url,
+          image: SEOData?.og_tag_image,
         }}
       />
       <CollectionDetailsView id={id} />

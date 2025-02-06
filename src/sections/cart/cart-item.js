@@ -43,7 +43,6 @@ export default function CartProductList({ cartItem }) {
   const translatedText = useTranslatedText(
     product?.images[0]?.alt_text ? product?.images[0]?.alt_text : {}
   );
-  const transformedImage = useImageTransformation(product?.images[0]?.url, 'w_400');
 
   const isOutOfStock = product?.stock <= 0;
   const isLowStock = product?.stock <= 5 && product?.stock !== 0;
@@ -80,9 +79,27 @@ export default function CartProductList({ cartItem }) {
     }
   };
 
+  const mainProduct = cartItem?.product?.main_product;
+
+  const handleImageUrl = () => {
+    let productImageUrl = '';
+
+    if (product?.images?.length > 0) {
+      productImageUrl = product.images[0]?.url;
+    } else if (mainProduct?.images?.length > 0) {
+      productImageUrl = mainProduct?.images[0]?.url;
+    } else {
+      productImageUrl = '';
+    }
+
+    return productImageUrl;
+  };
+
+  const transformedImage = useImageTransformation(handleImageUrl(), 'w_400');
+
   const ProductImage = (
     <Stack sx={{ border: '1px solid #e9e9e9', borderRadius: '10px' }}>
-      {product?.images?.length > 0 ? (
+      {product?.images?.length > 0 || mainProduct?.images?.length > 0 ? (
         <Image
           alt={translatedText}
           src={transformedImage}

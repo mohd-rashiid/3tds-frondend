@@ -12,6 +12,7 @@ export const paths = {
     termsAndConditions: `/terms-and-conditions`,
     privacyPolicy: `/privacy-policy`,
     shippingPolicy: `/shipping-policy`,
+    faq: `/faq`,
   },
 
   comingSoon: '/coming-soon',
@@ -31,13 +32,13 @@ export const paths = {
     products: '/products',
     productView: (slug) => `/product/${slug}`,
 
-    categoryView: (slug) => `/category/${slug}`,
+    categoryView: (slug) => `/category/${slug?.toLowerCase()}`,
 
     brands: '/brands',
-    brandView: (slug) => `/brand/${slug}`,
+    brandView: (slug) => `/brand/${slug?.toLowerCase()}`,
 
     collections: '/collections',
-    collectionView: (slug) => `/collection/${slug}`,
+    collectionView: (slug) => `/collection/${slug?.toLowerCase()}`,
 
     pages: '/pages',
     pageView: (slug) => `/page/${slug}`,

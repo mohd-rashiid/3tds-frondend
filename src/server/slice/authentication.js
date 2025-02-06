@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 import { paths } from 'src/routes/paths';
 
-import { useSetToken, useClearToken } from 'src/hooks/useHandleSessions';
+import { useSetToken } from 'src/hooks/useHandleSessions';
 
 import Storage from 'src/utils/localStorage';
 
@@ -78,7 +78,10 @@ export const logOutUser = createAsyncThunk(
       if (closeAccountData) {
         closeAccountData();
       }
-      useClearToken(TOKEN_PREFIX);
+      localStorage.clear('is_guest');
+      localStorage.clear('token');
+      localStorage.clear('loginData');
+
       dispatch(fetchUser());
       if (route) {
         route.push(paths.public.home);

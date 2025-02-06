@@ -29,6 +29,7 @@ import { AuthGuard } from 'src/auth/guard';
 // import TermsAndConditions from 'src/pages/legal/TeamsAndCondition';
 // import OrderSinglePageScreen from 'src/pages/my-account/OrderSinglePage';
 
+import FAQ from 'src/pages/legal/FAQ';
 import WebPageList from 'src/pages/WebPageList';
 
 import { SplashScreen } from 'src/components/loading-screen';
@@ -87,6 +88,7 @@ const publicRoutes = [
       { path: 'privacy-policy', element: <PrivacyPolicyPage /> },
       { path: 'terms-and-conditions', element: <TermsAndConditions /> },
       { path: 'shipping-policy', element: <PrivacyPolicyPage /> },
+      { path: 'faq', element: <FAQ /> },
 
       { path: 'pages', element: <WebPageList /> },
       { path: 'page/:id', element: <Section /> },

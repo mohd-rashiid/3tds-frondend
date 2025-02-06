@@ -10,6 +10,8 @@ import Grid from '@mui/material/Unstable_Grid2';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
+import { usePathname } from 'src/routes/hooks';
+
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 
@@ -28,6 +30,7 @@ import OspLink from 'src/components/link/osp-link';
 
 export default function Footer() {
   const getText = useLocalizedText();
+  const path = usePathname();
 
   const { basicSettings } = useSelector(getSettingsState);
 
@@ -89,248 +92,280 @@ export default function Footer() {
 
   const social_links = companyDetails?.social_links;
 
-  const _socials = [
-    {
-      value: 'instagram',
-      name: 'Instagram',
-      icon: 'ant-design:instagram-filled',
-      // color: '#E02D69',
-      color: '#ffffff',
-      path: social_links?.instagram,
-      size: 20,
-    },
-    {
+  const _socials = [];
+
+  if (social_links?.facebook) {
+    _socials.push({
       value: 'facebook',
       name: 'FaceBook',
       icon: 'eva:facebook-fill',
       color: '#ffffff',
-      // color: '#1877F2',
       path: social_links?.facebook,
       size: 20,
-    },
-    {
-      value: 'youtube',
-      name: 'Youtube',
-      icon: 'mdi:youtube',
-      // color: '#00AAEC',
+    });
+  }
+
+  if (social_links?.instagram) {
+    _socials.push({
+      value: 'instagram',
+      name: 'Instagram',
+      icon: 'ant-design:instagram-filled',
       color: '#ffffff',
-      path: social_links?.youtube,
-      size: 25,
-    },
-    {
-      value: 'twitter',
-      name: 'Twitter',
-      icon: 'prime:twitter',
-      // color: '#00AAEC',
-      color: '#ffffff',
-      path: social_links?.x,
-      size: 15,
-    },
-    {
-      value: 'whatsApp',
-      name: 'WhatsApp',
-      icon: 'mdi:whatsapp',
-      // color: '#00AAEC',
-      color: '#ffffff',
-      path: social_links?.whatsApp,
-      size: 18,
-    },
-    {
+      path: social_links?.instagram,
+      size: 20,
+    });
+  }
+
+  if (social_links?.linkedin) {
+    _socials.push({
       value: 'linkedin',
       name: 'Linkedin',
       icon: 'mdi:linkedin',
-      // color: '#00AAEC',
       color: '#ffffff',
       path: social_links?.linkedin,
       size: 20,
-    },
-    {
+    });
+  }
+
+  if (social_links?.snapchat) {
+    _socials.push({
       value: 'snapchat',
       name: 'Snapchat',
       icon: 'mdi:snapchat',
-      // color: '#00AAEC',
       color: '#ffffff',
       path: social_links?.snapchat,
       size: 20,
-    },
-    {
+    });
+  }
+
+  if (social_links?.tiktok) {
+    _socials.push({
       value: 'tiktok',
       name: 'Tiktok',
       icon: 'iconoir:tiktok-solid',
-      // color: '#00AAEC',
       color: '#ffffff',
       path: social_links?.tiktok,
       size: 20,
-    },
-  ];
+    });
+  }
+
+  if (social_links?.whatsApp) {
+    _socials.push({
+      value: 'whatsApp',
+      name: 'WhatsApp',
+      icon: 'mdi:whatsapp',
+      color: '#ffffff',
+      path: `https://wa.me/${social_links?.whatsApp}`,
+      size: 18,
+    });
+  }
+
+  if (social_links?.x) {
+    _socials.push({
+      value: 'twitter',
+      name: 'Twitter',
+      icon: 'prime:twitter',
+      color: '#ffffff',
+      path: social_links?.x,
+      size: 15,
+    });
+  }
+
+  if (social_links?.youtube) {
+    _socials.push({
+      value: 'youtube',
+      name: 'Youtube',
+      icon: 'mdi:youtube',
+      color: '#ffffff',
+      path: social_links?.youtube,
+      size: 25,
+    });
+  }
 
   const siteName = useTranslatedText(companyDetails?.name);
 
   const mainFooter = (
-    <Box
-      mt={2}
-      component="footer"
-      sx={{
-        position: 'relative',
-        bgcolor: '#242b35',
-      }}
-    >
-      <Divider />
-
-      <Container
+    <>
+      {path === '/' && (
+        <Stack px={5} pb={3} pt={8}>
+          <Typography component="h1" variant="h6" color="text.secondary">
+            Shop the Best Deals at Buildex Stores - Your Trusted Online Shopping Destination in Oman
+          </Typography>
+          <Typography variant="body1" color="text.secondary" pt={0.5}>
+            Discover a seamless online shopping experience in Oman with Buildex Stores! We offer a
+            wide range of products, including electronics, gadgets, camping items, kids` toys, and
+            tools, all delivered conveniently across Oman (Incl Muscat, Salalah, Sur, Duqm, Nizwa,
+            Ibri, Sohar, Rustaq). We are committed to bringing you the best deals and discounts on
+            high-quality items. Whether you`re looking for everyday essentials or exclusive offers,
+            Buildex Stores has something for everyone. Shop now and enjoy unbeatable convenience and
+            value!
+          </Typography>
+        </Stack>
+      )}
+      <Box
+        mt={2}
+        component="footer"
         sx={{
-          pt: 10,
-          pb: 2,
-          textAlign: { xs: 'center', md: 'unset' },
-          color: '#fff',
-          height: 'auto',
+          position: 'relative',
+          bgcolor: '#242b35',
         }}
-        maxWidth="xl"
       >
-        <Grid
-          container
-          justifyContent={{
-            xs: 'center',
-            md: 'space-between',
+        <Divider />
+        <Container
+          sx={{
+            pt: 10,
+            pb: 2,
+            textAlign: { xs: 'center', md: 'unset' },
+            color: '#fff',
+            height: 'auto',
           }}
+          maxWidth="xl"
         >
-          <Grid xs={12} md={9}>
-            <Stack spacing={5} direction={{ xs: 'column', sm: 'row' }}>
-              {LINKS?.map((list, key) => (
-                <Stack
-                  key={key}
-                  spacing={2}
-                  alignItems={{ xs: 'center', md: 'flex-start' }}
-                  sx={{ width: 1 }}
-                >
-                  <Typography component="div" sx={{ color: '#878787' }} variant="body2">
-                    {list?.headline}
-                  </Typography>
-
-                  {list?.children?.length >= 1 &&
-                    list?.children?.map((link, key1) => (
-                      <Fragment key={key1}>
-                        <OspLink
-                          href={link?.link || ''}
-                          sx={{ color: 'white' }}
-                          color="inherit"
-                          variant="body2"
-                        >
-                          {link?.title}
-                        </OspLink>
-                      </Fragment>
-                    ))}
-                </Stack>
-              ))}
-            </Stack>
-          </Grid>
-
           <Grid
-            xs={8}
-            md={3}
-            sx={{
-              borderLeft: '1px solid #39424d',
-              paddingLeft: '40px',
+            container
+            justifyContent={{
+              xs: 'center',
+              md: 'space-between',
             }}
           >
-            <Typography component="div" sx={{ color: '#878787' }} variant="body2" mb={1}>
-              {getText('contact_us')}
-            </Typography>
-
-            <Stack spacing={1.5} mb={2}>
-              {footerContactData?.map((item, key) => (
-                <Box key={key} sx={{ display: 'flex', alignItems: 'start', gap: '10px' }}>
-                  {item?.icon}
-                  <Typography
-                    variant="subtitle2"
-                    sx={{
-                      mx: { xs: 'auto', md: 'unset', marginTop: '-4.5px', fontWeight: 400 },
-                    }}
-                  >
-                    {item?.title}
-                  </Typography>
-                </Box>
-              ))}
-            </Stack>
-
-            <Stack sx={{ mb: 3 }}>
-              <Logo sx={{ objectFit: 'cover' }} isFooter />
-            </Stack>
-
-            <Typography component="div" sx={{ color: '#878787' }} variant="body2">
-              {getText('follow_us_on')}
-            </Typography>
-            <Stack direction="row" spacing={1.5} mt={1}>
-              {_socials
-                ?.filter((i) => i.path?.length > 0)
-                ?.map((social, key) => (
-                  <OspLink
+            <Grid xs={12} md={9}>
+              <Stack spacing={5} direction={{ xs: 'column', sm: 'row' }}>
+                {LINKS?.map((list, key) => (
+                  <Stack
                     key={key}
-                    href={social?.path || ''}
-                    variant="body2"
-                    // target="_blank"
-                    rel="noopener"
-                    type="EXTERNAL"
-                    sx={{ display: 'table' }}
+                    spacing={2}
+                    alignItems={{ xs: 'center', md: 'flex-start' }}
+                    sx={{ width: 1 }}
                   >
-                    {/* <a href={social?.path} key={key}> */}
-                    <IconButton
-                      key={social?.name}
+                    <Typography component="div" sx={{ color: '#878787' }} variant="body2">
+                      {list?.headline}
+                    </Typography>
+
+                    {list?.children?.length >= 1 &&
+                      list?.children?.map((link, key1) => (
+                        <Fragment key={key1}>
+                          <OspLink
+                            href={link?.link || ''}
+                            sx={{ color: 'white' }}
+                            color="inherit"
+                            variant="body2"
+                          >
+                            {link?.title}
+                          </OspLink>
+                        </Fragment>
+                      ))}
+                  </Stack>
+                ))}
+              </Stack>
+            </Grid>
+
+            <Grid
+              xs={8}
+              md={3}
+              sx={{
+                borderLeft: '1px solid #39424d',
+                paddingLeft: '40px',
+              }}
+            >
+              <Typography component="div" sx={{ color: '#878787' }} variant="body2" mb={1}>
+                {getText('contact_us')}
+              </Typography>
+
+              <Stack spacing={1.5} mb={2}>
+                {footerContactData?.map((item, key) => (
+                  <Box key={key} sx={{ display: 'flex', alignItems: 'start', gap: '10px' }}>
+                    {item?.icon}
+                    <Typography
+                      variant="subtitle2"
                       sx={{
-                        padding: 0,
-                        '&:hover': {
-                          bgcolor: alpha(social.color, 0.08),
-                        },
+                        mx: { xs: 'auto', md: 'unset', marginTop: '-4.5px', fontWeight: 400 },
                       }}
                     >
-                      <Iconify
-                        color={social?.color}
-                        icon={social?.icon}
-                        width={social?.size}
-                        height={social?.size}
-                      />
-                    </IconButton>
-                    {/* </a> */}
-                  </OspLink>
+                      {item?.title}
+                    </Typography>
+                  </Box>
                 ))}
-            </Stack>
+              </Stack>
+
+              <Stack sx={{ mb: 3 }}>
+                <Logo sx={{ objectFit: 'cover' }} isFooter />
+              </Stack>
+
+              <Typography component="div" sx={{ color: '#878787' }} variant="body2">
+                {getText('follow_us_on')}
+              </Typography>
+              <Stack direction="row" spacing={1.5} mt={1}>
+                {_socials
+                  ?.filter((i) => i.path?.length > 0)
+                  ?.map((social, key) => (
+                    <OspLink
+                      key={key}
+                      href={social?.path || ''}
+                      variant="body2"
+                      // target="_blank"
+                      rel="noopener"
+                      type="EXTERNAL"
+                      sx={{ display: 'table' }}
+                    >
+                      {/* <a href={social?.path} key={key}> */}
+                      <IconButton
+                        key={social?.name}
+                        sx={{
+                          padding: 0,
+                          '&:hover': {
+                            bgcolor: alpha(social.color, 0.08),
+                          },
+                        }}
+                      >
+                        <Iconify
+                          color={social?.color}
+                          icon={social?.icon}
+                          width={social?.size}
+                          height={social?.size}
+                        />
+                      </IconButton>
+                      {/* </a> */}
+                    </OspLink>
+                  ))}
+              </Stack>
+            </Grid>
           </Grid>
-        </Grid>
 
-        <Divider sx={{ my: 1 }} />
+          <Divider sx={{ my: 1 }} />
 
-        <Stack direction="row" alignItems="center" justifyContent="space-between">
-          <Typography
-            variant="body2"
-            display="flex"
-            flexDirection="column"
-            sx={{ color: '#878787' }}
-          >
-            ©2024 {siteName}
-            <Typography variant="caption">
-              Designed & Developed by
-              <OspLink href="https://osperb.com/" type="EXTERNAL">
-                <Typography variant="caption" color="#2948db" pl={0.5}>
-                  osperb
-                </Typography>
-              </OspLink>
+          <Stack direction="row" alignItems="center" justifyContent="space-between">
+            <Typography
+              variant="body2"
+              display="flex"
+              flexDirection="column"
+              sx={{ color: '#878787' }}
+            >
+              ©2024 {siteName}
+              <Typography variant="caption">
+                Designed & Developed by
+                <OspLink href="https://osperb.com/" type="EXTERNAL">
+                  <Typography variant="caption" color="#fff" pl={0.5}>
+                    osperb
+                  </Typography>
+                </OspLink>
+              </Typography>
             </Typography>
-          </Typography>
 
-          <Image
-            src="/assets/images/default/payment-method.png"
-            alt=""
-            sx={{
-              maxHeight: '200px',
-              maxWidth: '200px',
-            }}
-            width={200}
-            height={200}
-            imgLayout="fixed"
-          />
-        </Stack>
-      </Container>
-    </Box>
+            <Image
+              src="/assets/images/default/payment-method.png"
+              alt=""
+              sx={{
+                maxHeight: '200px',
+                maxWidth: '200px',
+              }}
+              width={200}
+              height={200}
+              imgLayout="fixed"
+            />
+          </Stack>
+        </Container>
+      </Box>
+    </>
   );
 
   return mainFooter;

@@ -33,7 +33,6 @@ import {
 import { paths } from 'src/routes/paths';
 import useProductDetails from 'src/routes/hooks/useProductDetails';
 
-import { useBoolean } from 'src/hooks/use-boolean';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
@@ -43,7 +42,6 @@ import { useProductOfferPriceCalculator } from 'src/hooks/useProductOfferPriceCa
 
 import { colors } from 'src/utils/colors';
 import { fShortenNumber } from 'src/utils/format-number';
-import { findMatchingVariant, transformProductListToDesiredData } from 'src/utils/variantUtils';
 
 import { useLocales } from 'src/locales';
 import { useCurrency } from 'src/providers/CurrencyProvider';
@@ -51,9 +49,7 @@ import { getProductState, getProductDetailsSate } from 'src/server/selectors/sel
 import {
   fetchProductDetails,
   fetchRelatedProduct,
-  fetchMainProductDetails,
-  fetchAllVariantsOfMainProduct,
-  updateProductDetailsWithVariantId,
+  fetchVariantSummery,
 } from 'src/server/slice/productSlice';
 
 import Label from 'src/components/label';
@@ -85,48 +81,18 @@ export default function ProductShopDetailsView({ id: productName }) {
   const { isMobile, screenWidth } = useScreenWidth();
   const { currentLang } = useLocales();
   const { relatedProduct } = useSelector(getProductState);
+  const { variantSummery } = useSelector(getProductDetailsSate);
 
-  const {
-    mainProductDetails,
-    variantList,
-    product: serverProduct,
-  } = useSelector(getProductDetailsSate);
-
-  console.log('ameen', variantList);
-
-  const product_variants =
-    variantList?.total > 0
-      ? variantList?.product_variants?.filter((item) => item?.is_active === true)
-      : [];
-  const product = useProductDetails();
-
-  console.log('mainProductDetails', mainProductDetails);
-  console.log('serverProduct', serverProduct);
-
+  const product = useProductDetails(); // switch variant product and main product data
   const mainProductId = product?.is_variant ? product?.main_product?.uid : product?.uid;
 
   // api call for product details
   useEffect(() => {
-    if (product?.is_variant) {
-      if (product?.name?.english) {
-        const credentials = { productName: product?.name?.english };
-        dispatch(fetchProductDetails(credentials));
-      }
-    } else if (productName) {
+    if (productName) {
       const credentials = { productName };
       dispatch(fetchProductDetails(credentials));
     }
-  }, [dispatch, productName, product?.is_variant, product?.name?.english]);
-
-  // api call for product details if the product is variant
-  useEffect(() => {
-    if (product?.is_variant) {
-      const credentials = {
-        productName: product?.main_product?.name?.english,
-      };
-      dispatch(fetchMainProductDetails(credentials));
-    }
-  }, [dispatch, product?.is_variant, product?.main_product?.name?.english]);
+  }, [dispatch, productName]);
 
   // api call for related products
   useEffect(() => {
@@ -211,153 +177,36 @@ export default function ProductShopDetailsView({ id: productName }) {
 
   // product variant start
   useEffect(() => {
-    if (product?.is_variant && product?.main_product?.uid) {
+    if (mainProductId) {
       const credentials = {
-        productId: product?.main_product?.uid,
+        mainProductId,
       };
-      dispatch(fetchAllVariantsOfMainProduct(credentials));
-    } else if (product?.uid) {
-      const credentials = {
-        productId: product?.uid,
-      };
-      dispatch(fetchAllVariantsOfMainProduct(credentials));
+      dispatch(fetchVariantSummery(credentials));
     }
-  }, [dispatch, product?.is_variant, product?.main_product?.uid, product?.uid]);
+  }, [dispatch, mainProductId]);
+
+  const handleSelectedVariant = (item) => {
+    const newVariationData = {
+      user_selected_option: {
+        variationUid: item?.uid,
+        valueUid: item?.values?.uid,
+      },
+      old_selected_variation_combo: variantSummery?.selected_variation_combo,
+    };
+
+    const credentials = {
+      mainProductId,
+      newVariationData,
+    };
+    dispatch(fetchVariantSummery(credentials));
+  };
 
   const descriptionVariants = {
     expanded: { height: 'auto', opacity: 1 },
     collapsed: { height: isMobile ? 100 : 100, opacity: 0.8 },
   };
 
-  console.log('ameen', product_variants);
-
-  const modifiedVariantList = transformProductListToDesiredData(product_variants);
-
-  const variation_list = product?.is_variant
-    ? mainProductDetails?.variation_list
-    : product?.variation_list;
-
-  const [selectedVariant, setSelectedVariant] = useState([]);
-  const [matches, setMatches] = useState([]);
-
-  const isNavigated = useBoolean(false);
-
-  const handleSelectedVariant = (value) => {
-    setSelectedVariant((prevSelected) => {
-      const isAlreadySelected = prevSelected.some((valid) => valid.variantId === value?.uid);
-
-      const modifiedVariant = isAlreadySelected
-        ? prevSelected
-        : [
-            ...prevSelected,
-            {
-              variantId: value?.uid,
-              value: value?.value?.english,
-              variationId: value?.product_variation?.uid,
-              variation: value?.product_variation?.title?.english,
-            },
-          ];
-
-      const uniqueVariants = modifiedVariant?.reduce((acc, curr) => {
-        acc[curr.variationId] = curr;
-        return acc;
-      }, {});
-
-      const finalVariants = Object.values(uniqueVariants);
-      isNavigated.onTrue();
-      return finalVariants;
-    });
-  };
-
-  console.log('selectedVariant', selectedVariant);
-  console.log('ameen', modifiedVariantList);
-
-  useEffect(() => {
-    const fetchMatches = async () => {
-      try {
-        const { matches: newMatches } = await findMatchingVariant(
-          modifiedVariantList,
-          selectedVariant
-        );
-
-        console.log('newMatches', newMatches);
-
-        if (newMatches) {
-          setMatches(newMatches);
-        }
-      } catch (error) {
-        console.error('Error finding matching variant:', error);
-      }
-    };
-
-    fetchMatches();
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedVariant, variantList?.product_variants]);
-
-  // // set default variant as first element of product variant list
-  // useEffect(() => {
-  //   const defaultVariant = variantList?.total >= 1 ? variantList?.product_variants : [];
-  //   setMatches(defaultVariant);
-  // }, [variantList?.product_variants, variantList?.total]);
-
-  // console.log(variation_list);
-
-  // update selected variant default value
-  // useEffect(() => {
-  //   const defaultSelectedVariant = variation_list
-  //     ?.map((variation) => {
-  //       const firstValue = variation?.product_variation_values?.[0];
-  //       return firstValue
-  //         ? {
-  //             variantId: firstValue.uid,
-  //             value: firstValue.value.english,
-  //             variationId: variation.product_variation.uid,
-  //             variation: variation.product_variation.title.english,
-  //           }
-  //         : null;
-  //     })
-  //     ?.filter(Boolean);
-
-  //   setSelectedVariant(defaultSelectedVariant || []);
-  // }, [variation_list]);
-
-  // update selected variant to the state
-
-  useEffect(() => {
-    if (isNavigated.value && matches?.length === variation_list?.length) {
-      const productId = matches[0]?.productId;
-      const filteredProduct = product_variants?.filter((item) => item?.uid === productId)[0];
-
-      if (filteredProduct?.uid) {
-        dispatch(updateProductDetailsWithVariantId(filteredProduct));
-      }
-      isNavigated.onFalse();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dispatch, productName, matches, variation_list]);
-
-  useEffect(() => {
-    if (serverProduct?.has_variants === true) {
-      const filteredProduct = variantList?.total >= 1 ? variantList?.product_variants[0] : [];
-
-      if (filteredProduct?.uid) {
-        dispatch(updateProductDetailsWithVariantId(filteredProduct));
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [variantList]);
-
-  // console.log(matches);
-  // console.log(filteredProduct);
-  // dispatch(updateProductDetailsWithVariantId(filteredProduct));
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  // const { productRoute } = useProductPathname(filteredProduct);
-  // // navigate(productRoute);
-
-  // render sub components ⬇️ ////////
-  // render sub components ⬇️ ////////
-
+  const productVariations = variantSummery?.variations;
   // const renderSkeleton = <ProductDetailsSkeleton />;
 
   const renderInventoryType = (
@@ -770,16 +619,13 @@ export default function ProductShopDetailsView({ id: productName }) {
                 {renderQuantity}
                 <Divider sx={{ my: '16px' }} />
 
-                {variation_list &&
-                  variation_list?.length > 0 &&
-                  variation_list?.map((variant, key) => (
-                    <ProductVariantItem
-                      key={key}
-                      item={variant}
-                      handleSelectedVariant={handleSelectedVariant}
-                      selectedVariant={selectedVariant}
-                    />
-                  ))}
+                {productVariations?.map((item, key) => (
+                  <ProductVariantItem
+                    key={key}
+                    item={item}
+                    handleSelectedVariant={handleSelectedVariant}
+                  />
+                ))}
               </Stack>
 
               {/* <Stack sx={{ width: '100%' }}>

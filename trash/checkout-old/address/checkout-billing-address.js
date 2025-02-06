@@ -32,7 +32,6 @@ import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 
-import { colors } from 'src/utils/colors';
 import Storage from 'src/utils/localStorage';
 
 import { removeAddress, fetchAllAddress } from 'src/server/slice/userSlice';
@@ -52,6 +51,7 @@ import AddressForm from './address-new-form';
 import { AddressItem, AddressNewForm } from '.';
 import CheckoutSummary from '../checkout-summary';
 import AddressAlertDialog from './address-confirmation';
+import CheckoutPayment from '../payment/checkout-payment';
 
 export default function CheckoutBillingAddress({
   onNextStep,
@@ -173,37 +173,40 @@ export default function CheckoutBillingAddress({
 
   const isCartEmpty = !cart?.cart_items || cart.cart_items.length === 0;
 
-  const handleNextStep = () => {
+  const completeOrder = () => {
     // Handle billing address case
     if (dataOption?.is_billing_same_as_shipping === false) {
-      if (dataOption?.billing_address) {
-        return onNextStep();
+      if (!dataOption?.billing_address) {
+        enqueueSnackbar('Please provide a billing address.', { variant: 'warning' });
+        return false; // Ensure the function halts here
       }
-      return enqueueSnackbar('Please provide billing address.', { variant: 'warning' });
     }
 
     // Handle delivery types
     switch (deliveryType) {
       case 'HOME_DELIVERY':
         if (!currentSelectedAddress && !isCartEmpty) {
-          return addressConfirmation.onTrue();
+          addressConfirmation.onTrue();
+          return false; // Prevent further execution
         }
-        return onNextStep();
+        return true;
 
       case 'STORE_PICKUP':
         if (!isCartEmpty && selectedPickupPoint) {
-          return onNextStep();
+          return true;
         }
-        return enqueueSnackbar(
+        enqueueSnackbar(
           <Typography variant="caption" component="div">
             Please select a pickup location.
           </Typography>,
           { variant: 'info' }
         );
+        return false; // Prevent further execution
 
       default:
         console.error('Invalid delivery type');
-        return enqueueSnackbar('Invalid delivery type selected.', { variant: 'error' });
+        enqueueSnackbar('Invalid delivery type selected.', { variant: 'error' });
+        return false; // Handle invalid cases
     }
   };
 
@@ -590,7 +593,7 @@ export default function CheckoutBillingAddress({
               </Button>
             )}
 
-            <Button
+            {/* <Button
               onClick={handleNextStep}
               size="medium"
               type="submit"
@@ -604,13 +607,14 @@ export default function CheckoutBillingAddress({
               }}
             >
               {getText('continue_to_payment')}
-            </Button>
+            </Button> */}
           </Stack>
         </Grid>
 
         {!isMobile && (
           <Grid xs={12} md={4}>
             <CheckoutSummary />
+            <CheckoutPayment dataOption={dataOption} completeOrder={completeOrder} />
           </Grid>
         )}
       </Grid>

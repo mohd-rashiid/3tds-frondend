@@ -55,9 +55,14 @@ function AddressCard({ addressData = {}, addressOnly }) {
             sx={{ wordWrap: 'break-word', overflowWrap: 'break-word', whiteSpace: 'normal' }}
           >
             {name || first_name}
-            <Box component="span" sx={{ ml: 0.5, typography: 'overline', color: 'text.secondary' }}>
-              ({tag})
-            </Box>
+            {tag && (
+              <Box
+                component="span"
+                sx={{ ml: 0.5, typography: 'overline', color: 'text.secondary' }}
+              >
+                ({tag})
+              </Box>
+            )}
           </Typography>
           <Typography variant="body2" sx={{ color: '' }}>
             {middle_name && `${middle_name} `}
@@ -69,7 +74,7 @@ function AddressCard({ addressData = {}, addressOnly }) {
       <Typography variant="body2" sx={{ overflowWrap: 'anywhere', whiteSpace: 'normal' }}>
         {address && (
           <Typography variant="body2" component="span">
-            {address}
+            {address},
           </Typography>
         )}
         {street && (

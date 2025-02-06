@@ -3,36 +3,50 @@ import { useSelector } from 'react-redux';
 import { getProductDetailsSate } from 'src/server/selectors/selector';
 
 const useProductDetails = () => {
-  const { product: serverProduct = {}, mainProductDetails = {} } =
-    useSelector(getProductDetailsSate);
+  const { product: serverProduct = {}, variantSummery = {} } = useSelector(getProductDetailsSate);
 
-  const product = Object.keys({ ...serverProduct, ...mainProductDetails }).reduce((acc, key) => {
-    // console.log(key);
+  const variantProduct = variantSummery?.selected_variant_product
+    ? variantSummery?.selected_variant_product
+    : {};
 
+  const product = Object.keys({ ...serverProduct, ...variantProduct }).reduce((acc, key) => {
     const serverValue = serverProduct[key];
-    const defaultValue = mainProductDetails[key];
+    const variantValue = variantProduct[key];
 
-    // If the value is an array, check its length
-    if (Array.isArray(serverValue)) {
-      if (serverValue.length > 0) {
+    if (Array.isArray(variantValue)) {
+      if (variantValue.length > 0) {
+        acc[key] = variantValue;
+      } else if (Array.isArray(serverValue)) {
         acc[key] = serverValue;
-      } else if (Array.isArray(defaultValue)) {
-        acc[key] = defaultValue;
       } else {
         acc[key] = [];
       }
-    } else if (typeof serverValue === 'boolean') {
-      acc[key] = serverValue; // Directly assign the boolean value from serverProduct
-    } else if (typeof defaultValue === 'boolean') {
-      acc[key] = defaultValue; // Fallback to the boolean value from mainProductDetails
+    } else if (typeof variantValue === 'boolean' || typeof serverValue === 'boolean') {
+      acc[key] = typeof variantValue === 'boolean' ? variantValue : serverValue;
     } else {
-      acc[key] = serverValue || defaultValue; // Fallback for other types
+      acc[key] = variantValue || serverValue || null;
     }
 
     return acc;
   }, {});
 
-  return product;
+  const modifiedVariantData = {
+    ...product,
+    offer_end_date: serverProduct?.offer_end_date,
+    offer_price: serverProduct?.offer_price,
+    offer_price_without_tax: serverProduct?.offer_price_without_tax,
+    offer_start_date: serverProduct?.offer_start_date,
+    order_type: serverProduct?.order_type,
+    preorder_advance_amount: serverProduct?.preorder_advance_amount,
+    price: serverProduct?.price,
+    price_without_tax: serverProduct?.price_without_tax,
+    cost: serverProduct?.cost,
+    stock: serverProduct?.stock,
+  };
+
+  return serverProduct?.is_variant === false && variantProduct?.uid
+    ? modifiedVariantData
+    : serverProduct;
 };
 
 //   const defaultDetails = mainProductDetails || {};

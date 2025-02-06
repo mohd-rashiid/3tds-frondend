@@ -23,8 +23,8 @@ const selectReview = (state) => state.reviews;
 export const getProductDetailsSate = createSelector([selectProductDetails], (product) => ({
   product: product?.productDetails,
   detailLoading: product?.detailLoading,
-  variantList: product?.variantList,
   variantLoading: product?.variantLoading,
+  variantSummery: product?.variantSummery,
   mainProductDetails: product?.mainProductDetails,
 }));
 
@@ -77,6 +77,7 @@ export const getProfileState = createSelector([selectProfile], (profile) => ({
   user: profile.user,
   logoutLoading: profile.logoutLoading,
   address: profile.address,
+  createdNewAddress: profile.createdNewAddress,
   loading: profile.loading,
   createAddressLoading: profile.createAddressLoading,
   addressDetail: profile.addressDetail,

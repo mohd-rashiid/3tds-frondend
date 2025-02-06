@@ -1,11 +1,18 @@
+import { usePathname } from 'src/routes/hooks';
+
 import MetaHead from 'src/utils/metaHead';
+
+import { frontEndUrl } from 'src/server/http';
 
 import { OrderFail } from 'src/sections/checkout/order-fail/fail';
 
 export default function OrderFailPage() {
+  const path = usePathname();
+  const canonicalUrl = frontEndUrl + path;
   return (
     <>
       <MetaHead
+        canonicalUrl={canonicalUrl}
         title="Order Failed "
         description="Oops! Your order could not be processed. Learn more about what went wrong and how you can complete your purchase successfully."
         keywords="Buildex, order failed, payment issue, transaction error, shopping support"
