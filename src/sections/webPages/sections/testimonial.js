@@ -13,10 +13,9 @@ import TextMaxLine from 'src/components/text-max-line';
 
 function Testimonial({ data }) {
   const getText = useLocalizedText();
-
   return (
     <>
-      <Typography variant="h3" py={3}>
+      <Typography variant="h3" py={3} px={2}>
         {getText('happy_customers')}
       </Typography>
       <Box className="customerReview">

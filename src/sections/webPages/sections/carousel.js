@@ -16,7 +16,6 @@ import OspLink from 'src/components/link/osp-link';
 export default function Carousel({ data }) {
   const { screenWidth } = useScreenWidth();
   const translatedTitle = useTranslatedText(data?.title);
-  console.log(data);
   const handleWindowSizeVsSliderPreview = () => {
     if (screenWidth < 480) {
       return handlePreviewCount(1);
@@ -48,9 +47,10 @@ export default function Carousel({ data }) {
   return (
     <OspLink
       component={RouterLink}
-      href={data?.link || ''}
+      href={data?.link || '#'}
       // sx={styles}
     >
+    <>
       <Typography variant="h3" py={3} px={2} textAlign={handleTextAlign(data?.text_align)}>
         {translatedTitle}
       </Typography>
@@ -106,6 +106,8 @@ export default function Carousel({ data }) {
           ))}
         </Swiper>
       </Box>
+      </>
+
     </OspLink>
   );
 }

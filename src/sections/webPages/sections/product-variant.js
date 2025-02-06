@@ -4,16 +4,12 @@ import { useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 
-import { Box } from '@mui/system';
+import { Box, Stack } from '@mui/system';
 import { IconButton, Typography } from '@mui/material';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import KeyboardArrowLeftRoundedIcon from '@mui/icons-material/KeyboardArrowLeftRounded';
 
-import { RouterLink } from 'src/routes/components';
-
 import useTranslatedText from 'src/hooks/useTranslatedText';
-
-import OspLink from 'src/components/link/osp-link';
 
 import ProductCardOne from 'src/sections/product/cards/product-card-one';
 
@@ -41,14 +37,14 @@ export default function ProductVariant({ data }) {
     }
   };
   return (
-    <OspLink
-      component={RouterLink}
-      href={data?.link || ''}
-      // sx={styles}
-    >
-      <Typography  variant="h4"  py={3} textAlign={handleTextAlign(data?.text_align)}>
+    // <OspLink
+    //   component={RouterLink}
+    //   href={data?.link || ''}
+    //   // sx={styles}
+    // >
+    <Stack px={2}>
+      <Typography variant="h4" py={3} textAlign={handleTextAlign(data?.text_align)}>
         {translatedTitle}
-
       </Typography>
 
       <Box sx={{ position: 'relative' }}>
@@ -126,7 +122,9 @@ export default function ProductVariant({ data }) {
           </IconButton>
         )}
       </Box>
-    </OspLink>
+    </Stack>
+
+    // </OspLink>
   );
 }
 ProductVariant.propTypes = {
