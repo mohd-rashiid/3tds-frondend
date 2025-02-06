@@ -15,7 +15,14 @@ function VideoSection({ data }) {
   const { screenWidth } = useScreenWidth();
   const isMobile = screenWidth < 700;
   const translatedTitle = useTranslatedText(data?.title);
-
+  let height;
+  if (isMobile) {
+    height = '20vh';
+  } else if (data?.height && !Number.isNaN(data.height)) {
+    height = `${data.height}vh`;
+  } else {
+    height = '60vh';
+  }
   const handleTextAlign = (textAlign) => {
     switch (textAlign) {
       case 'LEFT':
@@ -34,8 +41,8 @@ function VideoSection({ data }) {
       <Typography py={3} variant="h3" textAlign={handleTextAlign(data?.text_align)}>
         {translatedTitle}
       </Typography>
-      <OspLink component={RouterLink} href={data?.link || ''}>
-        <Box display="flex" justifyContent="center" mb={5} height={`${data?.height}vh` || '60vh'}>
+      <OspLink component={RouterLink} href={data?.link || '#'}>
+        <Box display="flex" justifyContent="center" mb={5} height={height}>
           <ReactPlayer
             url={`https://www.youtube.com/watch?v=${data?.video_id}`}
             playing
