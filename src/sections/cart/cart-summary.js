@@ -184,7 +184,7 @@ export default function CartSummary({ priceDetails }) {
         </Typography>
       </Stack>
 
-      {cod_charge && (
+      {cod_charge ? (
         <Stack direction="row" justifyContent="space-between">
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {getText('cod_charge')}{' '}
@@ -196,6 +196,8 @@ export default function CartSummary({ priceDetails }) {
             {translateCurrencyText} {cod_charge}
           </Typography>
         </Stack>
+      ) : (
+        ''
       )}
 
       <Divider sx={{ borderStyle: 'dashed' }} />
