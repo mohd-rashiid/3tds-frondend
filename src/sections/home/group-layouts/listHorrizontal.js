@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Grid, Stack, Divider, Typography, IconButton } from '@mui/material';
@@ -9,8 +9,9 @@ import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
 import { colors } from 'src/utils/colors';
 
-import { getProductState } from 'src/server/selectors/selector';
 import { fetchAllProducts } from 'src/server/slice/productSlice';
+import { fetchSpecialSaleSingleView } from 'src/server/slice/specialSaleSlice';
+import { getProductState, getSpecialSaleState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
@@ -30,7 +31,8 @@ export const ListHorizontal = ({ groupDetail }) => {
   const dispatch = useDispatch();
 
   const { products } = useSelector(getProductState);
-
+  const { specialSaleSingleView } = useSelector(getSpecialSaleState);
+  // console.log('specialSaleSingleVie.......>>w', specialSaleSingleView);
   const categories = groupDetail?.type === 'SINGLE_CATEGORY' && groupDetail?.categories[0]?.uid;
   const brands = groupDetail?.type === 'SINGLE_BRAND' && groupDetail?.brands[0]?.uid;
   const collections = groupDetail?.type === 'SINGLE_COLLECTION' && groupDetail?.collections[0]?.uid;
@@ -50,8 +52,45 @@ export const ListHorizontal = ({ groupDetail }) => {
     }
     return groupDetail?.products;
   };
-
+  const [localSpecialSaleData, setLocalSpecialSaleData] = useState(null);
+  useEffect(() => {
+    if (specialSaleSingleView && groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
+      setLocalSpecialSaleData(specialSaleSingleView); // Save fetched data locally
+    }
+  }, [specialSaleSingleView, groupDetail]);
+  // const handleSingleSaleProductData = () => {
+  //   if (groupDetail?.is_live && groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
+  //     return products?.products;
+  //   }
+  //   return specialSaleSingleView?.items;
+  // };
+ const handleSingleSaleProductData = () => {
+    if (groupDetail?.is_live && groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
+      return localSpecialSaleData?.items || [];
+    }
+    return specialSaleSingleView?.items || [];
+  };
   const finalGroupWithActiveProducts = handleProductData()?.filter((item) => item?.is_active);
+  const finalGroupWithActiveProductsSingleSale = handleSingleSaleProductData()?.filter(
+    (item) => item?.is_active
+  );
+  // console.log(
+  //   'finalGroupWithActiveProductsSingleSale...............>>',
+  //   finalGroupWithActiveProductsSingleSale
+  // );
+
+  // console.log('finalGroupWithActiveProducts...............>>', finalGroupWithActiveProducts);
+  // const removeArrow = id?.replaceAll('-', ' ');
+
+  useEffect(() => {
+    if (groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
+      dispatch(
+        fetchSpecialSaleSingleView({
+          name: groupDetail?.special_sales?.[0]?.title?.english,
+        })
+      );
+    }
+  }, [dispatch, groupDetail]);
 
   useEffect(() => {
     if (groupDetail?.is_live) {
@@ -97,7 +136,7 @@ export const ListHorizontal = ({ groupDetail }) => {
   const translatedTitle = useTranslatedText(groupDetail?.title);
   const translatedText = useTranslatedText(groupDetail?.images[0]?.alt_text);
   const transformedImage = useImageTransformation(groupDetail?.images[0]?.url, '', true);
-console.log(groupDetail)
+  console.log('special sale check........>>', groupDetail);
   return (
     <Box position="relative">
       {translatedTitle && (
@@ -203,9 +242,15 @@ console.log(groupDetail)
               lg: `repeat(${screenWidth < 1380 ? '2' : '3'}, 1fr)`,
             }}
           >
-            {finalGroupWithActiveProducts?.slice(0, 6)?.map((item, key) => (
-              <ProductCardTwo key={key} product={item} />
-            ))}
+           
+            {(finalGroupWithActiveProducts?.length > 0
+              ? finalGroupWithActiveProducts
+              : finalGroupWithActiveProductsSingleSale
+            )
+              ?.slice(0, 6)
+              ?.map((item, key) => (
+                <ProductCardTwo key={key} product={item} />
+              ))}
           </Box>
         </Grid>
       </Grid>

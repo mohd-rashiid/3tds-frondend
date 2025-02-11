@@ -23,8 +23,8 @@ export const fetchSpecialSales = createAsyncThunk(
     }
   }
 );
-export const fetchBrandSingleView = createAsyncThunk(
-  'brand/fetchBrandSingleView',
+export const fetchSpecialSaleSingleView = createAsyncThunk(
+  'specialSale/fetchSpecialSaleSingleView',
   async ({ name }, { rejectWithValue }) => {
     try {
       const cachedData = getFromStorage(name);
@@ -32,7 +32,7 @@ export const fetchBrandSingleView = createAsyncThunk(
       if (cachedData?.timestamp) {
         return cachedData;
       }
-      const response = await get(`/brand/user/single/${name}`);
+      const response = await get(`/special-sale/user/single/${name}`);
       if (response.status === 2000) {
         saveToStorage(name, response.data);
         return response.data;
@@ -43,31 +43,14 @@ export const fetchBrandSingleView = createAsyncThunk(
     }
   }
 );
-export const fetchBrandsByHierarchy = createAsyncThunk(
-  'brand/fetchBrandsByHierarchy',
-  async ({ page, search, limit, state }, { rejectWithValue }) => {
-    try {
-      const response = await post(
-        `/brand/user/hierarchy/all?page=${page}&search=${search}&limit=${limit}`,
-        state
-      );
-      if (response.status === 2000) {
-        return response.data;
-      }
-      return rejectWithValue(response.message || 'Something went wrong');
-    } catch (error) {
-      return rejectWithValue(error.response?.data?.message || 'Network Error');
-    }
-  }
-);
+
 const specialSaleSlice = createSlice({
   name: 'specialSale',
   initialState: {
     loading: false,
     error: null,
     specialSales: [],
-    brandSingleView: {},
-    brandsByHierarchy: [],
+    specialSaleSingleView: {},
   },
   reducers: {
     clearSpecialSaleState: (state) => {
@@ -89,31 +72,19 @@ const specialSaleSlice = createSlice({
         state.error = action.error.message;
       });
     builder
-      .addCase(fetchBrandSingleView.pending, (state) => {
+      .addCase(fetchSpecialSaleSingleView.pending, (state) => {
         state.loading = true;
       })
-      .addCase(fetchBrandSingleView.fulfilled, (state, action) => {
+      .addCase(fetchSpecialSaleSingleView.fulfilled, (state, action) => {
         state.loading = false;
-        state.brandSingleView = action.payload;
+        state.specialSaleSingleView = action.payload;
         state.error = null;
       })
-      .addCase(fetchBrandSingleView.rejected, (state, action) => {
+      .addCase(fetchSpecialSaleSingleView.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
       });
-    builder
-      .addCase(fetchBrandsByHierarchy.pending, (state) => {
-        state.loading = true;
-      })
-      .addCase(fetchBrandsByHierarchy.fulfilled, (state, action) => {
-        state.loading = false;
-        state.brandsByHierarchy = action.payload;
-        state.error = null;
-      })
-      .addCase(fetchBrandsByHierarchy.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.error.message;
-      });
+  
   },
 });
 

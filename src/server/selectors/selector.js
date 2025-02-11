@@ -43,7 +43,7 @@ export const getBrandState = createSelector([selectBrand], (brand) => ({
 export const getSpecialSaleState = createSelector([selectSpecialSale], (specialSale) => ({
   specialSales: specialSale.specialSales,
   loading: specialSale.loading,
-  brandSingleView: specialSale.brandSingleView,
+  specialSaleSingleView: specialSale.specialSaleSingleView,
   brandsByHierarchy: specialSale.brandsByHierarchy,
 }));
 export const getWebPageState = createSelector([selectWebPages], (pages) => ({
