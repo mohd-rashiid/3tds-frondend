@@ -97,7 +97,7 @@ export const ListHorizontal = ({ groupDetail }) => {
   const translatedTitle = useTranslatedText(groupDetail?.title);
   const translatedText = useTranslatedText(groupDetail?.images[0]?.alt_text);
   const transformedImage = useImageTransformation(groupDetail?.images[0]?.url, '', true);
-
+console.log(groupDetail)
   return (
     <Box position="relative">
       {translatedTitle && (
