@@ -20,7 +20,7 @@ import { Helmet } from 'react-helmet-async';
 
 import { fetchSpecialSales } from 'src/server/slice/specialSaleSlice';
 import { getBrandState, getSpecialSaleState } from 'src/server/selectors/selector';
-import SpecialSaleDefaultImage from 'src/assets/images/specialSale/defaultBannerImage.png'
+import SpecialSaleDefaultImage from 'src/assets/images/specialSale/defaultBannerImage.png';
 
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
@@ -60,7 +60,7 @@ export default function SpecialSaleListView() {
   }, [specialSales?.total, dispatch]);
 
   const SpecialSaleData = specialSales?.specialSales;
-console.log('SpecialSaleData-------------->>',SpecialSaleData)
+  console.log('SpecialSaleData-------------->>', SpecialSaleData);
   const renderSkeleton = (
     <Grid container spacing={2} sx={{ p: 2 }}>
       {[...Array(16)].map((_, index) => (
@@ -80,32 +80,30 @@ console.log('SpecialSaleData-------------->>',SpecialSaleData)
       }}
     >
       <Stack>
-      
-    
         {SpecialSaleData?.map((item, key) => {
           // eslint-disable-next-line react-hooks/rules-of-hooks
           const translatedTitle = useTranslatedText(item?.title);
 
           return (
-            <Stack >
-               <OspLink href='' sx={{ '&:hover': { textDecoration: 'none' } }}>
-              <Stack direction="row" justifyContent="space-between" alignItems="flex-end">
-                <Box position="relative">
-                  <Typography variant="body1" fontSize={isMobile ? 18 : 20} color="black">
-                    {translatedTitle}
-                  </Typography>
-                  <Box
-                    sx={{
-                      backgroundColor: colors.themeSecondary,
-                      height: 2,
-                      width: 150,
-                      position: 'absolute',
-                      bottom: -9,
-                    }}
-                  />
-                </Box>
+            <Stack>
+              <OspLink href="" sx={{ '&:hover': { textDecoration: 'none' } }}>
+                <Stack direction="row" justifyContent="space-between" alignItems="flex-end">
+                  <Box position="relative">
+                    <Typography variant="body1" fontSize={isMobile ? 18 : 20} color="black">
+                      {translatedTitle}
+                    </Typography>
+                    <Box
+                      sx={{
+                        backgroundColor: colors.themeSecondary,
+                        height: 2,
+                        width: 150,
+                        position: 'absolute',
+                        bottom: -9,
+                      }}
+                    />
+                  </Box>
 
-                {/* {groupDetail?.link && ( */}
+                  {/* {groupDetail?.link && ( */}
                   <Typography
                     variant="body2"
                     display="flex"
@@ -131,13 +129,11 @@ console.log('SpecialSaleData-------------->>',SpecialSaleData)
                       />
                     </IconButton>
                   </Typography>
-                {/* )} */}
-              </Stack>
-              <Divider sx={{ mb: 2, mt: 1 }} />
-            </OspLink>
-            <ImageComp item={item} isMobile={isMobile} />
-
-
+                  {/* )} */}
+                </Stack>
+                <Divider sx={{ mb: 2, mt: 1 }} />
+              </OspLink>
+              <ImageComp item={item} isMobile={isMobile} />
             </Stack>
           );
         })}
@@ -154,17 +150,18 @@ console.log('SpecialSaleData-------------->>',SpecialSaleData)
 
   return (
     <>
-      <Box mt={getMarginTop()}  className={` ${mdDown ? 'mt-55' : ''}`}>
-      <Image
-        src={SpecialSaleDefaultImage}
-        // alt={BrandAltText}
-        alt={getText('special_sale')}
-        style={{
-          objectFit: 'contain',
-          maxWidth: '100%',
-          aspectRatio: 1 / 1,
-        }}
-      />      </Box>
+      <Box mt={getMarginTop()} className={` ${mdDown ? 'mt-55' : ''}`}>
+        <Image
+          src={SpecialSaleDefaultImage}
+          // alt={BrandAltText}
+          alt={getText('special_sale')}
+          style={{
+            objectFit: 'contain',
+            maxWidth: '100%',
+            aspectRatio: 1 / 1,
+          }}
+        />{' '}
+      </Box>
 
       {loading ? renderSkeleton : renderList}
     </>
@@ -213,7 +210,7 @@ BrandImages.propTypes = {
 };
 const ImageComp = ({ item, isMobile }) => {
   const transformedImage = useImageTransformation(item?.banner_image?.url, 'w_1600', true);
-console.log(item)
+  console.log(item);
   return (
     <>
       <Helmet>
