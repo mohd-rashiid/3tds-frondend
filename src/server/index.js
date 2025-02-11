@@ -12,6 +12,7 @@ import productReducer from './slice/productSlice';
 import settingsReducer from './slice/settingsSlice';
 import categoriesReducer from './slice/categorySlice';
 import collectionReducer from './slice/collectionSlice';
+import specialSaleReducer from './slice/specialSaleSlice';
 
 export function initializeStore(initialState) {
   return configureStore({
@@ -28,6 +29,7 @@ export function initializeStore(initialState) {
       profile: userReducer,
       order: orderReducer,
       pages: pagesReducer,
+      specialSale: specialSaleReducer,
     },
     preloadedState: initialState,
   });
