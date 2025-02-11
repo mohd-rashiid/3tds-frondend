@@ -51,6 +51,7 @@ const specialSaleSlice = createSlice({
     error: null,
     specialSales: [],
     specialSaleSingleView: {},
+    specialSaleSingleViewList:[]
   },
   reducers: {
     clearSpecialSaleState: (state) => {
@@ -75,11 +76,30 @@ const specialSaleSlice = createSlice({
       .addCase(fetchSpecialSaleSingleView.pending, (state) => {
         state.loading = true;
       })
+      // .addCase(fetchSpecialSaleSingleView.fulfilled, (state, action) => {
+      //   state.loading = false;
+      //   // state.specialSaleSingleView = action.payload;
+        
+
+      //   state.error = null;
+      // })
       .addCase(fetchSpecialSaleSingleView.fulfilled, (state, action) => {
         state.loading = false;
-        state.specialSaleSingleView = action.payload;
         state.error = null;
-      })
+    
+        const existingIndex = state.specialSaleSingleViewList.findIndex(
+            (item) => item._id === action.payload._id
+        );
+    
+        if (existingIndex !== -1) {
+            // Replace existing object
+            state.specialSaleSingleViewList[existingIndex] = action.payload;
+        } else {
+            // Add new object
+            state.specialSaleSingleViewList.push(action.payload);
+        }
+    })
+    
       .addCase(fetchSpecialSaleSingleView.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;

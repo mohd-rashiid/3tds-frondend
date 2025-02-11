@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import React, { useState, useEffect } from 'react';
+import React, {  useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Grid, Stack, Divider, Typography, IconButton } from '@mui/material';
@@ -31,8 +31,9 @@ export const ListHorizontal = ({ groupDetail }) => {
   const dispatch = useDispatch();
 
   const { products } = useSelector(getProductState);
-  const { specialSaleSingleView } = useSelector(getSpecialSaleState);
-  // console.log('specialSaleSingleVie.......>>w', specialSaleSingleView);
+  const { specialSaleSingleViewList } = useSelector(getSpecialSaleState);
+  console.log('specialSaleSingleViewList.......>>w', specialSaleSingleViewList);
+
   const categories = groupDetail?.type === 'SINGLE_CATEGORY' && groupDetail?.categories[0]?.uid;
   const brands = groupDetail?.type === 'SINGLE_BRAND' && groupDetail?.brands[0]?.uid;
   const collections = groupDetail?.type === 'SINGLE_COLLECTION' && groupDetail?.collections[0]?.uid;
@@ -52,28 +53,22 @@ export const ListHorizontal = ({ groupDetail }) => {
     }
     return groupDetail?.products;
   };
-  const [localSpecialSaleData, setLocalSpecialSaleData] = useState(null);
-  useEffect(() => {
-    if (specialSaleSingleView && groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
-      setLocalSpecialSaleData(specialSaleSingleView); // Save fetched data locally
-    }
-  }, [specialSaleSingleView, groupDetail]);
-  // const handleSingleSaleProductData = () => {
-  //   if (groupDetail?.is_live && groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
-  //     return products?.products;
-  //   }
-  //   return specialSaleSingleView?.items;
-  // };
- const handleSingleSaleProductData = () => {
-    if (groupDetail?.is_live && groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
-      return localSpecialSaleData?.items || [];
-    }
-    return specialSaleSingleView?.items || [];
-  };
+ 
+ 
+  const matchedItem = specialSaleSingleViewList.find(
+    (item) => item?.title?.english === groupDetail?.special_sales?.[0]?.title?.english
+) || null; // Returns null if no match is found
+const handleSingleSaleProductData = () => {
+  if (groupDetail?.is_live && groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
+    return matchedItem?.items;
+  }
+  return matchedItem?.items;
+};
   const finalGroupWithActiveProducts = handleProductData()?.filter((item) => item?.is_active);
   const finalGroupWithActiveProductsSingleSale = handleSingleSaleProductData()?.filter(
     (item) => item?.is_active
   );
+ 
   // console.log(
   //   'finalGroupWithActiveProductsSingleSale...............>>',
   //   finalGroupWithActiveProductsSingleSale
@@ -81,7 +76,8 @@ export const ListHorizontal = ({ groupDetail }) => {
 
   // console.log('finalGroupWithActiveProducts...............>>', finalGroupWithActiveProducts);
   // const removeArrow = id?.replaceAll('-', ' ');
-
+ 
+console.log('matchedItem,',matchedItem)
   useEffect(() => {
     if (groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
       dispatch(
@@ -136,7 +132,7 @@ export const ListHorizontal = ({ groupDetail }) => {
   const translatedTitle = useTranslatedText(groupDetail?.title);
   const translatedText = useTranslatedText(groupDetail?.images[0]?.alt_text);
   const transformedImage = useImageTransformation(groupDetail?.images[0]?.url, '', true);
-  console.log('special sale check........>>', groupDetail);
+  // console.log('special sale check........>>', groupDetail);
   return (
     <Box position="relative">
       {translatedTitle && (
