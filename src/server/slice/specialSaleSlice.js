@@ -43,13 +43,30 @@ export const fetchSpecialSaleSingleView = createAsyncThunk(
     }
   }
 );
-
+export const fetchAllOfferProduct = createAsyncThunk(
+  'specialSale/fetchOfferProduct',
+  async ({ page, search, limit, state }, { rejectWithValue }) => {
+    try {
+      const response = await post(
+        `/product/user/offer/all?page=${page}&search=${search}&limit=${limit}`,
+        state
+      );
+      if (response.status === 2000) {
+        return response.data;
+      }
+      return rejectWithValue(response.message || 'Something went wrong');
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.message || 'Network Error');
+    }
+  }
+);
 const specialSaleSlice = createSlice({
   name: 'specialSale',
   initialState: {
     loading: false,
     error: null,
     specialSales: [],
+    products:[],
     specialSaleSingleView: {},
     specialSaleSingleViewList:[]
   },
@@ -69,6 +86,19 @@ const specialSaleSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchSpecialSales.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      });
+      builder
+      .addCase(fetchAllOfferProduct.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(fetchAllOfferProduct.fulfilled, (state, action) => {
+        state.loading = false;
+        state.products = action.payload;
+        state.error = null;
+      })
+      .addCase(fetchAllOfferProduct.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
       });
