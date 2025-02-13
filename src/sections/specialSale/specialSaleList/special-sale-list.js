@@ -28,6 +28,7 @@ import { useSettingsContext } from 'src/components/settings';
 import ProductCardOne from 'src/sections/product/cards/product-card-one';
 
 import { SpecialSaleItemSkeleton } from './special-sale-skeleton';
+import SpecialSaleProductComp from './special-sale-item-products';
 
 export default function SpecialSaleListView() {
   const settings = useSettingsContext();
@@ -148,7 +149,7 @@ export default function SpecialSaleListView() {
                   <Divider sx={{ mb: 2, mt: 1 }} />
                 </OspLink>
                 <ImageComp item={item} isMobile={isMobile} />
-                <SpecialSaleProductComp item={item} isMobile={isMobile} />
+                <SpecialSaleProductComp products={item} loading={loading} />
 
               </Stack>
             );
@@ -222,18 +223,18 @@ ImageComp.propTypes = {
   item: PropTypes.any,
   isMobile: PropTypes.bool,
 };
-const SpecialSaleProductComp = ({ item }) => 
-  item?.items?.length ? (
-    <Grid container  mt={2}spacing={1}>
-      {item.items.map((product, key) => (
-        <Grid item xs={6} lg={2} key={key}>
-          <ProductCardOne product={product} />
-        </Grid>
-      ))}
-    </Grid>
-  ) : null;
+// const SpecialSaleProductComp = ({ item }) => 
+//   item?.items?.length ? (
+//     <Grid container  mt={2}spacing={1}>
+//       {item.items.map((product, key) => (
+//         <Grid item xs={6} lg={2} key={key}>
+//           <ProductCardOne product={product} />
+//         </Grid>
+//       ))}
+//     </Grid>
+//   ) : null;
 
 
-SpecialSaleProductComp.propTypes = {
-  item: PropTypes.any,
-};
+// SpecialSaleProductComp.propTypes = {
+//   item: PropTypes.any,
+// };
