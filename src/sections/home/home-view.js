@@ -11,7 +11,7 @@ import { fetchBanners } from 'src/server/slice/bannerSlice';
 import { fetchSpecialSales } from 'src/server/slice/specialSaleSlice';
 import { getGroupState, getBannerState, getSpecialSaleState } from 'src/server/selectors/selector';
 
-import SpecialSalePopup from './specialSalePopup';
+// import SpecialSalePopup from './specialSalePopup';
 import { BannerSkeleton } from './banner-skeleton';
 import { OverlapList } from './group-layouts/overlapList';
 import { BannerCarousal } from './group-layouts/bannerCarousal';
@@ -80,17 +80,17 @@ export default function HomeView() {
     dispatch(fetchSpecialSales(credentials));
   }, [specialSales?.total, dispatch]);
 
-    const [open, setOpen] = useState(false);
-    const handleClose = () => {
-      setOpen(false);
-    };
-    useEffect(() => {
-      const hasVisited = sessionStorage.getItem('hasVisited');
-      if (!hasVisited) {
-        setOpen(true);
-        sessionStorage.setItem('hasVisited', 'true');
-      }
-    }, []);
+    // const [open, setOpen] = useState(false);
+    // const handleClose = () => {
+    //   setOpen(false);
+    // };
+    // useEffect(() => {
+    //   const hasVisited = sessionStorage.getItem('hasVisited');
+    //   if (!hasVisited) {
+    //     setOpen(true);
+    //     sessionStorage.setItem('hasVisited', 'true');
+    //   }
+    // }, []);
   useEffect(() => {
     if (paginatedGp?.length) {
       setAllGroups((prevGroups) => {
@@ -175,12 +175,12 @@ export default function HomeView() {
     if (screenWidth < 1200) return 20;
     return 11;
   };
-  const SpecialSaleData = specialSales?.specialSales;
+  // const SpecialSaleData = specialSales?.specialSales;
   // {/* <ScrollProgress scrollYProgress={scrollYProgress} /> */}
 
   return (
     <>
-        <SpecialSalePopup data={SpecialSaleData} open={open} handleClose={handleClose}/>
+        {/* <SpecialSalePopup data={SpecialSaleData} open={open} handleClose={handleClose}/> */}
         <Box mt={getMarginTop()} mb={2}>
           <Container maxWidth="xl">
             <TopSlider />
