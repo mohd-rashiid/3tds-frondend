@@ -11,20 +11,19 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import useTranslatedText from 'src/hooks/useTranslatedText';
-import { useProductPathname } from 'src/hooks/useProductPathname';
 
 import Iconify from 'src/components/iconify';
 
 function SocialShare({ product, isMobile }) {
   const rtl = useLayoutStyle();
   const getText = useLocalizedText();
-  const { productRoute } = useProductPathname(product);
+  // const { productRoute } = useProductPathname(product);
   const translatedProductName = useTranslatedText(product?.name ? product?.name : '');
 
   // product share
-  const shareBaseUrl = 'https://buildexstores.com/products';
+  const shareBaseUrl = 'https://buildexstores.com/products/';
   const openMenu = useBoolean(false);
-  const socialProductUrl = `${shareBaseUrl}${productRoute}`;
+  const socialProductUrl = `${shareBaseUrl}${translatedProductName}`;
 
   // Share options
   const shareOptions = [
