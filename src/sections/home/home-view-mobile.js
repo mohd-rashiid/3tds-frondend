@@ -70,9 +70,20 @@ export default function HomeViewMobile() {
         // },
       },
     };
+
     dispatch(fetchSpecialSales(credentials));
   }, [specialSales?.total, dispatch]);
-
+  const [open, setOpen] = useState(false);
+  const handleClose = () => {
+    setOpen(false);
+  };
+  useEffect(() => {
+    const hasVisited = localStorage.getItem('hasVisited');
+    if (!hasVisited) {
+      setOpen(true);
+      localStorage.setItem('hasVisited', 'true');
+    }
+  }, []);
   const paginatedGp = groups?.groups;
 
   useEffect(() => {
@@ -160,7 +171,7 @@ export default function HomeViewMobile() {
   // <ScrollProgress scrollYProgress={scrollYProgress} />
   return (
     <>
-      <SpecialSalePopup data={SpecialSaleData} />
+      <SpecialSalePopup data={SpecialSaleData} open={open} handleClose={handleClose} />
       <Box mt={0} mb={2}>
         <HeroSlider bannerDetails={mainBannerData} />
 

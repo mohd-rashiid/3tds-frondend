@@ -79,6 +79,18 @@ export default function HomeView() {
     };
     dispatch(fetchSpecialSales(credentials));
   }, [specialSales?.total, dispatch]);
+
+    const [open, setOpen] = useState(false);
+    const handleClose = () => {
+      setOpen(false);
+    };
+    useEffect(() => {
+      const hasVisited = localStorage.getItem('hasVisited');
+      if (!hasVisited) {
+        setOpen(true);
+        localStorage.setItem('hasVisited', 'true');
+      }
+    }, []);
   useEffect(() => {
     if (paginatedGp?.length) {
       setAllGroups((prevGroups) => {
@@ -165,11 +177,10 @@ export default function HomeView() {
   };
   const SpecialSaleData = specialSales?.specialSales;
   // {/* <ScrollProgress scrollYProgress={scrollYProgress} /> */}
-  console.log('SpecialSaleDataeeeeeee', SpecialSaleData);
 
   return (
     <>
-        <SpecialSalePopup data={SpecialSaleData} />
+        <SpecialSalePopup data={SpecialSaleData} open={open} handleClose={handleClose}/>
         <Box mt={getMarginTop()} mb={2}>
           <Container maxWidth="xl">
             <TopSlider />
