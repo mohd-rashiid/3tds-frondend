@@ -31,6 +31,7 @@ import { AuthGuard } from 'src/auth/guard';
 
 import FAQ from 'src/pages/legal/FAQ';
 import WebPageList from 'src/pages/WebPageList';
+import SpecialSalePage from 'src/pages/SpecialSale';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
@@ -79,6 +80,7 @@ const publicRoutes = [
 
       { path: 'brands', element: <BrandPage /> },
       { path: 'brand/:id', element: <BrandSinglePage /> },
+      { path: 'special-sale', element: <SpecialSalePage /> },
 
       { path: 'products', element: <ProductPage /> },
       { path: 'product/:id', element: <ProductSinglePage /> },

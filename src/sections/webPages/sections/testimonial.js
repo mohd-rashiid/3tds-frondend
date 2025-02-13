@@ -13,10 +13,9 @@ import TextMaxLine from 'src/components/text-max-line';
 
 function Testimonial({ data }) {
   const getText = useLocalizedText();
-
   return (
     <>
-      <Typography variant="h3" py={3}>
+      <Typography variant="h3" py={3} px={2}>
         {getText('happy_customers')}
       </Typography>
       <Box className="customerReview">
@@ -67,9 +66,9 @@ function Testimonial({ data }) {
                   mb={2}
                   justifyContent="center"
                 >
-                  {item?.image?.url && (
+                  {/* {item?.image?.url && ( */}
                     <Avatar
-                      src={item?.image?.url}
+                      src={item?.image?.url||"/assets/images/default/male.jpg"}
                       alt="testimonial-image"
                       sx={{
                         width: 80,
@@ -79,7 +78,7 @@ function Testimonial({ data }) {
                         borderColor: 'white',
                       }}
                     />
-                  )}
+                  {/* )} */}
                   <MyRating
                     value={item?.rating}
                     quiet

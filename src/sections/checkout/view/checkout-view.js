@@ -292,34 +292,32 @@ export default function CheckoutView() {
   const defaultSettingsCountry = useMemo(
     () =>
       ({
-        label: default_country?.title?.english,
-        value: default_country?.uid,
+        label: default_country?.title?.english || '',
+        value: default_country?.uid || '',
       }) || [],
     [default_country?.title?.english, default_country?.uid]
   );
 
   const defaultCountry = useMemo(
     () =>
-      addressDetail?.country
-        ? {
-            label: addressDetail?.country?.title?.english || '',
-            value: addressDetail?.country?.uid || '',
-          }
-        : null,
+      ({
+        label: addressDetail?.country?.title?.english || '',
+        value: addressDetail?.country?.uid || '',
+      }) || [],
     [addressDetail?.country]
   );
 
-  const countryOptions = useMemo(
-    () =>
-      country?.countries
-        ? country.countries.map((item) => ({
-            // eslint-disable-next-line react-hooks/rules-of-hooks
-            label: useTranslatedText(item?.title),
-            value: item?.uid,
-          }))
-        : [],
-    [country?.countries]
-  );
+  const countryOptions = country?.countries
+    ? country?.countries?.map((item) => {
+        // eslint-disable-next-line react-hooks/rules-of-hooks
+        const label = useTranslatedText(item?.title);
+        return {
+          ...item,
+          label,
+          value: item?.uid,
+        };
+      })
+    : [{ label: 'Loading...', value: 'loading' }];
   // county end
 
   // District
@@ -334,17 +332,6 @@ export default function CheckoutView() {
     [addressDetail?.district?.title, addressDetail?.district?.uid]
   );
 
-  const defaultValues = useMemo(
-    () => ({
-      ...defaultFormData,
-      shipping_address: {
-        state: defaultSettingsState || {},
-        country: defaultSettingsCountry || {},
-      },
-    }),
-    [defaultSettingsState, defaultSettingsCountry]
-  );
-
   const districtOptions = district?.districts
     ? district?.districts?.map((item) => {
         // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -357,6 +344,17 @@ export default function CheckoutView() {
       })
     : [{ label: 'Loading...', value: 'loading' }];
   // District end
+
+  const defaultValues = useMemo(
+    () => ({
+      ...defaultFormData,
+      shipping_address: {
+        state: defaultSettingsState || {},
+        country: defaultSettingsCountry || {},
+      },
+    }),
+    [defaultSettingsState, defaultSettingsCountry]
+  );
 
   // pickup location
   const handlePickupLocationChange = (event, newValue) => {
