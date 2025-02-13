@@ -22,7 +22,7 @@ function SocialShare({ product, isMobile }) {
   const translatedProductName = useTranslatedText(product?.name ? product?.name : '');
 
   // product share
-  const shareBaseUrl = 'https://share.buildexstores.com';
+  const shareBaseUrl = 'https://buildexstores.com/products';
   const openMenu = useBoolean(false);
   const socialProductUrl = `${shareBaseUrl}${productRoute}`;
 

@@ -32,7 +32,7 @@ export const ListHorizontal = ({ groupDetail }) => {
 
   const { products } = useSelector(getProductState);
   const { specialSaleSingleViewList } = useSelector(getSpecialSaleState);
-  console.log('specialSaleSingleViewList.......>>w', specialSaleSingleViewList);
+  // console.log('specialSaleSingleViewList.......>>w', specialSaleSingleViewList);
 
   const categories = groupDetail?.type === 'SINGLE_CATEGORY' && groupDetail?.categories[0]?.uid;
   const brands = groupDetail?.type === 'SINGLE_BRAND' && groupDetail?.brands[0]?.uid;
@@ -46,7 +46,7 @@ export const ListHorizontal = ({ groupDetail }) => {
       (groupDetail?.type === 'SINGLE_CATEGORY' ||
         groupDetail?.type === 'SINGLE_COLLECTION' ||
         groupDetail?.type === 'SINGLE_BRAND' ||
-        groupDetail?.type === 'SINGLE_SPECIAL_SALE' ||
+        // groupDetail?.type === 'SINGLE_SPECIAL_SALE' ||
         groupDetail?.type === 'PRODUCTS')
     ) {
       return products?.products;
@@ -57,7 +57,7 @@ export const ListHorizontal = ({ groupDetail }) => {
  
   const matchedItem = specialSaleSingleViewList.find(
     (item) => item?.title?.english === groupDetail?.special_sales?.[0]?.title?.english
-) || null; // Returns null if no match is found
+) || null; 
 const handleSingleSaleProductData = () => {
   if (groupDetail?.is_live && groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
     return matchedItem?.items;
@@ -77,7 +77,7 @@ const handleSingleSaleProductData = () => {
   // console.log('finalGroupWithActiveProducts...............>>', finalGroupWithActiveProducts);
   // const removeArrow = id?.replaceAll('-', ' ');
  
-console.log('matchedItem,',matchedItem)
+// console.log('matchedItem,',matchedItem)
   useEffect(() => {
     if (groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
       dispatch(

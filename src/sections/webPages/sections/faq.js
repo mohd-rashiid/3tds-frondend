@@ -79,7 +79,9 @@ export default function FAQ({ data }) {
                   border: 'none',
                 },
               }}
-              onClick={() => setTab(key)}
+              // onClick={() => setTab(key)}
+              onClick={() => setTab((prevTab) => (prevTab === key ? '' : key))}
+
             >
               <Typography variant="body1" sx={{ fontWeight: 'bold' }}>
                 {faq.question?.english}
