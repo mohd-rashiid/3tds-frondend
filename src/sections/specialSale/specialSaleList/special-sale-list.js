@@ -16,6 +16,7 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 
 import { colors } from 'src/utils/colors';
 
+
 import { getSpecialSaleState } from 'src/server/selectors/selector';
 import SpecialSaleDefaultImage from 'src/assets/images/specialSale/defaultBannerImage.png';
 import { fetchSpecialSales, fetchAllOfferProduct } from 'src/server/slice/specialSaleSlice';
@@ -76,6 +77,8 @@ export default function SpecialSaleListView() {
     dispatch(fetchAllOfferProduct(credentials));
   }, [products?.total, dispatch]);
   const SpecialSaleData = specialSales?.specialSales;
+  console.log('SpecialSaleData-------------->>', SpecialSaleData);
+
   const renderSkeleton = (
     <Grid container spacing={2} sx={{ p: 2 }}>
       {[...Array(16)].map((_, index) => (
@@ -95,6 +98,7 @@ export default function SpecialSaleListView() {
       }}
     >
       <Stack>
+
         {SpecialSaleData?.length > 0 ? (
           SpecialSaleData?.map((item, key) => {
             // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -197,7 +201,7 @@ export default function SpecialSaleListView() {
 
 const ImageComp = ({ item, isMobile }) => {
   const transformedImage = useImageTransformation(item?.banner_image?.url, 'w_1600', true);
-  // console.log(item)
+
   return (
     <>
       <Helmet>
