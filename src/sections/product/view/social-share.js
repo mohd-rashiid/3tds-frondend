@@ -18,12 +18,14 @@ function SocialShare({ product, isMobile }) {
   const rtl = useLayoutStyle();
   const getText = useLocalizedText();
   // const { productRoute } = useProductPathname(product);
+
   const translatedProductName = useTranslatedText(product?.name ? product?.name : '');
+  const formattedName = translatedProductName?.name?.english.replace(/ /g, '-');
 
   // product share
   const shareBaseUrl = 'https://buildexstores.com/products/';
   const openMenu = useBoolean(false);
-  const socialProductUrl = `${shareBaseUrl}${translatedProductName}`;
+  const socialProductUrl = `${shareBaseUrl}${formattedName}`;
 
   // Share options
   const shareOptions = [
