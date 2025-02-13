@@ -8,8 +8,9 @@ import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
-import { getProductState } from 'src/server/selectors/selector';
 import { fetchAllProducts } from 'src/server/slice/productSlice';
+import { fetchSpecialSaleSingleView } from 'src/server/slice/specialSaleSlice';
+import { getProductState, getSpecialSaleState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
@@ -21,6 +22,7 @@ export const OverlapList = ({ groupDetail }) => {
   const dispatch = useDispatch();
 
   const { products } = useSelector(getProductState);
+  const { specialSaleSingleViewList } = useSelector(getSpecialSaleState);
 
   const categories = groupDetail?.type === 'SINGLE_CATEGORY' && groupDetail?.categories[0]?.uid;
   const brands = groupDetail?.type === 'SINGLE_BRAND' && groupDetail?.brands[0]?.uid;
@@ -34,7 +36,7 @@ export const OverlapList = ({ groupDetail }) => {
       (groupDetail?.type === 'SINGLE_CATEGORY' ||
         groupDetail?.type === 'SINGLE_COLLECTION' ||
         groupDetail?.type === 'SINGLE_BRAND' ||
-        groupDetail?.type === 'SINGLE_SPECIAL_SALE' ||
+        // groupDetail?.type === 'SINGLE_SPECIAL_SALE' ||
         groupDetail?.type === 'PRODUCTS')
     ) {
       return products?.products;
@@ -43,6 +45,27 @@ export const OverlapList = ({ groupDetail }) => {
   };
 
   const finalGroupWithActiveProducts = handleProductData()?.filter((item) => item?.is_active);
+  const matchedItem = specialSaleSingleViewList.find(
+    (item) => item?.title?.english === groupDetail?.special_sales?.[0]?.title?.english
+) || null; 
+const handleSingleSaleProductData = () => {
+  if (groupDetail?.is_live && groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
+    return matchedItem?.items;
+  }
+  return matchedItem?.items;
+};
+const finalGroupWithActiveProductsSingleSale = handleSingleSaleProductData()?.filter(
+  (item) => item?.is_active
+);
+ useEffect(() => {
+    if (groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
+      dispatch(
+        fetchSpecialSaleSingleView({
+          name: groupDetail?.special_sales?.[0]?.title?.english,
+        })
+      );
+    }
+  }, [dispatch, groupDetail]);
 
   useEffect(() => {
     if (groupDetail?.is_live) {
@@ -142,7 +165,10 @@ export const OverlapList = ({ groupDetail }) => {
             lg: 'repeat(6, 1fr)',
           }}
         >
-          {finalGroupWithActiveProducts?.slice(0, handleHeight()?.show)?.map((item, key) => (
+          {(finalGroupWithActiveProducts?.length > 0
+              ? finalGroupWithActiveProducts
+              : finalGroupWithActiveProductsSingleSale
+            )?.slice(0, handleHeight()?.show)?.map((item, key) => (
             <ProductCardOne isMinimal key={key} product={item} />
           ))}
         </Box>
