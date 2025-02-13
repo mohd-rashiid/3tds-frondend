@@ -13,8 +13,9 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 
 import { colors } from 'src/utils/colors';
 
-import { getProductState } from 'src/server/selectors/selector';
 import { fetchAllProducts } from 'src/server/slice/productSlice';
+import { fetchSpecialSaleSingleView } from 'src/server/slice/specialSaleSlice';
+import { getProductState, getSpecialSaleState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
@@ -30,6 +31,7 @@ export default function Highlight({ groupDetail }) {
   const dispatch = useDispatch();
 
   const { products } = useSelector(getProductState);
+  const { specialSaleSingleViewList } = useSelector(getSpecialSaleState);
 
   const handleProductData = () => {
     if (
@@ -37,15 +39,27 @@ export default function Highlight({ groupDetail }) {
       (groupDetail?.type === 'SINGLE_CATEGORY' ||
         groupDetail?.type === 'SINGLE_COLLECTION' ||
         groupDetail?.type === 'SINGLE_BRAND' ||
-        groupDetail?.type === 'SINGLE_SPECIAL_SALE' ||
+        // groupDetail?.type === 'SINGLE_SPECIAL_SALE' ||
         groupDetail?.type === 'PRODUCTS')
     ) {
       return products?.products;
     }
     return groupDetail?.products;
   };
-
+  const matchedItem =
+    specialSaleSingleViewList.find(
+      (item) => item?.title?.english === groupDetail?.special_sales?.[0]?.title?.english
+    ) || null;
+  const handleSingleSaleProductData = () => {
+    if (groupDetail?.is_live && groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
+      return matchedItem?.items;
+    }
+    return matchedItem?.items;
+  };
   const finalGroupWithActiveProducts = handleProductData()?.filter((item) => item?.is_active);
+  const finalGroupWithActiveProductsSingleSale = handleSingleSaleProductData()?.filter(
+    (item) => item?.is_active
+  );
 
   // .product?.filter((i) => i.is_active) : '';
 
@@ -54,6 +68,18 @@ export default function Highlight({ groupDetail }) {
   const collections = groupDetail?.type === 'SINGLE_COLLECTION' && groupDetail?.collections[0]?.uid;
   const specialSales =
     groupDetail?.type === 'SINGLE_SPECIAL_SALE' && groupDetail?.special_sales[0]?.uid;
+
+
+      useEffect(() => {
+        if (groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
+          dispatch(
+            fetchSpecialSaleSingleView({
+              name: groupDetail?.special_sales?.[0]?.title?.english,
+            })
+          );
+        }
+      }, [dispatch, groupDetail]);
+    
 
   useEffect(() => {
     if (groupDetail?.is_live) {
@@ -239,27 +265,32 @@ export default function Highlight({ groupDetail }) {
             </OspLink>
           )}
           <Grid item container spacing={1}>
-            {finalGroupWithActiveProducts?.slice(0, 8)?.map((item, key) => (
-              <Grid
-                item
-                key={key}
-                xl={!transformedImage ? 2 : 3}
-                md={3}
-                sm={4}
-                xs={6}
-                className="mb-4"
-              >
-                <m.div
+            {(finalGroupWithActiveProducts?.length > 0
+              ? finalGroupWithActiveProducts
+              : finalGroupWithActiveProductsSingleSale
+            )
+              ?.slice(0, 8)
+              ?.map((item, key) => (
+                <Grid
+                  item
                   key={key}
-                  variants={cardVariants}
-                  initial="hidden"
-                  animate="visible"
-                  transition={{ duration: 0.4, delay: key * 0.1 }}
+                  xl={!transformedImage ? 2 : 3}
+                  md={3}
+                  sm={4}
+                  xs={6}
+                  className="mb-4"
                 >
-                  <ProductCardOne product={item} />
-                </m.div>
-              </Grid>
-            ))}
+                  <m.div
+                    key={key}
+                    variants={cardVariants}
+                    initial="hidden"
+                    animate="visible"
+                    transition={{ duration: 0.4, delay: key * 0.1 }}
+                  >
+                    <ProductCardOne product={item} />
+                  </m.div>
+                </Grid>
+              ))}
           </Grid>
         </Grid>
       </Grid>

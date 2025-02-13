@@ -23,8 +23,8 @@ export const fetchSpecialSales = createAsyncThunk(
     }
   }
 );
-export const fetchBrandSingleView = createAsyncThunk(
-  'brand/fetchBrandSingleView',
+export const fetchSpecialSaleSingleView = createAsyncThunk(
+  'specialSale/fetchSpecialSaleSingleView',
   async ({ name }, { rejectWithValue }) => {
     try {
       const cachedData = getFromStorage(name);
@@ -32,7 +32,7 @@ export const fetchBrandSingleView = createAsyncThunk(
       if (cachedData?.timestamp) {
         return cachedData;
       }
-      const response = await get(`/brand/user/single/${name}`);
+      const response = await get(`/special-sale/user/single/${name}`);
       if (response.status === 2000) {
         saveToStorage(name, response.data);
         return response.data;
@@ -43,12 +43,12 @@ export const fetchBrandSingleView = createAsyncThunk(
     }
   }
 );
-export const fetchBrandsByHierarchy = createAsyncThunk(
-  'brand/fetchBrandsByHierarchy',
+export const fetchAllOfferProduct = createAsyncThunk(
+  'specialSale/fetchOfferProduct',
   async ({ page, search, limit, state }, { rejectWithValue }) => {
     try {
       const response = await post(
-        `/brand/user/hierarchy/all?page=${page}&search=${search}&limit=${limit}`,
+        `/product/user/offer/all?page=${page}&search=${search}&limit=${limit}`,
         state
       );
       if (response.status === 2000) {
@@ -66,8 +66,9 @@ const specialSaleSlice = createSlice({
     loading: false,
     error: null,
     specialSales: [],
-    brandSingleView: {},
-    brandsByHierarchy: [],
+    products:[],
+    specialSaleSingleView: {},
+    specialSaleSingleViewList:[]
   },
   reducers: {
     clearSpecialSaleState: (state) => {
@@ -88,32 +89,52 @@ const specialSaleSlice = createSlice({
         state.loading = false;
         state.error = action.error.message;
       });
-    builder
-      .addCase(fetchBrandSingleView.pending, (state) => {
+      builder
+      .addCase(fetchAllOfferProduct.pending, (state) => {
         state.loading = true;
       })
-      .addCase(fetchBrandSingleView.fulfilled, (state, action) => {
+      .addCase(fetchAllOfferProduct.fulfilled, (state, action) => {
         state.loading = false;
-        state.brandSingleView = action.payload;
+        state.products = action.payload;
         state.error = null;
       })
-      .addCase(fetchBrandSingleView.rejected, (state, action) => {
+      .addCase(fetchAllOfferProduct.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
       });
     builder
-      .addCase(fetchBrandsByHierarchy.pending, (state) => {
+      .addCase(fetchSpecialSaleSingleView.pending, (state) => {
         state.loading = true;
       })
-      .addCase(fetchBrandsByHierarchy.fulfilled, (state, action) => {
+      // .addCase(fetchSpecialSaleSingleView.fulfilled, (state, action) => {
+      //   state.loading = false;
+      //   // state.specialSaleSingleView = action.payload;
+        
+
+      //   state.error = null;
+      // })
+      .addCase(fetchSpecialSaleSingleView.fulfilled, (state, action) => {
         state.loading = false;
-        state.brandsByHierarchy = action.payload;
         state.error = null;
-      })
-      .addCase(fetchBrandsByHierarchy.rejected, (state, action) => {
+    
+        const existingIndex = state.specialSaleSingleViewList.findIndex(
+            (item) => item._id === action.payload._id
+        );
+    
+        if (existingIndex !== -1) {
+            // Replace existing object
+            state.specialSaleSingleViewList[existingIndex] = action.payload;
+        } else {
+            // Add new object
+            state.specialSaleSingleViewList.push(action.payload);
+        }
+    })
+    
+      .addCase(fetchSpecialSaleSingleView.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
       });
+  
   },
 });
 
