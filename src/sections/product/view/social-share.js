@@ -24,7 +24,7 @@ function SocialShare({ product, isMobile }) {
   // product share
   const shareBaseUrl = 'https://buildexstores.com/products';
   const openMenu = useBoolean(false);
-  const socialProductUrl = `${shareBaseUrl}${productRoute}`;
+  const socialProductUrl = `${shareBaseUrl}${translatedProductName}`;
 
   // Share options
   const shareOptions = [
