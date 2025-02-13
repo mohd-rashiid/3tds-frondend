@@ -78,10 +78,10 @@ export default function HomeViewMobile() {
     setOpen(false);
   };
   useEffect(() => {
-    const hasVisited = localStorage.getItem('hasVisited');
+    const hasVisited = sessionStorage.getItem('hasVisited');
     if (!hasVisited) {
       setOpen(true);
-      localStorage.setItem('hasVisited', 'true');
+      sessionStorage.setItem('hasVisited', 'true');
     }
   }, []);
   const paginatedGp = groups?.groups;
