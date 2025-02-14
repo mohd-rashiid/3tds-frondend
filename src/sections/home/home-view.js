@@ -11,7 +11,7 @@ import { fetchBanners } from 'src/server/slice/bannerSlice';
 import { fetchSpecialSales } from 'src/server/slice/specialSaleSlice';
 import { getGroupState, getBannerState, getSpecialSaleState } from 'src/server/selectors/selector';
 
-// import SpecialSalePopup from './specialSalePopup';
+import SpecialSalePopup from './specialSalePopup';
 import { BannerSkeleton } from './banner-skeleton';
 import { OverlapList } from './group-layouts/overlapList';
 import { BannerCarousal } from './group-layouts/bannerCarousal';
@@ -80,17 +80,17 @@ export default function HomeView() {
     dispatch(fetchSpecialSales(credentials));
   }, [specialSales?.total, dispatch]);
 
-    // const [open, setOpen] = useState(false);
-    // const handleClose = () => {
-    //   setOpen(false);
-    // };
-    // useEffect(() => {
-    //   const hasVisited = sessionStorage.getItem('hasVisited');
-    //   if (!hasVisited) {
-    //     setOpen(true);
-    //     sessionStorage.setItem('hasVisited', 'true');
-    //   }
-    // }, []);
+  const [open, setOpen] = useState(false);
+  const handleClose = () => {
+    setOpen(false);
+  };
+  useEffect(() => {
+    const hasVisited = sessionStorage.getItem('hasVisited');
+    setOpen(true);
+    if (!hasVisited) {
+      sessionStorage.setItem('hasVisited', 'true');
+    }
+  }, []);
   useEffect(() => {
     if (paginatedGp?.length) {
       setAllGroups((prevGroups) => {
@@ -175,44 +175,44 @@ export default function HomeView() {
     if (screenWidth < 1200) return 20;
     return 11;
   };
-  // const SpecialSaleData = specialSales?.specialSales;
+  const SpecialSaleData = specialSales?.specialSales;
   // {/* <ScrollProgress scrollYProgress={scrollYProgress} /> */}
 
   return (
     <>
-        {/* <SpecialSalePopup data={SpecialSaleData} open={open} handleClose={handleClose}/> */}
-        <Box mt={getMarginTop()} mb={2}>
-          <Container maxWidth="xl">
-            <TopSlider />
-            {loading ? <BannerSkeleton /> : <HeroSlider bannerDetails={mainBannerData} />}
-            <Supports />
-          </Container>
-          <div style={{ marginTop: '30px', marginBottom: '50px' }}>
-            <InfiniteScroll
-              scrollThreshold={0}
-              dataLength={allGroups?.length || 0}
-              next={HandleFetchNextPage}
-              hasMore={pages < allPages}
-              // loader={
-              //   <Stack alignItems="center" spacing={1} justifyContent="center" sx={{ my: 10 }}>
-              //     <Typography variant="body2">Hang on, loading inventory</Typography>
-              //     <CircularProgress color="success" size={20} />
-              //   </Stack>
-              // }
-            >
-              <Stack spacing={5}>
-                {allGroups?.map((group, idx) => (
-                  <Container key={idx} maxWidth="xl" sx={{ px: 2 }}>
-                    <Box>{groupTypeHandler(group)}</Box>
-                  </Container>
-                ))}
-              </Stack>
-            </InfiniteScroll>
-          </div>
-          <Container maxWidth="xl">
-            <BrandListCarousel />
-          </Container>
-        </Box>
+      <SpecialSalePopup data={SpecialSaleData} open={open} handleClose={handleClose} />
+      <Box mt={getMarginTop()} mb={2}>
+        <Container maxWidth="xl">
+          <TopSlider />
+          {loading ? <BannerSkeleton /> : <HeroSlider bannerDetails={mainBannerData} />}
+          <Supports />
+        </Container>
+        <div style={{ marginTop: '30px', marginBottom: '50px' }}>
+          <InfiniteScroll
+            scrollThreshold={0}
+            dataLength={allGroups?.length || 0}
+            next={HandleFetchNextPage}
+            hasMore={pages < allPages}
+            // loader={
+            //   <Stack alignItems="center" spacing={1} justifyContent="center" sx={{ my: 10 }}>
+            //     <Typography variant="body2">Hang on, loading inventory</Typography>
+            //     <CircularProgress color="success" size={20} />
+            //   </Stack>
+            // }
+          >
+            <Stack spacing={5}>
+              {allGroups?.map((group, idx) => (
+                <Container key={idx} maxWidth="xl" sx={{ px: 2 }}>
+                  <Box>{groupTypeHandler(group)}</Box>
+                </Container>
+              ))}
+            </Stack>
+          </InfiniteScroll>
+        </div>
+        <Container maxWidth="xl">
+          <BrandListCarousel />
+        </Container>
+      </Box>
     </>
   );
 }
