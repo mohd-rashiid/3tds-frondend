@@ -17,6 +17,7 @@ import { OverlapList } from './group-layouts/overlapList';
 import { BannerCarousal } from './group-layouts/bannerCarousal';
 import { ListHorizontal } from './group-layouts/listHorrizontal';
 import { ProductCarousal } from './group-layouts/productCarousal';
+// import SpecialSalePopupCarousal from './specialSalePopupCarousal';
 import { SpecialSellCarousal } from './group-layouts/specialSellCarousal';
 import BrandListCarousel from '../brand/brandListCarousel/brand-list-carousel';
 
@@ -81,16 +82,22 @@ export default function HomeView() {
   }, [specialSales?.total, dispatch]);
 
   const [open, setOpen] = useState(false);
+
+  
   const handleClose = () => {
     setOpen(false);
+    localStorage.clear('hasVisited', 'false');
+
+
   };
   useEffect(() => {
-    const hasVisited = sessionStorage.getItem('hasVisited');
+    const hasVisited = localStorage.getItem('hasVisited');
     setOpen(true);
     if (!hasVisited) {
-      sessionStorage.setItem('hasVisited', 'true');
+      localStorage.setItem('hasVisited', 'true');
     }
   }, []);
+
   useEffect(() => {
     if (paginatedGp?.length) {
       setAllGroups((prevGroups) => {

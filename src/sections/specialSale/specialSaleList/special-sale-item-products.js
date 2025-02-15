@@ -13,7 +13,7 @@ import { MyProfileReviewSkeleton } from 'src/sections/myAccount/review/review-sk
 
 export default function SpecialSaleProductComp({ products, loading }) {
   // pagination taken from review my account section so refer that
-  const [visibleCount, setVisibleCount] = useState(6);
+  const [visibleCount, setVisibleCount] = useState(12);
 
   const totalItems = products?.items?.length || 0;
   const handleViewMore = () => {
@@ -38,7 +38,7 @@ export default function SpecialSaleProductComp({ products, loading }) {
               ) : null
             )}
           </Grid>
-          {totalItems > 6 && visibleCount < totalItems && (
+          {totalItems > 12 && visibleCount < totalItems && (
             <Grid container justifyContent="center" mt={2}>
               <Button
                 variant="contained"

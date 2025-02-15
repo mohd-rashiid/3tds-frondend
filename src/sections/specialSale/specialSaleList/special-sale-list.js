@@ -1,17 +1,17 @@
-import { useEffect } from 'react';
 import PropTypes from 'prop-types';
+import {  useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Stack } from '@mui/system';
 import Container from '@mui/material/Container';
-import { Grid, Divider, IconButton, Typography } from '@mui/material';
+import { Grid, Divider, Typography } from '@mui/material';
 
+import useCountdown from 'src/hooks/use-coundown';
 // import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import { useResponsive } from 'src/hooks/use-responsive';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
-import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
@@ -23,7 +23,6 @@ import { fetchSpecialSales, fetchAllOfferProduct } from 'src/server/slice/specia
 
 // ...
 import Image from 'src/components/image';
-import Iconify from 'src/components/iconify';
 import OspLink from 'src/components/link/osp-link';
 import { useSettingsContext } from 'src/components/settings';
 
@@ -40,8 +39,6 @@ export default function SpecialSaleListView() {
 
   const mdDown = useResponsive('down', 'md');
   const { isMobile, screenWidth } = useScreenWidth();
-  const rtl = useLayoutStyle();
-
   const { specialSales, loading, products } = useSelector(getSpecialSaleState);
   useEffect(() => {
     const credentials = {
@@ -123,7 +120,7 @@ export default function SpecialSaleListView() {
                       />
                     </Box>
 
-                    <Typography
+                    {/* <Typography
                       variant="body2"
                       display="flex"
                       alignItems="center"
@@ -147,7 +144,7 @@ export default function SpecialSaleListView() {
                           color="white"
                         />
                       </IconButton>
-                    </Typography>
+                    </Typography> */}
                   </Stack>
                   <Divider sx={{ mb: 2, mt: 1 }} />
                 </OspLink>
@@ -199,25 +196,49 @@ export default function SpecialSaleListView() {
 
 const ImageComp = ({ item, isMobile }) => {
   const transformedImage = useImageTransformation(item?.banner_image?.url, 'w_1600', true);
-
+  const { days, hours, minutes, seconds } = useCountdown(item?.end_date);
   return (
     <>
       <Helmet>
         <link rel="preload" as="image" href={transformedImage} />
       </Helmet>
-      <Image
-        alt="banner"
-        src={transformedImage}
-        sx={{}}
-        loading="eager"
-        imageStyle={{
-          height: isMobile ? 'unset' : '550px',
-          objectFit: 'cover',
-          borderRadius: !isMobile && '15px',
-          aspectRatio: isMobile ? 'unset' : '16/9',
-        }}
-        // priority
-      />
+      <Box position="relative" display="inline-block">
+        <Image
+          alt="banner"
+          src={transformedImage}
+          sx={{}}
+          loading="eager"
+          imageStyle={{
+            height: isMobile ? 'unset' : '550px',
+            objectFit: 'cover',
+            borderRadius: !isMobile && '15px',
+            aspectRatio: isMobile ? 'unset' : '16/9',
+          }}
+        />
+        <Box
+          sx={{
+            position: 'absolute',
+            bottom: 0,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            backgroundColor: '#2874F0',
+            color: 'white',
+            padding: '8px 16px',
+            borderRadius: '8px 8px 0 0',
+            fontWeight: 'bold',
+            textAlign: 'center',
+            fontSize: isMobile ? '12px' : '16px',
+            display: 'flex',
+            gap: 1,
+          }}
+        >
+          <Typography variant="body2">Deals End</Typography>
+          {/* {days}d {hours}h {minutes}m {seconds}s    */}
+          {days > 0 ? `${days}d ` : ''} {hours > 0 ? `${hours}h ` : ''} 
+          {minutes > 0 ? `${minutes}m ` : ''}
+          {seconds > 0 ? `${seconds}s ` : ''}       
+        </Box>
+      </Box>
     </>
   );
 };
