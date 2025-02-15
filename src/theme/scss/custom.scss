@@ -6,7 +6,19 @@ $themeSecondary: #af291f;
 // button animation
 
 // mufeeda
-
+.custom-popup-special-sale{
+  .css-pukne1-MuiPaper-root-MuiDialog-paper{
+  border-top-right-radius: 5px !important;}
+  .MuiPaper-root {
+    width: 600px !important; 
+    height: 450px !important; 
+    aspect-ratio: 1 / 1; 
+  }
+  .css-ibnnmb {
+    margin-left: 0px !important;
+    margin-right: 0px !important;
+  }
+}
 .productVariant {
   .swiper-wrapper {
     display: flex !important;
