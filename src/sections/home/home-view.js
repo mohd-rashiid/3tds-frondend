@@ -86,15 +86,16 @@ export default function HomeView() {
   
   const handleClose = () => {
     setOpen(false);
-    localStorage.clear('hasVisited', 'false');
 
 
   };
   useEffect(() => {
-    const hasVisited = localStorage.getItem('hasVisited');
-    setOpen(true);
-    if (!hasVisited) {
-      localStorage.setItem('hasVisited', 'true');
+    const SaleModalOped=sessionStorage.getItem('SaleModalOped')
+
+    if(!SaleModalOped){
+
+      setOpen(true);
+      sessionStorage.setItem('SaleModalOped' ,true)
     }
   }, []);
 
