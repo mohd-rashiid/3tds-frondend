@@ -3,16 +3,19 @@ import PropTypes from 'prop-types';
 import { Helmet } from 'react-helmet-async';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Grid } from '@mui/material';
 import { Box, Stack } from '@mui/system';
 import Container from '@mui/material/Container';
+import { Grid, Divider, IconButton, Typography } from '@mui/material';
 
 // import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import { useResponsive } from 'src/hooks/use-responsive';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
+import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';
+
+import { colors } from 'src/utils/colors';
 
 import { getSpecialSaleState } from 'src/server/selectors/selector';
 import SpecialSaleDefaultImage from 'src/assets/images/specialSale/defaultBannerImage.png';
@@ -20,6 +23,8 @@ import { fetchSpecialSales, fetchAllOfferProduct } from 'src/server/slice/specia
 
 // ...
 import Image from 'src/components/image';
+import Iconify from 'src/components/iconify';
+import OspLink from 'src/components/link/osp-link';
 import { useSettingsContext } from 'src/components/settings';
 
 import TopSlider from 'src/sections/home/top-slider';
@@ -35,7 +40,7 @@ export default function SpecialSaleListView() {
 
   const mdDown = useResponsive('down', 'md');
   const { isMobile, screenWidth } = useScreenWidth();
-  // const rtl = useLayoutStyle();
+  const rtl = useLayoutStyle();
 
   const { specialSales, loading, products } = useSelector(getSpecialSaleState);
   useEffect(() => {
@@ -94,14 +99,14 @@ export default function SpecialSaleListView() {
       }}
     >
       <Stack>
-{SpecialSaleData?.length > 0 ? (
+        {SpecialSaleData?.length > 0 ? (
           SpecialSaleData?.map((item, key) => {
             // eslint-disable-next-line react-hooks/rules-of-hooks
             const translatedTitle = useTranslatedText(item?.title);
 
             return (
               <Stack mb={5}>
-                {/* <OspLink href="" sx={{ '&:hover': { textDecoration: 'none' } }}>
+                <OspLink href="" sx={{ '&:hover': { textDecoration: 'none' } }}>
                   <Stack direction="row" justifyContent="space-between" alignItems="flex-end">
                     <Box position="relative">
                       <Typography variant="body1" fontSize={isMobile ? 18 : 20} color="black">
@@ -145,7 +150,7 @@ export default function SpecialSaleListView() {
                     </Typography>
                   </Stack>
                   <Divider sx={{ mb: 2, mt: 1 }} />
-                </OspLink> */}
+                </OspLink>
                 <ImageComp item={item} isMobile={isMobile} />
                 <SpecialSaleProductComp products={item} loading={loading} />
               </Stack>
@@ -173,7 +178,7 @@ export default function SpecialSaleListView() {
 
   return (
     <>
-    <TopSlider/>
+      <TopSlider />
       <Box mt={getMarginTop()} className={` ${mdDown ? 'mt-55' : ''}`}>
         <Image
           src={SpecialSaleDefaultImage}
