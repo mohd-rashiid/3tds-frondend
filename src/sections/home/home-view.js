@@ -96,9 +96,20 @@ export default function HomeView() {
 
       setOpen(true);
       sessionStorage.setItem('SaleModalOped' ,true)
+      const currentTime = new Date().getTime();
+      sessionStorage.setItem('SaleModalOpendTime' ,currentTime)
+
     }
   }, []);
+  // useEffect(() => {
+  //   const SaleModalOpendTime=sessionStorage.getItem('SaleModalOpendTime')
+  //   const currentTime = new Date().getTime();
+  //   const oneDayInMs = 24 * 60 * 60 * 1000;
 
+  //   if (currentTime - Number(SaleModalOpendTime) > oneDayInMs) {
+  //     sessionStorage.setItem('SaleModalOped', false);
+  //   }
+  // }, []);
   useEffect(() => {
     if (paginatedGp?.length) {
       setAllGroups((prevGroups) => {
