@@ -1,5 +1,5 @@
+import { useEffect } from 'react';
 import PropTypes from 'prop-types';
-import {  useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -102,9 +102,11 @@ export default function SpecialSaleListView() {
 
             return (
               <Stack mb={5}>
+                <ImageComp item={item} isMobile={isMobile} />
+
                 <OspLink href="" sx={{ '&:hover': { textDecoration: 'none' } }}>
                   <Stack direction="row" justifyContent="space-between" alignItems="flex-end">
-                    <Box position="relative">
+                    <Box position="relative" mt={4}>
                       <Typography variant="body1" fontSize={isMobile ? 18 : 20} color="black">
                         {translatedTitle}
                       </Typography>
@@ -147,7 +149,6 @@ export default function SpecialSaleListView() {
                   </Stack>
                   <Divider sx={{ mb: 2, mt: 1 }} />
                 </OspLink>
-                <ImageComp item={item} isMobile={isMobile} />
                 <SpecialSaleProductComp products={item} loading={loading} />
               </Stack>
             );
@@ -232,13 +233,14 @@ const ImageComp = ({ item, isMobile }) => {
             whiteSpace: 'nowrap',
           }}
         >
-          <Typography component="span" variant="body2">Deals End</Typography>
+          <Typography component="span" variant="body2">
+            Deals End With
+          </Typography>
           {/* {days}d {hours}h {minutes}m {seconds}s    */}
-          <Typography component="span"  variant="body2">
-
-          {days > 0 ? `${days}d ` : ''} {hours > 0 ? `${hours}h ` : ''} 
-          {minutes > 0 ? `${minutes}m ` : ''}
-          {seconds > 0 ? `${seconds}s ` : ''}       
+          <Typography component="span" variant="body2">
+            {days > 0 ? `${days}d ` : ''} {hours > 0 ? `${hours}h ` : ''}
+            {minutes > 0 ? `${minutes}m ` : ''}
+            {seconds > 0 ? `${seconds}s ` : ''}
           </Typography>
         </Box>
       </Box>
