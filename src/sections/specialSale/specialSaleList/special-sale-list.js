@@ -26,7 +26,6 @@ import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 import { useSettingsContext } from 'src/components/settings';
 
-import TopSlider from 'src/sections/home/top-slider';
 import ProductCardOne from 'src/sections/product/cards/product-card-one';
 
 import { SpecialSaleItemSkeleton } from './special-sale-skeleton';
@@ -175,7 +174,6 @@ export default function SpecialSaleListView() {
 
   return (
     <>
-      <TopSlider />
       <Box mt={getMarginTop()} className={` ${mdDown ? 'mt-55' : ''}`}>
         <Image
           src={SpecialSaleDefaultImage}
@@ -230,13 +228,18 @@ const ImageComp = ({ item, isMobile }) => {
             fontSize: isMobile ? '12px' : '16px',
             display: 'flex',
             gap: 1,
+            alignItems: 'center',
+            whiteSpace: 'nowrap',
           }}
         >
-          <Typography variant="body2">Deals End</Typography>
+          <Typography component="span" variant="body2">Deals End</Typography>
           {/* {days}d {hours}h {minutes}m {seconds}s    */}
+          <Typography component="span"  variant="body2">
+
           {days > 0 ? `${days}d ` : ''} {hours > 0 ? `${hours}h ` : ''} 
           {minutes > 0 ? `${minutes}m ` : ''}
           {seconds > 0 ? `${seconds}s ` : ''}       
+          </Typography>
         </Box>
       </Box>
     </>
