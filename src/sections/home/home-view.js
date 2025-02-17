@@ -61,7 +61,7 @@ export default function HomeView() {
 
   const paginatedGp = groups?.groups;
   const { specialSales } = useSelector(getSpecialSaleState);
-  console.log('specialSales', specialSales);
+  // console.log('specialSales', specialSales);
 
   useEffect(() => {
     const credentials = {
@@ -70,8 +70,8 @@ export default function HomeView() {
       limit: specialSales?.total || 20,
       state: {
         filter_data: {
-          // is_deleted: false,
-          // is_active: true,
+          is_deleted: false,
+          is_active: true,
         },
         // sort_data: {
         //   priority: 1,
@@ -83,33 +83,20 @@ export default function HomeView() {
 
   const [open, setOpen] = useState(false);
 
-  
   const handleClose = () => {
     setOpen(false);
-
-
   };
   useEffect(() => {
-    const SaleModalOped=sessionStorage.getItem('SaleModalOped')
+    const SaleModalOped = sessionStorage.getItem('SaleModalOped');
 
-    if(!SaleModalOped){
-
+    if (!SaleModalOped) {
       setOpen(true);
-      sessionStorage.setItem('SaleModalOped' ,true)
+      sessionStorage.setItem('SaleModalOped', true);
       const currentTime = new Date().getTime();
-      sessionStorage.setItem('SaleModalOpendTime' ,currentTime)
-
+      sessionStorage.setItem('SaleModalOpendTime', currentTime);
     }
   }, []);
-  // useEffect(() => {
-  //   const SaleModalOpendTime=sessionStorage.getItem('SaleModalOpendTime')
-  //   const currentTime = new Date().getTime();
-  //   const oneDayInMs = 24 * 60 * 60 * 1000;
 
-  //   if (currentTime - Number(SaleModalOpendTime) > oneDayInMs) {
-  //     sessionStorage.setItem('SaleModalOped', false);
-  //   }
-  // }, []);
   useEffect(() => {
     if (paginatedGp?.length) {
       setAllGroups((prevGroups) => {
@@ -196,10 +183,12 @@ export default function HomeView() {
   };
   const SpecialSaleData = specialSales?.specialSales;
   // {/* <ScrollProgress scrollYProgress={scrollYProgress} /> */}
-
+// console.log(SpecialSaleData)
   return (
     <>
-      <SpecialSalePopup data={SpecialSaleData} open={open} handleClose={handleClose} />
+      {SpecialSaleData?.length > 0 && (
+        <SpecialSalePopup data={SpecialSaleData} open={open} handleClose={handleClose} />
+      )}
       <Box mt={getMarginTop()} mb={2}>
         <Container maxWidth="xl">
           <TopSlider />
