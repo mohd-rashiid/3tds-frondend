@@ -75,36 +75,38 @@ import AddressAlertDialog from '../address/address-confirmation';
 
 // ----------------------------------------------------------------------
 
-const NewAddressSchema = Yup.object().shape({
-  shipping_address: Yup.object().shape({
-    name: Yup.string(),
-    first_name: Yup.string(),
-    middle_name: Yup.string(),
-    last_name: Yup.string(),
-    email: Yup.string().email(),
-    phone: Yup.string(),
-    country_code: Yup.string(),
-    address: Yup.string(),
-    address_line_1: Yup.string(),
-    address_line_2: Yup.string(),
-    street: Yup.string(),
-    landmark: Yup.string(),
-    area: Yup.string(),
-    city: Yup.string(),
-    pincode: Yup.string(),
-    whatsapp_number: Yup.string(),
-    tag: Yup.string(),
-    tax_id: Yup.string(),
-    country: Yup.object().shape({
-      label: Yup.string(),
-      value: Yup.string(),
-    }),
-  }),
-  payment: Yup.object().shape({
-    delivery_type: Yup.string(),
-    method: Yup.string(),
-  }),
-});
+// const NewAddressSchema = Yup.object().shape({
+//   shipping_address: Yup.object().shape({
+//     name: Yup.string(),
+//     first_name: Yup.string(),
+//     middle_name: Yup.string(),
+//     last_name: Yup.string(),
+//     email: Yup.string().email(),
+//     phone: Yup.string().required('Phone number required'),
+//     country_code: Yup.string(),
+//     address: Yup.string(),
+//     address_line_1: Yup.string(),
+//     address_line_2: Yup.string(),
+//     street: Yup.string(),
+//     landmark: Yup.string(),
+//     area: Yup.string(),
+//     city: Yup.string(),
+//     pincode: Yup.string(),
+//     whatsapp_number: Yup.string(),
+//     tag: Yup.string(),
+//     tax_id: Yup.string(),
+//     country: Yup.object()
+//       .shape({
+//         label: Yup.string(),
+//         value: Yup.string(),
+//       })
+//       .required('Select a country'),
+//   }),
+//   payment: Yup.object().shape({
+//     delivery_type: Yup.string(),
+//     method: Yup.string(),
+//   }),
+// });
 
 const defaultFormData = {
   shipping_address: {
@@ -212,6 +214,58 @@ export default function CheckoutView() {
     : paymentSettings?.payment?.user_payment_option;
 
   const shippingInputs = shippingSettings?.shipping?.shipping_inputs;
+
+  // schema setup start
+  // Function to generate dynamic schema
+  const generateSchema = () => {
+    const addressSchemaFields = {
+      name: Yup.string(),
+      first_name: Yup.string(),
+      middle_name: Yup.string(),
+      last_name: Yup.string(),
+      email: Yup.string().email(),
+      phone: Yup.string(),
+      country_code: Yup.string(),
+      address: Yup.string(),
+      address_line_1: Yup.string(),
+      address_line_2: Yup.string(),
+      street: Yup.string(),
+      landmark: Yup.string(),
+      area: Yup.string(),
+      city: Yup.string(),
+      pincode: Yup.string(),
+      whatsapp_number: Yup.string(),
+      tag: Yup.string(),
+      tax_id: Yup.string(),
+      country: Yup.object().shape({
+        label: Yup.string(),
+        value: Yup.string(),
+      }),
+    };
+
+    // Loop through shippingInputs and add `.required()` where needed
+    if (shippingInputs?.length > 0) {
+      shippingInputs?.forEach(({ field, is_required }) => {
+        const key = field.toLowerCase();
+        if (addressSchemaFields[key] && is_required) {
+          addressSchemaFields[key] = addressSchemaFields[key].required(`${field} is required`);
+        }
+      });
+    }
+
+    return Yup.object().shape({
+      shipping_address: Yup.object().shape(addressSchemaFields),
+      payment: Yup.object().shape({
+        delivery_type: Yup.string(),
+        method: Yup.string(),
+      }),
+    });
+  };
+
+  // Generate schema dynamically
+  const NewAddressSchema = generateSchema();
+
+  // schema setup end
 
   const customLoading = useBoolean(false);
   const rtl = useLayoutStyle();
@@ -403,6 +457,7 @@ export default function CheckoutView() {
   // }, [dirtyFields, watchedFields]);
 
   // console.log('dirtyFields', dirtyFields);
+
   // default selected address
   useEffect(() => {
     const defaultAddress = allAddress?.map((i) => i.is_default);
@@ -416,12 +471,13 @@ export default function CheckoutView() {
     }
   }, [allAddress]);
 
-  // form data
+  // form data (watch)
   const selectedCountry = watch('country');
   const selectedState = watch('state');
   const payment_type = watch('payment.method');
   const delivery_type = watch('payment.delivery_type');
   const is_billing_same_as_shipping = watch('payment.is_billing_same_as_shipping');
+  const shippingSate = watch('shipping_address.state');
 
   // api calls
   useEffect(() => {
@@ -633,6 +689,7 @@ export default function CheckoutView() {
             />
           </Box>
         );
+
       case 'STATE':
         return (
           <Box gridColumn={span}>
@@ -678,6 +735,7 @@ export default function CheckoutView() {
             />
           </Box>
         );
+
       case 'ADDRESS':
         return (
           <Box gridColumn="span 2">
@@ -686,6 +744,7 @@ export default function CheckoutView() {
               multiline
               rows={3}
               name={`${type}.address`}
+              required={input?.is_required}
               label="Address"
               fullWidth
               shrink
@@ -783,8 +842,6 @@ export default function CheckoutView() {
 
   const isCartEmpty = !cart?.cart_items || cart.cart_items.length === 0;
 
-  // console.log('isFormChanged', isFormChanged.value);
-
   const onSubmit = handleSubmit(async (data) => {
     // trackChanges.onTrue();
     // isFormChanged.onFalse();
@@ -848,7 +905,6 @@ export default function CheckoutView() {
 
       // Check for missing required fields and notify user
       if (!newShippingAddress?.phone && !currentSelectedAddress) {
-        enqueueSnackbar('Please add or select a shipping address.', { variant: 'warning' });
         addressConfirmation.onTrue();
         return false;
       }
@@ -904,8 +960,6 @@ export default function CheckoutView() {
     return '';
   });
 
-  console.log(billingAddress);
-
   // order create for store pickup
   useEffect(() => {
     const credentials = {
@@ -954,10 +1008,6 @@ export default function CheckoutView() {
 
     // Determine the correct credentials based on the cases
     let credentials = null;
-
-    console.log(createdNewAddress);
-    console.log(billingAddress);
-    console.log(currentSelectedAddress);
 
     if (
       createdNewAddress &&
@@ -1019,6 +1069,7 @@ export default function CheckoutView() {
         pickup_location: selectedPickup?.uid,
         shipping_address: currentSelectedAddress,
         is_billing_same_as_shipping,
+        state: shippingSate?.uid,
       },
     };
     console.log('credentials', payment_type);
@@ -1032,6 +1083,7 @@ export default function CheckoutView() {
     selectedPickup,
     is_billing_same_as_shipping,
     currentSelectedAddress,
+    shippingSate,
   ]);
 
   return (

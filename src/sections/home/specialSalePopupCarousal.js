@@ -118,7 +118,7 @@ export default function SpecialSalePopup({ data = [], open, handleClose }) {
               sx={{
                 position: 'absolute',
                 top: '50%',
-                left: '-55px',
+                left: '-60px',
                 borderRadius: '2px',
                 backgroundColor: '#ffffff33',
                 opacity: '80%',
@@ -135,7 +135,7 @@ export default function SpecialSalePopup({ data = [], open, handleClose }) {
               sx={{
                 position: 'absolute',
                 top: '50%',
-                right: '-55px',
+                right: '-60px',
                 borderRadius: '2px',
                 backgroundColor: '#ffffff33',
                 opacity: '80%',
