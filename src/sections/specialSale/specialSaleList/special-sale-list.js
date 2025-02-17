@@ -214,35 +214,37 @@ const ImageComp = ({ item, isMobile }) => {
             aspectRatio: isMobile ? 'unset' : '16/9',
           }}
         />
-        <Box
-          sx={{
-            position: 'absolute',
-            bottom: 0,
-            left: '50%',
-            transform: 'translateX(-50%)',
-            backgroundColor: '#2874F0',
-            color: 'white',
-            padding: '8px 16px',
-            borderRadius: '8px 8px 0 0',
-            fontWeight: 'bold',
-            textAlign: 'center',
-            fontSize: isMobile ? '12px' : '16px',
-            display: 'flex',
-            gap: 1,
-            alignItems: 'center',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          <Typography component="span" variant="body2">
-            Deals End With
-          </Typography>
-          {/* {days}d {hours}h {minutes}m {seconds}s    */}
-          <Typography component="span" variant="body2">
-            {days > 0 ? `${days}d ` : ''} {hours > 0 ? `${hours}h ` : ''}
-            {minutes > 0 ? `${minutes}m ` : ''}
-            {seconds > 0 ? `${seconds}s ` : ''}
-          </Typography>
-        </Box>
+        {(days > 0 || hours > 0 || minutes > 0 || seconds > 0) && (
+          <Box
+            sx={{
+              position: 'absolute',
+              bottom: 0,
+              left: '50%',
+              transform: 'translateX(-50%)',
+              backgroundColor: '#2874F0',
+              color: 'white',
+              padding: '8px 16px',
+              borderRadius: '8px 8px 0 0',
+              fontWeight: 'bold',
+              textAlign: 'center',
+              fontSize: isMobile ? '12px' : '16px',
+              display: 'flex',
+              gap: 1,
+              alignItems: 'center',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <Typography component="span" variant="body2">
+              Deals End With
+            </Typography>
+            {/* {days}d {hours}h {minutes}m {seconds}s    */}
+            <Typography component="span" variant="body2">
+              {days > 0 ? `${days}d ` : ''} {hours > 0 ? `${hours}h ` : ''}
+              {minutes > 0 ? `${minutes}m ` : ''}
+              {seconds > 0 ? `${seconds}s ` : ''}
+            </Typography>
+          </Box>
+        )}
       </Box>
     </>
   );
