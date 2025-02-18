@@ -18,7 +18,7 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 import { colors } from 'src/utils/colors';
 
 import { getSpecialSaleState } from 'src/server/selectors/selector';
-import SpecialSaleDefaultImage from 'src/assets/images/specialSale/defaultBannerImage.png';
+import SpecialSaleDefaultImage from 'src/assets/images/specialSale/defaultBannerImage.webp';
 import { fetchSpecialSales, fetchAllOfferProduct } from 'src/server/slice/specialSaleSlice';
 
 // ...
@@ -102,7 +102,6 @@ export default function SpecialSaleListView() {
 
             return (
               <Stack mb={5}>
-
                 <ImageComp item={item} isMobile={isMobile} />
 
                 <OspLink href="" sx={{ '&:hover': { textDecoration: 'none' } }}>
