@@ -8,15 +8,14 @@ import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
 import { fetchGroups } from 'src/server/slice/groupSlice';
 import { fetchBanners } from 'src/server/slice/bannerSlice';
-import { fetchSpecialSales } from 'src/server/slice/specialSaleSlice';
-import { getGroupState, getBannerState, getSpecialSaleState } from 'src/server/selectors/selector';
+import { getGroupState, getBannerState } from 'src/server/selectors/selector';
 
-// import SpecialSalePopup from './specialSalePopup';
 import { BannerSkeleton } from './banner-skeleton';
 import { OverlapList } from './group-layouts/overlapList';
 import { BannerCarousal } from './group-layouts/bannerCarousal';
 import { ListHorizontal } from './group-layouts/listHorrizontal';
 import { ProductCarousal } from './group-layouts/productCarousal';
+// import SpecialSalePopupCarousal from './specialSalePopupCarousal';
 import { SpecialSellCarousal } from './group-layouts/specialSellCarousal';
 import BrandListCarousel from '../brand/brandListCarousel/brand-list-carousel';
 
@@ -35,7 +34,6 @@ const ImageGrid = React.lazy(() => import('./group-layouts/imageGrid'));
 const IconCarousal = React.lazy(() => import('./group-layouts/IconCarousal'));
 
 export default function HomeView() {
-  // const { scrollYProgress } = useScroll();
   const dispatch = useDispatch();
   const { screenWidth } = useScreenWidth();
 
@@ -59,38 +57,7 @@ export default function HomeView() {
   };
 
   const paginatedGp = groups?.groups;
-  const { specialSales } = useSelector(getSpecialSaleState);
-  console.log('specialSales', specialSales);
 
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: '',
-      limit: specialSales?.total || 20,
-      state: {
-        filter_data: {
-          // is_deleted: false,
-          // is_active: true,
-        },
-        // sort_data: {
-        //   priority: 1,
-        // },
-      },
-    };
-    dispatch(fetchSpecialSales(credentials));
-  }, [specialSales?.total, dispatch]);
-
-    // const [open, setOpen] = useState(false);
-    // const handleClose = () => {
-    //   setOpen(false);
-    // };
-    // useEffect(() => {
-    //   const hasVisited = sessionStorage.getItem('hasVisited');
-    //   if (!hasVisited) {
-    //     setOpen(true);
-    //     sessionStorage.setItem('hasVisited', 'true');
-    //   }
-    // }, []);
   useEffect(() => {
     if (paginatedGp?.length) {
       setAllGroups((prevGroups) => {
@@ -175,44 +142,39 @@ export default function HomeView() {
     if (screenWidth < 1200) return 20;
     return 11;
   };
-  // const SpecialSaleData = specialSales?.specialSales;
-  // {/* <ScrollProgress scrollYProgress={scrollYProgress} /> */}
 
   return (
-    <>
-        {/* <SpecialSalePopup data={SpecialSaleData} open={open} handleClose={handleClose}/> */}
-        <Box mt={getMarginTop()} mb={2}>
-          <Container maxWidth="xl">
-            <TopSlider />
-            {loading ? <BannerSkeleton /> : <HeroSlider bannerDetails={mainBannerData} />}
-            <Supports />
-          </Container>
-          <div style={{ marginTop: '30px', marginBottom: '50px' }}>
-            <InfiniteScroll
-              scrollThreshold={0}
-              dataLength={allGroups?.length || 0}
-              next={HandleFetchNextPage}
-              hasMore={pages < allPages}
-              // loader={
-              //   <Stack alignItems="center" spacing={1} justifyContent="center" sx={{ my: 10 }}>
-              //     <Typography variant="body2">Hang on, loading inventory</Typography>
-              //     <CircularProgress color="success" size={20} />
-              //   </Stack>
-              // }
-            >
-              <Stack spacing={5}>
-                {allGroups?.map((group, idx) => (
-                  <Container key={idx} maxWidth="xl" sx={{ px: 2 }}>
-                    <Box>{groupTypeHandler(group)}</Box>
-                  </Container>
-                ))}
-              </Stack>
-            </InfiniteScroll>
-          </div>
-          <Container maxWidth="xl">
-            <BrandListCarousel />
-          </Container>
-        </Box>
-    </>
+    <Box mt={getMarginTop()} mb={2}>
+      <Container maxWidth="xl">
+        <TopSlider />
+        {loading ? <BannerSkeleton /> : <HeroSlider bannerDetails={mainBannerData} />}
+        <Supports />
+      </Container>
+      <div style={{ marginTop: '30px', marginBottom: '50px' }}>
+        <InfiniteScroll
+          scrollThreshold={0}
+          dataLength={allGroups?.length || 0}
+          next={HandleFetchNextPage}
+          hasMore={pages < allPages}
+          // loader={
+          //   <Stack alignItems="center" spacing={1} justifyContent="center" sx={{ my: 10 }}>
+          //     <Typography variant="body2">Hang on, loading inventory</Typography>
+          //     <CircularProgress color="success" size={20} />
+          //   </Stack>
+          // }
+        >
+          <Stack spacing={5}>
+            {allGroups?.map((group, idx) => (
+              <Container key={idx} maxWidth="xl" sx={{ px: 2 }}>
+                <Box>{groupTypeHandler(group)}</Box>
+              </Container>
+            ))}
+          </Stack>
+        </InfiniteScroll>
+      </div>
+      <Container maxWidth="xl">
+        <BrandListCarousel />
+      </Container>
+    </Box>
   );
 }

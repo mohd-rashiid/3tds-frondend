@@ -1,8 +1,10 @@
-import React from 'react';
 import PropTypes from 'prop-types';
+import React, { useState } from 'react';
 
 import { Stack } from '@mui/system';
-import { Grid } from '@mui/material';
+import { Grid, Button } from '@mui/material';
+
+import useLocalizedText from 'src/hooks/useLocalizedText';
 
 import ProductCardOne from 'src/sections/product/cards/product-card-one';
 import { MyProfileReviewSkeleton } from 'src/sections/myAccount/review/review-skeleton';
@@ -11,6 +13,13 @@ import { MyProfileReviewSkeleton } from 'src/sections/myAccount/review/review-sk
 
 export default function SpecialSaleProductComp({ products, loading }) {
   // pagination taken from review my account section so refer that
+  const [visibleCount, setVisibleCount] = useState(12);
+
+  const totalItems = products?.items?.length || 0;
+  const handleViewMore = () => {
+    setVisibleCount(totalItems);
+  };
+  const getText = useLocalizedText();
 
   return (
     <>
@@ -21,7 +30,7 @@ export default function SpecialSaleProductComp({ products, loading }) {
       ) : (
         <Stack spacing={1} mb={4}>
           <Grid container mt={2} spacing={1}>
-            {(products?.items || []).map((product) =>
+            {(products?.items || []).slice(0, visibleCount).map((product) =>
               product ? (
                 <Grid item xs={6} lg={2} key={product.id || product.name}>
                   <ProductCardOne product={product} />
@@ -29,6 +38,21 @@ export default function SpecialSaleProductComp({ products, loading }) {
               ) : null
             )}
           </Grid>
+          {totalItems > 12 && visibleCount < totalItems && (
+            <Grid container justifyContent="center" mt={2}>
+              <Button
+                variant="contained"
+                onClick={handleViewMore}
+                sx={{ backgroundColor: '#F3F3FC', fontWeight:'400',color: 'black', paddingX: '65px' ,borderRadius:'4px',boxShadow:'unset',
+                  '&:hover': {
+                    backgroundColor: '#F3F3FC'
+                  }
+                }}
+              >
+                {getText('view_more')}
+              </Button>
+            </Grid>
+          )}
           {/* {totalReview > 6 && (
             <Pagination
               onChange={(e, newPage) => setCurrentPage(newPage)}
