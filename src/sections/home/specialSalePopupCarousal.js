@@ -1,6 +1,5 @@
 import 'swiper/css';
 import PropTypes from 'prop-types';
-import { useNavigate } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 import { useRef, useState, Fragment, useEffect } from 'react';
@@ -16,10 +15,10 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 import close from 'src/assets/images/Close.png';
 
 import Image from 'src/components/image';
+import OspLink from 'src/components/link/osp-link';
 
 export default function SpecialSalePopup({ data = [], open, handleClose }) {
   // const { isMobile } = useScreenWidth();
-  const navigate = useNavigate();
   const swiperRef = useRef(null);
 
   const [showPrevArrow, setShowPrevArrow] = useState(false);
@@ -36,9 +35,7 @@ export default function SpecialSalePopup({ data = [], open, handleClose }) {
     }
   }, [data]);
 
-  const handleImageClick = () => {
-    navigate('/special-sale');
-  };
+
 
   const [currentEndDate, setCurrentEndDate] = useState(data?.[0]?.end_date || null);
 
@@ -68,14 +65,14 @@ export default function SpecialSalePopup({ data = [], open, handleClose }) {
               top: '-1px',
               zIndex: 2562,
               cursor: 'pointer',
-              width: '50px',
-              height: '50px',
+              width: '40px',
+              height: '40px',
             }}
           >
             <Image
               alt="close"
               src={close}
-              imageStyle={{ width: '50px', height: '50px', borderRadius: '5px' }}
+              imageStyle={{ width: '40px', height: '40px', borderRadius: '5px' }}
               loading="eager"
             />
           </Box>
@@ -105,9 +102,11 @@ export default function SpecialSalePopup({ data = [], open, handleClose }) {
             {data?.map((item, key) => (
               <Fragment key={key}>
                 <SwiperSlide key={key}>
-                  <Box sx={{ mx: 1 }} onClick={handleImageClick}>
-                    <SaleImage item={item} />
-                  </Box>
+                  <OspLink href="/deals">
+                    <Box sx={{ mx: 1 }}>
+                      <SaleImage item={item} />
+                    </Box>
+                  </OspLink>
                 </SwiperSlide>
               </Fragment>
             ))}

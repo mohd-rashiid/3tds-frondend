@@ -1,7 +1,11 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { Box } from '@mui/material';
+
 import { useParams, usePathname } from 'src/routes/hooks';
+
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
 import MetaHead from 'src/utils/metaHead';
 
@@ -10,6 +14,7 @@ import { frontEndUrl } from 'src/server/http';
 import { fetchSEO } from 'src/server/slice/settingsSlice';
 import { getSettingsState, getCategoriesState } from 'src/server/selectors/selector';
 
+import TopSlider from 'src/sections/home/top-slider';
 import CategorySingleView from 'src/sections/category/view/category-detail-view';
 
 export default function CategorySinglePage() {
@@ -17,6 +22,7 @@ export default function CategorySinglePage() {
   const dispatch = useDispatch();
   const { id } = params;
   const { currentLang } = useLocales();
+  const { isMobile } = useScreenWidth();
 
   const { SEOData } = useSelector(getSettingsState);
 
@@ -55,7 +61,11 @@ export default function CategorySinglePage() {
           image: SEOData?.og_tag_image || categoryDetails?.logo,
         }}
       />
-
+      {!isMobile && (
+        <Box px={3} pt={1} pb={0}>
+          <TopSlider />
+        </Box>
+      )}
       <CategorySingleView params={id} />
     </>
   );
