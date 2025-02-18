@@ -54,7 +54,9 @@ export const ProductCarousal = ({ groupDetail }) => {
     return groupDetail?.products;
   };
 
-  const finalGroupWithActiveProducts = handleProductData()?.filter((item) => item?.is_active);
+  const finalGroupWithActiveProducts = handleProductData()?.filter(
+    (item) => item?.is_active === true && item?.is_deleted === false
+  );
 
   useEffect(() => {
     if (groupDetail?.is_live) {

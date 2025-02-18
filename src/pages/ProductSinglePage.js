@@ -1,7 +1,11 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { Box } from '@mui/material';
+
 import { useParams, usePathname } from 'src/routes/hooks';
+
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
 import MetaHead from 'src/utils/metaHead';
 
@@ -10,6 +14,7 @@ import { frontEndUrl } from 'src/server/http';
 import { fetchSEO } from 'src/server/slice/settingsSlice';
 import { getSettingsState, getProductDetailsSate } from 'src/server/selectors/selector';
 
+import TopSlider from 'src/sections/home/top-slider';
 import { ProductShopDetailsView } from 'src/sections/product/view';
 
 // ----------------------------------------------------------------------
@@ -26,6 +31,7 @@ export default function ProductSinglePage() {
   const { SEOData } = useSelector(getSettingsState);
 
   const { product } = useSelector(getProductDetailsSate);
+  const { isMobile } = useScreenWidth();
 
   useEffect(() => {
     const credentials = {
@@ -58,6 +64,11 @@ export default function ProductSinglePage() {
           image: SEOData?.og_tag_image || (product?.images && product?.images[0]),
         }}
       />
+      {!isMobile && (
+        <Box px={3} pt={1}>
+          <TopSlider />
+        </Box>
+      )}
       <ProductShopDetailsView id={id} />
     </>
   );
