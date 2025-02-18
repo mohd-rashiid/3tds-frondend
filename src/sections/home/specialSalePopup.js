@@ -68,22 +68,22 @@ export default function SpecialSalePopup({ data, open, handleClose }) {
               top: '0',
               zIndex: 2562,
               cursor: 'pointer',
-              width: '50px',
-              height: '50px',
+              width: '40px',
+              height: '40px',
             }}
           >
             <Image
               alt="close"
               src={close}
               imageStyle={{
-                width: '50px',
-                height: '50px',
+                width: '40px',
+                height: '40px',
               }}
               loading="eager"
             />
           </Box>
 
-          <OspLink href="/special-sale">
+          <OspLink href="/deals">
             <Box sx={{ cursor: 'pointer' }}>
               <Image alt="banner" src={transformedImage} imageStyle={imageStyle} loading="eager" />
             </Box>
