@@ -39,6 +39,7 @@ export default function SpecialSaleListView() {
   const mdDown = useResponsive('down', 'md');
   const { isMobile, screenWidth } = useScreenWidth();
   const { specialSales, loading, products } = useSelector(getSpecialSaleState);
+
   useEffect(() => {
     const credentials = {
       page: 1,
@@ -56,11 +57,12 @@ export default function SpecialSaleListView() {
     };
     dispatch(fetchSpecialSales(credentials));
   }, [specialSales?.total, dispatch]);
+
   useEffect(() => {
     const credentials = {
       page: 1,
       search: '',
-      limit: products?.total || 20,
+      limit: 20,
       state: {
         filter_data: {
           is_deleted: false,
@@ -74,7 +76,6 @@ export default function SpecialSaleListView() {
     dispatch(fetchAllOfferProduct(credentials));
   }, [products?.total, dispatch]);
   const SpecialSaleData = specialSales?.specialSales;
-  // console.log('SpecialSaleData-------------->>', SpecialSaleData);
 
   const renderSkeleton = (
     <Grid container spacing={2} sx={{ p: 2 }}>
