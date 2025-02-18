@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { useParams } from 'react-router';
 import { enqueueSnackbar } from 'notistack';
 import { m, AnimatePresence } from 'framer-motion';
 
@@ -17,15 +18,17 @@ import Iconify from 'src/components/iconify';
 function SocialShare({ product, isMobile }) {
   const rtl = useLayoutStyle();
   const getText = useLocalizedText();
+  const params = useParams();
+
   // const { productRoute } = useProductPathname(product);
+  // const formattedName = translatedProductName?.name?.english.replace(/ /g, '-');
 
   const translatedProductName = useTranslatedText(product?.name ? product?.name : '');
-  const formattedName = translatedProductName?.name?.english.replace(/ /g, '-');
 
   // product share
   const shareBaseUrl = 'https://buildexstores.com/products/';
   const openMenu = useBoolean(false);
-  const socialProductUrl = `${shareBaseUrl}${formattedName}`;
+  const socialProductUrl = `${shareBaseUrl}${params?.id}`;
 
   // Share options
   const shareOptions = [

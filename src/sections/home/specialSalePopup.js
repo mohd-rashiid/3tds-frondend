@@ -25,59 +25,41 @@ export default function SpecialSalePopup({ data, open, handleClose }) {
   };
 
   return (
-    <Box>
-      {open && (
+    <Box sx={{ position: 'relative' }}>
+      <Dialog
+        open={open}
+        onClose={() => handleClose()}
+        maxWidth="md"
+        fullWidth
+        className="custom-popup-special-sale"
+        PaperProps={{
+          sx: { position: 'relative', overflow: 'visible' },
+        }}
+      >
         <Box
-          position="absolute"
-          top="16%"
-          left="50%"
-          zIndex={1301}
           sx={{
+            position: 'absolute',
+            top: '-45px',
+            left: '50%',
             transform: 'translateX(-50%)',
-            color: '#fff',
             padding: '8px 16px',
-            borderRadius: '8px',
-            display: 'flex',
-            gap: 1,
-            alignItems: 'center',
             whiteSpace: 'nowrap',
+            zIndex: 1500,
+            borderRadius: '4px',
+            color: '#fff',
           }}
         >
-          <Typography component="span" variant="body2">
+          <Typography component="span" variant="subtitle2">
             Sale Ends In
           </Typography>
-          <Typography component="span" variant="body2">
+          <Typography component="span" variant="subtitle2">
             {days > 0 ? `${days}d ` : ''} {hours > 0 ? `${hours}h ` : ''}
             {minutes > 0 ? `${minutes}m ` : ''}
             {seconds > 0 ? `${seconds}s ` : ''}
           </Typography>
         </Box>
-      )}
 
-      <Dialog
-        open={open}
-        // onClose={handleClose}
-        onClose={() => handleClose()}
-        maxWidth="md"
-        fullWidth
-        className="custom-popup-special-sale"
-      >
         <Box sx={{ position: 'relative' }}>
-          {/* <CloseIcon
-            onClick={handleClose}
-            sx={{
-              width: '50px',
-              height: '50px',
-              position: 'absolute',
-              right: '0',
-              top: '0',
-              zIndex: 1302,
-              color: '#ffffff',
-              backgroundColor: '#f63939',
-              cursor: 'pointer',
-            }}
-          /> */}
-
           <Box
             onClick={handleClose}
             sx={{

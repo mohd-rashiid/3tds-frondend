@@ -2,12 +2,12 @@ import 'swiper/css';
 import PropTypes from 'prop-types';
 import { useNavigate } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { useRef, useState, useEffect } from 'react';
 import { Autoplay, Navigation } from 'swiper/modules';
+import { useRef, useState, Fragment, useEffect } from 'react';
 
 import { Box, Dialog, Typography, IconButton } from '@mui/material';
-import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
-import KeyboardArrowLeftRoundedIcon from '@mui/icons-material/KeyboardArrowLeftRounded';
+import ArrowForwardIosSharpIcon from '@mui/icons-material/ArrowForwardIosSharp';
+import ArrowBackIosNewSharpIcon from '@mui/icons-material/ArrowBackIosNewSharp';
 
 import useCountdown from 'src/hooks/use-coundown';
 // import { useScreenWidth } from 'src/hooks/useScreenWidth';
@@ -40,41 +40,49 @@ export default function SpecialSalePopup({ data = [], open, handleClose }) {
     navigate('/special-sale');
   };
 
-  return (
-    <Box>
-        {/* {open && (
-        <Box
-          position="fixed"
-          top="4rem"
-          left="50%"
-          zIndex={1301}
-          sx={{
-            transform: 'translateX(-50%)',
-            color: '#fff',
-            padding: '8px 16px',
-            borderRadius: '8px',
-            display: 'flex',
-            gap: 1,
-          }}
-        >
-          <Typography variant="body2">Sale Ends In:</Typography>
-          <Typography variant="body2" fontWeight="bold">
-            {days}d {hours}h {minutes}m {seconds}s
-          </Typography>
-        </Box>
-      )} */}
+  const [currentEndDate, setCurrentEndDate] = useState(data?.[0]?.end_date || null);
 
-      <Dialog open={open} onClose={handleClose} maxWidth="md" fullWidth className="custom-popup-special-sale">
-        <Box sx={{ position: 'relative' }}>
+  const handleSlideChange = (swiper) => {
+    setCurrentEndDate(data?.[swiper.activeIndex]?.end_date || null);
+    updateArrowVisibility(swiper);
+  };
+
+  return (
+    <Box sx={{ position: 'relative' }}>
+      <Dialog
+        open={open}
+        onClose={handleClose}
+        maxWidth="md"
+        fullWidth
+        className="custom-popup-special-sale"
+        PaperProps={{
+          sx: { position: 'relative', overflow: 'visible' },
+        }}
+      >
+        <Box>
           <Box
             onClick={handleClose}
-            sx={{ position: 'absolute', right: '0', top: '0', zIndex: 2562, cursor: 'pointer', width: '50px', height: '50px' }}
+            sx={{
+              position: 'absolute',
+              right: '-1px',
+              top: '-1px',
+              zIndex: 2562,
+              cursor: 'pointer',
+              width: '50px',
+              height: '50px',
+            }}
           >
-            <Image alt="close" src={close} imageStyle={{ width: '50px', height: '50px' }} loading="eager" />
+            <Image
+              alt="close"
+              src={close}
+              imageStyle={{ width: '50px', height: '50px', borderRadius: '5px' }}
+              loading="eager"
+            />
           </Box>
 
+          <CountdownTimer endDate={currentEndDate} />
+
           <Swiper
-            // autoplay={{ delay: 3000 }}
             autoplay={false}
             onSwiper={(swiper) => {
               swiperRef.current = swiper;
@@ -82,43 +90,65 @@ export default function SpecialSalePopup({ data = [], open, handleClose }) {
             }}
             modules={[Navigation, Autoplay]}
             spaceBetween={15}
-            navigation={{ prevEl: '.custom_prev_special_sale', nextEl: '.custom_next_special_sale' }}
-            onSlideChange={(swiper) => updateArrowVisibility(swiper)}
+            navigation={{
+              prevEl: '.custom_prev_special_sale',
+              nextEl: '.custom_next_special_sale',
+            }}
+            // onSlideChange={(swiper) => updateArrowVisibility(swiper)}
+            onSlideChange={handleSlideChange}
             breakpoints={{
               400: { slidesPerView: 1 },
               768: { slidesPerView: 1 },
               1024: { slidesPerView: 1 },
             }}
           >
-           {data.map((item, key) => (
-              <SwiperSlide key={key}>
-                <Box sx={{ mx: 1 }} onClick={handleImageClick}>
-                  <SaleImage item={item} />
-                  <CountdownTimer endDate={item?.end_date} />
-                </Box>
-              </SwiperSlide>
+            {data?.map((item, key) => (
+              <Fragment key={key}>
+                <SwiperSlide key={key}>
+                  <Box sx={{ mx: 1 }} onClick={handleImageClick}>
+                    <SaleImage item={item} />
+                  </Box>
+                </SwiperSlide>
+              </Fragment>
             ))}
           </Swiper>
 
           {showPrevArrow && (
             <IconButton
-              sx={{ position: 'absolute', top: '50%', left: '10px', zIndex: 9, transform: 'translateY(-50%)' }}
+              sx={{
+                position: 'absolute',
+                top: '50%',
+                left: '-60px',
+                borderRadius: '2px',
+                backgroundColor: '#ffffff33',
+                opacity: '80%',
+                zIndex: 9,
+                transform: 'translateY(-50%)',
+              }}
               onClick={() => swiperRef.current?.slidePrev()}
             >
-              <KeyboardArrowLeftRoundedIcon />
+              <ArrowBackIosNewSharpIcon sx={{ color: '#fff', height: '35px', width: '35px' }} />
             </IconButton>
           )}
           {showNextArrow && (
             <IconButton
-              sx={{ position: 'absolute', top: '50%', right: '10px', zIndex: 9, transform: 'translateY(-50%)' }}
+              sx={{
+                position: 'absolute',
+                top: '50%',
+                right: '-60px',
+                borderRadius: '2px',
+                backgroundColor: '#ffffff33',
+                opacity: '80%',
+                zIndex: 9,
+                transform: 'translateY(-50%)',
+              }}
               onClick={() => swiperRef.current?.slideNext()}
             >
-              <ChevronRightRoundedIcon />
+              <ArrowForwardIosSharpIcon sx={{ color: '#fff', height: '35px', width: '35px' }} />
             </IconButton>
           )}
         </Box>
       </Dialog>
-    
     </Box>
   );
 }
@@ -135,7 +165,7 @@ const SaleImage = ({ item }) => {
     <Image
       alt="Special Sale"
       src={BannerImage}
-      imageStyle={{ objectFit: 'cover', borderRadius: '15px', height:'450px',aspectRatio: '1/1' }}
+      imageStyle={{ objectFit: 'cover', borderRadius: '15px', height: '450px', aspectRatio: '1/1' }}
     />
   );
 };
@@ -147,22 +177,26 @@ const CountdownTimer = ({ endDate }) => {
   const { days, hours, minutes, seconds } = useCountdown(endDate);
 
   return (
-    <Box  position="fixed"
-    top="-1rem"
-    left="50%"
-    zIndex={1301}
-    sx={{
-      transform: 'translateX(-50%)',
-      color: 'red',
-      padding: '8px 16px',
-      borderRadius: '8px',
-      display: 'flex',
-      gap: 1,
-    }}
+    <Box
+      sx={{
+        position: 'absolute',
+        top: '-40px',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        padding: '8px 16px',
+        whiteSpace: 'nowrap',
+        zIndex: 1500,
+        borderRadius: '4px',
+        color: '#fff',
+      }}
     >
-      <Typography variant="body2">Sale Ends In:</Typography>
-      <Typography variant="body2" fontWeight="bold">
-        {days}d {hours}h {minutes}m {seconds}s
+      <Typography component="span" variant="subtitle2">
+        Sale Ends In&nbsp;
+      </Typography>
+      <Typography component="span" variant="subtitle2">
+        {days > 0 ? `${days}d ` : ''} {hours > 0 ? `${hours}h ` : ''}
+        {minutes > 0 ? `${minutes}m ` : ''}
+        {seconds > 0 ? `${seconds}s ` : ''}
       </Typography>
     </Box>
   );
