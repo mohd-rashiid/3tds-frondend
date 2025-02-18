@@ -18,7 +18,7 @@ import useImageTransformation from 'src/hooks/useImageTransformation';
 import { colors } from 'src/utils/colors';
 
 import { getSpecialSaleState } from 'src/server/selectors/selector';
-import SpecialSaleDefaultImage from 'src/assets/images/specialSale/defaultBannerImage.png';
+import SpecialSaleDefaultImage from 'src/assets/images/specialSale/defaultBannerImage.webp';
 import { fetchSpecialSales, fetchAllOfferProduct } from 'src/server/slice/specialSaleSlice';
 
 // ...
