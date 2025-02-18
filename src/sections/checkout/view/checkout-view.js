@@ -302,6 +302,7 @@ export default function CheckoutView() {
   const [stateSearchText, setStateSearchText] = useState('');
   const stateClicked = useBoolean(false);
   const default_state = basicSettings?.setup?.default_state;
+
   const defaultSettingsState = useMemo(
     () =>
       ({
@@ -1069,7 +1070,7 @@ export default function CheckoutView() {
         pickup_location: selectedPickup?.uid,
         shipping_address: currentSelectedAddress,
         is_billing_same_as_shipping,
-        state: shippingSate?.uid,
+        state: shippingSate?.uid || defaultSettingsState?.value,
       },
     };
     console.log('credentials', payment_type);
@@ -1084,6 +1085,7 @@ export default function CheckoutView() {
     is_billing_same_as_shipping,
     currentSelectedAddress,
     shippingSate,
+    defaultSettingsState?.value,
   ]);
 
   return (
