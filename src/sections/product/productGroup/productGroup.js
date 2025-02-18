@@ -6,7 +6,7 @@ import React, { useState, Fragment, useEffect } from 'react';
 import { Stack } from '@mui/system';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import AddShoppingCartRoundedIcon from '@mui/icons-material/AddShoppingCartRounded';
-import { Card, Grid, Button, Checkbox, Typography, FormControlLabel } from '@mui/material';
+import { Card, Grid, Button, Tooltip, Checkbox, Typography, FormControlLabel } from '@mui/material';
 
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
@@ -26,7 +26,7 @@ import { triggerLoginPopup } from 'src/server/slice/authentication';
 
 import ProductGroupCard from './product-group-card';
 
-function ProductGroup({ product }) {
+function ProductGroup({ product, productIsNotAvailable }) {
   const { isMobile, screenWidth } = useScreenWidth();
   const { token } = useGetToken(TOKEN_PREFIX);
 
@@ -205,52 +205,55 @@ function ProductGroup({ product }) {
             </Stack>
           </Card>
 
-          <Stack
-            alignItems={isMobile ? 'center' : 'start'}
-            mb={4}
-            spacing={2}
-            maxWidth="400px"
-            flexDirection="column"
-          >
-            {!isMobile && <Typography variant="h5">{getText('better_together')}</Typography>}
-            <Typography
-              sx={{
-                maxWidth: '350px',
-                width: isMobile ? '90%' : '100%',
-                textAlign: isMobile && 'center',
-                fontSize: isMobile && '14px',
-              }}
-              variant="body"
+          <Tooltip title={productIsNotAvailable ? 'Product not available' : ''}>
+            <Stack
+              alignItems={isMobile ? 'center' : 'start'}
+              mb={4}
+              spacing={2}
+              maxWidth="400px"
+              flexDirection="column"
             >
-              {getText('together_description') || ''}
-            </Typography>
-
-            <Button
-              variant="contained"
-              color="inherit"
-              size="medium"
-              sx={{
-                backgroundColor: colors.themePrimary,
-                '&:hover': { backgroundColor: '#1c5cc5' },
-                padding: '16px 32px',
-                minHeight: isMobile ? '52px' : '57px',
-                borderRadius: '4px',
-              }}
-              onClick={handleAddGroupProductToCart}
-            >
-              <AddShoppingCartRoundedIcon fontSize={isMobile ? 'small' : 'medium'} />
-              &nbsp;&nbsp;
+              {!isMobile && <Typography variant="h5">{getText('better_together')}</Typography>}
               <Typography
-                variant="p"
                 sx={{
-                  fontSize: isMobile ? '14px' : '16px',
+                  maxWidth: '350px',
+                  width: isMobile ? '90%' : '100%',
+                  textAlign: isMobile && 'center',
+                  fontSize: isMobile && '14px',
                 }}
+                variant="body"
               >
-                {getText('buy')} {productGroupSelectedProducts?.length} {getText('together_for')}{' '}
-                {currency?.symbol} {currencyConversionTotalPrice}
+                {getText('together_description') || ''}
               </Typography>
-            </Button>
-          </Stack>
+
+              <Button
+                variant="contained"
+                color="inherit"
+                size="medium"
+                sx={{
+                  backgroundColor: colors.themePrimary,
+                  '&:hover': { backgroundColor: '#1c5cc5' },
+                  padding: '16px 32px',
+                  minHeight: isMobile ? '52px' : '57px',
+                  borderRadius: '4px',
+                }}
+                onClick={handleAddGroupProductToCart}
+                disabled={productIsNotAvailable}
+              >
+                <AddShoppingCartRoundedIcon fontSize={isMobile ? 'small' : 'medium'} />
+                &nbsp;&nbsp;
+                <Typography
+                  variant="p"
+                  sx={{
+                    fontSize: isMobile ? '14px' : '16px',
+                  }}
+                >
+                  {getText('buy')} {productGroupSelectedProducts?.length} {getText('together_for')}{' '}
+                  {currency?.symbol} {currencyConversionTotalPrice}
+                </Typography>
+              </Button>
+            </Stack>
+          </Tooltip>
         </Stack>
       </Card>
     </Grid>
@@ -261,4 +264,5 @@ export default ProductGroup;
 
 ProductGroup.propTypes = {
   product: PropTypes.any,
+  productIsNotAvailable: PropTypes.bool,
 };

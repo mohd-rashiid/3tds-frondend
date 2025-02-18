@@ -86,11 +86,11 @@
   "exchange_policy": "Exchange Policy",
   "similar_items": "Related Products",
   "buy_now": "Buy Now",
+  "not_available": "Product not available",
   "add_to_cart": "Add to Cart",
   "off": "Off",
   "show": "Show",
   "sort_by": "Sort by",
-
   "defaults": "Defaults",
   "new": "New",
   "featured": "Featured",
@@ -352,7 +352,6 @@
   "customer_snaps": "Customer Shared Snaps 🥰",
   "check_it_out": "Let’s Check it out!",
   "happy_customers": "Happy Customers",
-  "special_sale":"Special Sale",
+  "special_sale": "Special Sale",
   "view_more": "View More"
-
 }

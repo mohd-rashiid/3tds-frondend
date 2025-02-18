@@ -20,6 +20,7 @@ import {
   Table,
   Rating,
   Divider,
+  Tooltip,
   TableRow,
   TableBody,
   TableCell,
@@ -110,6 +111,11 @@ export default function ProductShopDetailsView({ id: productName }) {
       dispatch(fetchRelatedProduct(credentials));
     }
   }, [dispatch, mainProductId]);
+
+  console.log('product', product);
+
+  const productIsNotAvailable =
+    product?.offer_price <= 0 || product?.price <= 0 || !product?.is_active || product?.is_deleted;
 
   const isOutOfStock = product?.stock <= 0;
   const isLowStock = product?.stock <= 5 && product?.stock !== 0;
@@ -248,22 +254,32 @@ export default function ProductShopDetailsView({ id: productName }) {
         />
       </Stack>
 
-      <Stack sx={{ flexWrap: 'wrap', width: '100%' }}>
-        {product?.stock <= 0 ? (
-          <Typography variant="caption" color="#ff0000" sx={{ whiteSpace: 'nowrap' }}>
-            {getText('out_of_stock')}
-          </Typography>
-        ) : (
-          <>
-            {product?.stock < 10 && product?.stock !== 0 && (
-              <Typography variant="caption" color="#1F59B8" sx={{ whiteSpace: 'nowrap' }}>
-                {getText('only')} {product?.stock} {getText('left_in_stock')}
-              </Typography>
-            )}
-          </>
-        )}
-        {product?.stock > 10 && renderInventoryType}
-      </Stack>
+      {productIsNotAvailable ? (
+        <Typography
+          variant="caption"
+          color="#ff0000"
+          sx={{ whiteSpace: 'nowrap', fontWeight: '600' }}
+        >
+          {getText('not_available')}
+        </Typography>
+      ) : (
+        <Stack sx={{ flexWrap: 'wrap', width: '100%' }}>
+          {product?.stock <= 0 ? (
+            <Typography variant="caption" color="#ff0000" sx={{ whiteSpace: 'nowrap' }}>
+              {getText('out_of_stock')}
+            </Typography>
+          ) : (
+            <>
+              {product?.stock < 10 && product?.stock !== 0 && (
+                <Typography variant="caption" color="#1F59B8" sx={{ whiteSpace: 'nowrap' }}>
+                  {getText('only')} {product?.stock} {getText('left_in_stock')}
+                </Typography>
+              )}
+            </>
+          )}
+          {product?.stock > 10 && renderInventoryType}
+        </Stack>
+      )}
     </Stack>
   );
 
@@ -449,6 +465,7 @@ export default function ProductShopDetailsView({ id: productName }) {
           handleAddToCart={handleAddToCart}
           getText={getText}
           buyLoading={buyLoading}
+          productIsNotAvailable={productIsNotAvailable || isOutOfStock}
         />
       </Grid>
 
@@ -456,7 +473,7 @@ export default function ProductShopDetailsView({ id: productName }) {
         {!isMobile && (
           <Stack direction="row" alignItems="center" justifyContent="space-between">
             {ProductBreadcrumb(product, getText, rtl)}
-            <SocialShare product={product} />
+            <SocialShare product={product} productIsNotAvailable={productIsNotAvailable} />
           </Stack>
         )}
 
@@ -642,7 +659,12 @@ export default function ProductShopDetailsView({ id: productName }) {
 
   const renderProduct = product?.uid && (
     <Grid container spacing={{ xs: 3, md: 5, lg: 8 }} sx={{ margin: 'unset' }}>
-      {product?.stock > 0 && <ProductGroupWrapper product={product} />}
+      {product?.stock > 0 && (
+        <ProductGroupWrapper
+          product={product}
+          productIsNotAvailable={productIsNotAvailable || isOutOfStock}
+        />
+      )}
       {isMobile ? (
         <Box
           sx={{
@@ -884,7 +906,7 @@ function ProductBreadcrumb(product, getText, rtl) {
   );
 }
 
-const ProductActionButtons = ({ handleAddToCart, getText, buyLoading }) => (
+const ProductActionButtons = ({ handleAddToCart, getText, buyLoading, productIsNotAvailable }) => (
   <Stack
     direction="row"
     spacing={0}
@@ -893,45 +915,53 @@ const ProductActionButtons = ({ handleAddToCart, getText, buyLoading }) => (
     justifyContent="space-between"
   >
     <Box width="150px" />
-    <Stack direction="row" spacing={2} width="100%" className="product-detail-action-button-group">
-      <Button
-        fullWidth
-        // disabled={}
-        size="large"
-        color="inherit"
-        variant="outlined"
-        startIcon={<Iconify icon="solar:cart-plus-bold" width={24} />}
-        onClick={() => handleAddToCart()}
-        sx={{
-          whiteSpace: 'nowrap',
-          backgroundColor: 'transparent',
-          '&:hover': { backgroundColor: '#e4e4e4' },
-          borderRadius: '8px',
-          border: `1px solid ${colors.themePrimary}`,
-          color: colors.themePrimary,
-        }}
+    <Tooltip title={productIsNotAvailable ? 'Product not available' : ''}>
+      <Stack
+        direction="row"
+        spacing={2}
+        width="100%"
+        className="product-detail-action-button-group"
       >
-        {getText('add_to_cart')}
-      </Button>
+        <Button
+          fullWidth
+          size="large"
+          color="inherit"
+          variant="outlined"
+          startIcon={<Iconify icon="solar:cart-plus-bold" width={24} />}
+          onClick={() => handleAddToCart()}
+          disabled={productIsNotAvailable}
+          sx={{
+            whiteSpace: 'nowrap',
+            backgroundColor: 'transparent',
+            '&:hover': { backgroundColor: '#e4e4e4' },
+            borderRadius: '8px',
+            border: `1px solid ${colors.themePrimary}`,
+            color: colors.themePrimary,
+          }}
+        >
+          {getText('add_to_cart')}
+        </Button>
 
-      <LoadingButton
-        fullWidth
-        size="large"
-        type="submit"
-        variant="contained"
-        loading={buyLoading}
-        onClick={() => handleAddToCart('buy')}
-        startIcon={<BoltIcon />}
-        sx={{
-          backgroundColor: colors.themePrimary,
-          color: 'white',
-          '&:hover': { backgroundColor: colors.themePrimary },
-          borderRadius: '8px',
-        }}
-      >
-        {getText('buy_now')}
-      </LoadingButton>
-    </Stack>
+        <LoadingButton
+          fullWidth
+          size="large"
+          type="submit"
+          variant="contained"
+          disabled={productIsNotAvailable}
+          loading={buyLoading}
+          onClick={() => handleAddToCart('buy')}
+          startIcon={<BoltIcon />}
+          sx={{
+            backgroundColor: colors.themePrimary,
+            color: 'white',
+            '&:hover': { backgroundColor: colors.themePrimary },
+            borderRadius: '8px',
+          }}
+        >
+          {getText('buy_now')}
+        </LoadingButton>
+      </Stack>
+    </Tooltip>
   </Stack>
 );
 
@@ -939,6 +969,7 @@ ProductActionButtons.propTypes = {
   handleAddToCart: PropTypes.any,
   getText: PropTypes.any,
   buyLoading: PropTypes.any,
+  productIsNotAvailable: PropTypes.bool,
 };
 
 const ProductBrands = ({ product }) => {

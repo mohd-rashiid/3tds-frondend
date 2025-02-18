@@ -31,9 +31,16 @@ axios.interceptors.request.use(
 );
 
 axios.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    if (response?.data?.status === 4001) {
+      localStorage.removeItem('token');
+      console.log('Token cleared from session storage due to expiration.');
+    }
+    return response;
+  },
   (err) => {
     console.error(err.response.status);
+    console.log(err.response);
     return Promise.reject(err);
   }
 );

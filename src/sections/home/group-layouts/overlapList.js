@@ -44,20 +44,23 @@ export const OverlapList = ({ groupDetail }) => {
     return groupDetail?.products;
   };
 
-  const finalGroupWithActiveProducts = handleProductData()?.filter((item) => item?.is_active);
-  const matchedItem = specialSaleSingleViewList.find(
-    (item) => item?.title?.english === groupDetail?.special_sales?.[0]?.title?.english
-) || null; 
-const handleSingleSaleProductData = () => {
-  if (groupDetail?.is_live && groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
+  const finalGroupWithActiveProducts = handleProductData()?.filter(
+    (item) => item?.is_active === true && item?.is_deleted === false
+  );
+  const matchedItem =
+    specialSaleSingleViewList.find(
+      (item) => item?.title?.english === groupDetail?.special_sales?.[0]?.title?.english
+    ) || null;
+  const handleSingleSaleProductData = () => {
+    if (groupDetail?.is_live && groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
+      return matchedItem?.items;
+    }
     return matchedItem?.items;
-  }
-  return matchedItem?.items;
-};
-const finalGroupWithActiveProductsSingleSale = handleSingleSaleProductData()?.filter(
-  (item) => item?.is_active
-);
- useEffect(() => {
+  };
+  const finalGroupWithActiveProductsSingleSale = handleSingleSaleProductData()?.filter(
+    (item) => item?.is_active === true && item?.is_deleted === false
+  );
+  useEffect(() => {
     if (groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
       dispatch(
         fetchSpecialSaleSingleView({
@@ -166,11 +169,13 @@ const finalGroupWithActiveProductsSingleSale = handleSingleSaleProductData()?.fi
           }}
         >
           {(finalGroupWithActiveProducts?.length > 0
-              ? finalGroupWithActiveProducts
-              : finalGroupWithActiveProductsSingleSale
-            )?.slice(0, handleHeight()?.show)?.map((item, key) => (
-            <ProductCardOne isMinimal key={key} product={item} />
-          ))}
+            ? finalGroupWithActiveProducts
+            : finalGroupWithActiveProductsSingleSale
+          )
+            ?.slice(0, handleHeight()?.show)
+            ?.map((item, key) => (
+              <ProductCardOne isMinimal key={key} product={item} />
+            ))}
         </Box>
       </Box>
     </Stack>

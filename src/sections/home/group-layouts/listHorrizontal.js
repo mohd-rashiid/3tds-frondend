@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import React, {  useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Grid, Stack, Divider, Typography, IconButton } from '@mui/material';
@@ -53,31 +53,25 @@ export const ListHorizontal = ({ groupDetail }) => {
     }
     return groupDetail?.products;
   };
- 
- 
-  const matchedItem = specialSaleSingleViewList.find(
-    (item) => item?.title?.english === groupDetail?.special_sales?.[0]?.title?.english
-) || null; 
-const handleSingleSaleProductData = () => {
-  if (groupDetail?.is_live && groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
-    return matchedItem?.items;
-  }
-  return matchedItem?.items;
-};
-  const finalGroupWithActiveProducts = handleProductData()?.filter((item) => item?.is_active);
-  const finalGroupWithActiveProductsSingleSale = handleSingleSaleProductData()?.filter(
-    (item) => item?.is_active
-  );
- 
-  // console.log(
-  //   'finalGroupWithActiveProductsSingleSale...............>>',
-  //   finalGroupWithActiveProductsSingleSale
-  // );
 
-  // console.log('finalGroupWithActiveProducts...............>>', finalGroupWithActiveProducts);
-  // const removeArrow = id?.replaceAll('-', ' ');
- 
-// console.log('matchedItem,',matchedItem)
+  const matchedItem =
+    specialSaleSingleViewList.find(
+      (item) => item?.title?.english === groupDetail?.special_sales?.[0]?.title?.english
+    ) || null;
+  const handleSingleSaleProductData = () => {
+    if (groupDetail?.is_live && groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
+      return matchedItem?.items;
+    }
+    return matchedItem?.items;
+  };
+  const finalGroupWithActiveProducts = handleProductData()?.filter(
+    (item) => item?.is_active === true && item?.is_deleted === false
+  );
+  const finalGroupWithActiveProductsSingleSale = handleSingleSaleProductData()?.filter(
+    (item) => item?.is_active === true && item?.is_deleted === false
+  );
+
+  // console.log('matchedItem,',matchedItem)
   useEffect(() => {
     if (groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
       dispatch(
@@ -238,7 +232,6 @@ const handleSingleSaleProductData = () => {
               lg: `repeat(${screenWidth < 1380 ? '2' : '3'}, 1fr)`,
             }}
           >
-           
             {(finalGroupWithActiveProducts?.length > 0
               ? finalGroupWithActiveProducts
               : finalGroupWithActiveProductsSingleSale
