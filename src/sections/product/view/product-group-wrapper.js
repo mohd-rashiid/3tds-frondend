@@ -7,7 +7,7 @@ import { fetchProductGroups } from 'src/server/slice/productSlice';
 
 import ProductGroup from '../productGroup/productGroup';
 
-function ProductGroupWrapper({ product }) {
+function ProductGroupWrapper({ product, productIsNotAvailable }) {
   const dispatch = useDispatch();
 
   const { productGroups } = useSelector(getProductState);
@@ -19,11 +19,20 @@ function ProductGroupWrapper({ product }) {
     }
   }, [dispatch, product?.uid]);
 
-  return <>{productGroups?.items?.length >= 1 ? <ProductGroup product={product} /> : ''}</>;
+  return (
+    <>
+      {productGroups?.items?.length >= 1 ? (
+        <ProductGroup product={product} productIsNotAvailable={productIsNotAvailable} />
+      ) : (
+        ''
+      )}
+    </>
+  );
 }
 
 export default ProductGroupWrapper;
 
 ProductGroupWrapper.propTypes = {
   product: PropTypes.any,
+  productIsNotAvailable: PropTypes.bool,
 };

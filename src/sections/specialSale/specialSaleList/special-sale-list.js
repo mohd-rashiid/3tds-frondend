@@ -102,6 +102,7 @@ export default function SpecialSaleListView() {
 
             return (
               <Stack mb={5}>
+
                 <ImageComp item={item} isMobile={isMobile} />
 
                 <OspLink href="" sx={{ '&:hover': { textDecoration: 'none' } }}>
@@ -235,7 +236,7 @@ const ImageComp = ({ item, isMobile }) => {
             }}
           >
             <Typography component="span" variant="body2">
-              Deals End With
+              Deals End Within
             </Typography>
             {/* {days}d {hours}h {minutes}m {seconds}s    */}
             <Typography component="span" variant="body2">

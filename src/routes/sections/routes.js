@@ -80,7 +80,7 @@ const publicRoutes = [
 
       { path: 'brands', element: <BrandPage /> },
       { path: 'brand/:id', element: <BrandSinglePage /> },
-      { path: 'special-sale', element: <SpecialSalePage /> },
+      { path: 'deals', element: <SpecialSalePage /> },
 
       { path: 'products', element: <ProductPage /> },
       { path: 'product/:id', element: <ProductSinglePage /> },

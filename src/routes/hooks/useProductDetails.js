@@ -32,21 +32,26 @@ const useProductDetails = () => {
 
   const modifiedVariantData = {
     ...product,
-    offer_end_date: serverProduct?.offer_end_date,
-    offer_price: serverProduct?.offer_price,
-    offer_price_without_tax: serverProduct?.offer_price_without_tax,
-    offer_start_date: serverProduct?.offer_start_date,
-    order_type: serverProduct?.order_type,
-    preorder_advance_amount: serverProduct?.preorder_advance_amount,
-    price: serverProduct?.price,
-    price_without_tax: serverProduct?.price_without_tax,
-    cost: serverProduct?.cost,
-    stock: serverProduct?.stock,
+    // do not over-write below fields with main product data
+    offer_end_date: variantProduct?.offer_end_date,
+    offer_price: variantProduct?.offer_price,
+    offer_price_without_tax: variantProduct?.offer_price_without_tax,
+    offer_start_date: variantProduct?.offer_start_date,
+    order_type: variantProduct?.order_type,
+    preorder_advance_amount: variantProduct?.preorder_advance_amount,
+    price: variantProduct?.price,
+    price_without_tax: variantProduct?.price_without_tax,
+    cost: variantProduct?.cost,
+    stock: variantProduct?.stock,
+    is_active: variantProduct?.is_active,
+    is_deleted: variantProduct?.is_deleted,
+    max_order_quantity: variantProduct?.max_order_quantity,
+    min_order_quantity: variantProduct?.min_order_quantity,
   };
 
   return serverProduct?.is_variant === false && variantProduct?.uid
-    ? modifiedVariantData
-    : serverProduct;
+    ? modifiedVariantData // final variant data merged some data from the main product
+    : serverProduct; // main product;
 };
 
 //   const defaultDetails = mainProductDetails || {};

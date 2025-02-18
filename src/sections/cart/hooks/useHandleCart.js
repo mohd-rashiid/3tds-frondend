@@ -152,7 +152,9 @@ const useHandleCart = ({ product }) => {
       return;
     }
 
-    if (isSuccess && token && !outOfStock) {
+    console.log('token', token);
+
+    if (token !== null && isSuccess && token && !outOfStock) {
       const credentials = {
         state: {
           operation: 'ADD',

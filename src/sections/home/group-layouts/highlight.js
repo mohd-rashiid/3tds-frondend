@@ -56,12 +56,12 @@ export default function Highlight({ groupDetail }) {
     }
     return matchedItem?.items;
   };
-  const finalGroupWithActiveProducts = handleProductData()?.filter((item) => item?.is_active);
-  const finalGroupWithActiveProductsSingleSale = handleSingleSaleProductData()?.filter(
-    (item) => item?.is_active
+  const finalGroupWithActiveProducts = handleProductData()?.filter(
+    (item) => item?.is_active === true && item?.is_deleted === false
   );
-
-  // .product?.filter((i) => i.is_active) : '';
+  const finalGroupWithActiveProductsSingleSale = handleSingleSaleProductData()?.filter(
+    (item) => item?.is_active === true && item?.is_deleted === false
+  );
 
   const categories = groupDetail?.type === 'SINGLE_CATEGORY' && groupDetail?.categories[0]?.uid;
   const brands = groupDetail?.type === 'SINGLE_BRAND' && groupDetail?.brands[0]?.uid;
@@ -69,17 +69,15 @@ export default function Highlight({ groupDetail }) {
   const specialSales =
     groupDetail?.type === 'SINGLE_SPECIAL_SALE' && groupDetail?.special_sales[0]?.uid;
 
-
-      useEffect(() => {
-        if (groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
-          dispatch(
-            fetchSpecialSaleSingleView({
-              name: groupDetail?.special_sales?.[0]?.title?.english,
-            })
-          );
-        }
-      }, [dispatch, groupDetail]);
-    
+  useEffect(() => {
+    if (groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
+      dispatch(
+        fetchSpecialSaleSingleView({
+          name: groupDetail?.special_sales?.[0]?.title?.english,
+        })
+      );
+    }
+  }, [dispatch, groupDetail]);
 
   useEffect(() => {
     if (groupDetail?.is_live) {
