@@ -107,7 +107,7 @@ export default function SpecialSaleListView() {
                 <OspLink href="" sx={{ '&:hover': { textDecoration: 'none' } }}>
                   <Stack direction="row" justifyContent="space-between" alignItems="flex-end">
                     <Box position="relative" mt={4}>
-                      <Typography variant="body1" fontSize={isMobile ? 18 : 20} color="black">
+                      <Typography fontWeight={400} fontSize={isMobile ? 18 : 26} color="black">
                         {translatedTitle}
                       </Typography>
                       <Box
