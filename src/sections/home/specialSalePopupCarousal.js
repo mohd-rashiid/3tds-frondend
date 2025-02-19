@@ -9,6 +9,7 @@ import ArrowForwardIosSharpIcon from '@mui/icons-material/ArrowForwardIosSharp';
 import ArrowBackIosNewSharpIcon from '@mui/icons-material/ArrowBackIosNewSharp';
 
 import useCountdown from 'src/hooks/use-coundown';
+import useTranslatedText from 'src/hooks/useTranslatedText';
 // import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
@@ -34,8 +35,6 @@ export default function SpecialSalePopup({ data = [], open, handleClose }) {
       updateArrowVisibility(swiperRef.current);
     }
   }, [data]);
-
-
 
   const [currentEndDate, setCurrentEndDate] = useState(data?.[0]?.end_date || null);
 
@@ -159,13 +158,33 @@ SpecialSalePopup.propTypes = {
 };
 
 const SaleImage = ({ item }) => {
-  const BannerImage = useImageTransformation(item?.banner_image?.url, 'w_500', true);
-  return (
+  console.log(item);
+  const BannerImage = useImageTransformation(item?.popup_image?.url, 'w_500', true);
+  const translatedTitle = useTranslatedText(item?.title);
+
+  return BannerImage ? (
     <Image
       alt="Special Sale"
       src={BannerImage}
       imageStyle={{ objectFit: 'cover', borderRadius: '15px', height: '450px', aspectRatio: '1/1' }}
     />
+  ) : (
+    <Box
+      sx={{
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'white',
+        borderRadius: '15px',
+        height: "450px",
+        aspectRatio: '1/1',
+        width:'100%'
+      }}
+    >
+      <Typography variant="h6" fontWeight="bold" color="gray">
+        {translatedTitle}
+      </Typography>
+    </Box>
   );
 };
 

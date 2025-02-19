@@ -10,7 +10,6 @@ import { Grid, Divider, Typography } from '@mui/material';
 
 import useCountdown from 'src/hooks/use-coundown';
 // import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
-import { useResponsive } from 'src/hooks/use-responsive';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
@@ -37,8 +36,8 @@ export default function SpecialSaleListView() {
   const dispatch = useDispatch();
   const getText = useLocalizedText();
 
-  const mdDown = useResponsive('down', 'md');
-  const { isMobile, screenWidth } = useScreenWidth();
+  // const mdDown = useResponsive('down', 'md');
+  const { isMobile } = useScreenWidth();
   const { specialSales, loading, products } = useSelector(getSpecialSaleState);
   console.log('products--->>>', products);
   useEffect(() => {
@@ -118,9 +117,11 @@ export default function SpecialSaleListView() {
       maxWidth={settings.themeStretch ? false : 'xl'}
       sx={{
         mb: 15,
-        my: isMobile ? 2 : 4,
+        my: isMobile ? 2 : 2.5,
       }}
     >
+
+      
       <Stack>
         {SpecialSaleData?.length > 0 ? (
           SpecialSaleData?.map((item, key) => {
@@ -195,7 +196,7 @@ export default function SpecialSaleListView() {
           >
             <Grid container item spacing={1}>
               {allGroups?.map((product, key) => (
-                <Grid item xs={6} lg={2} key={key}>
+                <Grid item xs={6} sm={4}md={3}lg={2} key={key}>
                   <ProductCardOne product={product} />
                 </Grid>
               ))}
@@ -206,16 +207,20 @@ export default function SpecialSaleListView() {
     </Container>
   );
 
-  const getMarginTop = () => {
-    if (isMobile) return 0;
-    if (screenWidth < 900) return 18;
-    if (screenWidth < 1200) return 8;
-    return 0;
-  };
+  // const getMarginTop = () => {
+  //   if (isMobile) return 0;
+  //   if (screenWidth < 900) return 18;
+  //   if (screenWidth < 1200) return 8;
+  //   return 0;
+  // };
 
   return (
     <>
-      <Box mt={getMarginTop()} className={` ${mdDown ? 'mt-55' : ''}`}>
+      {/* <Box mt={getMarginTop()} className={` ${mdDown ? 'mt-55' : ''}`}> */}
+      <Container
+      maxWidth={settings.themeStretch ? false : 'xl'}
+     
+    >
         <Image
           src={SpecialSaleDefaultImage}
           // alt={BrandAltText}
@@ -226,7 +231,8 @@ export default function SpecialSaleListView() {
             aspectRatio: 1 / 1,
           }}
         />{' '}
-      </Box>
+        </Container>
+      {/* </Box> */}
 
       {loading ? renderSkeleton : renderList}
     </>
