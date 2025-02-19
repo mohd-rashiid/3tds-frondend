@@ -59,7 +59,7 @@ export default function SpecialSaleListView() {
     dispatch(fetchSpecialSales(credentials));
   }, [specialSales?.total, dispatch]);
   const total = products?.total;
-  const limit = 5;
+  const limit = 20;
 
   const allPages = Math.ceil(total / limit);
   const [allGroups, setAllGroups] = useState([]);
