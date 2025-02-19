@@ -244,7 +244,7 @@ export default function CheckoutView() {
     };
 
     // Loop through shippingInputs and add `.required()` where needed
-    if (shippingInputs?.length > 0) {
+    if (!currentSelectedAddress && shippingInputs?.length > 0) {
       shippingInputs?.forEach(({ field, is_required }) => {
         const key = field.toLowerCase();
         if (addressSchemaFields[key] && is_required) {
@@ -434,10 +434,12 @@ export default function CheckoutView() {
 
   const {
     handleSubmit,
-    formState: { isSubmitting },
+    formState: { isSubmitting, errors },
     control,
     watch,
   } = methods;
+
+  console.log('errors', errors);
 
   // const isFormChanged = useBoolean(false);
   // const trackChanges = useBoolean(false);
@@ -640,7 +642,7 @@ export default function CheckoutView() {
                       required={input?.is_required}
                       sx={{ maxHeight: '50px' }}
                       error={!!error}
-                      helperText={error ? error.message : null}
+                      helperText={error ? error.message?.toLowerCase() : null}
                       InputLabelProps={{ shrink: true }}
                     />
                   )}
@@ -653,7 +655,7 @@ export default function CheckoutView() {
 
       case 'COUNTRY':
         return (
-          <Box gridColumn={span}>
+          <Box gridColumn={span} sx={{ mb: errors?.shipping_address?.country?.message ? 2 : 0 }}>
             <Controller
               name={`${type}.country`}
               control={control}
@@ -680,7 +682,7 @@ export default function CheckoutView() {
                       required={input?.is_required}
                       sx={{ maxHeight: '50px' }}
                       error={!!error}
-                      helperText={error ? error.message : null}
+                      helperText={error ? error.message?.toLowerCase() : null}
                       InputLabelProps={{ shrink: true }}
                     />
                   )}
@@ -727,7 +729,7 @@ export default function CheckoutView() {
                       required={input?.is_required}
                       sx={{ maxHeight: '50px' }}
                       error={!!error}
-                      helperText={error ? error.message : null}
+                      helperText={error ? error.message?.toLowerCase() : null}
                       InputLabelProps={{ shrink: true }}
                     />
                   )}
@@ -928,7 +930,7 @@ export default function CheckoutView() {
       } else if (currentSelectedAddress && payment?.is_billing_same_as_shipping) {
         // Case: Selected shipping address + Same billing address
         // No action required, just use the selected address
-        enqueueSnackbar('Shipping and billing addresses are valid. proceed to payment!', {
+        enqueueSnackbar('Addresses are valid. proceed to payment!', {
           variant: 'success',
         });
         setBillingAddress({

@@ -41,7 +41,7 @@ export default function RHFTextField({
             }
           }}
           error={!!error}
-          helperText={error ? error?.message : helperText}
+          helperText={error ? error?.message?.toLowerCase() : helperText}
           InputLabelProps={{
             shrink,
             required,
