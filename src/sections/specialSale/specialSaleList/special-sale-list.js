@@ -40,7 +40,7 @@ export default function SpecialSaleListView() {
   const mdDown = useResponsive('down', 'md');
   const { isMobile, screenWidth } = useScreenWidth();
   const { specialSales, loading, products } = useSelector(getSpecialSaleState);
-  console.log('products--->>>', products);
+
   useEffect(() => {
     const credentials = {
       page: 1,
@@ -58,6 +58,7 @@ export default function SpecialSaleListView() {
     };
     dispatch(fetchSpecialSales(credentials));
   }, [specialSales?.total, dispatch]);
+
   const total = products?.total;
   const limit = 20;
 
@@ -71,7 +72,7 @@ export default function SpecialSaleListView() {
       setPages((prevPages) => prevPages + 1);
     }
   };
- const paginatedGp = products?.offer_products;
+  const paginatedGp = products?.offer_products;
 
   useEffect(() => {
     if (paginatedGp?.length) {
@@ -84,6 +85,7 @@ export default function SpecialSaleListView() {
       });
     }
   }, [pages, paginatedGp]);
+
   useEffect(() => {
     const credentials = {
       page: pages,
@@ -101,6 +103,7 @@ export default function SpecialSaleListView() {
     };
     dispatch(fetchAllOfferProduct(credentials));
   }, [products.total, dispatch, pages]);
+
   const SpecialSaleData = specialSales?.specialSales;
 
   const renderSkeleton = (
