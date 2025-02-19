@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
 import PropTypes from 'prop-types';
+import { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useDispatch, useSelector } from 'react-redux';
+import InfiniteScroll from 'react-infinite-scroll-component';
 
 import { Box, Stack } from '@mui/system';
 import Container from '@mui/material/Container';
@@ -39,7 +40,7 @@ export default function SpecialSaleListView() {
   const mdDown = useResponsive('down', 'md');
   const { isMobile, screenWidth } = useScreenWidth();
   const { specialSales, loading, products } = useSelector(getSpecialSaleState);
-
+  console.log('products--->>>', products);
   useEffect(() => {
     const credentials = {
       page: 1,
@@ -57,12 +58,37 @@ export default function SpecialSaleListView() {
     };
     dispatch(fetchSpecialSales(credentials));
   }, [specialSales?.total, dispatch]);
+  const total = products?.total;
+  const limit = 5;
+
+  const allPages = Math.ceil(total / limit);
+  const [allGroups, setAllGroups] = useState([]);
+
+  const [pages, setPages] = useState(1);
+
+  const HandleFetchNextPage = () => {
+    if (pages < allPages) {
+      setPages((prevPages) => prevPages + 1);
+    }
+  };
+ const paginatedGp = products?.offer_products;
 
   useEffect(() => {
+    if (paginatedGp?.length) {
+      setAllGroups((prevGroups) => {
+        const combinedGroups = [...prevGroups, ...paginatedGp];
+        const uniqueGroups = combinedGroups.filter(
+          (group, index, self) => index === self.findIndex((g) => g.uid === group.uid)
+        );
+        return uniqueGroups;
+      });
+    }
+  }, [pages, paginatedGp]);
+  useEffect(() => {
     const credentials = {
-      page: 1,
+      page: pages,
       search: '',
-      limit: 20,
+      limit,
       state: {
         filter_data: {
           is_deleted: false,
@@ -74,7 +100,7 @@ export default function SpecialSaleListView() {
       },
     };
     dispatch(fetchAllOfferProduct(credentials));
-  }, [products?.total, dispatch]);
+  }, [products.total, dispatch, pages]);
   const SpecialSaleData = specialSales?.specialSales;
 
   const renderSkeleton = (
@@ -155,13 +181,26 @@ export default function SpecialSaleListView() {
             );
           })
         ) : (
-          <Grid container item spacing={1}>
-            {products?.offer_products?.map((product, key) => (
-              <Grid item xs={6} lg={2} key={key}>
-                <ProductCardOne product={product} />
-              </Grid>
-            ))}
-          </Grid>
+          <InfiniteScroll
+            scrollThreshold={0}
+            dataLength={products?.offer_products?.length || 0}
+            next={HandleFetchNextPage}
+            hasMore={pages < allPages}
+            // loader={
+            //   <Stack alignItems="center" spacing={1} justifyContent="center" sx={{ my: 10 }}>
+            //     <Typography variant="body2">Hang on, loading inventory</Typography>
+            //     <CircularProgress color="success" size={20} />
+            //   </Stack>
+            // }
+          >
+            <Grid container item spacing={1}>
+              {allGroups?.map((product, key) => (
+                <Grid item xs={6} lg={2} key={key}>
+                  <ProductCardOne product={product} />
+                </Grid>
+              ))}
+            </Grid>
+          </InfiniteScroll>
         )}
       </Stack>
     </Container>
