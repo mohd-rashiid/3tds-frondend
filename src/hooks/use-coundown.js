@@ -13,11 +13,13 @@ const useCountdown = (targetDate) => {
     const updateCountdown = () => {
       const nowUtc = new Date();
       const nowMuscat = new Date(nowUtc.toLocaleString('en-US', { timeZone: 'Asia/Muscat' }));
-      // console.log('targetMuscat =>', nowMuscat);
 
       // Ensure the target date includes the full day (set time to 23:59:59)
       const targetDateObj = new Date(targetDate);
       targetDateObj.setHours(23, 59, 59, 999); // Set to last second of the day
+
+      // Add 1 hour 30 minutes to the target time
+      targetDateObj.setMinutes(targetDateObj.getMinutes() + 90);
 
       const targetUtc = targetDateObj;
       const targetMuscat = new Date(targetUtc.toLocaleString('en-US', { timeZone: 'Asia/Muscat' }));
