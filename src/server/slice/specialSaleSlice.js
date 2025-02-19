@@ -64,6 +64,7 @@ const specialSaleSlice = createSlice({
   name: 'specialSale',
   initialState: {
     loading: false,
+    productLoading:false,
     error: null,
     specialSales: [],
     products:[],
@@ -91,15 +92,15 @@ const specialSaleSlice = createSlice({
       });
       builder
       .addCase(fetchAllOfferProduct.pending, (state) => {
-        state.loading = true;
+        state.productLoading = true;
       })
       .addCase(fetchAllOfferProduct.fulfilled, (state, action) => {
-        state.loading = false;
+        state.productLoading = false;
         state.products = action.payload;
         state.error = null;
       })
       .addCase(fetchAllOfferProduct.rejected, (state, action) => {
-        state.loading = false;
+        state.productLoading = false;
         state.error = action.error.message;
       });
     builder
