@@ -21,6 +21,7 @@ import OspLink from 'src/components/link/osp-link';
 export default function SpecialSalePopup({ data = [], open, handleClose }) {
   // const { isMobile } = useScreenWidth();
   const swiperRef = useRef(null);
+console.log('data =>',data);
 
   const [showPrevArrow, setShowPrevArrow] = useState(false);
   const [showNextArrow, setShowNextArrow] = useState(false);
@@ -159,7 +160,7 @@ SpecialSalePopup.propTypes = {
 
 const SaleImage = ({ item }) => {
   console.log(item);
-  const BannerImage = useImageTransformation(item?.popup_image?.[0]?.url, 'w_500', true);
+  const BannerImage = useImageTransformation(item?.popup_image?.url, 'w_500', true);
   const translatedTitle = useTranslatedText(item?.title);
   return BannerImage ? (
     <Image
