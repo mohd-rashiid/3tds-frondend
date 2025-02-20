@@ -60,9 +60,9 @@ export default function SpecialSaleListView() {
 
   const total = products?.total;
   const limit = 20;
-
   const allPages = Math.ceil(total / limit);
-  const [allGroups, setAllGroups] = useState([]);
+  const [allProducts, setAllProducts] = useState([]);
+
 
   const [pages, setPages] = useState(1);
 
@@ -75,7 +75,7 @@ export default function SpecialSaleListView() {
 
   useEffect(() => {
     if (paginatedGp?.length) {
-      setAllGroups((prevGroups) => {
+      setAllProducts((prevGroups) => {
         const combinedGroups = [...prevGroups, ...paginatedGp];
         const uniqueGroups = combinedGroups.filter(
           (group, index, self) => index === self.findIndex((g) => g.uid === group.uid)
@@ -187,7 +187,7 @@ export default function SpecialSaleListView() {
         ) : (
           <InfiniteScroll
             scrollThreshold={0}
-            dataLength={products?.offer_products?.length || 0}
+            dataLength={allProducts?.length || 0}
             next={HandleFetchNextPage}
             hasMore={pages < allPages}
             // loader={
@@ -198,7 +198,7 @@ export default function SpecialSaleListView() {
             // }
           >
             <Grid container item spacing={1}>
-              {allGroups?.map((product, key) => (
+              {allProducts?.map((product, key) => (
                 <Grid item xs={6} sm={4}md={3}lg={2} key={key}>
                   <ProductCardOne product={product} />
                 </Grid>

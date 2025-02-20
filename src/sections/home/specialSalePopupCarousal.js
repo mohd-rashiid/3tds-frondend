@@ -159,9 +159,8 @@ SpecialSalePopup.propTypes = {
 
 const SaleImage = ({ item }) => {
   console.log(item);
-  const BannerImage = useImageTransformation(item?.popup_image?.url, 'w_500', true);
+  const BannerImage = useImageTransformation(item?.popup_image?.[0]?.url, 'w_500', true);
   const translatedTitle = useTranslatedText(item?.title);
-
   return BannerImage ? (
     <Image
       alt="Special Sale"
