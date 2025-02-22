@@ -1,20 +1,15 @@
-import { Box } from '@mui/material';
 
 import { usePathname } from 'src/routes/hooks';
-
-import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
 import MetaHead from 'src/utils/metaHead';
 
 import { frontEndUrl } from 'src/server/http';
 
-import TopSlider from 'src/sections/home/top-slider';
 import SpecialSaleListView from 'src/sections/specialSale/specialSaleList/special-sale-list';
 
 export default function SpecialSalePage() {
   const path = usePathname();
   const canonicalUrl = frontEndUrl + path;
-  const { isMobile } = useScreenWidth();
 
   return (
     <>
@@ -38,11 +33,7 @@ export default function SpecialSalePage() {
           },
         }}
       />
-      {!isMobile && (
-        <Box px={3} pt={1} pb={2}> 
-          <TopSlider />
-        </Box>
-      )}
+  
 
       <SpecialSaleListView />
     </>
