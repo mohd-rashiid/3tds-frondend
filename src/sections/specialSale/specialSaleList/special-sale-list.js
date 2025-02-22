@@ -26,6 +26,7 @@ import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 import { useSettingsContext } from 'src/components/settings';
 
+import TopSlider from 'src/sections/home/top-slider';
 import ProductCardOne from 'src/sections/product/cards/product-card-one';
 
 import { SpecialSaleItemSkeleton } from './special-sale-skeleton';
@@ -119,7 +120,7 @@ export default function SpecialSaleListView() {
         my: isMobile ? 2 : 2.5,
       }}
     >
-
+  
       
       <Stack>
         {SpecialSaleData?.length > 0 ? (
@@ -220,6 +221,11 @@ export default function SpecialSaleListView() {
       maxWidth={settings.themeStretch ? false : 'xl'}
      
     >
+      {!isMobile && (
+        <Box pt={1} pb={2}> 
+          <TopSlider />
+        </Box>
+      )}
         <Image
           src={SpecialSaleDefaultImage}
           // alt={BrandAltText}
