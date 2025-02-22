@@ -9,6 +9,7 @@ import ArrowForwardIosSharpIcon from '@mui/icons-material/ArrowForwardIosSharp';
 import ArrowBackIosNewSharpIcon from '@mui/icons-material/ArrowBackIosNewSharp';
 
 import useCountdown from 'src/hooks/use-coundown';
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 // import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useImageTransformation from 'src/hooks/useImageTransformation';
@@ -19,7 +20,7 @@ import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 
 export default function SpecialSalePopup({ data = [], open, handleClose }) {
-  // const { isMobile } = useScreenWidth();
+  const { isMobile } = useScreenWidth();
   const swiperRef = useRef(null);
 console.log('data =>',data);
 
@@ -117,7 +118,7 @@ console.log('data =>',data);
               sx={{
                 position: 'absolute',
                 top: '50%',
-                left: '-60px',
+                left:isMobile?'-40px': '-60px',
                 borderRadius: '2px',
                 backgroundColor: '#ffffff33',
                 opacity: '80%',
@@ -126,7 +127,7 @@ console.log('data =>',data);
               }}
               onClick={() => swiperRef.current?.slidePrev()}
             >
-              <ArrowBackIosNewSharpIcon sx={{ color: '#fff', height: '35px', width: '35px' }} />
+              <ArrowBackIosNewSharpIcon sx={{ color: '#fff', height:isMobile?'20px': '35px', width:isMobile?'20px': '35px' }} />
             </IconButton>
           )}
           {showNextArrow && (
@@ -134,7 +135,7 @@ console.log('data =>',data);
               sx={{
                 position: 'absolute',
                 top: '50%',
-                right: '-60px',
+                right: isMobile?'-40px': '-60px',
                 borderRadius: '2px',
                 backgroundColor: '#ffffff33',
                 opacity: '80%',
@@ -143,7 +144,7 @@ console.log('data =>',data);
               }}
               onClick={() => swiperRef.current?.slideNext()}
             >
-              <ArrowForwardIosSharpIcon sx={{ color: '#fff', height: '35px', width: '35px' }} />
+              <ArrowForwardIosSharpIcon sx={{ color: '#fff', height:isMobile?'20px': '35px', width: isMobile?'20px': '35px' }} />
             </IconButton>
           )}
         </Box>
@@ -162,11 +163,14 @@ const SaleImage = ({ item }) => {
   console.log(item);
   const BannerImage = useImageTransformation(item?.popup_image?.url, 'w_500', true);
   const translatedTitle = useTranslatedText(item?.title);
+  const { isMobile } = useScreenWidth();
+
   return BannerImage ? (
     <Image
       alt="Special Sale"
       src={BannerImage}
-      imageStyle={{ objectFit: 'cover', borderRadius: '15px', height: '450px', aspectRatio: '1/1' }}
+      imageStyle={{ objectFit: 'cover', borderRadius: '15px',         height:isMobile?'300px': "450px"
+        , aspectRatio: '1/1' }}
     />
   ) : (
     <Box
@@ -176,7 +180,7 @@ const SaleImage = ({ item }) => {
         alignItems: 'center',
         backgroundColor: 'white',
         borderRadius: '15px',
-        height: "450px",
+        height:isMobile?'300px': "450px",
         aspectRatio: '1/1',
         width:'100%'
       }}

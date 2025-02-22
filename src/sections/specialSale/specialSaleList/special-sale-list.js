@@ -4,21 +4,22 @@ import { Helmet } from 'react-helmet-async';
 import { useDispatch, useSelector } from 'react-redux';
 import InfiniteScroll from 'react-infinite-scroll-component';
 
-import { Box, Stack } from '@mui/system';
+import {  Box, Stack } from '@mui/system';
 import Container from '@mui/material/Container';
 import { Grid, Divider, Typography } from '@mui/material';
 
 import useCountdown from 'src/hooks/use-coundown';
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
 // import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import useLocalizedText from 'src/hooks/useLocalizedText';
-import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
 import { colors } from 'src/utils/colors';
 
 import { getSpecialSaleState } from 'src/server/selectors/selector';
-import SpecialSaleDefaultImage from 'src/assets/images/specialSale/defaultBannerImage.webp';
+import staticBannerWeb from 'src/assets/images/specialSale/staticBannerWeb.webp';
+import staticBannerMobile from 'src/assets/images/specialSale/staticBannerMobile.webp';
 import { fetchSpecialSales, fetchAllOfferProduct } from 'src/server/slice/specialSaleSlice';
 
 // ...
@@ -37,8 +38,7 @@ export default function SpecialSaleListView() {
   const dispatch = useDispatch();
   const getText = useLocalizedText();
 
-  // const mdDown = useResponsive('down', 'md');
-  const { isMobile } = useScreenWidth();
+  const { isMobile,screenWidth } = useScreenWidth();
   const { specialSales, loading, products } = useSelector(getSpecialSaleState);
   useEffect(() => {
     const credentials = {
@@ -206,20 +206,20 @@ export default function SpecialSaleListView() {
       </Stack>
     </Container>
   );
+  const getMarginTop = () => {
+    if (isMobile) return 2;
+    if (screenWidth < 768) return 20;
 
-  // const getMarginTop = () => {
-  //   if (isMobile) return 0;
-  //   if (screenWidth < 900) return 18;
-  //   if (screenWidth < 1200) return 8;
-  //   return 0;
-  // };
-
+    if (screenWidth < 900) return 20;
+    if (screenWidth < 1200) return 8;
+    return 0;
+  };
   return (
     <>
       {/* <Box mt={getMarginTop()} className={` ${mdDown ? 'mt-55' : ''}`}> */}
       <Container
       maxWidth={settings.themeStretch ? false : 'xl'}
-     
+      sx={{ mt: getMarginTop() }}    
     >
       {!isMobile && (
         <Box pt={1} pb={2}> 
@@ -227,13 +227,14 @@ export default function SpecialSaleListView() {
         </Box>
       )}
         <Image
-          src={SpecialSaleDefaultImage}
+          src={isMobile?staticBannerMobile:staticBannerWeb}
           // alt={BrandAltText}
           alt={getText('special_sale')}
-          style={{
-            objectFit: 'contain',
-            maxWidth: '100%',
-            aspectRatio: 1 / 1,
+          imageStyle={{
+            // objectFit: 'contain',
+            // maxWidth: '100%',
+            // aspectRatio: 1 / 1,
+            borderRadius:isMobile?'4px':'15px'
           }}
         />{' '}
         </Container>
@@ -261,7 +262,7 @@ const ImageComp = ({ item, isMobile }) => {
           imageStyle={{
             height: isMobile ? 'unset' : '550px',
             objectFit: 'cover',
-            borderRadius: !isMobile && '15px',
+            borderRadius:  isMobile?'4px': '15px',
             aspectRatio: isMobile ? 'unset' : '16/9',
           }}
         />
