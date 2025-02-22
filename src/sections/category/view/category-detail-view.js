@@ -22,6 +22,7 @@ import Image from 'src/components/image';
 import EmptyContent from 'src/components/empty-content';
 
 import Banners from 'src/sections/home/banners';
+import TopSlider from 'src/sections/home/top-slider';
 import ProductList from 'src/sections/product/list-filter/product-list';
 import ProductListLoading from 'src/sections/product/common/product-list-loading';
 
@@ -316,7 +317,12 @@ const CategorySingleView = ({ params }) => {
         <CategoryItemSkeleton />
       ) : (
         <Box sx={{ mb: 4 }}>
-          <Container maxWidth="xl" sx={{ mt: 2 }}>
+          <Container maxWidth="xl" sx={{ mt: 0 }}>
+            {!isMobile && (
+              <Box  pt={1} pb={2}>
+                <TopSlider />
+              </Box>
+            )}
             <Banners bannerData={banners?.banners} />
             <Grid px={0} mb={3}>
               <Card
