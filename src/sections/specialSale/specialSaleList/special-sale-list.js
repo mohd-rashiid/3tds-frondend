@@ -4,22 +4,22 @@ import { Helmet } from 'react-helmet-async';
 import { useDispatch, useSelector } from 'react-redux';
 import InfiniteScroll from 'react-infinite-scroll-component';
 
-import { Box, Stack } from '@mui/system';
+import {  Box, Stack } from '@mui/system';
 import Container from '@mui/material/Container';
 import { Grid, Divider, Typography } from '@mui/material';
 
 import useCountdown from 'src/hooks/use-coundown';
-// import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
-import { useResponsive } from 'src/hooks/use-responsive';
-import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
+// import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
+import useLocalizedText from 'src/hooks/useLocalizedText';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
 import { colors } from 'src/utils/colors';
 
 import { getSpecialSaleState } from 'src/server/selectors/selector';
-import SpecialSaleDefaultImage from 'src/assets/images/specialSale/defaultBannerImage.webp';
+import staticBannerWeb from 'src/assets/images/specialSale/staticBannerWeb.webp';
+import staticBannerMobile from 'src/assets/images/specialSale/staticBannerMobile.webp';
 import { fetchSpecialSales, fetchAllOfferProduct } from 'src/server/slice/specialSaleSlice';
 
 // ...
@@ -27,6 +27,7 @@ import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 import { useSettingsContext } from 'src/components/settings';
 
+import TopSlider from 'src/sections/home/top-slider';
 import ProductCardOne from 'src/sections/product/cards/product-card-one';
 
 import { SpecialSaleItemSkeleton } from './special-sale-skeleton';
@@ -37,10 +38,9 @@ export default function SpecialSaleListView() {
   const dispatch = useDispatch();
   const getText = useLocalizedText();
 
-  const mdDown = useResponsive('down', 'md');
-  const { isMobile, screenWidth } = useScreenWidth();
+  const { isMobile,screenWidth } = useScreenWidth();
   const { specialSales, loading, products } = useSelector(getSpecialSaleState);
-  console.log('products--->>>', products);
+
   useEffect(() => {
     const credentials = {
       page: 1,
@@ -58,11 +58,12 @@ export default function SpecialSaleListView() {
     };
     dispatch(fetchSpecialSales(credentials));
   }, [specialSales?.total, dispatch]);
+
   const total = products?.total;
   const limit = 20;
-
   const allPages = Math.ceil(total / limit);
-  const [allGroups, setAllGroups] = useState([]);
+  const [allProducts, setAllProducts] = useState([]);
+
 
   const [pages, setPages] = useState(1);
 
@@ -71,11 +72,11 @@ export default function SpecialSaleListView() {
       setPages((prevPages) => prevPages + 1);
     }
   };
- const paginatedGp = products?.offer_products;
+  const paginatedGp = products?.offer_products;
 
   useEffect(() => {
     if (paginatedGp?.length) {
-      setAllGroups((prevGroups) => {
+      setAllProducts((prevGroups) => {
         const combinedGroups = [...prevGroups, ...paginatedGp];
         const uniqueGroups = combinedGroups.filter(
           (group, index, self) => index === self.findIndex((g) => g.uid === group.uid)
@@ -84,6 +85,7 @@ export default function SpecialSaleListView() {
       });
     }
   }, [pages, paginatedGp]);
+
   useEffect(() => {
     const credentials = {
       page: pages,
@@ -101,6 +103,7 @@ export default function SpecialSaleListView() {
     };
     dispatch(fetchAllOfferProduct(credentials));
   }, [products.total, dispatch, pages]);
+
   const SpecialSaleData = specialSales?.specialSales;
 
   const renderSkeleton = (
@@ -118,9 +121,11 @@ export default function SpecialSaleListView() {
       maxWidth={settings.themeStretch ? false : 'xl'}
       sx={{
         mb: 15,
-        my: isMobile ? 2 : 4,
+        my: isMobile ? 2 : 2.5,
       }}
     >
+  
+      
       <Stack>
         {SpecialSaleData?.length > 0 ? (
           SpecialSaleData?.map((item, key) => {
@@ -183,7 +188,7 @@ export default function SpecialSaleListView() {
         ) : (
           <InfiniteScroll
             scrollThreshold={0}
-            dataLength={products?.offer_products?.length || 0}
+            dataLength={allProducts?.length || 0}
             next={HandleFetchNextPage}
             hasMore={pages < allPages}
             // loader={
@@ -194,8 +199,8 @@ export default function SpecialSaleListView() {
             // }
           >
             <Grid container item spacing={1}>
-              {allGroups?.map((product, key) => (
-                <Grid item xs={6} lg={2} key={key}>
+              {allProducts?.map((product, key) => (
+                <Grid item xs={6} sm={4}md={3}lg={2} key={key}>
                   <ProductCardOne product={product} />
                 </Grid>
               ))}
@@ -205,28 +210,39 @@ export default function SpecialSaleListView() {
       </Stack>
     </Container>
   );
-
   const getMarginTop = () => {
-    if (isMobile) return 0;
-    if (screenWidth < 900) return 18;
+    if (isMobile) return 2;
+    if (screenWidth < 768) return 20;
+
+    if (screenWidth < 900) return 20;
     if (screenWidth < 1200) return 8;
     return 0;
   };
-
   return (
     <>
-      <Box mt={getMarginTop()} className={` ${mdDown ? 'mt-55' : ''}`}>
+      {/* <Box mt={getMarginTop()} className={` ${mdDown ? 'mt-55' : ''}`}> */}
+      <Container
+      maxWidth={settings.themeStretch ? false : 'xl'}
+      sx={{ mt: getMarginTop() }}    
+    >
+      {!isMobile && (
+        <Box pt={1} pb={2}> 
+          <TopSlider />
+        </Box>
+      )}
         <Image
-          src={SpecialSaleDefaultImage}
+          src={isMobile?staticBannerMobile:staticBannerWeb}
           // alt={BrandAltText}
           alt={getText('special_sale')}
-          style={{
-            objectFit: 'contain',
-            maxWidth: '100%',
-            aspectRatio: 1 / 1,
+          imageStyle={{
+            // objectFit: 'contain',
+            // maxWidth: '100%',
+            // aspectRatio: 1 / 1,
+            borderRadius:isMobile?'4px':'15px'
           }}
         />{' '}
-      </Box>
+        </Container>
+      {/* </Box> */}
 
       {loading ? renderSkeleton : renderList}
     </>
@@ -250,7 +266,7 @@ const ImageComp = ({ item, isMobile }) => {
           imageStyle={{
             height: isMobile ? 'unset' : '550px',
             objectFit: 'cover',
-            borderRadius: !isMobile && '15px',
+            borderRadius:  isMobile?'4px': '15px',
             aspectRatio: isMobile ? 'unset' : '16/9',
           }}
         />

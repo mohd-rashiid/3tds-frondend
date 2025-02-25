@@ -59,6 +59,7 @@ import OspLink from 'src/components/link/osp-link';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
+import TopSlider from 'src/sections/home/top-slider';
 import useHandleCart from 'src/sections/cart/hooks/useHandleCart';
 import ShippingLocation from 'src/sections/cart/shipping-location';
 
@@ -443,6 +444,7 @@ export default function ProductShopDetailsView({ id: productName }) {
       spacing={{ xs: 3, md: 5, lg: 8 }}
       sx={{ margin: 'unset', position: 'relative' }}
     >
+      
       <Grid
         xs={12}
         md={6}
@@ -847,7 +849,7 @@ export default function ProductShopDetailsView({ id: productName }) {
       return 12;
     }
 
-    return 2;
+    return 1;
   };
 
   return (
@@ -859,6 +861,11 @@ export default function ProductShopDetailsView({ id: productName }) {
         p: isMobile && 0,
       }}
     >
+      {!isMobile && (
+        <Box pb={2} >
+          <TopSlider />
+        </Box>
+      )}
       {/* {(detailLoading || !product?.uid) && renderSkeleton} */}
 
       {renderProductStickyEle}

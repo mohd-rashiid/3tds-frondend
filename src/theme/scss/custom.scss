@@ -6,6 +6,9 @@ $themeSecondary: #af291f;
 // button animation
 
 // mufeeda
+.special-sale-static-banner{
+  border-radius: 15px !important;
+}
 .custom-popup-special-sale {
   .MuiDialog-container {
     position: absolute;
@@ -16,7 +19,13 @@ $themeSecondary: #af291f;
     left: 50%;
     transform: translate(-50%, -50%);
   }
+  .swiper-horizontal{
+    @media screen and (max-width: 425px) {
+    border-radius: 15px;
+      aspect-ratio:1/1 !important;
 
+    }
+  }
   .css-pukne1-MuiPaper-root-MuiDialog-paper,
   .css-1r5l91b {
     border-top-right-radius: 5px !important;
@@ -25,7 +34,14 @@ $themeSecondary: #af291f;
     width: 600px !important;
     height: 450px !important;
     aspect-ratio: 1 / 1;
+    @media screen and (max-width: 425px) {
+      width: 300px !important;
+      height: 300px !important;
+      aspect-ratio: 3/3 !important;
+
+    }
   }
+  
   .css-ibnnmb {
     margin-left: 0px !important;
     margin-right: 0px !important;
