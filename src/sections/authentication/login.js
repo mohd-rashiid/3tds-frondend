@@ -44,10 +44,6 @@ const LoginView = ({ type = 'normal' }) => {
   const { screenWidth, isMobile } = useScreenWidth();
   const { loginData, loading, guestUserLoading, otpData } = useSelector(getAuthState);
 
-  const LoginSchema = Yup.object().shape({
-    phone: Yup.string(),
-  });
-
   const OtpSchema = Yup.object().shape({
     otp: Yup.string(),
   });
@@ -55,10 +51,18 @@ const LoginView = ({ type = 'normal' }) => {
   const [otp, setOtp] = useState(false);
   const [seconds, setSeconds] = useState(60);
   const [isDisabled, setIsDisabled] = useState(true);
-  // const [selectedCode, setSelectedCode] = useState('968');
   const [mobileNumber, setMobileNumber] = useState('');
   const [selectedCountryCode, setSelectedCountryCode] = useState('');
   const [countryCode, setCountryCode] = useState('968');
+
+  const LoginSchema = Yup.object().shape({
+    phone: Yup.string()
+      .length(
+        countryCode === '968' ? 8 : 10,
+        `Phone number must be exactly ${countryCode === '968' ? 8 : 10} digits`
+      )
+      .required('Phone number is required'),
+  });
 
   useEffect(() => {
     if (loginData?.user && otp) {
@@ -89,11 +93,6 @@ const LoginView = ({ type = 'normal' }) => {
     handleSubmit,
     formState: { isSubmitting },
   } = methods;
-
-  // const handlePhoneInputChange = (value, inputName) => {
-  //   const country_code = getCountryCallingCode(value);
-  //   setSelectedCode(country_code);
-  // };
 
   const onSubmit = handleSubmit(async (data) => {
     setSelectedCountryCode(countryCode);
@@ -233,24 +232,20 @@ const LoginView = ({ type = 'normal' }) => {
   );
 
   const renderMobileForm = (
-    <Stack spacing={2.5}>
+    <Stack spacing={2.5} mb={3}>
       <Box>
         <RHFPhoneField
           name="phone"
           label="Phone"
           countryCode={countryCode}
           setCountryCode={setCountryCode}
-        />
-        {/* <RHFPhoneInput
-          name="phone"
-          label={getText('phone')}
-          placeholder={getText('enter_phone_number')}
           required
-          setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
-        /> */}
-        <Typography variant="caption" color="text.disabled" pl={1}>
-          {getText('otp_has_sent_to_this_phone_number')}
-        </Typography>
+          helperText={
+            <Typography variant="caption" color="text.disabled" pl={1}>
+              {getText('otp_has_sent_to_this_phone_number')}
+            </Typography>
+          }
+        />
       </Box>
     </Stack>
   );
