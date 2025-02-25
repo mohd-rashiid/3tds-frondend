@@ -22,7 +22,7 @@ export const fetchAllPageSingleView = createAsyncThunk(
   'pages/single',
   async ({ pageTitle, state }, { rejectWithValue }) => {
     try {
-      const response = await get(`/page/user/single/title/${pageTitle}`, state);
+      const response = await get(`/page/user/single/${pageTitle}`, state);
 
       if (response.status === 2000) {
         return response.data;
