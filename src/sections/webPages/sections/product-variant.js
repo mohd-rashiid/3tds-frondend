@@ -14,7 +14,7 @@ import useTranslatedText from 'src/hooks/useTranslatedText';
 import ProductCardOne from 'src/sections/product/cards/product-card-one';
 
 export default function ProductVariant({ data }) {
-  console.log(data);
+  // console.log(data);
   const [showPrevArrow, setShowPrevArrow] = useState(false);
   const [showNextArrow, setShowNextArrow] = useState(false);
   const swiperRef = useRef(null);

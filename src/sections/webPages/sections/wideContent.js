@@ -40,6 +40,7 @@ export default function WideContent({ data }) {
   const translatedText = useTranslatedText(
     data?.images[0]?.alt_text ? data?.images[0]?.alt_text : {}
   );
+  // console.log(data)
 
   const isMobile = screenWidth < 700;
   const [buyLoading, setBuyLoading] = useState(false);
@@ -172,6 +173,7 @@ export default function WideContent({ data }) {
           sx={{ width: '50%', height: '100%' }}
           imageStyle={{
             aspectRatio: 1 / 1,
+
             width: '100%',
             height: '100%',
           }}

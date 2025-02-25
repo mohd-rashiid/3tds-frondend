@@ -22,7 +22,6 @@ import OspLink from 'src/components/link/osp-link';
 export default function SpecialSalePopup({ data = [], open, handleClose }) {
   const { isMobile } = useScreenWidth();
   const swiperRef = useRef(null);
-console.log('data =>',data);
 
   const [showPrevArrow, setShowPrevArrow] = useState(false);
   const [showNextArrow, setShowNextArrow] = useState(false);
@@ -118,7 +117,7 @@ console.log('data =>',data);
               sx={{
                 position: 'absolute',
                 top: '50%',
-                left:isMobile?'-40px': '-60px',
+                left: isMobile ? '-40px' : '-60px',
                 borderRadius: '2px',
                 backgroundColor: '#ffffff33',
                 opacity: '80%',
@@ -127,7 +126,13 @@ console.log('data =>',data);
               }}
               onClick={() => swiperRef.current?.slidePrev()}
             >
-              <ArrowBackIosNewSharpIcon sx={{ color: '#fff', height:isMobile?'20px': '35px', width:isMobile?'20px': '35px' }} />
+              <ArrowBackIosNewSharpIcon
+                sx={{
+                  color: '#fff',
+                  height: isMobile ? '20px' : '35px',
+                  width: isMobile ? '20px' : '35px',
+                }}
+              />
             </IconButton>
           )}
           {showNextArrow && (
@@ -135,7 +140,7 @@ console.log('data =>',data);
               sx={{
                 position: 'absolute',
                 top: '50%',
-                right: isMobile?'-40px': '-60px',
+                right: isMobile ? '-40px' : '-60px',
                 borderRadius: '2px',
                 backgroundColor: '#ffffff33',
                 opacity: '80%',
@@ -144,7 +149,13 @@ console.log('data =>',data);
               }}
               onClick={() => swiperRef.current?.slideNext()}
             >
-              <ArrowForwardIosSharpIcon sx={{ color: '#fff', height:isMobile?'20px': '35px', width: isMobile?'20px': '35px' }} />
+              <ArrowForwardIosSharpIcon
+                sx={{
+                  color: '#fff',
+                  height: isMobile ? '20px' : '35px',
+                  width: isMobile ? '20px' : '35px',
+                }}
+              />
             </IconButton>
           )}
         </Box>
@@ -161,7 +172,7 @@ SpecialSalePopup.propTypes = {
 
 const SaleImage = ({ item }) => {
   console.log(item);
-  const BannerImage = useImageTransformation(item?.popup_image?.url, 'w_500', true);
+  const BannerImage = useImageTransformation(item?.popup_image?.url, 'w_500', false);
   const translatedTitle = useTranslatedText(item?.title);
   const { isMobile } = useScreenWidth();
 
@@ -169,8 +180,12 @@ const SaleImage = ({ item }) => {
     <Image
       alt="Special Sale"
       src={BannerImage}
-      imageStyle={{ objectFit: 'cover', borderRadius: '15px',         height:isMobile?'300px': "450px"
-        , aspectRatio: '1/1' }}
+      imageStyle={{
+        objectFit: 'cover',
+        borderRadius: '15px',
+        height: isMobile ? '300px' : '450px',
+        aspectRatio: '1/1',
+      }}
     />
   ) : (
     <Box
@@ -180,9 +195,9 @@ const SaleImage = ({ item }) => {
         alignItems: 'center',
         backgroundColor: 'white',
         borderRadius: '15px',
-        height:isMobile?'300px': "450px",
+        height: isMobile ? '300px' : '450px',
         aspectRatio: '1/1',
-        width:'100%'
+        width: '100%',
       }}
     >
       <Typography variant="h6" fontWeight="bold" color="gray">
