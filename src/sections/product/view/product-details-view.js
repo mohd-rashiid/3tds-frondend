@@ -115,8 +115,7 @@ export default function ProductShopDetailsView({ id: productName }) {
 
   console.log('product', product);
 
-  const productIsNotAvailable =
-    product?.offer_price <= 0 || product?.price <= 0 || !product?.is_active || product?.is_deleted;
+  const productIsNotAvailable = product?.price <= 0 || !product?.is_active || product?.is_deleted;
 
   const isOutOfStock = product?.stock <= 0;
   const isLowStock = product?.stock <= 5 && product?.stock !== 0;
