@@ -92,7 +92,7 @@ function Searchbar({ isFullPage }) {
     if (productFilterObject?.search) {
       const credentials = {
         page: 1,
-        limit: 5,
+        limit: 20,
         state: {
           search_text: productFilterObject?.search,
           filter_data: {
