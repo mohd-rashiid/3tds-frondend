@@ -1,3 +1,4 @@
+/* eslint-disable no-nested-ternary */
 import PropTypes from 'prop-types';
 import parse from 'html-react-parser';
 import { useSelector } from 'react-redux';
@@ -98,6 +99,18 @@ export default function Highlight({ data }) {
         return 'LEFT';
     }
   };
+  const handleAlignItem = (textAlign) => {
+    switch (textAlign) {
+      case 'LEFT':
+        return 'start';
+      case 'RIGHT':
+        return 'end';
+      case 'CENTER':
+        return 'Center';
+      default:
+        return 'LEFT';
+    }
+  };
   const translatedDescription = useTranslatedText(data?.description);
   return (
     // <OspLink
@@ -117,11 +130,25 @@ export default function Highlight({ data }) {
         color: data?.fg_color,
       }}
     >
-      <Box width={isMobile ? '100%' : '50%'} p={2}>
-        <Typography variant="h3" textAlign={handleTextAlign(data?.text_align)}>
+      <Stack
+        px={isMobile ? 3 : !data?.images?.length ? 47 : 15}
+        py={isMobile ? 3 : 15}
+        alignItems={handleAlignItem(data?.text_align)}
+        width="100%"
+      >
+        <Typography
+          variant="h3"
+          textAlign={handleTextAlign(data?.text_align)}
+          sx={{ mb: !data?.description?.english ? '50px' : '0px' }}
+        >
           {TranslateName(data?.title)}
         </Typography>
-        {data?.description?.english && <Box>{parse(translatedDescription)}</Box>}
+        {data?.description?.english && (
+          <Stack textAlign={handleTextAlign(data?.text_align)}>
+            {' '}
+            {parse(translatedDescription)}
+          </Stack>
+        )}
         <Stack
           sx={{ flexDirection: 'row', alignItems: 'end' }}
           spacing={screenWidth < 600 ? 0.5 : 1}
@@ -252,20 +279,25 @@ export default function Highlight({ data }) {
             {translatedCTA}
           </LoadingButton>
         )}
-      </Box>
-      <Image
-        alt={translatedText}
-        src={transformedImage}
-        sx={{ width: isMobile ? '100%' : '50%', height: '100%' }}
-        imageStyle={{
-          height: '100%',
-          width: '100%',
-          // maxHeight: 400,
-          aspectRatio: 1 / 1,
+      </Stack>
+      {data?.images?.length > 0 && (
+        <Stack width="100%">
+          <Image
+            alt={translatedText}
+            src={transformedImage}
+            sx={{ width: 'auto', height: 'auto' }}
+            // sx={{ width: isMobile ? '100%' : '50%', height: '100%' }}
+            imageStyle={{
+              height: '100%',
+              width: '100%',
+              // maxHeight: 400,
+              aspectRatio: 1 / 1,
 
-          objectFit: 'cover',
-        }}
-      />
+              objectFit: 'cover',
+            }}
+          />
+        </Stack>
+      )}
     </Stack>
     // </OspLink>
   );
