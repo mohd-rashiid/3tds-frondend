@@ -1,9 +1,10 @@
+/* eslint-disable no-nested-ternary */
 import PropTypes from 'prop-types';
 import parse from 'html-react-parser';
 import { useSelector } from 'react-redux';
 import { useState, useEffect } from 'react';
 
-import { Box, Stack } from '@mui/system';
+import { Stack } from '@mui/system';
 import { LoadingButton } from '@mui/lab';
 import { Typography } from '@mui/material';
 
@@ -71,7 +72,18 @@ export default function WideContent({ data }) {
         return 'LEFT';
     }
   };
-
+  const handleAlignItem = (textAlign) => {
+    switch (textAlign) {
+      case 'LEFT':
+        return 'start';
+      case 'RIGHT':
+        return 'end';
+      case 'CENTER':
+        return 'Center';
+      default:
+        return 'LEFT';
+    }
+  };
   const handleImagePosition = (imagePosition) => {
     switch (imagePosition) {
       case 'LEFT':
@@ -82,8 +94,8 @@ export default function WideContent({ data }) {
         };
       case 'RIGHT':
         return {
-          position: isMobile ? 'column' : 'row',
-          px: 3,
+          position: isMobile ? 'column-reverse' : 'row',
+          px: 15,
           py: isMobile ? 2 : 0,
         };
       case 'TOP':
@@ -91,6 +103,8 @@ export default function WideContent({ data }) {
           position: 'column-reverse',
           px: isMobile ? 3 : 0,
           py: 3,
+          width: '100%',
+          maxHeight: '500px',
         };
       case 'BOTTOM':
         return {
@@ -140,15 +154,29 @@ export default function WideContent({ data }) {
       height={`${data?.height}vh` || 'unset'}
       sx={{ backgroundColor: data?.bg_color, color: data?.fg_color }}
     >
-      <Box
-        width={isMobile ? '100%' : '50%'}
-        px={handleImagePosition(data?.image_position)?.px}
-        py={handleImagePosition(data?.image_position)?.py}
+      <Stack
+        alignItems={handleAlignItem(data?.text_align)}
+        // width={isMobile ? '100%' : '50%'}
+        px={isMobile ? 3 : !data?.images?.length ? 47 : 15}
+        py={isMobile ? 3 : 15}
+        width={
+          isMobile
+            ? '100%'
+            : data?.image_position === 'TOP' || data?.image_position === 'BOTTOM'
+              ? '50%'
+              : '100%'
+        }
+        // px={handleImagePosition(data?.image_position)?.px}
+        // py={handleImagePosition(data?.image_position)?.py}
       >
-        <Typography variant="h3" textAlign={handleTextAlign(data?.text_align)}>
+        <Typography variant="h3" fontWeight="600" textAlign={handleTextAlign(data?.text_align)}>
           {translatedTitle}
         </Typography>
-        {data?.description?.english && <Box>{parse(translatedDescription)}</Box>}
+        {data?.description?.english && (
+          <Stack textAlign={handleTextAlign(data?.text_align)}>
+            {parse(translatedDescription)}
+          </Stack>
+        )}
         {data?.call_to_action?.is_required && data?.call_to_action?.text?.english && (
           <LoadingButton
             loading={buyLoading}
@@ -160,24 +188,38 @@ export default function WideContent({ data }) {
               '&:hover': { backgroundColor: colors.themePrimary },
               px: 3,
               py: 1,
+              mt: !data?.description?.english ? '50px' : '0px',
             }}
           >
             {translatedCTA}
           </LoadingButton>
         )}
-      </Box>
+      </Stack>
       {data?.images?.length > 0 && (
-        <Image
-          alt={translatedText}
-          src={transformedImage}
-          sx={{ width: '50%', height: '100%' }}
-          imageStyle={{
-            aspectRatio: 1 / 1,
-
-            width: '100%',
-            height: '100%',
-          }}
-        />
+        <Stack width="100%">
+          <Image
+            alt={translatedText}
+            src={transformedImage}
+            sx={{ width: 'auto', height: 'auto' }}
+            imageStyle={{
+              aspectRatio: 1 / 1,
+              width: '100%',
+              objectFit:
+                data?.image_position === 'TOP' || data?.image_position === 'BOTTOM'
+                  ? 'cover'
+                  : 'contain',
+              // width: handleImagePosition(data?.image_position)?.width || 'auto',
+              // maxHeight: handleImagePosition(data?.image_position)?.maxHeight || '',
+              height: '100%',
+              // objectFit:
+              //   data?.image_position === 'TOP' || (data?.image_position === 'BOTTOM' && 'cover'),
+              maxHeight:
+                data?.image_position === 'TOP' || data?.image_position === 'BOTTOM'
+                  ? '550px'
+                  : '100%',
+            }}
+          />
+        </Stack>
       )}
     </Stack>
     // {/* </OspLink> */}

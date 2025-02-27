@@ -319,11 +319,12 @@ const CategorySingleView = ({ params }) => {
         <Box sx={{ mb: 4 }}>
           <Container maxWidth="xl" sx={{ mt: 0 }}>
             {!isMobile && (
-              <Box  pt={1} pb={2}>
+              <Box pt={1} pb={2}>
                 <TopSlider />
               </Box>
             )}
             <Banners bannerData={banners?.banners} />
+
             <Grid px={0} mb={3}>
               <Card
                 component={m.div}
@@ -392,64 +393,8 @@ const CategorySingleView = ({ params }) => {
                   </Box>
                 </Box>
                 {/* Sub-categories */}
-                {subCategories?.map((item, key) => (
-                  <m.div
-                    key={key}
-                    initial="hidden"
-                    animate="visible"
-                    variants={subCategoryVariants}
-                    transition={{ delay: key * 0.1 }}
-                  >
-                    <CategorySubItem
-                      key={key}
-                      setSelectItem={handleSelectedCategories}
-                      item={item}
-                    />
-                  </m.div>
-                ))}
-              </Card>
-
-              {/* Sub-sub-categories */}
-              {productFilterObject?.categoryLabel?.length > 0 && (
-                <Stack
-                  component={m.div}
-                  initial="hidden"
-                  animate="visible"
-                  variants={variants}
-                  transition={{ duration: 0.5, ease: 'easeInOut' }}
-                  flexDirection="row"
-                  spacing="12px"
-                  sx={{
-                    my: 2,
-                    alignItems: 'start',
-                    justifyContent: 'start',
-                    overflowX: 'scroll',
-                    '&::-webkit-scrollbar': {
-                      display: 'none',
-                    },
-                  }}
-                >
-                  <Chip
-                    pill="true"
-                    label="All"
-                    color="info"
-                    sx={{
-                      backgroundColor: handleCheckAllLabel(currentSelectedCategory?.uid)
-                        ? colors.themePrimary
-                        : 'rgba(40, 116, 240, 0.1)',
-                      color: handleCheckAllLabel(currentSelectedCategory?.uid) ? 'white' : 'black',
-                      '&:hover': {
-                        backgroundColor: colors.themePrimary,
-                        color: 'white',
-                      },
-                      borderRadius: '56px',
-                      cursor: 'pointer',
-                    }}
-                    size="medium"
-                    onClick={() => handleSelectedCategories(currentSelectedCategory, true)}
-                  />
-
-                  {currentSelectedCategory?.sub_categories?.map((item, key) => (
+                {subCategories?.length >= 1 &&
+                  subCategories?.map((item, key) => (
                     <m.div
                       key={key}
                       initial="hidden"
@@ -457,29 +402,89 @@ const CategorySingleView = ({ params }) => {
                       variants={subCategoryVariants}
                       transition={{ delay: key * 0.1 }}
                     >
-                      <Chip
-                        pill="true"
-                        // eslint-disable-next-line react-hooks/rules-of-hooks
-                        label={useTranslatedText(item?.name)}
-                        onClick={() => handleClickSubItem(item)}
-                        sx={{
-                          backgroundColor: handleCheckLabel(item?.uid)
-                            ? colors.themePrimary
-                            : 'rgba(40, 116, 240, 0.1)',
-                          color: handleCheckLabel(item?.uid) ? 'white' : 'black',
-                          borderRadius: '56px',
-                          cursor: 'pointer',
-                          '&:hover': {
-                            backgroundColor: colors.themePrimary,
-                            color: 'white',
-                          },
-                        }}
-                        size="medium"
+                      <CategorySubItem
+                        key={key}
+                        setSelectItem={handleSelectedCategories}
+                        item={item}
                       />
                     </m.div>
                   ))}
-                </Stack>
-              )}
+              </Card>
+
+              {/* Sub-sub-categories */}
+              {currentSelectedCategory?.sub_categories?.length >= 1 &&
+                productFilterObject?.categoryLabel?.length > 0 && (
+                  <Stack
+                    component={m.div}
+                    initial="hidden"
+                    animate="visible"
+                    variants={variants}
+                    transition={{ duration: 0.5, ease: 'easeInOut' }}
+                    flexDirection="row"
+                    spacing="12px"
+                    sx={{
+                      my: 2,
+                      alignItems: 'start',
+                      justifyContent: 'start',
+                      overflowX: 'scroll',
+                      '&::-webkit-scrollbar': {
+                        display: 'none',
+                      },
+                    }}
+                  >
+                    <Chip
+                      pill="true"
+                      label="All"
+                      color="info"
+                      sx={{
+                        backgroundColor: handleCheckAllLabel(currentSelectedCategory?.uid)
+                          ? colors.themePrimary
+                          : 'rgba(40, 116, 240, 0.1)',
+                        color: handleCheckAllLabel(currentSelectedCategory?.uid)
+                          ? 'white'
+                          : 'black',
+                        '&:hover': {
+                          backgroundColor: colors.themePrimary,
+                          color: 'white',
+                        },
+                        borderRadius: '56px',
+                        cursor: 'pointer',
+                      }}
+                      size="medium"
+                      onClick={() => handleSelectedCategories(currentSelectedCategory, true)}
+                    />
+
+                    {currentSelectedCategory?.sub_categories?.map((item, key) => (
+                      <m.div
+                        key={key}
+                        initial="hidden"
+                        animate="visible"
+                        variants={subCategoryVariants}
+                        transition={{ delay: key * 0.1 }}
+                      >
+                        <Chip
+                          pill="true"
+                          // eslint-disable-next-line react-hooks/rules-of-hooks
+                          label={useTranslatedText(item?.name)}
+                          onClick={() => handleClickSubItem(item)}
+                          sx={{
+                            backgroundColor: handleCheckLabel(item?.uid)
+                              ? colors.themePrimary
+                              : 'rgba(40, 116, 240, 0.1)',
+                            color: handleCheckLabel(item?.uid) ? 'white' : 'black',
+                            borderRadius: '56px',
+                            cursor: 'pointer',
+                            '&:hover': {
+                              backgroundColor: colors.themePrimary,
+                              color: 'white',
+                            },
+                          }}
+                          size="medium"
+                        />
+                      </m.div>
+                    ))}
+                  </Stack>
+                )}
             </Grid>
 
             {/* {!categoryLoading && categoryName && products?.length <= 0 && renderNotFound} */}
