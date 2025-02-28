@@ -119,7 +119,7 @@ export default function Highlight({ data }) {
     //   // sx={styles}
     // >
     <Stack
-      height={`${data?.height}vh` || 'unset'}
+      height={data?.height ? `${data?.height}vh` : 'unset'}
       alignItems="center"
       gap={2}
       sx={{
@@ -128,6 +128,7 @@ export default function Highlight({ data }) {
         display: 'flex',
         flexDirection: isMobile ? 'column' : 'row',
         color: data?.fg_color,
+        overflow: 'hidden',
       }}
     >
       <Stack
@@ -143,12 +144,14 @@ export default function Highlight({ data }) {
         >
           {TranslateName(data?.title)}
         </Typography>
+
         {data?.description?.english && (
           <Stack textAlign={handleTextAlign(data?.text_align)}>
             {' '}
             {parse(translatedDescription)}
           </Stack>
         )}
+
         <Stack
           sx={{ flexDirection: 'row', alignItems: 'end' }}
           spacing={screenWidth < 600 ? 0.5 : 1}
@@ -159,7 +162,6 @@ export default function Highlight({ data }) {
               fontWeight: 400,
               color: 'black',
               fontSize: isMobile ? '16px' : '16px',
-              // marginBottom: isMobile ? '-4px' : '-2px',
               lineHeight: '22px',
             }}
           >
@@ -171,8 +173,6 @@ export default function Highlight({ data }) {
             sx={{
               color: 'black',
               fontSize: isMobile && '22px',
-              // marginTop: isMobile && '-5px',
-              // marginBottom: '-5px',
               lineHeight: isMobile ? '25px' : '28px',
             }}
           >
@@ -181,7 +181,6 @@ export default function Highlight({ data }) {
 
           {offerPrice && offerPrice < product?.price && (
             <Box
-              // component="span"
               sx={{
                 color: 'text.black',
                 textDecoration: 'line-through',
@@ -210,6 +209,7 @@ export default function Highlight({ data }) {
             </Typography>
           )}
         </Stack>
+
         {/* <Stack direction="row" alignItems="center" spacing={0.5}>
             <Typography variant="caption" color="black" sx={{ fontSize: '14px' }}>
               {translateCurrencyText}

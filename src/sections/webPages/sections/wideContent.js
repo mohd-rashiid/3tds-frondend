@@ -151,32 +151,24 @@ export default function WideContent({ data }) {
       direction={handleImagePosition(data?.image_position)?.position}
       alignItems="center"
       gap={2}
-      height={`${data?.height}vh` || 'unset'}
-      sx={{ backgroundColor: data?.bg_color, color: data?.fg_color }}
+      height={data?.height ? `${data?.height}vh` : 'unset'}
+      sx={{ backgroundColor: data?.bg_color, color: data?.fg_color, overflow: 'hidden' }}
     >
       <Stack
         alignItems={handleAlignItem(data?.text_align)}
-        // width={isMobile ? '100%' : '50%'}
-        px={isMobile ? 3 : !data?.images?.length ? 47 : 15}
-        py={isMobile ? 3 : 15}
-        width={
-          isMobile
-            ? '100%'
-            : data?.image_position === 'TOP' || data?.image_position === 'BOTTOM'
-              ? '50%'
-              : '100%'
-        }
-        // px={handleImagePosition(data?.image_position)?.px}
-        // py={handleImagePosition(data?.image_position)?.py}
+        margin={isMobile ? '2rem' : '8rem auto'}
+        width={isMobile ? '90%' : '50%'}
       >
         <Typography variant="h3" fontWeight="600" textAlign={handleTextAlign(data?.text_align)}>
           {translatedTitle}
         </Typography>
+
         {data?.description?.english && (
           <Stack textAlign={handleTextAlign(data?.text_align)}>
             {parse(translatedDescription)}
           </Stack>
         )}
+
         {data?.call_to_action?.is_required && data?.call_to_action?.text?.english && (
           <LoadingButton
             loading={buyLoading}
@@ -195,28 +187,24 @@ export default function WideContent({ data }) {
           </LoadingButton>
         )}
       </Stack>
+
       {data?.images?.length > 0 && (
-        <Stack width="100%">
+        <Stack
+          sx={{
+            width:
+              data?.image_position === 'TOP' || data?.image_position === 'BOTTOM' ? '100%' : 'auto',
+            height: '100%',
+            maxHeight: '600px',
+          }}
+        >
           <Image
             alt={translatedText}
             src={transformedImage}
-            sx={{ width: 'auto', height: 'auto' }}
             imageStyle={{
-              aspectRatio: 1 / 1,
+              objectFit: 'cover',
+              maxHeight: '600px',
               width: '100%',
-              objectFit:
-                data?.image_position === 'TOP' || data?.image_position === 'BOTTOM'
-                  ? 'cover'
-                  : 'contain',
-              // width: handleImagePosition(data?.image_position)?.width || 'auto',
-              // maxHeight: handleImagePosition(data?.image_position)?.maxHeight || '',
               height: '100%',
-              // objectFit:
-              //   data?.image_position === 'TOP' || (data?.image_position === 'BOTTOM' && 'cover'),
-              maxHeight:
-                data?.image_position === 'TOP' || data?.image_position === 'BOTTOM'
-                  ? '550px'
-                  : '100%',
             }}
           />
         </Stack>
