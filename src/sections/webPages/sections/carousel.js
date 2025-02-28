@@ -18,8 +18,8 @@ import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 
 export default function Carousel({ data }) {
-  const { screenWidth } = useScreenWidth();
   const translatedTitle = useTranslatedText(data?.title);
+  const { screenWidth } = useScreenWidth();
   const isMobile = screenWidth < 700;
 
   const handleWindowSizeVsSliderPreview = () => {
@@ -57,17 +57,19 @@ export default function Carousel({ data }) {
       // sx={styles}
     >
       <>
-        <Typography
-        fontSize={isMobile ? '25px' : '38px'}
-        pt={3}
-          py={4}
-          color={colors.themePrimary}
-          fontWeight={600}
-          px={isMobile ? 3 : 8}
-          textAlign={handleTextAlign(data?.text_align)}
-        >
-          {translatedTitle}
-        </Typography>
+        {translatedTitle && (
+          <Typography
+            fontSize={isMobile ? '25px' : '38px'}
+            pt={3}
+            py={4}
+            color={colors.themePrimary}
+            fontWeight={600}
+            px={isMobile ? 3 : 8}
+            textAlign={handleTextAlign(data?.text_align)}
+          >
+            {translatedTitle}
+          </Typography>
+        )}
         <Box
           className="sub-banner-slider"
           height={`${data?.height}vh` || 'unset'}

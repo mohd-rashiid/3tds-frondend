@@ -193,7 +193,7 @@ export default function WideContent({ data }) {
           sx={{
             width:
               data?.image_position === 'TOP' || data?.image_position === 'BOTTOM' ? '100%' : 'auto',
-            height: '100%',
+            height: 'auto',
             maxHeight: '600px',
           }}
         >

@@ -70,7 +70,8 @@ const ImageComponent = ({ imageData }) => {
       src={transformedImage || noImage}
       sx={{ width: 100, height: 100 }}
       imageStyle={{
-        aspectRatio: 1 / 1,
+        // aspectRatio: 1 / 1,
+        objectFit: 'cover',
         width: 100,
         height: 100,
       }}

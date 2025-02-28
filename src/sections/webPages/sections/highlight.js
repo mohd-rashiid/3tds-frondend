@@ -124,7 +124,7 @@ export default function Highlight({ data }) {
       gap={2}
       sx={{
         backgroundColor: data?.bg_color,
-        width: '100%',
+        // width: '100%',
         display: 'flex',
         flexDirection: isMobile ? 'column' : 'row',
         color: data?.fg_color,
@@ -132,10 +132,11 @@ export default function Highlight({ data }) {
       }}
     >
       <Stack
-        px={isMobile ? 3 : !data?.images?.length ? 47 : 15}
-        py={isMobile ? 3 : 15}
+        // px={isMobile ? 3 : !data?.images?.length ? 47 : 15}
+        // py={isMobile ? 3 : 15}
         alignItems={handleAlignItem(data?.text_align)}
-        width="100%"
+        width={isMobile ? '90%' : '50%'}
+        margin={isMobile ? '2rem' : '8rem auto'}
       >
         <Typography
           variant="h3"
@@ -281,7 +282,7 @@ export default function Highlight({ data }) {
         )}
       </Stack>
       {data?.images?.length > 0 && (
-        <Stack width="100%">
+        <Stack width="auto" height="auto" maxHeight="600px">
           <Image
             alt={translatedText}
             src={transformedImage}
@@ -291,8 +292,8 @@ export default function Highlight({ data }) {
               height: '100%',
               width: '100%',
               // maxHeight: 400,
-              aspectRatio: 1 / 1,
-
+              // aspectRatio: 1 / 1,
+              maxHeight: '600px',
               objectFit: 'cover',
             }}
           />
