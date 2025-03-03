@@ -57,6 +57,8 @@ export default function CheckoutSummary({ notShowShipping }) {
     total_shipping_discount,
   } = cart;
 
+  console.log(cart);
+
   const checkoutItemList = cart?.cart_items;
 
   const modifiedCartItem = checkoutItemList?.map((i) => ({
@@ -86,7 +88,9 @@ export default function CheckoutSummary({ notShowShipping }) {
   const currencyConvertedTotalCouponDiscount = useCurrencyConversion(total_coupon_discount);
   const currencyConvertedCodCharge = useCurrencyConversion(cod_charge);
   const currencyConvertedTotalPrice = useCurrencyConversion(total_price);
-  const currencyConvertedTotalShippingPrice = useCurrencyConversion(total_shipping_price);
+  const currencyConvertedTotalShippingPrice = useCurrencyConversion(
+    total_shipping_price || total_shipping_discount
+  );
   const currencyConvertedTotalShippingDiscount = useCurrencyConversion(total_shipping_discount);
 
   const renderSummeryInfo = (

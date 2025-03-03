@@ -1,4 +1,3 @@
-
 import { usePathname } from 'src/routes/hooks';
 
 import MetaHead from 'src/utils/metaHead';
@@ -23,6 +22,7 @@ export default function SpecialSalePage() {
           description: 'Browse top brands and find the best deals on quality products at Buildex.',
           image: {
             url: '/assets/images/logs/favIcon.png',
+            // TODO :  phone image : sale banner
           },
         }}
         twitter={{
@@ -33,7 +33,6 @@ export default function SpecialSalePage() {
           },
         }}
       />
-  
 
       <SpecialSaleListView />
     </>

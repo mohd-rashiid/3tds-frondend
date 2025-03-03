@@ -5,7 +5,7 @@ import { paths } from 'src/routes/paths';
 
 import { useGetToken } from 'src/hooks/useHandleSessions';
 
-import { get, post, TOKEN_PREFIX } from '../http';
+import { get, post, TOKEN_PREFIX, defaultPaymentMethod } from '../http';
 
 export const CART_KEY = 'userCart';
 
@@ -350,7 +350,7 @@ const cartOrderSlice = createSlice({
     orderSingleView: {},
     onlineOrderData: {},
     localState: {
-      payment_type: 'ONLINE',
+      payment_type: defaultPaymentMethod,
       delivery_type: 'HOME_DELIVERY',
       order_type: 'DIRECT',
     },

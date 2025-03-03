@@ -151,7 +151,7 @@ const ProductCardThree = ({ product }) => {
             )}
           </Box>
         </OspLink>
-        <Stack direction="row" flexDirection="column" justifyContent="space-between">
+        <Stack direction="row" flexDirection="column" justifyContent="center" sx={{ px: 2 }}>
           <OspLink href={productRoute} sx={{ '&:hover': { textDecoration: 'none' } }}>
             <Box>
               <TextMaxLine color="black" line={2} sx={{ fontSize: 24 }}>
