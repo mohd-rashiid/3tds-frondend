@@ -31,7 +31,7 @@ const MetaHead = ({ title, description, keywords, openGraph, twitter, canonical 
       <meta name="description" content={description || defaultMeta.description} />
       <meta name="keywords" content={keywords || ''} />
       <meta name="robots" content="index, follow" />
-      <link rel="canonical" href={defaultMeta.frontendUrl || canonical} />
+      <link rel="canonical" href={canonical} />
 
       {/* Open Graph Meta Tags */}
       {openGraph && (

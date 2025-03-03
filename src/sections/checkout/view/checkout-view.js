@@ -43,6 +43,7 @@ import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 import { colors } from 'src/utils/colors';
 import Storage from 'src/utils/localStorage';
 
+import { defaultPaymentMethod } from 'src/server/http';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 import { removeAddress, fetchAllAddress, createNewAddress } from 'src/server/slice/userSlice';
 import { getCartState, getProfileState, getSettingsState } from 'src/server/selectors/selector';
@@ -143,7 +144,7 @@ const defaultFormData = {
   },
   payment: {
     delivery_type: 'HOME_DELIVERY',
-    method: 'ONLINE',
+    method: defaultPaymentMethod,
     is_billing_same_as_shipping: true,
   },
 };
@@ -1452,7 +1453,8 @@ export default function CheckoutView() {
               <Controller
                 name="payment.method"
                 control={control}
-                defaultValue="ONLINE"
+                defaultValue={defaultPaymentMethod}
+                // ONLINE
                 render={({ field }) => (
                   <RadioGroup
                     {...field}

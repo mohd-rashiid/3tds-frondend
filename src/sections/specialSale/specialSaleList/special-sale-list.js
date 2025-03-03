@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { useDispatch, useSelector } from 'react-redux';
 import InfiniteScroll from 'react-infinite-scroll-component';
 
-import {  Box, Stack } from '@mui/system';
+import { Box, Stack } from '@mui/system';
 import Container from '@mui/material/Container';
 import { Grid, Divider, Typography } from '@mui/material';
 
@@ -38,7 +38,7 @@ export default function SpecialSaleListView() {
   const dispatch = useDispatch();
   const getText = useLocalizedText();
 
-  const { isMobile,screenWidth } = useScreenWidth();
+  const { isMobile, screenWidth } = useScreenWidth();
   const { specialSales, loading, products } = useSelector(getSpecialSaleState);
 
   useEffect(() => {
@@ -63,7 +63,6 @@ export default function SpecialSaleListView() {
   const limit = 20;
   const allPages = Math.ceil(total / limit);
   const [allProducts, setAllProducts] = useState([]);
-
 
   const [pages, setPages] = useState(1);
 
@@ -124,8 +123,6 @@ export default function SpecialSaleListView() {
         my: isMobile ? 2 : 2.5,
       }}
     >
-  
-      
       <Stack>
         {SpecialSaleData?.length > 0 ? (
           SpecialSaleData?.map((item, key) => {
@@ -134,7 +131,7 @@ export default function SpecialSaleListView() {
 
             return (
               <Stack mb={5}>
-                <ImageComp item={item} isMobile={isMobile} />
+                {item?.banner_image?.url && <ImageComp item={item} isMobile={isMobile} />}
 
                 <OspLink href="" sx={{ '&:hover': { textDecoration: 'none' } }}>
                   <Stack direction="row" justifyContent="space-between" alignItems="flex-end">
@@ -200,7 +197,7 @@ export default function SpecialSaleListView() {
           >
             <Grid container item spacing={1}>
               {allProducts?.map((product, key) => (
-                <Grid item xs={6} sm={4}md={3}lg={2} key={key}>
+                <Grid item xs={6} sm={4} md={3} lg={2} key={key}>
                   <ProductCardOne product={product} />
                 </Grid>
               ))}
@@ -221,27 +218,20 @@ export default function SpecialSaleListView() {
   return (
     <>
       {/* <Box mt={getMarginTop()} className={` ${mdDown ? 'mt-55' : ''}`}> */}
-      <Container
-      maxWidth={settings.themeStretch ? false : 'xl'}
-      sx={{ mt: getMarginTop() }}    
-    >
-      {!isMobile && (
-        <Box pt={1} pb={2}> 
-          <TopSlider />
-        </Box>
-      )}
+      <Container maxWidth={settings.themeStretch ? false : 'xl'} sx={{ mt: getMarginTop() }}>
+        {!isMobile && (
+          <Box pt={1} pb={2}>
+            <TopSlider />
+          </Box>
+        )}
         <Image
-          src={isMobile?staticBannerMobile:staticBannerWeb}
-          // alt={BrandAltText}
+          src={isMobile ? staticBannerMobile : staticBannerWeb}
           alt={getText('special_sale')}
           imageStyle={{
-            // objectFit: 'contain',
-            // maxWidth: '100%',
-            // aspectRatio: 1 / 1,
-            borderRadius:isMobile?'4px':'15px'
+            borderRadius: isMobile ? '4px' : '15px',
           }}
         />{' '}
-        </Container>
+      </Container>
       {/* </Box> */}
 
       {loading ? renderSkeleton : renderList}
@@ -266,7 +256,7 @@ const ImageComp = ({ item, isMobile }) => {
           imageStyle={{
             height: isMobile ? 'unset' : '550px',
             objectFit: 'cover',
-            borderRadius:  isMobile?'4px': '15px',
+            borderRadius: isMobile ? '4px' : '15px',
             aspectRatio: isMobile ? 'unset' : '16/9',
           }}
         />
