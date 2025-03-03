@@ -291,7 +291,6 @@ export default function CheckoutView() {
     if (screenWidth < 1200) {
       return 12;
     }
-
     return 4;
   };
 
@@ -777,6 +776,7 @@ export default function CheckoutView() {
               size="small"
               countryCode={whatsappCountryCode}
               setCountryCode={setWhatsappCountryCode}
+              isFiledErrored={!!errors?.shipping_address.phone}
             />
           </Box>
         );
@@ -1168,7 +1168,7 @@ export default function CheckoutView() {
                 mb: 2,
                 ...mobileAddressStyle,
                 overflow: 'unset',
-                zIndex: 1,
+                zIndex: 0,
               }}
             >
               <Stack

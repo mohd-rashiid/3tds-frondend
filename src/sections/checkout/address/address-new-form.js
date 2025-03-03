@@ -641,6 +641,7 @@ export default function AddressForm({
               size="small"
               countryCode={whatsappCountryCode}
               setCountryCode={setWhatsappCountryCode}
+              // isFiledErrored={!!errors?.shipping_address?.phone?.message}
             />
           </Box>
         );
