@@ -42,13 +42,13 @@ export const verifyOtp = createAsyncThunk(
   async ({ state, route, path, enqueueSnackbar }, { rejectWithValue }) => {
     try {
       const response = await post(`/auth/user/verify-otp`, state);
-      const isLocalCart = localStorage.getItem('isLocalCart');
+      // const isLocalCart = localStorage.getItem('isLocalCart');
 
       if (response.status === 2000) {
         useSetToken(TOKEN_PREFIX, response?.data?.token);
-        if (!isLocalCart) {
-          route.push(path);
-        }
+        // if (!isLocalCart) {
+        route.push(path);
+        // }
         enqueueSnackbar(`Login Successfully`, {
           variant: 'success',
         });

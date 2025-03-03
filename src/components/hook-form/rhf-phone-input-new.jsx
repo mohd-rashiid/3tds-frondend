@@ -19,6 +19,7 @@ export default function RHFPhoneField({
   label,
   type,
   required,
+  isFiledErrored,
   ...other
 }) {
   const isOpenCountryCode = useBoolean(false) // better method
@@ -28,14 +29,11 @@ export default function RHFPhoneField({
     setCountryCode(value);
   };
 
-
-
-
   return (
     <Stack
       direction="row"
       width="100%"
-      sx={{ border: '1px solid #efefef', borderRadius: 1, position: "relative" }}
+      sx={{ border: '1px solid #efefef', borderRadius: 1, position: "relative", marginBottom: isFiledErrored ? "20px" : "0px" }}
       {...other}
     >
       <ClickAwayListener onClickAway={() => isOpenCountryCode.onFalse()}>
@@ -110,4 +108,5 @@ RHFPhoneField.propTypes = {
   countryCode: PropTypes.any,
   setCountryCode: PropTypes.any,
   required: PropTypes.any,
+  isFiledErrored: PropTypes.bool,
 };
