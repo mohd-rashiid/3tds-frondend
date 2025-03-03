@@ -776,7 +776,7 @@ export default function CheckoutView() {
               size="small"
               countryCode={whatsappCountryCode}
               setCountryCode={setWhatsappCountryCode}
-              isFiledErrored={!!errors?.shipping_address.phone}
+              isFiledErrored={!!errors?.shipping_address?.phone}
             />
           </Box>
         );
