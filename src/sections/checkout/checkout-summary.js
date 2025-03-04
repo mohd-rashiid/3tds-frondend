@@ -57,8 +57,6 @@ export default function CheckoutSummary({ notShowShipping }) {
     total_shipping_discount,
   } = cart;
 
-  console.log(cart);
-
   const checkoutItemList = cart?.cart_items;
 
   const modifiedCartItem = checkoutItemList?.map((i) => ({

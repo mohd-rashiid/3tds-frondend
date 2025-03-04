@@ -149,32 +149,6 @@ export default function SpecialSaleListView() {
                         }}
                       />
                     </Box>
-
-                    {/* <Typography
-                      variant="body2"
-                      display="flex"
-                      alignItems="center"
-                      gap={2}
-                      color="text.disabled"
-                    >
-                      {getText('view_all')}
-                      <IconButton
-                        sx={{
-                          backgroundColor: colors.themePrimary,
-                          borderRadius: '50%',
-                          p: isMobile ? '5px' : 0.5,
-                          '&:hover': {
-                            backgroundColor: colors.themePrimary,
-                          },
-                        }}
-                      >
-                        <Iconify
-                          icon={`solar:alt-arrow-${rtl ? 'left' : 'right'}-outline`}
-                          width={isMobile ? 12 : 20}
-                          color="white"
-                        />
-                      </IconButton>
-                    </Typography> */}
                   </Stack>
                   <Divider sx={{ mb: 2, mt: 1 }} />
                 </OspLink>
@@ -269,7 +243,7 @@ const ImageComp = ({ item, isMobile }) => {
               transform: 'translateX(-50%)',
               backgroundColor: '#2874F0',
               color: 'white',
-              padding: '8px 16px',
+              padding: isMobile ? '5px' : '8px 16px',
               borderRadius: '8px 8px 0 0',
               fontWeight: 'bold',
               textAlign: 'center',
@@ -280,11 +254,18 @@ const ImageComp = ({ item, isMobile }) => {
               whiteSpace: 'nowrap',
             }}
           >
-            <Typography component="span" variant="body2">
+            <Typography
+              component="span"
+              fontSize={isMobile && '11px'}
+              variant={isMobile ? 'caption' : 'body2'}
+            >
               Deals Ends Within
             </Typography>
-            {/* {days}d {hours}h {minutes}m {seconds}s    */}
-            <Typography component="span" variant="body2">
+            <Typography
+              component="span"
+              fontSize={isMobile && '11px'}
+              variant={isMobile ? 'caption' : 'body2'}
+            >
               {days > 0 ? `${days}d ` : ''} {hours > 0 ? `${hours}h ` : ''}
               {minutes > 0 ? `${minutes}m ` : ''}
               {seconds > 0 ? `${seconds}s ` : ''}

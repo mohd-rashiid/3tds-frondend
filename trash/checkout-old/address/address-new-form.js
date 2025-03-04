@@ -313,8 +313,6 @@ export default function AddressForm({
   // };
 
   const onHandleSubmit = async (data) => {
-    console.log(data);
-
     if (isBillingAddress === true) {
       setDataOption((prev) => ({
         ...prev,

@@ -13,8 +13,6 @@ const PaymentRedirect = () => {
   const location = useLocation();
   const { isMobile } = useScreenWidth();
 
-  console.log(location);
-
   const formData = location?.state;
 
   useEffect(() => {

@@ -80,8 +80,6 @@ export default function CartView() {
     return 0;
   };
 
-  console.log(cartItems);
-
   return (
     <Container
       maxWidth="xl"

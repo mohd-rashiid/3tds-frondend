@@ -34,8 +34,6 @@ export default function WebPagesListView() {
 
   const { pages, loading } = useSelector(getWebPageState);
 
-  // console.log(pages);
-
   useEffect(() => {
     const credentials = {
       page: 1,
@@ -82,7 +80,6 @@ export default function WebPagesListView() {
         {pageData?.map((item, key) => {
           const pageName = item?.title?.english.replace(/ /g, '-');
           const pageUrl = item?.url;
-// console.log(pageUrl)
           // eslint-disable-next-line react-hooks/rules-of-hooks
           const translatedName = useTranslatedText(item?.title);
 
@@ -90,8 +87,8 @@ export default function WebPagesListView() {
             <Grid item key={key} xs={4} sm={3} md={3} lg={1.5} xl={1.5}>
               <OspLink
                 sx={{ '&:hover': { textDecoration: 'none' } }}
-                key={paths.public.pageView(pageUrl||pageName)}
-                href={`${paths.public.pageView(pageUrl||pageName)}`}
+                key={paths.public.pageView(pageUrl || pageName)}
+                href={`${paths.public.pageView(pageUrl || pageName)}`}
                 state={{
                   pageId: item?.uid,
                 }}

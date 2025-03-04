@@ -67,7 +67,6 @@ export default function ImageAltTextPopup({ open, setOpen, isUpdate, handleAddAl
   }, [isUpdate, reset, defaultValues]);
 
   const onSubmit = handleSubmit(async (data) => {
-    // console.log(data);
     handleAddAltTextToImage(data);
     handleClear();
   });

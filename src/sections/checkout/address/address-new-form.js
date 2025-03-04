@@ -295,8 +295,6 @@ export default function AddressForm({
   const [whatsappCountryCode, setWhatsappCountryCode] = useState('968');
 
   const onHandleSubmit = async (data) => {
-    console.log(data);
-
     if (isBillingAddress === true) {
       setDataOption((prev) => ({
         ...prev,

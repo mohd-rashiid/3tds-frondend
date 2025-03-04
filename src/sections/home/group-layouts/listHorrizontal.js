@@ -32,7 +32,6 @@ export const ListHorizontal = ({ groupDetail }) => {
 
   const { products } = useSelector(getProductState);
   const { specialSaleSingleViewList } = useSelector(getSpecialSaleState);
-  // console.log('specialSaleSingleViewList.......>>w', specialSaleSingleViewList);
 
   const categories = groupDetail?.type === 'SINGLE_CATEGORY' && groupDetail?.categories[0]?.uid;
   const brands = groupDetail?.type === 'SINGLE_BRAND' && groupDetail?.brands[0]?.uid;
@@ -71,7 +70,6 @@ export const ListHorizontal = ({ groupDetail }) => {
     (item) => item?.is_active === true && item?.is_deleted === false
   );
 
-  // console.log('matchedItem,',matchedItem)
   useEffect(() => {
     if (groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
       dispatch(
@@ -126,7 +124,7 @@ export const ListHorizontal = ({ groupDetail }) => {
   const translatedTitle = useTranslatedText(groupDetail?.title);
   const translatedText = useTranslatedText(groupDetail?.images[0]?.alt_text);
   const transformedImage = useImageTransformation(groupDetail?.images[0]?.url, '', true);
-  // console.log('special sale check........>>', groupDetail);
+
   return (
     <Box position="relative">
       {translatedTitle && (

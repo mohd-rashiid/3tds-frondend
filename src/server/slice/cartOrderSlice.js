@@ -267,7 +267,6 @@ export const updateOrder = createAsyncThunk(
   async ({ state }, { rejectWithValue }) => {
     try {
       const response = await post(`/order/user/update/data`, state);
-      console.log('credentials', response);
 
       if (response.status === 2000) {
         return response.data;

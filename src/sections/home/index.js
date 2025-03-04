@@ -28,7 +28,7 @@ function Home() {
     const credentials = {
       page: 1,
       search: '',
-      limit: specialSales?.total || 20,
+      limit: 20,
       state: {
         filter_data: {
           is_deleted: false,

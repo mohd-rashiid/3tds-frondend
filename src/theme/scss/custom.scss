@@ -20,7 +20,7 @@ $themeSecondary: #af291f;
     transform: translate(-50%, -50%);
   }
   .swiper-horizontal {
-    @media screen and (max-width: 425px) {
+    @media screen and (max-width: 600px) {
       border-radius: 15px;
       aspect-ratio: 1/1 !important;
     }
@@ -33,7 +33,7 @@ $themeSecondary: #af291f;
     width: 600px !important;
     height: 450px !important;
     aspect-ratio: 1 / 1;
-    @media screen and (max-width: 425px) {
+    @media screen and (max-width: 600px) {
       width: 300px !important;
       height: 300px !important;
       aspect-ratio: 3/3 !important;
@@ -228,6 +228,9 @@ $themeSecondary: #af291f;
 
 .product-cart-wrap {
   position: relative;
+  @media screen and (max-width: 480px) {
+    max-width: 180px !important;
+  }
   .hover-image {
     position: absolute;
     top: 0;
