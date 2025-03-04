@@ -70,7 +70,6 @@ export default function CheckoutPayment({ dataOption, completeOrder }) {
 
   const onSubmit = handleSubmit(async (data) => {
     const readyToCreateOrder = completeOrder();
-    console.log('final', readyToCreateOrder);
 
     // customLoading.onTrue();
     // const credentials = {
@@ -103,7 +102,6 @@ export default function CheckoutPayment({ dataOption, completeOrder }) {
         order_type: 'DIRECT',
       },
     };
-    console.log('credentials', credentials);
 
     dispatch(updateOrder(credentials));
     dispatch(handleOrderLocalData(credentials));

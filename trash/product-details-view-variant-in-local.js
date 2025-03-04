@@ -203,8 +203,6 @@ export default function ProductShopDetailsView({ id: productName }) {
     collapsed: { height: isMobile ? 100 : 100, opacity: 0.8 },
   };
 
-  console.log('ameen', product_variants);
-
   const variation_list = product?.is_variant
     ? mainProductDetails?.variation_list
     : product?.variation_list;

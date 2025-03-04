@@ -113,8 +113,6 @@ export default function ProductShopDetailsView({ id: productName }) {
     }
   }, [dispatch, mainProductId]);
 
-  console.log('product', product);
-
   const productIsNotAvailable = product?.price <= 0 || !product?.is_active || product?.is_deleted;
 
   const isOutOfStock = product?.stock <= 0;
@@ -443,7 +441,6 @@ export default function ProductShopDetailsView({ id: productName }) {
       spacing={{ xs: 3, md: 5, lg: 8 }}
       sx={{ margin: 'unset', position: 'relative' }}
     >
-      
       <Grid
         xs={12}
         md={6}
@@ -861,7 +858,7 @@ export default function ProductShopDetailsView({ id: productName }) {
       }}
     >
       {!isMobile && (
-        <Box pb={2} >
+        <Box pb={2}>
           <TopSlider />
         </Box>
       )}

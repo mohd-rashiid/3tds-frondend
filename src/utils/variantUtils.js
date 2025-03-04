@@ -1,6 +1,4 @@
 export function findMatchingVariant(variantList, selectedVariant) {
-  console.log('input', variantList, selectedVariant);
-
   // Step 1: Find the productId of the first match
   const firstMatch = selectedVariant?.find((item) => {
     const variationCategory = variantList?.find((variant) => variant?.uid === item?.variationId);
@@ -16,8 +14,6 @@ export function findMatchingVariant(variantList, selectedVariant) {
     return false;
   });
 
-  console.log('firstMatch', firstMatch);
-
   if (!firstMatch) return [];
 
   const variationCategory = variantList?.find(
@@ -30,8 +26,6 @@ export function findMatchingVariant(variantList, selectedVariant) {
     (variant) =>
       variant?.uid === firstMatch?.variantId && variant?.value?.english === firstMatch?.value
   );
-
-  console.log('matchedVariant', matchedVariant);
 
   // if (!matchedVariant) return [];
 
@@ -47,8 +41,6 @@ export function findMatchingVariant(variantList, selectedVariant) {
       ),
     };
   });
-
-  console.log('filteredList', filteredList);
 
   // Step 3: Match selectedVariant items against the filtered list
   const matches = selectedVariant?.map((item) => {
@@ -77,8 +69,6 @@ export function findMatchingVariant(variantList, selectedVariant) {
 }
 
 export function findMatchingVariantOld(variantList, selectedVariant) {
-  // console.log(variantList, selectedVariant);
-
   const matches = selectedVariant.map((item) => {
     const variationCategory = variantList.find((variant) => variant.uid === item.variationId);
     if (variationCategory) {

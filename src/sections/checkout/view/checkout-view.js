@@ -439,18 +439,14 @@ export default function CheckoutView() {
     watch,
   } = methods;
 
-  console.log('errors', errors);
-
   // const isFormChanged = useBoolean(false);
   // const trackChanges = useBoolean(false);
   // const watchedFields = watch();
 
   // useEffect(() => {
-  //   console.log(watchedFields);
 
   //   if (trackChanges.value) {
   //     const hasShippingAddressChanged = Object.keys(dirtyFields?.shipping_address || {});
-  //     console.log('hasShippingAddressChanged', hasShippingAddressChanged);
 
   //     if (hasShippingAddressChanged?.length > 0) {
   //       isFormChanged.onTrue();
@@ -458,8 +454,6 @@ export default function CheckoutView() {
   //   }
   //   // eslint-disable-next-line react-hooks/exhaustive-deps
   // }, [dirtyFields, watchedFields]);
-
-  // console.log('dirtyFields', dirtyFields);
 
   // default selected address
   useEffect(() => {
@@ -883,9 +877,6 @@ export default function CheckoutView() {
       whatsapp_number_country_code: whatsappCountryCode,
     };
 
-    console.log('currentSelectedAddress', !newShippingAddress);
-    console.log('ameen', data);
-
     // first case new shipping address + new billing address
     // second case selected shipping address +  new billing address (is_billing_same_as_shipping : false)
     // 3rd case new shipping address + same billing address (is_billing_same_as_shipping : true)
@@ -1018,25 +1009,24 @@ export default function CheckoutView() {
       billingAddress?.is_billing_same_as_shipping &&
       !currentSelectedAddress
     ) {
-      console.log(' New shipping address + Same billing address');
+      console.log('Case 1 Triggered : New shipping address + Same billing address');
       // Case 1: New shipping address + Same billing address
       credentials = createOrder(addressDetail?.uid, {}, true);
     } else if (billingAddress?.is_billing_same_as_shipping === false && !currentSelectedAddress) {
       // Case 2: New shipping address + New billing address
-      console.log(' New shipping address + New billing address');
+      console.log('Case 2 Triggered : New shipping address + New billing address');
       credentials = createOrder(addressDetail?.uid, billingAddress?.billing_address, false);
     } else if (currentSelectedAddress && billingAddress?.is_billing_same_as_shipping) {
       // Case 3: Selected shipping address + Same billing address
-      console.log(' Selected shipping address + Same billing address');
+      console.log('Case 3 Triggered : Selected shipping address + Same billing address');
       credentials = createOrder(currentSelectedAddress, {}, true);
     } else if (currentSelectedAddress && !billingAddress?.is_billing_same_as_shipping) {
       // Case 4: Selected shipping address + New billing address
-      console.log(' Selected shipping address + New billing address');
+      console.log('Case 4 Triggered : Selected shipping address + New billing address');
       credentials = createOrder(currentSelectedAddress, billingAddress?.billing_address, false);
     }
 
     // Dispatch the appropriate action if credentials are set
-    console.log(credentials);
 
     if (credentials && delivery_type === 'HOME_DELIVERY') {
       if (payment_type === 'COD') {
@@ -1062,8 +1052,6 @@ export default function CheckoutView() {
     // customLoading,
   ]);
 
-  console.log('ameen', addressDetail);
-
   useEffect(() => {
     const credentials = {
       state: {
@@ -1076,7 +1064,6 @@ export default function CheckoutView() {
         state: shippingSate?.uid || defaultSettingsState?.value,
       },
     };
-    console.log('credentials', payment_type);
 
     dispatch(updateOrder(credentials));
     dispatch(handleOrderLocalData(credentials));
@@ -1447,7 +1434,7 @@ export default function CheckoutView() {
           </Grid>
           <Grid xs={12} md={4}>
             <CheckoutSummary />
-            <Card sx={{ mb: 3, p: 2, mt: { sm: 2, md: 0 } }}>
+            <Card sx={{ mb: 3, p: 2, mt: { sm: 2, md: 0 }, position: 'unset' }}>
               <Typography variant="subtitle1">Payment option</Typography>
 
               <Controller

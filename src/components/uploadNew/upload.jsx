@@ -82,7 +82,6 @@ export default function Upload({
   };
 
   const uploadingImage = (imageFile) => {
-    console.log('img', imageFile);
     const a = imageFile[0];
 
     const formData = new FormData();
@@ -97,27 +96,19 @@ export default function Upload({
         },
       })
       .then((res) => {
-        console.log(res?.data?.data?.url);
-
-        // show responsce
         setUploadLoad(false);
-        // setImagesPreview([res?.data?.data] || []);
         setImagesPreview([...(imagesPreview || []), res?.data?.data]);
-
-        // setImagesPreview( res?.data?.data?.url);
         enqueueSnackbar(`Uploaded SuccessFully`, {
           variant: 'success',
         });
-        // dispatch(activeSnack({ type: 'success', message: 'Uploaded SuccessFully' }));
-        // handleClose();
       })
       .catch((error) => {
         setUploadLoad(false);
-        // dispatch(activeSnack({ type: 'error', message: 'FileUpload Fail' }));
         enqueueSnackbar(`FileUpload Fail`, {
           variant: 'error',
         });
       });
+
     // imageFile.forEach((item) => {
     //   const reader = new FileReader();
     //   reader.onload = async () => {
@@ -125,14 +116,12 @@ export default function Upload({
     //       try {
     //         setUploadLoad(true);
     //         const res = await post(uploadBaseUrl, { file: reader.result }, {}, 'resource');
-    //         console.log('img', res);
     //         if (res) {
     //           setImagesPreview([...(imagesPreview || []), res]);
     //           dispatch(activeSnack({ type: 'success', message: 'Uploaded SuccessFully' }));
     //           setUploadLoad(false);
     //         }
     //       } catch (error) {
-    //         console.log(error);
 
     //         setUploadLoad(false);
     //         dispatch(activeSnack({ type: 'error', message: 'Copy Fail' }));
@@ -159,8 +148,6 @@ export default function Upload({
         id,
       });
       const res = await del(`/resource/${id}`, {}, 'resource');
-
-      console.log(res);
 
       if (res?.isSuccess) {
         setImagesPreview(imagesPreview?.filter((img) => img.public_id !== id));

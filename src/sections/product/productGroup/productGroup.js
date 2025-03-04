@@ -87,7 +87,6 @@ function ProductGroup({ product, productIsNotAvailable }) {
   }, []);
 
   const handleAddGroupProductToCart = () => {
-    console.log(productGroupSelectedProducts);
     if (token) {
       const credentials = {
         state: {

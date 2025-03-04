@@ -171,7 +171,6 @@ SpecialSalePopup.propTypes = {
 };
 
 const SaleImage = ({ item }) => {
-  console.log(item);
   const BannerImage = useImageTransformation(item?.popup_image?.url, 'w_500', false);
   const translatedTitle = useTranslatedText(item?.title);
   const { isMobile } = useScreenWidth();
@@ -212,6 +211,7 @@ SaleImage.propTypes = {
 };
 const CountdownTimer = ({ endDate }) => {
   const { days, hours, minutes, seconds } = useCountdown(endDate);
+  const { isMobile } = useScreenWidth();
 
   return (
     <Box
@@ -227,10 +227,11 @@ const CountdownTimer = ({ endDate }) => {
         color: '#fff',
       }}
     >
-      <Typography component="span" variant="subtitle2">
+      <Typography component="span" variant={isMobile ? 'caption' : 'subtitle2'}>
         Sale Ends In&nbsp;
       </Typography>
-      <Typography component="span" variant="subtitle2">
+
+      <Typography component="span" variant={isMobile ? 'caption' : 'subtitle2'}>
         {days > 0 ? `${days}d ` : ''} {hours > 0 ? `${hours}h ` : ''}
         {minutes > 0 ? `${minutes}m ` : ''}
         {seconds > 0 ? `${seconds}s ` : ''}

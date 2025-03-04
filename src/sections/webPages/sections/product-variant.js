@@ -17,7 +17,6 @@ import { colors } from 'src/utils/colors';
 import ProductCardOne from 'src/sections/product/cards/product-card-one';
 
 export default function ProductVariant({ data }) {
-  // console.log(data);
   const { screenWidth } = useScreenWidth();
 
   const isMobile = screenWidth < 700;

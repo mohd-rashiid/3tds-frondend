@@ -164,7 +164,7 @@ export default function MobileFooter() {
         position: 'relative',
         bgcolor: '#242b35',
         pb: handleFooterPaddingBottom(),
-        zIndex: -1,
+        zIndex: 0,
       }}
     >
       <Box

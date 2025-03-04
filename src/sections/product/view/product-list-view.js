@@ -48,8 +48,6 @@ export default function ProductShopView() {
   const [searchParams] = useSearchParams();
   const searchQuery = searchParams?.get('search');
 
-  console.log(searchedProduct);
-
   const [showLimit, setShowLimit] = useState('20');
   const [currentPage, setCurrentPage] = useState(1);
 

@@ -152,8 +152,6 @@ const useHandleCart = ({ product }) => {
       return;
     }
 
-    console.log('token', token);
-
     if (token !== null && isSuccess && token && !outOfStock) {
       const credentials = {
         state: {

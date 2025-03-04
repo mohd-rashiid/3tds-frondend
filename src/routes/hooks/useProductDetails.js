@@ -56,9 +56,6 @@ const useProductDetails = () => {
 
 //   const defaultDetails = mainProductDetails || {};
 
-//   console.log(serverProduct?.brands);
-//   console.log(defaultDetails?.brands);
-
 //   const product = {
 //     ...serverProduct,
 //     average_rating: serverProduct?.average_rating || defaultDetails?.average_rating,
