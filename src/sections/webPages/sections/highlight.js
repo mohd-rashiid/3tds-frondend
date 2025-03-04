@@ -119,22 +119,24 @@ export default function Highlight({ data }) {
     //   // sx={styles}
     // >
     <Stack
-      height={`${data?.height}vh` || 'unset'}
+      height={data?.height ? `${data?.height}vh` : 'unset'}
       alignItems="center"
       gap={2}
       sx={{
         backgroundColor: data?.bg_color,
-        width: '100%',
+        // width: '100%',
         display: 'flex',
         flexDirection: isMobile ? 'column' : 'row',
         color: data?.fg_color,
+        overflow: 'hidden',
       }}
     >
       <Stack
-        px={isMobile ? 3 : !data?.images?.length ? 47 : 15}
-        py={isMobile ? 3 : 15}
+        // px={isMobile ? 3 : !data?.images?.length ? 47 : 15}
+        // py={isMobile ? 3 : 15}
         alignItems={handleAlignItem(data?.text_align)}
-        width="100%"
+        width={isMobile ? '90%' : '50%'}
+        margin={isMobile ? '2rem' : '8rem auto'}
       >
         <Typography
           variant="h3"
@@ -143,12 +145,14 @@ export default function Highlight({ data }) {
         >
           {TranslateName(data?.title)}
         </Typography>
+
         {data?.description?.english && (
           <Stack textAlign={handleTextAlign(data?.text_align)}>
             {' '}
             {parse(translatedDescription)}
           </Stack>
         )}
+
         <Stack
           sx={{ flexDirection: 'row', alignItems: 'end' }}
           spacing={screenWidth < 600 ? 0.5 : 1}
@@ -159,7 +163,6 @@ export default function Highlight({ data }) {
               fontWeight: 400,
               color: 'black',
               fontSize: isMobile ? '16px' : '16px',
-              // marginBottom: isMobile ? '-4px' : '-2px',
               lineHeight: '22px',
             }}
           >
@@ -171,8 +174,6 @@ export default function Highlight({ data }) {
             sx={{
               color: 'black',
               fontSize: isMobile && '22px',
-              // marginTop: isMobile && '-5px',
-              // marginBottom: '-5px',
               lineHeight: isMobile ? '25px' : '28px',
             }}
           >
@@ -181,7 +182,6 @@ export default function Highlight({ data }) {
 
           {offerPrice && offerPrice < product?.price && (
             <Box
-              // component="span"
               sx={{
                 color: 'text.black',
                 textDecoration: 'line-through',
@@ -210,6 +210,7 @@ export default function Highlight({ data }) {
             </Typography>
           )}
         </Stack>
+
         {/* <Stack direction="row" alignItems="center" spacing={0.5}>
             <Typography variant="caption" color="black" sx={{ fontSize: '14px' }}>
               {translateCurrencyText}
@@ -281,7 +282,7 @@ export default function Highlight({ data }) {
         )}
       </Stack>
       {data?.images?.length > 0 && (
-        <Stack width="100%">
+        <Stack width="auto" height="auto" maxHeight="600px">
           <Image
             alt={translatedText}
             src={transformedImage}
@@ -291,8 +292,8 @@ export default function Highlight({ data }) {
               height: '100%',
               width: '100%',
               // maxHeight: 400,
-              aspectRatio: 1 / 1,
-
+              // aspectRatio: 1 / 1,
+              maxHeight: '600px',
               objectFit: 'cover',
             }}
           />

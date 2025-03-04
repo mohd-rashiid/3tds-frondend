@@ -9,6 +9,8 @@ import { RouterLink } from 'src/routes/components';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 
+import { colors } from 'src/utils/colors';
+
 import OspLink from 'src/components/link/osp-link';
 
 function VideoSection({ data }) {
@@ -17,11 +19,11 @@ function VideoSection({ data }) {
   const translatedTitle = useTranslatedText(data?.title);
   let height;
   if (isMobile) {
-    height = '20vh';
+    height = '40vh';
   } else if (data?.height && !Number.isNaN(data.height)) {
     height = `${data.height}vh`;
   } else {
-    height = '60vh';
+    height = '70vh';
   }
   const handleTextAlign = (textAlign) => {
     switch (textAlign) {
@@ -37,8 +39,15 @@ function VideoSection({ data }) {
   };
 
   return (
-    <Box px={2}>
-      <Typography py={3} variant="h3" textAlign={handleTextAlign(data?.text_align)}>
+    <Box px={isMobile ? 0 : 2} mt="4rem">
+      <Typography
+        fontSize={isMobile ? '25px' : '38px'}
+        mb={isMobile ? '3rem' : '7rem'}
+        px={isMobile ? 3 : 8}
+        color={colors.themePrimary}
+        fontWeight={600}
+        textAlign={handleTextAlign(data?.text_align)}
+      >
         {translatedTitle}
       </Typography>
       <OspLink component={RouterLink} href={data?.link || '#'}>
