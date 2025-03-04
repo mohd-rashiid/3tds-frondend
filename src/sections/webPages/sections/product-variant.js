@@ -9,12 +9,19 @@ import { IconButton, Typography } from '@mui/material';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import KeyboardArrowLeftRoundedIcon from '@mui/icons-material/KeyboardArrowLeftRounded';
 
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
+
+import { colors } from 'src/utils/colors';
 
 import ProductCardOne from 'src/sections/product/cards/product-card-one';
 
 export default function ProductVariant({ data }) {
   // console.log(data);
+  const { screenWidth } = useScreenWidth();
+
+  const isMobile = screenWidth < 700;
+
   const [showPrevArrow, setShowPrevArrow] = useState(false);
   const [showNextArrow, setShowNextArrow] = useState(false);
   const swiperRef = useRef(null);
@@ -24,26 +31,22 @@ export default function ProductVariant({ data }) {
     setShowPrevArrow(swiper.activeIndex > 0);
     setShowNextArrow(!swiper.isEnd);
   };
-  const handleTextAlign = (textAlign) => {
-    switch (textAlign) {
-      case 'LEFT':
-        return 'left';
-      case 'RIGHT':
-        return 'right';
-      case 'CENTER':
-        return 'Center';
-      default:
-        return 'LEFT';
-    }
-  };
+
   return (
     // <OspLink
     //   component={RouterLink}
     //   href={data?.link || ''}
     //   // sx={styles}
     // >
-    <Stack px={2}>
-      <Typography variant="h4" py={3} textAlign={handleTextAlign(data?.text_align)}>
+    <Stack px={2} py={1}>
+      <Typography
+        fontSize={isMobile ? '25px' : '38px'}
+        mb={isMobile ? '3rem' : '5rem'}
+        px={isMobile ? 3 : 18}
+        color={colors.themePrimary}
+        textAlign="center"
+        fontWeight={600}
+      >
         {translatedTitle}
       </Typography>
 

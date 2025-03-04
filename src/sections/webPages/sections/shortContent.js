@@ -8,6 +8,8 @@ import { RouterLink } from 'src/routes/components';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
+import noImage from 'src/assets/images/product.png';
+
 import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
 
@@ -65,10 +67,11 @@ const ImageComponent = ({ imageData }) => {
   return (
     <Image
       alt={translatedText}
-      src={transformedImage}
+      src={transformedImage || noImage}
       sx={{ width: 100, height: 100 }}
       imageStyle={{
-        aspectRatio: 1 / 1,
+        // aspectRatio: 1 / 1,
+        objectFit: 'cover',
         width: 100,
         height: 100,
       }}

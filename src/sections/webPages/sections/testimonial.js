@@ -2,20 +2,34 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { Box } from '@mui/system';
+import { Box, Stack } from '@mui/system';
 import { Avatar, Typography } from '@mui/material';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
+
+import { colors } from 'src/utils/colors';
 
 import MyRating from 'src/components/ratings/MyRating';
 import TextMaxLine from 'src/components/text-max-line';
 
 function Testimonial({ data }) {
   const getText = useLocalizedText();
+  const { screenWidth } = useScreenWidth();
+
+  const isMobile = screenWidth < 700;
+
   return (
-    <>
-      <Typography variant="h3" py={3} px={2}>
+    <Stack py="5rem" mx={3}>
+      <Typography
+        fontSize={isMobile ? '25px' : '38px'}
+        mb={isMobile ? '3rem' : '5rem'}
+        px={isMobile ? 3 : 18}
+        color={colors.themePrimary}
+        fontWeight={600}
+      >
+        {' '}
         {getText('happy_customers')}
       </Typography>
       <Box className="customerReview">
@@ -23,11 +37,11 @@ function Testimonial({ data }) {
           spaceBetween={20}
           centeredSlides
           loop
-          slidesPerView={3}
+          slidesPerView={2.5}
           breakpoints={{
             0: { slidesPerView: 1 },
             768: { slidesPerView: 2 },
-            1024: { slidesPerView: 3 },
+            1024: { slidesPerView: 2.5 },
           }}
           onSlideChange={(swiper) => {
             const slides = document.querySelectorAll('.swiper-slide');
@@ -47,7 +61,7 @@ function Testimonial({ data }) {
                 p={3}
                 borderRadius={4}
                 textAlign="center"
-                boxShadow={1}
+                // boxShadow={1}
                 sx={{
                   backgroundColor: 'background.paper',
                   transition: 'all 0.3s ease',
@@ -67,17 +81,17 @@ function Testimonial({ data }) {
                   justifyContent="center"
                 >
                   {/* {item?.image?.url && ( */}
-                    <Avatar
-                      src={item?.image?.url||"/assets/images/default/male.jpg"}
-                      alt="testimonial-image"
-                      sx={{
-                        width: 80,
-                        height: 80,
-                        marginBottom: 2,
-                        border: '2px solid',
-                        borderColor: 'white',
-                      }}
-                    />
+                  <Avatar
+                    src={item?.image?.url || '/assets/images/default/male.jpg'}
+                    alt="testimonial-image"
+                    sx={{
+                      width: 80,
+                      height: 80,
+                      marginBottom: 2,
+                      border: '2px solid',
+                      borderColor: 'white',
+                    }}
+                  />
                   {/* )} */}
                   <MyRating
                     value={item?.rating}
@@ -107,7 +121,7 @@ function Testimonial({ data }) {
           ))}
         </Swiper>
       </Box>
-    </>
+    </Stack>
   );
 }
 
