@@ -11,6 +11,8 @@ import { Stack, Collapse, IconButton, Typography } from '@mui/material';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
+import { colors } from 'src/utils/colors';
+
 export default function FAQ({ data }) {
   const getText = useLocalizedText();
   const { isMobile } = useScreenWidth();
@@ -48,59 +50,56 @@ export default function FAQ({ data }) {
   const [tab, setTab] = useState('');
 
   return (
-    <Stack px={2}>
-      <Box px={isMobile ? 2 : 0} py={isMobile ? 1 : 2} width="100%">
-        <Typography variant="h3">{getText('frequently_asked_question')}</Typography>
+    <Stack alignItems="center" py={2} px={isMobile && 2}>
+      <Box width={isMobile ? '100%' : '78%'} mb={4}>
+        <Typography
+          fontSize={isMobile ? 26 : 38}
+          py={4}
+          fontWeight={600}
+          px={isMobile && 5}
+          color={colors.themePrimary}
+          textAlign={isMobile ? 'center' : 'start'}
+        >
+          {getText('frequently_asked_question')}
+        </Typography>
         {map(data?.faq_data, (faq, key) => (
           <Box
             key={key}
             sx={{
-              marginTop: 3,
-              padding: 1,
-              border: '1px solid',
-              borderColor: 'grey.300',
-              borderRadius: 2,
-              boxShadow: 1,
-              backgroundColor: 'background.paper',
+              marginBottom: 2,
+              // borderRadius: 1,
+              overflow: 'hidden',
+              // boxShadow: tab === key ? '0px 4px 10px rgba(0, 0, 0, 0.2)' : 'none',
             }}
           >
             <Box
               sx={{
+                backgroundColor: tab === key ? colors.themePrimary : 'grey.100',
+                color: tab === key ? 'common.white' : 'text.primary',
+                px: 2,
+                py: tab === key ? 1 : 1.5,
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 cursor: 'pointer',
-                padding: 1.5,
-                textTransform: 'none',
-                fontWeight: 'bold',
-                fontSize: '1rem',
-                border: 'none',
-                '&:hover': {
-                  border: 'none',
-                },
               }}
-              // onClick={() => setTab(key)}
               onClick={() => setTab((prevTab) => (prevTab === key ? '' : key))}
-
             >
-              <Typography variant="body1" sx={{ fontWeight: 'bold' }}>
-                {faq.question?.english}
-              </Typography>
+              <Typography fontSize={isMobile ? 13 : 16}>{faq.question?.english}</Typography>
               <IconButton size="small">
-                {tab === key ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                {tab === key ? (
+                  <ExpandLessIcon sx={{ color: 'common.white', fontSize: '30px' }} />
+                ) : (
+                  <ExpandMoreIcon sx={{ fontSize: '30px' }} />
+                )}
               </IconButton>
             </Box>
-            <Collapse in={tab === key}>
-              <Typography
-                sx={{
-                  marginTop: 2,
-                  padding: 1,
-                  fontSize: '0.95rem',
-                  color: 'text.secondary',
-                }}
-              >
-                {faq.answer?.english}
-              </Typography>
+            <Collapse in={tab === key} timeout="auto" unmountOnExit>
+              <Box sx={{ padding: 2, backgroundColor: 'grey.100' }}>
+                <Typography fontSize={isMobile ? 13 : 16} color="black" fontWeight="400">
+                  {faq.answer?.english}
+                </Typography>
+              </Box>
             </Collapse>
           </Box>
         ))}

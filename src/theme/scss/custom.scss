@@ -682,7 +682,10 @@ footer div div {
 
 .video-section {
   iframe {
-    border-radius: 20px;
+    border-radius: 50px;
+    @media screen and (max-width: 768px) {
+      border-radius: 0px !important;
+    }
   }
 }
 

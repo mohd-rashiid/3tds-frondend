@@ -6,6 +6,9 @@ import { Typography } from '@mui/material';
 import { RouterLink } from 'src/routes/components';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
+
+import { colors } from 'src/utils/colors';
 
 import Image from 'src/components/image';
 import OspLink from 'src/components/link/osp-link';
@@ -13,10 +16,18 @@ import OspLink from 'src/components/link/osp-link';
 export default function ImageGrid({ data }) {
   const getText = useLocalizedText();
   const gridSize = data?.grid_size;
-
+  const { screenWidth } = useScreenWidth();
+  const isMobile = screenWidth < 700;
   return (
     <>
-      <Typography variant="h3" py={3} px={2}>
+      <Typography
+        fontSize={isMobile ? '25px' : '38px'}
+        pt={3}
+        py={4}
+        color={colors.themePrimary}
+        fontWeight={600}
+        px={isMobile ? 3 : 8}
+      >
         {' '}
         {getText('customer_snaps')}
       </Typography>
