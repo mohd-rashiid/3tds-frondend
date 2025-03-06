@@ -849,6 +849,24 @@ export default function ProductShopDetailsView({ id: productName }) {
     return 1;
   };
 
+  const [showProduct404, setShowProduct404] = useState(false);
+
+  useEffect(() => {
+    let timeoutId;
+
+    if (!product?.uid) {
+      timeoutId = setTimeout(() => {
+        setShowProduct404(true);
+      }, 5000);
+    } else {
+      setShowProduct404(false);
+    }
+
+    return () => {
+      clearTimeout(timeoutId);
+    };
+  }, [product?.uid]);
+
   return (
     <Container
       maxWidth={settings.themeStretch ? false : 'xl'}
@@ -865,7 +883,7 @@ export default function ProductShopDetailsView({ id: productName }) {
       )}
       {/* {(detailLoading || !product?.uid) && renderSkeleton} */}
 
-      {!product?.uid && <Product404 />}
+      {showProduct404 && <Product404 />}
 
       {renderProductStickyEle}
       {renderProduct}
