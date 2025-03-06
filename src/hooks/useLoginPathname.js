@@ -1,6 +1,8 @@
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 
 export const useLoginPathname = () => {
+  const paths = usePaths();
+
   const searchParams = new URLSearchParams({
     returnTo: window.location.pathname,
   }).toString();

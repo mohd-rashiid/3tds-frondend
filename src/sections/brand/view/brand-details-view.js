@@ -7,7 +7,7 @@ import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 import { Box, Stack, Avatar } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
@@ -40,6 +40,7 @@ export default function BrandDetailsView({ id }) {
   const { isMobile, screenWidth } = useScreenWidth();
   const isBellowTab = width < 768;
   const removeArrow = id?.replaceAll('-', ' ');
+  const paths = usePaths();
 
   const { brands: subBrands, loading: brandLoading, brandSingleView } = useSelector(getBrandState);
   const { banners } = useSelector(getBannerState);

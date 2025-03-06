@@ -8,7 +8,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Grid, Typography, CircularProgress } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
@@ -33,6 +33,7 @@ import OrderDetailsSkeleton from './order-details-skeleton';
 export default function OrderSinglePage() {
   const { enqueueSnackbar } = useSnackbar();
   const { isMobile } = useScreenWidth();
+  const paths = usePaths();
 
   const getText = useLocalizedText();
   const rtl = useLayoutStyle();

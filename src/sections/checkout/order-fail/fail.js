@@ -3,7 +3,7 @@ import React from 'react';
 import { Stack, Container } from '@mui/system';
 import { Button, Typography } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -18,6 +18,7 @@ export const OrderFail = () => {
   const { isMobile } = useScreenWidth();
   const settings = useSettingsContext();
   const getText = useLocalizedText();
+  const paths = usePaths();
 
   const renderList = (
     <Container

@@ -11,7 +11,7 @@ import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import { Divider, Container, IconButton, LinearProgress } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { useBoolean } from 'src/hooks/use-boolean';
@@ -57,6 +57,7 @@ export default function CartView() {
   const { cart } = useSelector(getCartState);
   const { cartUpdateLoading, loading } = useSelector(getOrderState);
   const checkoutButtonLoading = useBoolean();
+  const paths = usePaths();
 
   const getText = useLocalizedText();
   const rtl = useLayoutStyle();

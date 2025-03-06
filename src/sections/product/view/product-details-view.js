@@ -31,7 +31,7 @@ import {
   AccordionDetails,
 } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 import useProductDetails from 'src/routes/hooks/useProductDetails';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -77,6 +77,7 @@ import ProductDetailsDescription from '../common/product-details-description';
 export default function ProductShopDetailsView({ id: productName }) {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
+
   // const navigate = useNavigate();
   const { currency } = useCurrency();
   const getText = useLocalizedText();
@@ -849,6 +850,24 @@ export default function ProductShopDetailsView({ id: productName }) {
     return 1;
   };
 
+  const [showProduct404, setShowProduct404] = useState(false);
+
+  useEffect(() => {
+    let timeoutId;
+
+    if (!product?.uid) {
+      timeoutId = setTimeout(() => {
+        setShowProduct404(true);
+      }, 5000);
+    } else {
+      setShowProduct404(false);
+    }
+
+    return () => {
+      clearTimeout(timeoutId);
+    };
+  }, [product?.uid]);
+
   return (
     <Container
       maxWidth={settings.themeStretch ? false : 'xl'}
@@ -865,7 +884,7 @@ export default function ProductShopDetailsView({ id: productName }) {
       )}
       {/* {(detailLoading || !product?.uid) && renderSkeleton} */}
 
-      {!product?.uid && <Product404 />}
+      {showProduct404 && <Product404 />}
 
       {renderProductStickyEle}
       {renderProduct}
@@ -890,6 +909,8 @@ function ProductBreadcrumb(product, getText, rtl) {
           uid: product?.categories[0]?.uid,
         }
       : '';
+
+  const paths = usePaths();
 
   return (
     <Stack direction="row" spacing={3} justifyContent="space-between" alignItems="start">
@@ -980,6 +1001,7 @@ ProductActionButtons.propTypes = {
 
 const ProductBrands = ({ product }) => {
   const translatedBrandText = useTranslatedText(product?.name);
+  const paths = usePaths();
 
   return (
     <OspLink

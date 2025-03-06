@@ -6,7 +6,7 @@ import { Stack, Container } from '@mui/system';
 import { Button, Divider, Typography } from '@mui/material';
 import TaskAltRoundedIcon from '@mui/icons-material/TaskAltRounded';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -27,6 +27,7 @@ export const OrderSuccess = () => {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
   const getText = useLocalizedText();
+  const paths = usePaths();
 
   const params = useParams();
 

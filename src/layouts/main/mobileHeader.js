@@ -5,7 +5,7 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import { Box, InputBase } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 import { usePathname } from 'src/routes/hooks';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
@@ -34,6 +34,7 @@ export default function MobileHeader() {
   const dispatch = useDispatch();
   const getText = useLocalizedText();
   const path = usePathname();
+  const paths = usePaths();
 
   const { categoriesByHierarchy: serverCategoriesByHierarchy } = useSelector(getCategoriesState);
 

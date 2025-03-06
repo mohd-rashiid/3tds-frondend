@@ -17,12 +17,6 @@ const ErrorBoundary = ({ children }) => {
     return () => window.removeEventListener('error', errorHandler);
   }, []);
 
-  // useEffect(() => {
-  //   setTimeout(() => {
-  //     route.push(paths.public.home);
-  //   }, 5000);
-  // }, []);
-
   if (hasError && env === 'prod') {
     return (
       <div style={styles.container}>

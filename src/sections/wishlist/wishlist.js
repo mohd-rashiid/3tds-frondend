@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Stack, Container } from '@mui/system';
 import { Box, Grid, Divider, IconButton, Typography } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 
 import { useResponsive } from 'src/hooks/useResponsive';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
@@ -33,6 +33,7 @@ export const Wishlist = () => {
   const rtl = useLayoutStyle();
   const getText = useLocalizedText();
   const settings = useSettingsContext();
+  const paths = usePaths();
 
   const { loading, products } = useSelector(getProductState);
 
