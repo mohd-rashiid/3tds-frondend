@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import Box from '@mui/material/Box';
 
+import { paths } from 'src/routes/paths';
 import { usePathname } from 'src/routes/hooks';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
@@ -41,7 +42,7 @@ export default function MainLayout({ children }) {
   const dispatch = useDispatch();
   const { isValidCoupon } = useSelector(getCouponState);
 
-  const homePage = pathname === '/';
+  const homePage = pathname === paths.public.home || pathname === paths.public.homeAr;
 
   useEffect(() => {
     setIsMounted(true);
