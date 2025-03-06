@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Box } from '@mui/system';
-import { Stack, Divider, IconButton, Typography } from '@mui/material';
+import { Stack, Divider, IconButton, Typography, LinearProgress } from '@mui/material';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -22,16 +22,18 @@ export default function BrandListCarousel() {
   const dispatch = useDispatch();
   const getText = useLocalizedText();
   const rtl = useLayoutStyle();
+  const [page, setPage] = useState(1);
+  const [allBrands, setAllBrands] = useState([]);
 
   const { isMobile } = useScreenWidth();
 
-  const { brands } = useSelector(getBrandState);
+  const { brands, loading } = useSelector(getBrandState);
 
   useEffect(() => {
     const credentials = {
-      page: 1,
+      page: page || 1,
       search: '',
-      limit: brands?.total || 20,
+      limit: 20,
       state: {
         filter_data: {
           is_deleted: false,
@@ -43,12 +45,21 @@ export default function BrandListCarousel() {
       },
     };
     dispatch(fetchBrands(credentials));
-  }, [brands?.total, dispatch]);
+  }, [brands?.total, dispatch, page]);
 
-  const handleData = () => {
-    const brandData = brands?.brands;
-    return brandData;
-  };
+  const brandData = brands?.brands;
+
+  useEffect(() => {
+    if (brandData?.length) {
+      setAllBrands((prevBrands) => {
+        const combinedBrands = [...prevBrands, ...brandData];
+        const uniqueBrands = combinedBrands.filter(
+          (brand, index, self) => index === self.findIndex((g) => g.uid === brand.uid)
+        );
+        return uniqueBrands;
+      });
+    }
+  }, [page, brandData]);
 
   return (
     <>
@@ -96,8 +107,14 @@ export default function BrandListCarousel() {
           </Typography>
         </Stack>
         <Divider sx={{ mb: 2, mt: 1 }} />
+        {loading && (
+          <LinearProgress
+            color="inherit"
+            sx={{ height: '2px', mt: -2.3, mb: 2, color: '#AF291F' }}
+          />
+        )}
       </OspLink>
-      <BrandSlider handleData={handleData} />
+      <BrandSlider handleData={allBrands || []} setPage={setPage} />
     </>
   );
 }

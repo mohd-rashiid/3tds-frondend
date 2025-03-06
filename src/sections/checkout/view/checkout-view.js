@@ -840,8 +840,10 @@ export default function CheckoutView() {
 
   const isCartEmpty = !cart?.cart_items || cart.cart_items.length === 0;
 
+  const onCLickedPayButton = useBoolean(false);
+
   const onSubmit = handleSubmit(async (data) => {
-    // trackChanges.onTrue();
+    onCLickedPayButton.onTrue();
     // isFormChanged.onFalse();
 
     const newShippingAddress = data?.shipping_address;
@@ -971,6 +973,7 @@ export default function CheckoutView() {
       customLoading,
     };
     if (
+      onCLickedPayButton.value &&
       delivery_type === 'STORE_PICKUP' &&
       selectedPickup &&
       billingAddress?.billing_address?.phone
@@ -1028,7 +1031,7 @@ export default function CheckoutView() {
 
     // Dispatch the appropriate action if credentials are set
 
-    if (credentials && delivery_type === 'HOME_DELIVERY') {
+    if (onCLickedPayButton.value && credentials && delivery_type === 'HOME_DELIVERY') {
       if (payment_type === 'COD') {
         dispatch(createCODOrder(credentials));
       } else {
@@ -1379,7 +1382,7 @@ export default function CheckoutView() {
                   )}
 
                   {(!is_billing_same_as_shipping || delivery_type === 'STORE_PICKUP') && (
-                    <Box px={1} mt={3} sx={{ width: isMobile ? '100%' : '60%' }}>
+                    <Box px={1} mt={3} sx={{ width: isMobile ? '100%' : '83%' }}>
                       <Stack spacing={1}>
                         <Box
                           rowGap={2}

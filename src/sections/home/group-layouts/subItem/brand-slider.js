@@ -5,9 +5,13 @@ import { Autoplay, Navigation } from 'swiper/modules';
 
 import BrandList from '../../brandList';
 
-function BrandSlider({ handleData }) {
+function BrandSlider({ handleData, setPage }) {
+  const handleReachEnd = () => {
+    setPage((prevPage) => prevPage + 1);
+  };
   return (
     <Swiper
+      loop
       autoplay={false}
       modules={[Navigation, Autoplay]}
       navigation={{
@@ -33,8 +37,9 @@ function BrandSlider({ handleData }) {
           slidesPerView: 10.5,
         },
       }}
+      onReachEnd={() => handleReachEnd()}
     >
-      {handleData()?.map((item, key) => (
+      {handleData?.map((item, key) => (
         <SwiperSlide key={key}>
           <BrandList brandData={item} key={key} />
         </SwiperSlide>
@@ -47,4 +52,5 @@ export default BrandSlider;
 
 BrandSlider.propTypes = {
   handleData: PropTypes.any,
+  setPage: PropTypes.any,
 };

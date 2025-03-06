@@ -108,6 +108,7 @@ export default function HomeView() {
       case 'IMAGE_GRID':
         return <ImageGrid groupDetail={group} />;
       case 'HIGHLIGHT':
+        // special sale
         return <Highlight groupDetail={group} />;
       case 'ICON_CAROUSEL':
         return <IconCarousal groupDetail={group} />;
@@ -116,8 +117,10 @@ export default function HomeView() {
       case 'BANNER':
         return <BannerCarousal groupDetail={group} />;
       case 'LIST_HORIZONTAL':
+        // special sale
         return <ListHorizontal groupDetail={group} />;
       case 'OVERLAP_LIST':
+        // special sale
         return <OverlapList groupDetail={group} />;
       case 'SPECIAL_SELL_CAROUSEL':
         return <SpecialSellCarousal groupDetail={group} />;

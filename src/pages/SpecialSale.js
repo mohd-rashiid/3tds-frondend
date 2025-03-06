@@ -3,6 +3,7 @@ import { usePathname } from 'src/routes/hooks';
 import MetaHead from 'src/utils/metaHead';
 
 import { frontEndUrl } from 'src/server/http';
+import saleBanner from 'src/assets/images/specialSale/staticBannerMobile.webp';
 
 import SpecialSaleListView from 'src/sections/specialSale/specialSaleList/special-sale-list';
 
@@ -21,19 +22,17 @@ export default function SpecialSalePage() {
           title: 'Deals',
           description: 'Browse top brands and find the best deals on quality products at Buildex.',
           image: {
-            url: '/assets/images/logs/favIcon.png',
-            // TODO :  phone image : sale banner
+            url: saleBanner,
           },
         }}
         twitter={{
           title: 'Deals',
           description: 'Browse top brands and find the best deals on quality products at Buildex.',
           image: {
-            url: '/assets/images/logs/favIcon.png',
+            url: saleBanner,
           },
         }}
       />
-
       <SpecialSaleListView />
     </>
   );

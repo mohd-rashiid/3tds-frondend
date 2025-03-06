@@ -10,7 +10,6 @@ import { Grid, Divider, Typography } from '@mui/material';
 
 import useCountdown from 'src/hooks/use-coundown';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
-// import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';

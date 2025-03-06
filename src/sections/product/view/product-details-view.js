@@ -45,6 +45,7 @@ import { colors } from 'src/utils/colors';
 import { fShortenNumber } from 'src/utils/format-number';
 
 import { useLocales } from 'src/locales';
+import Product404 from 'src/pages/error/Product404';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 import { getProductState, getProductDetailsSate } from 'src/server/selectors/selector';
 import {
@@ -863,6 +864,8 @@ export default function ProductShopDetailsView({ id: productName }) {
         </Box>
       )}
       {/* {(detailLoading || !product?.uid) && renderSkeleton} */}
+
+      {!product?.uid && <Product404 />}
 
       {renderProductStickyEle}
       {renderProduct}
