@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Stack } from '@mui/system';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 import { usePathname } from 'src/routes/hooks';
 
 import { fetchSettings } from 'src/server/slice/settingsSlice';
@@ -22,6 +22,7 @@ export default function LegalPage() {
   const dispatch = useDispatch();
   const { legalSettings } = useSelector(getSettingsState);
   const pathname = usePathname();
+  const paths = usePaths();
 
   useEffect(() => {
     if (!legalSettings?.uid) {

@@ -10,7 +10,7 @@ import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Accordion, AccordionDetails, AccordionSummary } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 import { usePathname } from 'src/routes/hooks';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -25,7 +25,7 @@ import OspLink from 'src/components/link/osp-link';
 export default function MobileFooter() {
   const getText = useLocalizedText();
   const pathname = usePathname();
-
+  const paths = usePaths();
   const { basicSettings } = useSelector(getSettingsState);
 
   const footerColumnData = useTranslatedText(basicSettings?.layout);

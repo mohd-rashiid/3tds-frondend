@@ -1,7 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
 import React, { useEffect, useCallback } from 'react';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 import { useRouter, usePathname } from 'src/routes/hooks';
 
 import { useGetToken } from 'src/hooks/useHandleSessions';
@@ -16,6 +16,7 @@ export default function LoginPage() {
   const { isSuccess, token } = useGetToken(TOKEN_PREFIX);
   const [searchParams] = useSearchParams();
   const router = useRouter();
+  const paths = usePaths();
 
   const returnTo = searchParams?.get('returnTo');
 
@@ -24,6 +25,7 @@ export default function LoginPage() {
       const href = returnTo || paths.public.home;
       router.replace(href);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isSuccess, returnTo, router, token]);
 
   useEffect(() => {

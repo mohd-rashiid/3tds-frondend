@@ -12,7 +12,6 @@ export default function Router() {
 
   return useRoutes([
     ...transformedRoutes.publicRoutes,
-    ...transformedRoutes.authRoutes,
 
     // No match 404
     { path: '*', element: <Navigate to="/404" replace /> },

@@ -5,7 +5,7 @@ import { Stack } from '@mui/system';
 import DescriptionIcon from '@mui/icons-material/Description';
 import { Box, Card, Divider, Pagination, Typography, paginationClasses } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
@@ -26,6 +26,8 @@ export default function MyAccountOrderList() {
   const [search, setSearch] = useState('');
   const { isMobile } = useScreenWidth();
   const dispatch = useDispatch();
+  const paths = usePaths();
+
   const { orders, loading } = useSelector(getOrderState);
 
   const orderList = orders?.orders;

@@ -30,7 +30,7 @@ import {
   CircularProgress,
 } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';
@@ -156,6 +156,7 @@ export default function CheckoutView() {
   const { enqueueSnackbar } = useSnackbar();
   const getText = useLocalizedText();
   const settings = useSettingsContext();
+  const paths = usePaths();
 
   const { screenWidth, isMobile } = useScreenWidth();
   const { states, country, district, basicSettings, loading } = useSelector(getSettingsState);
@@ -968,6 +969,7 @@ export default function CheckoutView() {
         is_billing_same_as_shipping: false,
         billing_address: billingAddress.billing_address,
       },
+      paths,
       customNotification: enqueueSnackbar,
       route: navigate,
       customLoading,
@@ -1001,6 +1003,7 @@ export default function CheckoutView() {
       },
       customNotification: enqueueSnackbar,
       route: navigate,
+      paths,
       customLoading,
     });
 

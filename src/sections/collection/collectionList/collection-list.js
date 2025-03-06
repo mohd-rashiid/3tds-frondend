@@ -6,7 +6,7 @@ import { Box, Stack } from '@mui/system';
 import Container from '@mui/material/Container';
 import { Card, Grid, Button, Typography } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -30,6 +30,7 @@ import { CollectionItemSkeleton } from './collection-skeleton';
 export default function CollectionListView() {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
+  const paths = usePaths();
 
   const getText = useLocalizedText();
 

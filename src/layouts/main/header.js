@@ -14,7 +14,7 @@ import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
@@ -40,7 +40,7 @@ import NavCurrency from './nav/desktop/nav-currency';
 
 export default function Header() {
   const { currentLang } = useLocales();
-
+  const paths = usePaths();
   const { onChangeLang } = useTranslate();
   const getText = useLocalizedText();
   const theme = useTheme();

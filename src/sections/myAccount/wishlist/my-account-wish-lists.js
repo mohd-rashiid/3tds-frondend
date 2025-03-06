@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Stack } from '@mui/system';
 import { Card, Grid, Divider, Typography, Pagination, paginationClasses } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 
@@ -26,6 +26,7 @@ import MyAccountWishlist from './my-account-wishlist';
 export default function MyAccountWishLists() {
   const getText = useLocalizedText();
   const dispatch = useDispatch();
+  const paths = usePaths();
 
   const { wishListItems, loading } = useSelector(getProfileState);
 

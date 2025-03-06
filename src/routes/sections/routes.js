@@ -102,9 +102,8 @@ export const generateRoutes = (lang) => {
       ),
     },
     { path: '*', element: <Navigate to="/404" /> },
-  ];
 
-  const authRoutes = [
+    // auth
     {
       path: basePath,
       element: (
@@ -141,5 +140,5 @@ export const generateRoutes = (lang) => {
     },
   ];
 
-  return { publicRoutes, authRoutes };
+  return { publicRoutes };
 };

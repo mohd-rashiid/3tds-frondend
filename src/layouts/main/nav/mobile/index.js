@@ -15,7 +15,7 @@ import { Box, Stack, Typography, CircularProgress } from '@mui/material';
 import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
 import ChevronRightOutlinedIcon from '@mui/icons-material/ChevronRightOutlined';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 import { useRouter, usePathname } from 'src/routes/hooks';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -36,6 +36,7 @@ export default function NavMobile({ data }) {
   const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
   const route = useRouter();
+  const paths = usePaths();
 
   const { isSuccess, token } = useGetToken(TOKEN_PREFIX);
 
@@ -81,6 +82,7 @@ export default function NavMobile({ data }) {
       enqueueSnackbar,
       dispatch,
       route,
+      paths,
     };
 
     dispatch(logOutUser(credentials));

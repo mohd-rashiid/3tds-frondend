@@ -5,7 +5,7 @@ import Button from '@mui/material/Button';
 import { List, ListItem } from '@mui/material';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
@@ -16,7 +16,7 @@ import { varBounce, MotionContainer } from 'src/components/animate';
 
 export default function Product404() {
   const { isMobile } = useScreenWidth();
-
+  const paths = usePaths();
   return (
     <Box
       sx={{

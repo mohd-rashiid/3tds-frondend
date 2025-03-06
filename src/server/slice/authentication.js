@@ -1,7 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-import { paths } from 'src/routes/paths';
-
 import { useSetToken } from 'src/hooks/useHandleSessions';
 
 import Storage from 'src/utils/localStorage';
@@ -69,7 +67,7 @@ export const verifyOtp = createAsyncThunk(
 
 export const logOutUser = createAsyncThunk(
   'logout/user',
-  async ({ enqueueSnackbar, closeAccountData, dispatch, route }, { rejectWithValue }) => {
+  async ({ enqueueSnackbar, closeAccountData, dispatch, route, paths }, { rejectWithValue }) => {
     try {
       const response = await post(`/auth/user/logout`);
       enqueueSnackbar(`Logout Successfully`, {
@@ -83,6 +81,7 @@ export const logOutUser = createAsyncThunk(
       localStorage.clear('loginData');
 
       dispatch(fetchUser());
+
       if (route) {
         route.push(paths.public.home);
       }
