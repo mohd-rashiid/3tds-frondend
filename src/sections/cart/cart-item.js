@@ -173,14 +173,6 @@ export default function CartProductList({ cartItem }) {
                   )) ||
                   getText('in_stock')}
               </Box>
-
-              {/* // todo : variant */}
-              {/* <Typography variant="body2" sx={{ fontWeight: 300 }}>
-              Color : White
-            </Typography>
-            <Typography variant="body2" sx={{ fontWeight: 300 }}>
-              Size : {`5"W x 7"H x 5"D`}
-            </Typography> */}
             </Stack>
           </Stack>
 
@@ -382,14 +374,6 @@ export default function CartProductList({ cartItem }) {
                 )) ||
                 getText('in_stock')}
             </Box>
-
-            {/* // todo : variant */}
-            {/* <Typography variant="body2" sx={{ fontWeight: 300 }}>
-              Color : White
-            </Typography>
-            <Typography variant="body2" sx={{ fontWeight: 300 }}>
-              Size : {`5"W x 7"H x 5"D`}
-            </Typography> */}
           </Stack>
           <Stack>
             <Typography

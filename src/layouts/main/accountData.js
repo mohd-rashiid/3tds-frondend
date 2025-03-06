@@ -81,6 +81,7 @@ const AccountData = ({ closeAccountData }) => {
                 px={2}
                 py={1}
                 sx={{ cursor: 'pointer', '&:hover': { backgroundColor: '#f1f3f5' } }}
+                onClick={closeAccountData}
               >
                 <OspLink href={item?.link || ''}>
                   <Typography

@@ -1,7 +1,7 @@
 // store/specialSaleSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-import { saveToStorage, getFromStorage } from 'src/utils/cache-storage';
+import { saveToStorage } from 'src/utils/cache-storage';
 
 import { get, post } from '../http';
 
@@ -27,11 +27,6 @@ export const fetchSpecialSaleSingleView = createAsyncThunk(
   'specialSale/fetchSpecialSaleSingleView',
   async ({ name }, { rejectWithValue }) => {
     try {
-      const cachedData = getFromStorage(name);
-
-      if (cachedData?.timestamp) {
-        return cachedData;
-      }
       const response = await get(`/special-sale/user/single/${name}`);
       if (response.status === 2000) {
         saveToStorage(name, response.data);
@@ -64,12 +59,12 @@ const specialSaleSlice = createSlice({
   name: 'specialSale',
   initialState: {
     loading: false,
-    productLoading:false,
+    productLoading: false,
     error: null,
     specialSales: [],
-    products:[],
+    products: [],
     specialSaleSingleView: {},
-    specialSaleSingleViewList:[]
+    specialSaleSingleViewList: [],
   },
   reducers: {
     clearSpecialSaleState: (state) => {
@@ -90,7 +85,7 @@ const specialSaleSlice = createSlice({
         state.loading = false;
         state.error = action.error.message;
       });
-      builder
+    builder
       .addCase(fetchAllOfferProduct.pending, (state) => {
         state.productLoading = true;
       })
@@ -110,32 +105,30 @@ const specialSaleSlice = createSlice({
       // .addCase(fetchSpecialSaleSingleView.fulfilled, (state, action) => {
       //   state.loading = false;
       //   // state.specialSaleSingleView = action.payload;
-        
 
       //   state.error = null;
       // })
       .addCase(fetchSpecialSaleSingleView.fulfilled, (state, action) => {
         state.loading = false;
         state.error = null;
-    
+
         const existingIndex = state.specialSaleSingleViewList.findIndex(
-            (item) => item._id === action.payload._id
+          (item) => item._id === action.payload._id
         );
-    
+
         if (existingIndex !== -1) {
-            // Replace existing object
-            state.specialSaleSingleViewList[existingIndex] = action.payload;
+          // Replace existing object
+          state.specialSaleSingleViewList[existingIndex] = action.payload;
         } else {
-            // Add new object
-            state.specialSaleSingleViewList.push(action.payload);
+          // Add new object
+          state.specialSaleSingleViewList.push(action.payload);
         }
-    })
-    
+      })
+
       .addCase(fetchSpecialSaleSingleView.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
       });
-  
   },
 });
 

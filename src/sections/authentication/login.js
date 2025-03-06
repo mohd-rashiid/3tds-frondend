@@ -349,7 +349,17 @@ const LoginView = ({ type = 'normal' }) => {
 
   return (
     <Stack direction="row" justifyContent="center" mt={getMarginTop()}>
-      <Card sx={{ my: 15, p: '16px', width: 420, minHeight: 400 }}>{mainContent}</Card>
+      <Card
+        sx={{
+          my: isMobile ? 5 : 15,
+          p: '16px',
+          width: 420,
+          minHeight: 400,
+          boxShadow: isMobile ? 'none' : 'rgba(149, 157, 165, 0.2) 0px 8px 24px;',
+        }}
+      >
+        {mainContent}
+      </Card>
     </Stack>
   );
 };

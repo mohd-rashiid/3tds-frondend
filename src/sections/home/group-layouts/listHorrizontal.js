@@ -57,6 +57,7 @@ export const ListHorizontal = ({ groupDetail }) => {
     specialSaleSingleViewList.find(
       (item) => item?.title?.english === groupDetail?.special_sales?.[0]?.title?.english
     ) || null;
+
   const handleSingleSaleProductData = () => {
     if (groupDetail?.is_live && groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
       return matchedItem?.items;
@@ -123,7 +124,11 @@ export const ListHorizontal = ({ groupDetail }) => {
 
   const translatedTitle = useTranslatedText(groupDetail?.title);
   const translatedText = useTranslatedText(groupDetail?.images[0]?.alt_text);
-  const transformedImage = useImageTransformation(groupDetail?.images[0]?.url, '', true);
+  const transformedImage = useImageTransformation(groupDetail?.images[0]?.url, '500');
+  const transformedSaleBannerImage = useImageTransformation(
+    specialSaleSingleViewList?.[0]?.popup_image?.url,
+    '500'
+  );
 
   return (
     <Box position="relative">
@@ -195,29 +200,35 @@ export const ListHorizontal = ({ groupDetail }) => {
         </OspLink>
       )}
 
-      <Grid item container spacing={1}>
-        <Grid item md={3} sm={12} xs={12} xl={2} pb={screenWidth < 900 ? 2 : 0}>
-          <OspLink
-            href={groupDetail?.link || ''}
-            sx={{
-              '&:hover': { textDecoration: 'none' },
-            }}
-          >
-            <Image
-              src={transformedImage}
-              alt={translatedText}
-              className="cursor-pointer"
-              sx={{}}
-              imageStyle={{
-                objectFit: 'cover',
-                borderRadius: '10px',
-                height: '100%',
-                width: '100%',
-                aspectRatio: screenWidth < 900 && 4 / 1.5,
+      <Grid item container spacing={2}>
+        {(transformedImage || transformedSaleBannerImage) && (
+          <Grid item md={3} sm={12} xs={12} xl={2} pb={screenWidth < 900 ? 2 : 0}>
+            <OspLink
+              href={groupDetail?.link || ''}
+              sx={{
+                '&:hover': { textDecoration: 'none' },
               }}
-            />
-          </OspLink>
-        </Grid>
+            >
+              <Image
+                src={
+                  groupDetail?.type === 'SINGLE_SPECIAL_SALE'
+                    ? transformedImage || transformedSaleBannerImage
+                    : transformedImage
+                }
+                alt={translatedText}
+                className="cursor-pointer"
+                sx={{}}
+                imageStyle={{
+                  objectFit: 'cover',
+                  borderRadius: '10px',
+                  height: '100%',
+                  width: '100%',
+                  aspectRatio: screenWidth < 900 && 4 / 1.5,
+                }}
+              />
+            </OspLink>
+          </Grid>
+        )}
         <Grid item md={9} sm={12} xs={12} xl={10}>
           <Box
             columnGap={1}

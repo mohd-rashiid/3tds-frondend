@@ -35,7 +35,11 @@ const OspLink = forwardRef(({ type = 'INTERNAL', href, children, state, sx, ...p
           color="black"
           target="_blank"
           rel="noreferrer"
-          style={{ textDecoration: 'none', color: 'black', pointerEvents: href ? 'auto' : 'none' }}
+          style={{
+            textDecoration: 'none',
+            color: 'black',
+            pointerEvents: href ? 'auto' : 'none',
+          }}
         >
           {children}
         </a>
