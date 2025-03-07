@@ -1,5 +1,4 @@
-import { useEffect, useCallback } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -14,8 +13,6 @@ import useLocalizedText from 'src/hooks/useLocalizedText';
 import { colors } from 'src/utils/colors';
 
 import { useLocales, useTranslate } from 'src/locales';
-import { getCategoriesState } from 'src/server/selectors/selector';
-import { fetchCategoriesByHierarchy } from 'src/server/slice/categorySlice';
 
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
@@ -31,15 +28,25 @@ export default function MobileHeader() {
   const { currentLang } = useLocales();
   const { onChangeLang } = useTranslate();
   const { screenWidth, isMobile } = useScreenWidth();
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
   const getText = useLocalizedText();
   const path = usePathname();
 
-  const { categoriesByHierarchy: serverCategoriesByHierarchy } = useSelector(getCategoriesState);
+  // const { categoriesByHierarchy: serverCategoriesByHierarchy } = useSelector(getCategoriesState);
 
-  const categoriesByHierarchy = serverCategoriesByHierarchy;
+  // const categoriesByHierarchy = serverCategoriesByHierarchy;
 
-  const nestedCategory = categoriesByHierarchy?.categories;
+  // const nestedCategory = categoriesByHierarchy?.categories;
+
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     search: '',
+  //     limit: 10,
+  //     state: {},
+  //   };
+  // dispatch(fetchCategoriesByHierarchyHome(credentials));
+  // }, [dispatch]);
 
   const handleChangeLang = useCallback(
     (newLang) => {
@@ -47,16 +54,6 @@ export default function MobileHeader() {
     },
     [onChangeLang]
   );
-
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: '',
-      limit: 10,
-      state: {},
-    };
-    dispatch(fetchCategoriesByHierarchy(credentials));
-  }, [dispatch]);
 
   return (
     <Box sx={{ backgroundColor: '#232B35' }} py={2} px={2} width="100%">
@@ -145,7 +142,7 @@ export default function MobileHeader() {
           </OspLink>
         )}
 
-        <NavMobile data={nestedCategory} />
+        <NavMobile />
       </Stack>
     </Box>
   );

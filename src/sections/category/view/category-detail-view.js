@@ -37,14 +37,8 @@ const CategorySingleView = ({ params }) => {
   const {
     loading: categoryLoading,
     categoryDetails,
-    categoriesByHierarchy: serverCategoriesByHierarchy,
+    categoriesByHierarchy,
   } = useSelector(getCategoriesState);
-
-  const categoryId = categoryDetails?.uid;
-
-  const categoryLogo = categoryDetails?.logo?.url;
-
-  const categoriesByHierarchy = serverCategoriesByHierarchy;
 
   const {
     categoryProducts: productsByCategory,
@@ -53,6 +47,12 @@ const CategorySingleView = ({ params }) => {
   } = useSelector(getProductState);
 
   const { banners } = useSelector(getBannerState);
+
+  console.log('main category details', categoryDetails);
+  console.log('categories by Hierarchy', categoriesByHierarchy);
+
+  const categoryId = categoryDetails?.uid;
+  const categoryLogo = categoryDetails?.logo?.url;
 
   const getText = useLocalizedText();
 
@@ -66,8 +66,12 @@ const CategorySingleView = ({ params }) => {
     }
   }, [categoryName, dispatch]);
 
+  console.log('categoryId :', categoryId);
+
   useEffect(() => {
     if (categoryId) {
+      console.log(true);
+
       const credentials = {
         page: 1,
         search: '',
@@ -123,6 +127,8 @@ const CategorySingleView = ({ params }) => {
   // products
   const products = productsByCategory?.products || [];
   const totalProducts = productsByCategory?.total;
+
+  console.log('category products list', products);
 
   const showLimit = '30';
   const [currentPage, setCurrentPage] = useState(1);

@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
@@ -30,7 +29,7 @@ import OspLink from 'src/components/link/osp-link';
 
 // ----------------------------------------------------------------------
 
-export default function NavMobile({ data }) {
+export default function NavMobile() {
   const pathname = usePathname();
   const getText = useLocalizedText();
   const dispatch = useDispatch();
@@ -223,6 +222,4 @@ export default function NavMobile({ data }) {
   );
 }
 
-NavMobile.propTypes = {
-  data: PropTypes.array,
-};
+NavMobile.propTypes = {};

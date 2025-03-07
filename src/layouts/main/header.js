@@ -96,6 +96,7 @@ export default function Header() {
         <Container maxWidth="xl">
           <Stack direction="row" alignItems="center" justifyContent="space-between">
             <Logo />
+
             {screenWidth >= 1200 && (
               <Stack
                 sx={{
@@ -109,6 +110,7 @@ export default function Header() {
                 <Searchbar />
               </Stack>
             )}
+
             {screenWidth >= 1200 && (
               <Stack sx={{ display: 'flex', alignItems: 'center' }} flexDirection="row" gap={1.5}>
                 <NavCurrency />
@@ -132,6 +134,7 @@ export default function Header() {
                 )}
               </Stack>
             )}
+
             <Stack
               mx={2}
               alignItems="center"
@@ -216,6 +219,7 @@ export default function Header() {
               {isAccountData.value && <AccountData closeAccountData={handleClose} />}
             </Stack>
           </Stack>
+
           {screenWidth < 1200 && (
             <Stack
               sx={{
