@@ -50,6 +50,7 @@ export default function Highlight({ groupDetail }) {
     specialSaleSingleViewList.find(
       (item) => item?.title?.english === groupDetail?.special_sales?.[0]?.title?.english
     ) || null;
+
   const handleSingleSaleProductData = () => {
     if (groupDetail?.is_live && groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
       return matchedItem?.items;
@@ -69,15 +70,17 @@ export default function Highlight({ groupDetail }) {
   const specialSales =
     groupDetail?.type === 'SINGLE_SPECIAL_SALE' && groupDetail?.special_sales[0]?.uid;
 
+  const specialSalesData = groupDetail?.special_sales?.length ? groupDetail?.special_sales[0] : {};
+
   useEffect(() => {
     if (groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
       dispatch(
         fetchSpecialSaleSingleView({
-          name: groupDetail?.special_sales?.[0]?.title?.english,
+          name: specialSalesData?.uid,
         })
       );
     }
-  }, [dispatch, groupDetail]);
+  }, [dispatch, groupDetail, specialSalesData?.uid]);
 
   useEffect(() => {
     if (groupDetail?.is_live) {
