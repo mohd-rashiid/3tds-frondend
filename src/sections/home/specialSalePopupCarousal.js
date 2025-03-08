@@ -182,7 +182,7 @@ const SaleImage = ({ item }) => {
       imageStyle={{
         objectFit: 'cover',
         borderRadius: '15px',
-        height: isMobile ? '300px' : '450px',
+        height: isMobile ? '225px' : '450px',
         aspectRatio: '1/1',
       }}
     />

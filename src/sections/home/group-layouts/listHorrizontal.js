@@ -71,15 +71,17 @@ export const ListHorizontal = ({ groupDetail }) => {
     (item) => item?.is_active === true && item?.is_deleted === false
   );
 
+  const specialSalesData = groupDetail?.special_sales?.length ? groupDetail?.special_sales[0] : {};
+
   useEffect(() => {
     if (groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
       dispatch(
         fetchSpecialSaleSingleView({
-          name: groupDetail?.special_sales?.[0]?.title?.english,
+          name: specialSalesData?.uid,
         })
       );
     }
-  }, [dispatch, groupDetail]);
+  }, [dispatch, groupDetail, specialSalesData?.uid]);
 
   useEffect(() => {
     if (groupDetail?.is_live) {

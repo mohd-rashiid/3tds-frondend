@@ -43,7 +43,7 @@ export const fetchCategoriesByHierarchy = createAsyncThunk(
   }
 );
 
-// Thunk to fetch All Categories By Hierarchy
+// Thunk to fetch All Categories By Hierarchy for home
 export const fetchCategoriesByHierarchyHome = createAsyncThunk(
   'category/fetchCategoryByHierarchy-home',
   async ({ page, search, limit, state }, { rejectWithValue }) => {
