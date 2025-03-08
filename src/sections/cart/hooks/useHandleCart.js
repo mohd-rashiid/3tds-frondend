@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { Typography } from '@mui/material';
 
+import { usePaths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';
@@ -20,6 +21,7 @@ const useHandleCart = ({ product }) => {
   const router = useRouter();
   const { enqueueSnackbar } = useSnackbar();
   const { isSuccess, token } = useGetToken(TOKEN_PREFIX);
+  const paths = usePaths();
 
   const { cart } = useSelector(getCartState);
 
@@ -121,6 +123,7 @@ const useHandleCart = ({ product }) => {
       cartUpdateSuccess: cartUpdateSuccess.onTrue(),
       action,
       router,
+      paths,
       enqueueSnackbar: () =>
         enqueueSnackbar(
           <Typography variant="caption" component="div">
@@ -162,6 +165,7 @@ const useHandleCart = ({ product }) => {
         cartUpdateSuccess: cartUpdateSuccess.onTrue(),
         action,
         router,
+        paths,
         customNotification: enqueueSnackbar,
         enqueueSnackbar: () =>
           enqueueSnackbar(
@@ -230,6 +234,7 @@ const useHandleCart = ({ product }) => {
         state: {
           updatedCart,
         },
+        paths,
         customNotification: enqueueSnackbar,
         cartUpdateSuccess: cartUpdateSuccess.onTrue(),
         enqueueSnackbar: () =>
@@ -265,6 +270,7 @@ const useHandleCart = ({ product }) => {
           quantity: quantity || 1,
           product: product?.uid,
         },
+        paths,
         customNotification: enqueueSnackbar,
         enqueueSnackbar: () =>
           enqueueSnackbar(

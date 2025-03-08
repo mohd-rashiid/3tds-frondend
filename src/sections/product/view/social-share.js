@@ -33,7 +33,7 @@ function SocialShare({ product, isMobile, productIsNotAvailable }) {
   // Share options
   const shareOptions = [
     {
-      title: 'WhatsApp',
+      title: getText('whatsApp'),
       link: `https://api.whatsapp.com/send?text=${encodeURIComponent(
         `Checkout - ${translatedProductName}
         
@@ -42,17 +42,17 @@ ${socialProductUrl}`
       icon: <Iconify icon="logos:whatsapp-icon" />,
     },
     {
-      title: 'Instagram',
+      title: getText('instagram'),
       link: `https://www.instagram.com/?url=${encodeURIComponent(socialProductUrl)}`,
       icon: <Iconify icon="skill-icons:instagram" />,
     },
     {
-      title: 'Facebook',
+      title: getText('facebook'),
       link: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(socialProductUrl)}`,
       icon: <Iconify icon="logos:facebook" />,
     },
     {
-      title: 'Copy Link',
+      title: getText('copy_link'),
       link: `${socialProductUrl}`,
       icon: <ContentCopyIcon fontSize="small" sx={{ color: 'gray' }} />,
     },
@@ -114,6 +114,7 @@ ${socialProductUrl}`
             <ClickAwayListener onClickAway={() => openMenu.onFalse()}>
               <Card
                 sx={{
+                  minWidth: '150px',
                   position: 'absolute',
                   top: isMobile ? '55px' : '33px',
                   padding: isMobile ? '10px' : '15px 25px 15px 15px',

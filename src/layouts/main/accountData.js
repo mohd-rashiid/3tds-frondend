@@ -10,7 +10,7 @@ import WidgetsIcon from '@mui/icons-material/Widgets';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import { Card, Stack, Typography, CircularProgress, ClickAwayListener } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 import { useRouter, usePathname } from 'src/routes/hooks';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -26,6 +26,7 @@ const AccountData = ({ closeAccountData }) => {
   const { enqueueSnackbar } = useSnackbar();
   const route = useRouter();
   const pathName = usePathname();
+  const paths = usePaths();
 
   const { logoutLoading } = useSelector(getProfileState);
 
@@ -48,7 +49,7 @@ const AccountData = ({ closeAccountData }) => {
   ];
 
   const handleLogOut = () => {
-    dispatch(logOutUser({ enqueueSnackbar, closeAccountData, dispatch, route }));
+    dispatch(logOutUser({ enqueueSnackbar, closeAccountData, dispatch, route, paths }));
   };
 
   const subCategoryVariants = {

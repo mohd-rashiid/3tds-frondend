@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
 import { useState, useEffect } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { useDispatch, useSelector } from 'react-redux';
 import InfiniteScroll from 'react-infinite-scroll-component';
 
@@ -215,64 +214,60 @@ export default function SpecialSaleListView() {
 const ImageComp = ({ item, isMobile }) => {
   const transformedImage = useImageTransformation(item?.banner_image?.url, 'w_1600', true);
   const { days, hours, minutes, seconds } = useCountdown(item?.end_date);
+
   return (
-    <>
-      <Helmet>
-        <link rel="preload" as="image" href={transformedImage} />
-      </Helmet>
-      <Box position="relative" display="inline-block">
-        <Image
-          alt="banner"
-          src={transformedImage}
-          sx={{}}
-          loading="eager"
-          imageStyle={{
-            height: isMobile ? 'unset' : '550px',
-            objectFit: 'cover',
-            borderRadius: isMobile ? '4px' : '15px',
-            aspectRatio: isMobile ? 'unset' : '16/9',
+    <Box position="relative" display="inline-block">
+      <Image
+        alt="banner"
+        src={transformedImage}
+        sx={{}}
+        loading="eager"
+        imageStyle={{
+          height: isMobile ? 'unset' : '520px',
+          objectFit: 'contain',
+          borderRadius: isMobile ? '4px' : '15px',
+          aspectRatio: isMobile ? 'unset' : '16/9',
+        }}
+      />
+      {(days > 0 || hours > 0 || minutes > 0 || seconds > 0) && (
+        <Box
+          sx={{
+            position: 'absolute',
+            bottom: 0,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            backgroundColor: '#2874F0',
+            color: 'white',
+            padding: isMobile ? '5px' : '8px 16px',
+            borderRadius: '8px 8px 0 0',
+            fontWeight: 'bold',
+            textAlign: 'center',
+            fontSize: isMobile ? '12px' : '16px',
+            display: 'flex',
+            gap: 1,
+            alignItems: 'center',
+            whiteSpace: 'nowrap',
           }}
-        />
-        {(days > 0 || hours > 0 || minutes > 0 || seconds > 0) && (
-          <Box
-            sx={{
-              position: 'absolute',
-              bottom: 0,
-              left: '50%',
-              transform: 'translateX(-50%)',
-              backgroundColor: '#2874F0',
-              color: 'white',
-              padding: isMobile ? '5px' : '8px 16px',
-              borderRadius: '8px 8px 0 0',
-              fontWeight: 'bold',
-              textAlign: 'center',
-              fontSize: isMobile ? '12px' : '16px',
-              display: 'flex',
-              gap: 1,
-              alignItems: 'center',
-              whiteSpace: 'nowrap',
-            }}
+        >
+          <Typography
+            component="span"
+            fontSize={isMobile && '11px'}
+            variant={isMobile ? 'caption' : 'body2'}
           >
-            <Typography
-              component="span"
-              fontSize={isMobile && '11px'}
-              variant={isMobile ? 'caption' : 'body2'}
-            >
-              Deals Ends Within
-            </Typography>
-            <Typography
-              component="span"
-              fontSize={isMobile && '11px'}
-              variant={isMobile ? 'caption' : 'body2'}
-            >
-              {days > 0 ? `${days}d ` : ''} {hours > 0 ? `${hours}h ` : ''}
-              {minutes > 0 ? `${minutes}m ` : ''}
-              {seconds > 0 ? `${seconds}s ` : ''}
-            </Typography>
-          </Box>
-        )}
-      </Box>
-    </>
+            Deals Ends Within
+          </Typography>
+          <Typography
+            component="span"
+            fontSize={isMobile && '11px'}
+            variant={isMobile ? 'caption' : 'body2'}
+          >
+            {days > 0 ? `${days}d ` : ''} {hours > 0 ? `${hours}h ` : ''}
+            {minutes > 0 ? `${minutes}m ` : ''}
+            {seconds > 0 ? `${seconds}s ` : ''}
+          </Typography>
+        </Box>
+      )}
+    </Box>
   );
 };
 

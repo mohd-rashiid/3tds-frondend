@@ -3,7 +3,7 @@ import { forwardRef } from 'react';
 
 import Box from '@mui/material/Box';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import Image from '../image';
@@ -12,6 +12,8 @@ import OspLink from '../link/osp-link';
 // ----------------------------------------------------------------------
 
 const Logo = forwardRef(({ isFooter, isFav, disabledLink = false, sx, ...other }, ref) => {
+  const paths = usePaths();
+
   const getImageSrc = () => {
     if (isFooter) {
       return '/assets/images/logs/footer-logo.webp';

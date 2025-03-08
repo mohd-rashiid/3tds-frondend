@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 
 import { Stack, Typography } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';
@@ -14,6 +14,8 @@ const CollectionOrSaleData = ({ data, type }) => {
   const formattedImage = useImageTransformation(data?.logo?.url, 'w_500');
   const formattedAltText = useTranslatedText(data?.logo?.alt_text);
   const formattedCatName = useTranslatedText(data?.title);
+  const paths = usePaths();
+
   return (
     <OspLink
       href={paths.public.collectionView(data?.title?.english.replace(/ /g, '-'))}

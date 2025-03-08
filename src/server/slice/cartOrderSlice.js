@@ -1,8 +1,6 @@
 // store/bannerSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-import { paths } from 'src/routes/paths';
-
 import { useGetToken } from 'src/hooks/useHandleSessions';
 
 import { get, post, TOKEN_PREFIX, defaultPaymentMethod } from '../http';
@@ -30,7 +28,7 @@ export const fetchMyCart = createAsyncThunk('cart/my-cart', async (_, { rejectWi
 export const updateMyCart = createAsyncThunk(
   'cart/update',
   async (
-    { state, enqueueSnackbar, customNotification, cartUpdateSuccess, action, router },
+    { state, enqueueSnackbar, customNotification, cartUpdateSuccess, action, router, paths },
     { rejectWithValue }
   ) => {
     try {
@@ -67,7 +65,10 @@ export const updateMyCart = createAsyncThunk(
 // update local cart&nbsp;
 export const updateLocalCart = createAsyncThunk(
   'cart/local/update',
-  async ({ state, enqueueSnackbar, cartUpdateSuccess, action, router }, { rejectWithValue }) => {
+  async (
+    { state, enqueueSnackbar, cartUpdateSuccess, action, router, paths },
+    { rejectWithValue }
+  ) => {
     try {
       const response = state?.updatedCart;
       localStorage.setItem(CART_KEY, JSON.stringify(response));
@@ -204,7 +205,7 @@ export const resetCoupon = createAsyncThunk(
 );
 export const createCODOrder = createAsyncThunk(
   'create-order-cod/validate',
-  async ({ state, customNotification, route, customLoading }, { rejectWithValue }) => {
+  async ({ state, customNotification, route, customLoading, paths }, { rejectWithValue }) => {
     try {
       const response = await post(`order/user/new`, state);
 
@@ -233,7 +234,7 @@ export const createCODOrder = createAsyncThunk(
 
 export const createOnlineOrder = createAsyncThunk(
   'create-order-online/validate',
-  async ({ state, customNotification, route, customLoading }, { rejectWithValue }) => {
+  async ({ state, customNotification, route, customLoading, paths }, { rejectWithValue }) => {
     try {
       const response = await post(`order/user/new`, state);
 

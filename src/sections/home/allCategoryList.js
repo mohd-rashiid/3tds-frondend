@@ -5,7 +5,7 @@ import { m, AnimatePresence } from 'framer-motion';
 
 import { Box, Stack, Typography } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useImageTransformation from 'src/hooks/useImageTransformation';
@@ -21,6 +21,7 @@ import TextMaxLine from 'src/components/text-max-line';
 export default function AllCategoryDropdownList({ data }) {
   const [isActiveLabel, setIsActiveLabel] = useState([]);
   const [subData, setSubData] = useState([]);
+  const paths = usePaths();
 
   const handleMouseEnter = (catData, index) => {
     setIsActiveLabel((prev) => {

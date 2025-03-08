@@ -12,7 +12,7 @@ import CardContent from '@mui/material/CardContent';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Button, Accordion, AccordionDetails, AccordionSummary } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
@@ -33,7 +33,7 @@ import CheckoutProductList from './checkout-item-card';
 export default function CheckoutSummary({ notShowShipping }) {
   const { currency } = useCurrency();
   const getText = useLocalizedText();
-
+  const paths = usePaths();
   const { isMobile } = useScreenWidth();
 
   const translateCurrencyText = useTranslatedText(currency?.title);

@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 
 import { Stack, Typography } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
@@ -16,6 +16,7 @@ const BrandList = ({ brandData }) => {
   const formattedImage = useImageTransformation(brandData?.logo?.url, 'w_500');
   const formattedAltText = useTranslatedText(brandData?.logo?.alt_text);
   const formattedBrandName = useTranslatedText(brandData?.name);
+  const paths = usePaths();
 
   return (
     <OspLink

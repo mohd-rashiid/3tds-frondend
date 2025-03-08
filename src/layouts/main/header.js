@@ -14,8 +14,7 @@ import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 
-import { paths } from 'src/routes/paths';
-import { useRouter } from 'src/routes/hooks';
+import { usePaths } from 'src/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
@@ -41,12 +40,12 @@ import NavCurrency from './nav/desktop/nav-currency';
 
 export default function Header() {
   const { currentLang } = useLocales();
+  const paths = usePaths();
   const { onChangeLang } = useTranslate();
   const getText = useLocalizedText();
   const theme = useTheme();
   const isAccountData = useBoolean();
   const { screenWidth } = useScreenWidth();
-  const router = useRouter();
   const loginPathname = useLoginPathname();
 
   const { user } = useSelector(getProfileState);
@@ -58,12 +57,9 @@ export default function Header() {
 
   const handleChangeLang = useCallback(
     (newLang) => {
-      const url = new URL(window.location.href);
-      url.searchParams.set('lang', newLang);
-      router.push(url?.pathname);
       onChangeLang(newLang);
     },
-    [onChangeLang, router]
+    [onChangeLang]
   );
 
   const handleClose = () => {

@@ -21,7 +21,6 @@ const HomeView = React.lazy(() => import('./home-view'));
 function Home() {
   const dispatch = useDispatch();
   const { screenWidth } = useScreenWidth();
-
   const { specialSales } = useSelector(getSpecialSaleState);
 
   useEffect(() => {

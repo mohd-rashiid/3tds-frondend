@@ -13,7 +13,7 @@ import WestIcon from '@mui/icons-material/West';
 import { Box, Card, Stack, Typography } from '@mui/material';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -39,6 +39,7 @@ const LoginView = ({ type = 'normal' }) => {
   const rtl = useLayoutStyle();
   const { enqueueSnackbar } = useSnackbar();
   const [searchParams] = useSearchParams();
+  const paths = usePaths();
 
   const { token } = useGetToken(TOKEN_PREFIX);
   const { screenWidth, isMobile } = useScreenWidth();
@@ -165,6 +166,7 @@ const LoginView = ({ type = 'normal' }) => {
     if (isLocalCart && token) {
       dispatch(uploadBulkCart(credentials));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dispatch, enqueueSnackbar, token, route, searchParams]);
 
   const renderHead = (

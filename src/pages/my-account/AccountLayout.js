@@ -11,7 +11,7 @@ import WidgetsIcon from '@mui/icons-material/Widgets';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import { Grid, Card, Tooltip, Typography, CircularProgress } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 import { useRouter, usePathname } from 'src/routes/hooks';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
@@ -39,6 +39,7 @@ export default function AccountLayout({ children }) {
   const getText = useLocalizedText();
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
+  const paths = usePaths();
   const route = useRouter();
   const isGuest = Storage.get('is_guest');
   const isOrderDetails = pathname.startsWith('/my-account/orders/');
@@ -49,7 +50,7 @@ export default function AccountLayout({ children }) {
   const [openProfilePopup, setOpenProfilePopup] = useState(false);
 
   const handleLogOut = () => {
-    dispatch(logOutUser({ enqueueSnackbar, dispatch, route }));
+    dispatch(logOutUser({ enqueueSnackbar, dispatch, route, paths }));
   };
 
   useEffect(() => {

@@ -7,7 +7,7 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
@@ -31,6 +31,8 @@ import { BrandItemSkeleton } from '../collection-skeleton';
 export default function CollectionDetailsView({ id }) {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
+  const paths = usePaths();
+
   const { screenWidth, isMobile } = useScreenWidth();
   // const getText = useLocalizedText();
 

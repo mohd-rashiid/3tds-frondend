@@ -31,7 +31,7 @@ import {
   AccordionDetails,
 } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 import useProductDetails from 'src/routes/hooks/useProductDetails';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -77,6 +77,7 @@ import ProductDetailsDescription from '../common/product-details-description';
 export default function ProductShopDetailsView({ id: productName }) {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
+
   // const navigate = useNavigate();
   const { currency } = useCurrency();
   const getText = useLocalizedText();
@@ -909,6 +910,8 @@ function ProductBreadcrumb(product, getText, rtl) {
         }
       : '';
 
+  const paths = usePaths();
+
   return (
     <Stack direction="row" spacing={3} justifyContent="space-between" alignItems="start">
       <CustomBreadcrumbs
@@ -998,6 +1001,7 @@ ProductActionButtons.propTypes = {
 
 const ProductBrands = ({ product }) => {
   const translatedBrandText = useTranslatedText(product?.name);
+  const paths = usePaths();
 
   return (
     <OspLink

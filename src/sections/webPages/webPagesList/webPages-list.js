@@ -6,7 +6,7 @@ import { Box } from '@mui/system';
 import Container from '@mui/material/Container';
 import { Card, Grid, Typography } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
@@ -28,6 +28,7 @@ export default function WebPagesListView() {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
   // const getText = useLocalizedText();
+  const paths = usePaths();
 
   const mdDown = useResponsive('down', 'md');
   const { isMobile, screenWidth } = useScreenWidth();

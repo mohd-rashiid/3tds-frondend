@@ -5,7 +5,7 @@ import { Box, Typography } from '@mui/material';
 import GridViewIcon from '@mui/icons-material/GridView';
 import OpenInNewTwoToneIcon from '@mui/icons-material/OpenInNewTwoTone';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -19,6 +19,7 @@ import Banners from './banners';
 const HeroSlider = ({ bannerDetails }) => {
   const { isMobile } = useScreenWidth();
   const getText = useLocalizedText();
+  const paths = usePaths();
 
   return (
     <Stack mt={isMobile ? 0 : 2} className="home-slide-cover" px={0}>

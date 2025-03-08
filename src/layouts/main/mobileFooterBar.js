@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 
 import { Box, Badge, Stack, Typography } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 import { usePathname } from 'src/routes/hooks';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
@@ -27,6 +27,7 @@ import OspLink from 'src/components/link/osp-link';
 const MobileFooterBar = () => {
   const pathname = usePathname();
   const getText = useLocalizedText();
+  const paths = usePaths();
   const { token, isSuccess } = useGetToken(TOKEN_PREFIX);
 
   const { cart } = useSelector(getCartState);

@@ -1,6 +1,8 @@
-import { paths } from 'src/routes/paths';
+import { usePaths } from 'src/routes/paths';
 
 export const useProductPathname = (productData) => {
+  const paths = usePaths();
+
   const formattedName = productData?.name?.english.replace(/ /g, '-');
   const productUrl = productData?.url;
 
