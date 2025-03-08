@@ -340,9 +340,9 @@ export default function Footer() {
               flexDirection="column"
               sx={{ color: '#878787' }}
             >
-              ©2024 {siteName}
+              ©{new Date().getFullYear()} {siteName}
               <Typography variant="caption">
-                Designed & Developed by
+                Designed & Developed by&nbsp;
                 <OspLink href="https://osperb.com/" type="EXTERNAL">
                   <Typography variant="caption" color="#fff" pl={0.5}>
                     osperb

@@ -127,11 +127,19 @@ export const ListHorizontal = ({ groupDetail }) => {
   const translatedTitle = useTranslatedText(groupDetail?.title);
   const translatedText = useTranslatedText(groupDetail?.images[0]?.alt_text);
   const transformedImage = useImageTransformation(groupDetail?.images[0]?.url, '500');
-  const transformedSaleBannerImage = useImageTransformation(
-    specialSaleSingleViewList?.[0]?.popup_image?.url,
-    '500'
-  );
+  // const transformedSaleBannerImage = useImageTransformation(
+  //   specialSaleSingleViewList?.[0]?.popup_image?.url,
+  //   '500'
+  // );
 
+  const handleImages = () => transformedImage;
+
+  // if (groupDetail?.type === 'SINGLE_SPECIAL_SALE') {
+  //   if (transformedImage?.length) {
+  //     return transformedImage;
+  //   }
+  //   return transformedSaleBannerImage;
+  // }
   return (
     <Box position="relative">
       {translatedTitle && (
@@ -203,7 +211,7 @@ export const ListHorizontal = ({ groupDetail }) => {
       )}
 
       <Grid item container spacing={2}>
-        {(transformedImage || transformedSaleBannerImage) && (
+        {transformedImage && (
           <Grid item md={3} sm={12} xs={12} xl={2} pb={screenWidth < 900 ? 2 : 0}>
             <OspLink
               href={groupDetail?.link || ''}
@@ -212,11 +220,7 @@ export const ListHorizontal = ({ groupDetail }) => {
               }}
             >
               <Image
-                src={
-                  groupDetail?.type === 'SINGLE_SPECIAL_SALE'
-                    ? transformedImage || transformedSaleBannerImage
-                    : transformedImage
-                }
+                src={handleImages()}
                 alt={translatedText}
                 className="cursor-pointer"
                 sx={{}}

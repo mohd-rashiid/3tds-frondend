@@ -6,6 +6,7 @@ import { Box, Stack, Container } from '@mui/system';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
+import { useLocales } from 'src/locales';
 import { fetchGroups } from 'src/server/slice/groupSlice';
 import { fetchBanners } from 'src/server/slice/bannerSlice';
 import { getGroupState, getBannerState } from 'src/server/selectors/selector';
@@ -36,6 +37,7 @@ const IconCarousal = React.lazy(() => import('./group-layouts/IconCarousal'));
 export default function HomeView() {
   const dispatch = useDispatch();
   const { screenWidth } = useScreenWidth();
+  const { currentLang } = useLocales();
 
   const { groups } = useSelector(getGroupState);
   const { banners, loading } = useSelector(getBannerState);
@@ -142,8 +144,15 @@ export default function HomeView() {
   };
 
   const getMarginTop = () => {
-    if (screenWidth < 1200) return 20;
-    return 11;
+    if (screenWidth < 1200) {
+      return 20;
+    }
+
+    if (currentLang?.value === 'en') {
+      return 11;
+    }
+
+    return 2;
   };
 
   return (

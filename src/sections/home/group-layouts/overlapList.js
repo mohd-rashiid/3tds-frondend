@@ -117,7 +117,7 @@ export const OverlapList = ({ groupDetail }) => {
   const handleHeight = () => {
     if (screenWidth < 700) {
       return {
-        show: 2,
+        show: 4,
       };
     }
     if (screenWidth < 900) {
@@ -159,7 +159,11 @@ export const OverlapList = ({ groupDetail }) => {
         />
       </OspLink>
 
-      <Box width="100%" sx={{ position: 'absolute', bottom: isMobile ? 20 : 10 }} px={1}>
+      <Box
+        width="100%"
+        sx={{ position: screenWidth < 700 ? 'relative' : 'absolute', bottom: isMobile ? 20 : 10 }}
+        px={1}
+      >
         <Box
           columnGap={1}
           rowGap={2}
