@@ -125,6 +125,20 @@ $themeSecondary: #af291f;
 }
 
 // ameen start //
+.ameen-accordion {
+  div {
+    margin: 3px 0 !important;
+    div {
+      &:first-child {
+        min-height: 25px;
+        margin: 3px 0;
+        .MuiAccordionDetails-root {
+          padding: 0px 16px 16px;
+        }
+      }
+    }
+  }
+}
 .check-box-style {
   span {
     color: #4168d8 !important;
