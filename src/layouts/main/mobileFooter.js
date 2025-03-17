@@ -16,6 +16,10 @@ import { usePathname } from 'src/routes/hooks';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 
+import { MailIcon } from 'src/assets/icon/MailIcon';
+import { PhoneIcon } from 'src/assets/icon/PhoneIcon';
+import { AddressIcon } from 'src/assets/icon/AddressIcon';
+import { ContactIcon } from 'src/assets/icon/ContactIcon';
 import { getSettingsState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
@@ -31,6 +35,8 @@ export default function MobileFooter() {
   const footerColumnData = useTranslatedText(basicSettings?.layout);
 
   const social_links = basicSettings?.company?.social_links;
+
+  const companyDetails = basicSettings?.company;
 
   const LINKS = [
     {
@@ -52,6 +58,44 @@ export default function MobileFooter() {
     {
       headline: footerColumnData?.footer_column_5_heading || '',
       children: footerColumnData?.footer_column_5_titles || '',
+    },
+    {
+      headline: 'CONTACT US',
+      type: 'custom_children',
+      children: [
+        {
+          title: getText('po_box:_1869,_pc_112,_muscat,_sultanate_of_oman'),
+          link: '#',
+          link_type: 'INTERNAL',
+          icon: <AddressIcon />,
+        },
+        {
+          title: (
+            <>
+              {getText('Mail')}: {companyDetails?.contact_details?.email}
+            </>
+          ),
+          link: '#',
+          link_type: 'INTERNAL',
+          icon: <MailIcon />,
+        },
+        {
+          title: <>{getText('customer_care')}: +968-79998866</>,
+          link: '#',
+          link_type: 'INTERNAL',
+          icon: <ContactIcon />,
+        },
+        {
+          title: (
+            <>
+              {getText('phone')} : {companyDetails?.contact_details?.phone}
+            </>
+          ),
+          link: '#',
+          link_type: 'INTERNAL',
+          icon: <PhoneIcon />,
+        },
+      ],
     },
   ];
 
@@ -171,6 +215,7 @@ export default function MobileFooter() {
         sx={{
           pt: 2,
         }}
+        className="ameen-accordion"
       >
         {LINKS?.map((item, key) => (
           <>
@@ -199,7 +244,12 @@ export default function MobileFooter() {
                   {item?.children?.length >= 1 &&
                     item?.children?.map((link, key1) => (
                       <Fragment key={key1}>
-                        <OspLink href={link?.link || '#'} sx={{ color: 'white' }} color="inherit">
+                        <OspLink
+                          type={link?.link_type}
+                          href={link?.link || '#'}
+                          sx={{ color: 'white' }}
+                          color="inherit"
+                        >
                           <Typography component="p" variant="body2" pb={1}>
                             {link?.title}
                           </Typography>
@@ -211,6 +261,7 @@ export default function MobileFooter() {
             )}
           </>
         ))}
+
         <Divider sx={{ mt: '20px', mb: '10px' }} />
         <Stack
           direction="row"
