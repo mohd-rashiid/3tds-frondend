@@ -200,7 +200,7 @@ export default function Highlight({ data }) {
             </Box>
           )}
 
-          {discountPercentage && (
+          {discountPercentage && offerPrice!==0 && (
             <Typography
               mx={1}
               variant="subtitle1"

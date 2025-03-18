@@ -176,7 +176,7 @@ const ProductCardTwo = ({ product }) => {
                 spacing={2}
                 justifyContent={isMobile ? 'space-between' : 'flex-start'}
               >
-                {!isMobile && discountPercentage && (
+                {!isMobile && offerPrice !== 0 && discountPercentage && (
                   <Typography
                     variant="subtitle2"
                     color="#30ae4a"
@@ -249,7 +249,7 @@ const ProductCardTwo = ({ product }) => {
                     {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
                   </Typography>
                 </Typography>
-                {isMobile && discountPercentage && (
+                {isMobile && discountPercentage && offerPrice !== 0 && (
                   <Typography
                     variant="subtitle2"
                     color="#30ae4a"
