@@ -108,7 +108,7 @@ export default function CheckoutProductList({ cartItem }) {
           </Stack>
           <Stack direction="row" justifyContent="flex-start" spacing={0.6}>
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              QTY :
+              {getText('qty')}
             </Typography>
             <Typography variant="subtitle2">{cartItem?.quantity}</Typography>
           </Stack>

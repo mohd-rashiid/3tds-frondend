@@ -383,7 +383,7 @@ export default function ProductShopDetailsView({ id: productName }) {
         </m.div>
       )}
 
-      {discountPercentage && (
+      {discountPercentage && offerPrice!==0 && (
         <m.div variants={childVariants} initial="hidden" animate="visible" custom={5}>
           <Typography mx={1} variant="subtitle1" sx={{ color: colors.themeGreen, fontWeight: 700 }}>
             {discountPercentage}% {getText('off')}

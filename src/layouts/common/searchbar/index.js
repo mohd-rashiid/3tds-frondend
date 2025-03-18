@@ -367,7 +367,7 @@ const ResultItem = ({ product, handleClick }) => {
               ) : (
                 ''
               )}
-              {discountPercentage ? (
+              {discountPercentage && offerPrice !== 0 ? (
                 <Typography
                   variant="subtitle2"
                   color="#30ae4a"

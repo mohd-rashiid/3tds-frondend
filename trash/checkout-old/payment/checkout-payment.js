@@ -159,7 +159,7 @@ export default function CheckoutPayment({ dataOption, completeOrder }) {
                 className={isMobile && 'checkout-mobile-button'}
               >
                 {payment_type === 'ONLINE'
-                  ? `Pay ${translateCurrencyText} ${currencyConvertedTotalPrice}`
+                  ? `${getText('pay')} ${translateCurrencyText} ${currencyConvertedTotalPrice}`
                   : getText('complete_order')}
               </LoadingButton>
             </Stack>

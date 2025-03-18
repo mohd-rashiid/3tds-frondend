@@ -10,6 +10,7 @@ import ArrowBackIosNewSharpIcon from '@mui/icons-material/ArrowBackIosNewSharp';
 
 import useCountdown from 'src/hooks/use-coundown';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
+import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 // import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useImageTransformation from 'src/hooks/useImageTransformation';
@@ -22,6 +23,7 @@ import OspLink from 'src/components/link/osp-link';
 export default function SpecialSalePopup({ data = [], open, handleClose }) {
   const { isMobile } = useScreenWidth();
   const swiperRef = useRef(null);
+  const rtl = useLayoutStyle();
 
   const [showPrevArrow, setShowPrevArrow] = useState(false);
   const [showNextArrow, setShowNextArrow] = useState(false);
@@ -126,13 +128,23 @@ export default function SpecialSalePopup({ data = [], open, handleClose }) {
               }}
               onClick={() => swiperRef.current?.slidePrev()}
             >
-              <ArrowBackIosNewSharpIcon
-                sx={{
-                  color: '#fff',
-                  height: isMobile ? '20px' : '35px',
-                  width: isMobile ? '20px' : '35px',
-                }}
-              />
+              {rtl ? (
+                <ArrowForwardIosSharpIcon
+                  sx={{
+                    color: '#fff',
+                    height: isMobile ? '20px' : '35px',
+                    width: isMobile ? '20px' : '35px',
+                  }}
+                />
+              ) : (
+                <ArrowBackIosNewSharpIcon
+                  sx={{
+                    color: '#fff',
+                    height: isMobile ? '20px' : '35px',
+                    width: isMobile ? '20px' : '35px',
+                  }}
+                />
+              )}
             </IconButton>
           )}
           {showNextArrow && (
@@ -149,13 +161,30 @@ export default function SpecialSalePopup({ data = [], open, handleClose }) {
               }}
               onClick={() => swiperRef.current?.slideNext()}
             >
-              <ArrowForwardIosSharpIcon
+              {/* <ArrowForwardIosSharpIcon
                 sx={{
                   color: '#fff',
                   height: isMobile ? '20px' : '35px',
                   width: isMobile ? '20px' : '35px',
                 }}
-              />
+              /> */}
+              {rtl ? (
+                <ArrowBackIosNewSharpIcon
+                  sx={{
+                    color: '#fff',
+                    height: isMobile ? '20px' : '35px',
+                    width: isMobile ? '20px' : '35px',
+                  }}
+                />
+              ) : (
+                <ArrowForwardIosSharpIcon
+                  sx={{
+                    color: '#fff',
+                    height: isMobile ? '20px' : '35px',
+                    width: isMobile ? '20px' : '35px',
+                  }}
+                />
+              )}
             </IconButton>
           )}
         </Box>

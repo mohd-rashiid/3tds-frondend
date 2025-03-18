@@ -61,7 +61,7 @@ export default function ProductCardOne({
   const { productRoute } = useProductPathname(product);
 
   const { discountPercentage, offerPrice } = useProductOfferPriceCalculator(product);
-
+// console.log(discountPercentage)
   const translatedProductName = useTranslatedText(product?.name);
   const currencyConversionOfferPrice = useCurrencyConversion(offerPrice);
   const currencyConversionPrice = useCurrencyConversion(product?.price);
@@ -317,7 +317,7 @@ export default function ProductCardOne({
         justifyContent="space-between"
         spacing={0.5}
       >
-        {discountPercentage && (
+        {offerPrice !==0 && discountPercentage && (
           <Typography
             variant="subtitle2"
             color="#30ae4a"

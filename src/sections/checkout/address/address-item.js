@@ -6,6 +6,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
+import useLocalizedText from 'src/hooks/useLocalizedText';
 
 import Label from 'src/components/label';
 
@@ -25,6 +26,7 @@ export default function AddressItem({
   const { uid, name, first_name, tag, is_default, is_last_used } = address;
 
   const { isMobile } = useScreenWidth();
+  const getText = useLocalizedText();
 
   return (
     <Stack
@@ -62,10 +64,10 @@ export default function AddressItem({
 
             {is_default && (
               <Label color="info" sx={{ ml: 1 }}>
-                Default
+                {getText('default')}
               </Label>
             )}
-            {is_last_used && <Label color="primary"> {is_last_used ? 'Recently used' : ''}</Label>}
+            {is_last_used && <Label color="primary"> {is_last_used ?  getText('recently_used') : ''}</Label>}
           </Stack>
 
           <Stack ml={1}>

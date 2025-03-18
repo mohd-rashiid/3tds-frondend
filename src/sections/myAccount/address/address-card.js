@@ -5,6 +5,7 @@ import { Box } from '@mui/system';
 import { Typography } from '@mui/material';
 import EmailRoundedIcon from '@mui/icons-material/EmailRounded';
 
+import useLocalizedText from 'src/hooks/useLocalizedText';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 
 import Iconify from 'src/components/iconify';
@@ -40,6 +41,7 @@ function AddressCard({ addressData = {}, addressOnly }) {
   const translatedState = useTranslatedText(state?.title || {});
   const translatedDistrict = useTranslatedText(district?.title || {});
   const translatedCountry = useTranslatedText(country?.title || {});
+  const getText = useLocalizedText();
 
   return (
     <>
@@ -140,7 +142,8 @@ function AddressCard({ addressData = {}, addressOnly }) {
       )}
 
       <Typography variant="caption" color="#999" mt={2} mb={0.5}>
-        Contact No :
+         
+        {getText('contact_no')} :
       </Typography>
       {phone && country_code && (
         <Typography

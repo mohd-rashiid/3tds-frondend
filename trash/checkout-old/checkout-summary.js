@@ -159,7 +159,7 @@ export default function CheckoutSummary({ notShowShipping }) {
       {currencyConvertedTotalShippingPrice > 0 && (
         <Stack direction="row" justifyContent="space-between">
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Shipping Fee
+            {getText('shipping_fee')}
           </Typography>
           <Typography variant="subtitle2">
             {translateCurrencyText} {currencyConvertedTotalShippingPrice}
@@ -169,7 +169,7 @@ export default function CheckoutSummary({ notShowShipping }) {
       {currencyConvertedTotalShippingDiscount > 0 && (
         <Stack direction="row" justifyContent="space-between">
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Shipping Discount
+            {getText('shipping_discount')}
           </Typography>
           <Typography variant="subtitle2" color="green">
             - {translateCurrencyText} {currencyConvertedTotalShippingDiscount}

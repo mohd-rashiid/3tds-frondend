@@ -210,7 +210,7 @@ const ProductCardThreeMobile = ({ product }) => {
                     {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
                   </Typography>
                 </Box>
-                {discountPercentage && (
+                {discountPercentage && offerPrice !== 0 && (
                   <Typography
                     variant="subtitle2"
                     color="#30ae4a"
