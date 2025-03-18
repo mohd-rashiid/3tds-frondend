@@ -193,7 +193,7 @@ export default function MyAccountWishlist({ wishListData }) {
         textAlign="end"
       >
         <Stack>
-          {discountPercentage && (
+          {discountPercentage && offerPrice!==0 &&(
             <Typography mx={1} variant="subtitle1" color="#26883A" sx={{ fontWeight: 700 }}>
               {discountPercentage}% {getText('off')}
             </Typography>

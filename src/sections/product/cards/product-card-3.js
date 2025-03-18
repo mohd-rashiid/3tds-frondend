@@ -264,7 +264,7 @@ const ProductCardThree = ({ product }) => {
                   )}
                 </Box>
                 <Stack direction="row" alignItems="center" spacing={1} flexWrap="wrap">
-                  {discountPercentage && (
+                  {discountPercentage && offerPrice !== 0 && (
                     <Typography
                       variant="subtitle2"
                       color="#30ae4a"

@@ -216,7 +216,7 @@ export default function CartProductList({ cartItem }) {
         spacing={8}
       >
         <Stack>
-          {discountPercentage && (
+          {discountPercentage && offerPrice !== 0 && (
             <Typography mx={1} variant="subtitle1" color="#26883A" sx={{ fontWeight: 700 }}>
               {discountPercentage}% {getText('off')}
             </Typography>
@@ -411,7 +411,7 @@ export default function CartProductList({ cartItem }) {
                 </>
               )}
 
-              {discountPercentage && (
+              {discountPercentage && offerPrice!==0 &&(
                 <Typography mx={1} variant="body1" color="#26883A" sx={{ fontWeight: 700 }}>
                   {discountPercentage}% {getText('off')}
                 </Typography>

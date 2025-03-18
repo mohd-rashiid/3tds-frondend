@@ -687,8 +687,8 @@ export default function AddressForm({
                 row
                 name="tag"
                 options={[
-                  { label: 'Home', value: 'HOME' },
-                  { label: 'Work', value: 'WORK' },
+                  { label: getText('home'), value: 'HOME' },
+                  { label: getText('work'), value: 'WORK' },
                 ]}
                 sx={{ mb: 1 }}
               />
