@@ -238,7 +238,7 @@ const LoginView = ({ type = 'normal' }) => {
       <Box>
         <RHFPhoneField
           name="phone"
-          label="Phone"
+          label={getText('Phone')}
           countryCode={countryCode}
           setCountryCode={setCountryCode}
           required

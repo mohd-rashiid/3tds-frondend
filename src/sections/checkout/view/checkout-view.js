@@ -1138,7 +1138,11 @@ export default function CheckoutView() {
           <Grid xs={12} md={8}>
             <CheckoutSteps
               activeStep={1}
-              steps={['Choose Products', 'Shipping', 'Order Summary']}
+              steps={
+                rtl
+                  ? ['اختر المنتجات', 'الشحن', 'ملخص الطلب']
+                  : ['Choose Products', 'Shipping', 'Order Summary']
+              }
             />
           </Grid>
         </Grid>
@@ -1227,8 +1231,8 @@ export default function CheckoutView() {
                           defaultValue="HOME"
                           name="shipping_address.tag"
                           options={[
-                            { label: 'Home', value: 'HOME' },
-                            { label: 'Work', value: 'WORK' },
+                            { label: getText('home'), value: 'HOME' },
+                            { label: getText('work'), value: 'WORK' },
                           ]}
                           sx={{ mb: 1 }}
                         />
@@ -1441,7 +1445,7 @@ export default function CheckoutView() {
           <Grid xs={12} md={4}>
             <CheckoutSummary />
             <Card sx={{ mb: 3, p: 2, mt: { sm: 2, md: 0 }, position: 'unset' }}>
-              <Typography variant="subtitle1">Payment option</Typography>
+              <Typography variant="subtitle1">{getText('payment_option')}</Typography>
 
               <Controller
                 name="payment.method"
@@ -1482,7 +1486,7 @@ export default function CheckoutView() {
                   className={isMobile && 'checkout-mobile-button'}
                 >
                   {payment_type === 'ONLINE'
-                    ? `Pay ${translateCurrencyText} ${currencyConvertedTotalPrice}`
+                    ? `${getText('pay')} ${translateCurrencyText} ${currencyConvertedTotalPrice}`
                     : getText('complete_order')}
                 </LoadingButton>
               </Stack>
