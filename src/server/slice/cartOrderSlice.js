@@ -342,6 +342,8 @@ const cartOrderSlice = createSlice({
     loading: false,
     bulkLoading: false,
     cartUpdateLoading: false,
+    couponLoading: false,
+
     error: null,
     cart: [],
     coupon: [],
@@ -436,28 +438,28 @@ const cartOrderSlice = createSlice({
       });
     builder
       .addCase(validateCoupon.pending, (state) => {
-        state.loading = true;
+        state.couponLoading = true;
       })
       .addCase(validateCoupon.fulfilled, (state, action) => {
-        state.loading = false;
+        state.couponLoading = false;
         state.coupon = action.payload;
         state.error = null;
       })
       .addCase(validateCoupon.rejected, (state, action) => {
-        state.loading = false;
+        state.couponLoading = false;
         state.error = action.error.message;
       });
     builder
       .addCase(resetCoupon.pending, (state) => {
-        state.loading = true;
+        state.couponLoading = true;
       })
       .addCase(resetCoupon.fulfilled, (state, action) => {
-        state.loading = false;
+        state.couponLoading = false;
         state.resetCoupon = action.payload;
         state.error = null;
       })
       .addCase(resetCoupon.rejected, (state, action) => {
-        state.loading = false;
+        state.couponLoading = false;
         state.error = action.error.message;
       });
 

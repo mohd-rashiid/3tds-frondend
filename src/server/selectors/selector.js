@@ -4,7 +4,7 @@ import { createSelector } from 'reselect';
 const selectProductDetails = (state) => state.product;
 const selectBrand = (state) => state.brand;
 const selectWebPages = (state) => state.pages;
-const selectSpecialSale= (state) => state.specialSale;
+const selectSpecialSale = (state) => state.specialSale;
 
 const selectCoupon = (state) => state.order.coupon;
 const selectCategories = (state) => state.categories;
@@ -44,9 +44,9 @@ export const getSpecialSaleState = createSelector([selectSpecialSale], (specialS
   specialSales: specialSale.specialSales,
   loading: specialSale.loading,
   specialSaleSingleView: specialSale.specialSaleSingleView,
-  specialSaleSingleViewList:specialSale.specialSaleSingleViewList,
+  specialSaleSingleViewList: specialSale.specialSaleSingleViewList,
   brandsByHierarchy: specialSale.brandsByHierarchy,
-  products:specialSale.products,
+  products: specialSale.products,
 }));
 export const getWebPageState = createSelector([selectWebPages], (pages) => ({
   pages: pages.pages,
@@ -139,6 +139,7 @@ export const getSettingsState = createSelector([selectSettings], (settings) => (
 export const getOrderState = createSelector([selectOrder], (order) => ({
   cartUpdateLoading: order.cartUpdateLoading,
   loading: order.loading,
+  couponLoading: order.couponLoading,
   orders: order.orders,
   isValidCoupon: order.coupon,
   resetCouponData: order.resetCoupon,
