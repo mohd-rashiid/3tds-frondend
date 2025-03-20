@@ -51,7 +51,7 @@ export default function CartSummary({ priceDetails }) {
   const getText = useLocalizedText();
   const dispatch = useDispatch();
 
-  const { loading, isValidCoupon, resetCouponData } = useSelector(getOrderState);
+  const { couponLoading, isValidCoupon, resetCouponData } = useSelector(getOrderState);
 
   const {
     total_price,
@@ -268,7 +268,7 @@ export default function CartSummary({ priceDetails }) {
                     sx={{ mr: -0.5 }}
                     disabled={!discountCode}
                   >
-                    {loading ? <CircularProgress size={24} /> : getText('apply')}
+                    {couponLoading ? <CircularProgress size={24} /> : getText('apply')}
                   </Button>
                 </InputAdornment>
               ),
