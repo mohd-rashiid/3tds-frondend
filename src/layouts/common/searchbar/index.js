@@ -134,6 +134,21 @@ function Searchbar({ isFullPage }) {
       value={productFilterObject?.search || ''}
       onChange={handleSearch}
       onKeyDown={handleKeyDown}
+      // startAdornment={
+      //   // isMobile && (
+      //   <InputAdornment position="start">
+      //     <ArrowBackIcon
+      //       sx={{
+      //         color: colors.themeSecondary,
+      //         height: '20px',
+      //         width: '20px',
+      //         cursor: 'pointer',
+      //       }}
+      //       onClick={() => console.log('Back button clicked')}
+      //     />
+      //   </InputAdornment>
+      //   // )
+      // }
       endAdornment={
         productFilterObject?.search ? (
           <CancelOutlinedIcon sx={{ cursor: 'pointer' }} onClick={handleClose} fontSize="small" />
