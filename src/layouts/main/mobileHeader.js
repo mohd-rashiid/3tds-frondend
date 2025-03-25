@@ -38,7 +38,8 @@ export default function MobileHeader() {
   const path = usePathname();
   const paths = usePaths();
   const route = useRouter();
-  console.log(path);
+  // console.log(path);
+  // console.log(paths.public.search)
   // const { categoriesByHierarchy: serverCategoriesByHierarchy } = useSelector(getCategoriesState);
 
   // const categoriesByHierarchy = serverCategoriesByHierarchy;
