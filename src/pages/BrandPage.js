@@ -14,8 +14,8 @@ export default function BrandPage() {
     <>
       <MetaHead
         canonical={canonicalUrl}
-        title="Shop Top Brands"
-        description="Browse and shop a wide variety of top brands available on Buildex. Get the best deals on quality products!"
+        title="Shop Top Brands in Oman – Electronics, Cleaning Equipment, Grills & Camping Items"
+        description="Discover the best brands for electronics, cleaning equipment, grills, and camping items in Oman. Buy original, high-quality products with fast delivery across Oman!"
         keywords=""
         openGraph={{
           title: 'Shop Top Brands',
