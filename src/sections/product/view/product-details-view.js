@@ -609,7 +609,9 @@ export default function ProductShopDetailsView({ id: productName }) {
                 )}
 
                 {renderPriceBox}
-
+                <Typography variant="caption" sx={{ fontStyle: 'italic' }}>
+                  ({getText('Inclusive_of_VAT')})
+                </Typography>
                 {product?.is_free_delivery_product ? (
                   <Typography
                     mt={0.4}
