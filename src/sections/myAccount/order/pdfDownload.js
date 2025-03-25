@@ -1,9 +1,10 @@
+// eslint-disable-next-line import/no-extraneous-dependencies
+import moment from 'moment';
 import { React } from 'react';
 import PropTypes from 'prop-types';
 
 import {
   Box,
-  Grid,
   Stack,
   Table,
   Divider,
@@ -15,15 +16,13 @@ import {
   Typography,
 } from '@mui/material';
 
-import { fDate } from 'src/utils/format-time';
-
 import logo from 'src/assets/images/invoice -logo.png';
 import { table } from 'src/theme/overrides/components/table';
 
 import TextMaxLine from 'src/components/text-max-line';
 
 function SingleViewPDFDownload({ data, componentRef }) {
-  console.log(data);
+  // console.log(data);
 
   const handleOrderStatus = () => {
     switch (data?.order_status) {
@@ -132,7 +131,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
           flexItem
           sx={{
             margin: '0 16px',
-            border: '1px dashed #E2E2E2',
+            border: '1.5px dashed rgba(151, 151, 151, 1)',
           }}
         />
         <Box sx={{ flex: 1, p: 2 }}>
@@ -197,7 +196,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
           orientation="vertical"
           flexItem
           sx={{
-            border: '1px dashed #E2E2E2',
+            border: '1.5px dashed rgba(151, 151, 151, 1)',
             margin: '0 16px',
           }}
         />
@@ -267,7 +266,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
                 ORDER DATE
               </Typography>
               <Typography variant="body2" color="text.primary">
-                {fDate(data?.createdAt)}
+                {moment(data?.createdAt).format('DD/MM/YYYY')}
               </Typography>
             </Stack>
             <Stack pt={3}>
@@ -302,16 +301,12 @@ function SingleViewPDFDownload({ data, componentRef }) {
             }}
           >
             <TableRow>
-              <TableCell>S.NO.</TableCell>
+              <TableCell color="rgba(0, 0, 0, 1)">S.NO.</TableCell>
               <TableCell>PRODUCT NAME</TableCell>
               <TableCell>QTY</TableCell>
-              <TableCell align="center">
-                <Typography variant="body2">UNIT PRICE</Typography>
-              </TableCell>
+              <TableCell align="center">UNIT PRICE</TableCell>
               <TableCell>DISCOUNT</TableCell>
-              <TableCell align="center">
-                <Typography variant="body2">TOTAL PRICE</Typography>
-              </TableCell>
+              <TableCell align="center">GROSS AMOUNT</TableCell>
               <TableCell textAlign="center" align="center">
                 TAX AMOUNT
               </TableCell>
@@ -337,43 +332,59 @@ function SingleViewPDFDownload({ data, componentRef }) {
                 </TableCell>
                 <TableCell>
                   <TextMaxLine line={2} sx={{ maxWidth: 350, minWidth: 200, textAlign: 'start' }}>
-                    <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
+                    <Typography
+                      sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                    >
                       {item?.product?.name?.english}
                     </Typography>
                   </TextMaxLine>
                 </TableCell>
                 <TableCell align="center">
                   {' '}
-                  <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
+                  <Typography
+                    sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                  >
                     {item?.quantity || '--'}
                   </Typography>
                 </TableCell>
                 <TableCell align="center">
-                  <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
+                  <Typography
+                    sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                  >
                     {item?.product_price ? `OMR ${item.product_price.toFixed(3)}` : '--'}
                   </Typography>
                 </TableCell>
 
                 <TableCell align="center">
-                  <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
+                  <Typography
+                    sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                  >
                     {item?.product_price_discount
                       ? `OMR ${item.product_price_discount.toFixed(3)}`
                       : '--'}
                   </Typography>
                 </TableCell>
                 <TableCell align="center">
-                  <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
+                  <Typography
+                    sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                  >
                     {item?.product_item_price ? `OMR ${item.product_item_price?.toFixed(3)}` : '--'}
                   </Typography>
                 </TableCell>
                 <TableCell align="center">
-                  <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
+                  <Typography
+                    sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                  >
                     {item?.tax_amount ? `OMR ${item.tax_amount?.toFixed(3)}` : '--'}
                   </Typography>
                 </TableCell>
                 <TableCell align="center">
-                  <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
-                    {item?.total_amount ? `OMR ${item.total_amount}` : '--'}
+                  <Typography
+                    sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                  >
+                    {item?.product_item_price
+                      ? `OMR ${item.total_amount || item?.product_item_price?.toFixed(3)}`
+                      : '--'}
                   </Typography>
                 </TableCell>
                 <Divider
@@ -395,47 +406,57 @@ function SingleViewPDFDownload({ data, componentRef }) {
         sx={{ width: '100%' }}
         pt={3}
       >
-        <Grid item md={3} lg={3}>
-          <Stack direction="row" justifyContent="space-between" spacing={10}>
+          <Stack direction="row" justifyContent="space-between" spacing={10} width='fit-content'>
             {/* Left Column - Labels */}
             <Stack spacing={1} sx={{ textAlign: 'right' }}>
-              <Typography variant="body2" sx={{ py: 0.5 }}>
+              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
                 TOTAL DISCOUNT
               </Typography>
-              <Typography variant="body2" sx={{ py: 0.5 }}>
+              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
                 TOTAL TAX AMOUNT
               </Typography>
-              <Typography variant="body2" sx={{ py: 0.5, fontWeight: 'bold' }}>
+              <Typography
+                variant="body2"
+                sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
+              >
                 SUB TOTAL
               </Typography>
-              <Typography variant="body2" sx={{ py: 0.5 }}>
+              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
                 DELIVERY CHARGE
               </Typography>
-              <Typography variant="h4" sx={{ py: 0.5, fontWeight: 'bold' }}>
+              <Typography
+                variant="h4"
+                sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
+              >
                 NET AMOUNT
               </Typography>
             </Stack>
 
             {/* Right Column - Values */}
             <Stack spacing={1} sx={{ textAlign: 'right' }}>
-              <Typography variant="body2" sx={{ py: 0.5 }}>
+              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
                 {data?.total_discount ? `OMR ${data.total_discount}` : '--'}
               </Typography>
-              <Typography variant="body2" sx={{ py: 0.5 }}>
+              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
                 {data?.tax_value ? `OMR ${data.tax_value}` : '--'}
               </Typography>
-              <Typography variant="body2" sx={{ py: 0.5, fontWeight: 'bold' }}>
+              <Typography
+                variant="body2"
+                sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
+              >
                 {data?.total_price ? `OMR ${data.total_price.toFixed(3)}` : '--'}
               </Typography>
-              <Typography variant="body2" sx={{ py: 0.5 }}>
+              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
                 {data?.total_shipping_price ? `OMR ${data.total_shipping_price}` : '--'}
               </Typography>
-              <Typography variant="h4" sx={{ py: 0.5, fontWeight: 'bold' }}>
+              <Typography
+                variant="h4"
+                sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
+              >
                 {data?.total_price ? `OMR ${data.total_price.toFixed(3)}` : '--'}
               </Typography>
             </Stack>
           </Stack>
-        </Grid>
       </Stack>
     </Stack>
     // </Container>

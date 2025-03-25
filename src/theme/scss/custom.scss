@@ -3,6 +3,15 @@
 $themeprimary: #2874f0;
 $themeSecondary: #af291f;
 
+
+
+.order-invoice-table {
+  .css-1t34lxw-MuiTableRow-root:last-of-type .MuiTableCell-root {
+    background-color: transparent !important;
+    color: #000 !important;
+    font-weight: 300 !important;
+  }
+}
 // button animation
 
 // mfd
