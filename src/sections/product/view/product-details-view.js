@@ -360,7 +360,7 @@ export default function ProductShopDetailsView({ id: productName }) {
         </Typography>
       </m.div>
 
-      {offerPrice && offerPrice < product?.price && (
+      {offerPrice && offerPrice < product?.price ? (
         <m.div variants={childVariants} initial="hidden" animate="visible" custom={4}>
           <Box
             // component="span"
@@ -381,9 +381,11 @@ export default function ProductShopDetailsView({ id: productName }) {
             </Typography>
           </Box>
         </m.div>
+      ) : (
+        ''
       )}
 
-      {discountPercentage && offerPrice!==0 && (
+      {discountPercentage && offerPrice !== 0 && (
         <m.div variants={childVariants} initial="hidden" animate="visible" custom={5}>
           <Typography mx={1} variant="subtitle1" sx={{ color: colors.themeGreen, fontWeight: 700 }}>
             {discountPercentage}% {getText('off')}
@@ -607,7 +609,9 @@ export default function ProductShopDetailsView({ id: productName }) {
                 )}
 
                 {renderPriceBox}
-
+                <Typography variant="caption" sx={{ fontStyle: 'italic' }}>
+                  ({getText('Inclusive_of_VAT')})
+                </Typography>
                 {product?.is_free_delivery_product ? (
                   <Typography
                     mt={0.4}
