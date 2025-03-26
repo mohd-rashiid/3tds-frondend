@@ -164,11 +164,11 @@ export default function ShippingLocation({ weighCategory }) {
         if (remainingDays > 1) {
           return (
             <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 0.3 }}>
-              Delivery in
+              {getText('delivery_in')}
               <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                {remainingDays} days
+                {remainingDays} {getText('days')}
               </Typography>
-              order within
+              <>{getText('order_within')}</>
               <Typography variant="body2" color={colors.themePrimary} sx={{ fontWeight: 700 }}>
                 {hoursLeft}h {minutesLeft}m {secondsLeft}s
               </Typography>
@@ -179,11 +179,6 @@ export default function ShippingLocation({ weighCategory }) {
         if (isSameDay) {
           return (
             <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 0.3 }}>
-              {/* Delivery by
-              <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                tomorrow
-              </Typography>
-              order within */}
               <Typography variant="body2" color={colors.themePrimary} sx={{ fontWeight: 700 }}>
                 {hoursLeft}h {minutesLeft}m {secondsLeft}s
               </Typography>
@@ -193,11 +188,11 @@ export default function ShippingLocation({ weighCategory }) {
 
         return (
           <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 0.3 }}>
-            Delivery by
+            {getText('delivery_by')}{' '}
             <Typography variant="body2" sx={{ fontWeight: 700 }}>
-              tomorrow
+              {getText('tomorrow')}
             </Typography>
-            order within
+            <>{getText('order_within')}</>
             <Typography variant="body2" color={colors.themePrimary} sx={{ fontWeight: 700 }}>
               {hoursLeft}h {minutesLeft}m {secondsLeft}s
             </Typography>
@@ -212,9 +207,9 @@ export default function ShippingLocation({ weighCategory }) {
           setDeliveryMessage(
             <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 0.3 }}>
               <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                Same day
+                {getText('same_day')}
               </Typography>
-              delivery, order within
+              {getText('delivery')}, <>{getText('order_within')}</>
               {updateMessage(timeDiff, productDeliveryDay, true)}
             </Box>
           );
@@ -246,7 +241,7 @@ export default function ShippingLocation({ weighCategory }) {
     const timer = setInterval(getDeliveryMessage, 1000);
 
     return () => clearInterval(timer);
-  }, [productDeliveryDay]);
+  }, [getText, productDeliveryDay]);
 
   const currencyConvertedShippingCharge = useCurrencyConversion(shippingCharge());
 
@@ -257,6 +252,7 @@ export default function ShippingLocation({ weighCategory }) {
         padding: '10px 15px',
         borderRadius: '12px',
         mt: 2,
+        minWidth: '500px',
       }}
     >
       <Stack direction="row" alignItems="center" spacing={1} mb={1}>
@@ -290,12 +286,12 @@ export default function ShippingLocation({ weighCategory }) {
         spacing={2}
       >
         <Box sx={{ width: '100%', backgroundColor: '#CECECE', height: '1px' }} />
-        <Typography>Or</Typography>
+        <Typography>{getText('or')}</Typography>
         <Box sx={{ width: '100%', backgroundColor: '#CECECE', height: '1px' }} />
       </Stack>
 
       <Typography variant="body2" sx={{ mt: 1, color: '#30AE4A' }}>
-        Enjoy Zero Fees When You Collect In-Store!
+        {getText('zero_fee_when_you_collect_in_store')}
       </Typography>
     </Box>
   );

@@ -180,11 +180,11 @@
   "price_details": "تفاصيل السعر",
   "shipping_fee": "رسوم الشحن",
   "shipping_discount": " خصم الشحن",
-  "pay":"ادفع",
-  "work":"عمل",
-  "default" : "افتراضي",
-"recently_used" :"مستخدم مؤخرًا" ,
-"payment_option":"خيار الدفع",
+  "pay": "ادفع",
+  "work": "عمل",
+  "default": "افتراضي",
+  "recently_used": "مستخدم مؤخرًا",
+  "payment_option": "خيار الدفع",
   "free": "مجانًا",
   "apply": "تطبيق",
   "discount_codes_/_gifts": "رموز الخصم / الهدايا",
@@ -432,5 +432,8 @@
   "whatsApp": "واتساب",
   "instagram": "إنستغرام",
   "facebook": "فيسبوك",
-  "copy_link": "نسخ الرابط"
+  "copy_link": "نسخ الرابط",
+  "zero_fee_when_you_collect_in_store": "رسوم صفرية عند جمعك من المتجر",
+  "same_day": "في نفس اليوم",
+  "delivery": "التوصيل"
 }
