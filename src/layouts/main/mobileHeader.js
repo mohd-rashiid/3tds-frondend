@@ -2,13 +2,16 @@ import { useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import { Box, InputBase } from '@mui/material';
+import { Box, InputBase, IconButton } from '@mui/material';
+import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
+import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 
 import { usePaths } from 'src/routes/paths';
-import { usePathname } from 'src/routes/hooks';
+import { useRouter, usePathname } from 'src/routes/hooks';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
+import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 
 import { colors } from 'src/utils/colors';
 
@@ -28,11 +31,15 @@ export default function MobileHeader() {
   const { currentLang } = useLocales();
   const { onChangeLang } = useTranslate();
   const { screenWidth, isMobile } = useScreenWidth();
+  const rtl = useLayoutStyle();
+
   // const dispatch = useDispatch();
   const getText = useLocalizedText();
   const path = usePathname();
   const paths = usePaths();
-
+  const router = useRouter();
+  // console.log(path);
+  // console.log(paths.public.search)
   // const { categoriesByHierarchy: serverCategoriesByHierarchy } = useSelector(getCategoriesState);
 
   // const categoriesByHierarchy = serverCategoriesByHierarchy;
@@ -55,6 +62,10 @@ export default function MobileHeader() {
     },
     [onChangeLang]
   );
+
+  const handleBack = () => {
+    router.back();
+  };
 
   return (
     <Box sx={{ backgroundColor: '#232B35' }} py={2} px={2} width="100%">
@@ -111,36 +122,64 @@ export default function MobileHeader() {
             <Searchbar />
           </Stack>
         ) : (
-          <OspLink
-            href={paths.public.search}
-            sx={{ width: '85%', '&:hover': { textDecoration: 'none' } }}
-          >
-            <Stack direction="row" alignItems="center">
-              <InputBase
-                fullWidth
-                placeholder={getText('search_for_products')}
-                inputProps={{
-                  sx: { typography: 'p' },
-                }}
-                endAdornment={
-                  <Iconify
-                    icon="uil:search"
-                    sx={{
-                      color: colors.themeSecondary,
-                      height: isMobile ? '20px' : '25px',
-                      width: isMobile ? '20px' : '25px',
-                    }}
-                  />
-                }
-                sx={{
-                  backgroundColor: '#fff',
-                  borderRadius: '4px',
-                  padding: '7px 10px',
-                  height: '35px',
-                }}
-              />
-            </Stack>
-          </OspLink>
+          <>
+            {rtl
+              ? path !== '/ar/' && (
+                  <IconButton onClick={handleBack}>
+                    <ArrowForwardIosIcon size={20} sx={{ color: 'grey' }} />
+                  </IconButton>
+                )
+              : path !== '/' && (
+                  <IconButton onClick={handleBack}>
+                    <ArrowBackIosNewIcon size={20} sx={{ color: 'grey' }} />
+                  </IconButton>
+                )}
+            <OspLink
+              href={paths.public.search}
+              sx={{ width: '85%', '&:hover': { textDecoration: 'none' } }}
+            >
+              <Stack direction="row" alignItems="center">
+                <InputBase
+                  fullWidth
+                  placeholder={getText('search_for_products')}
+                  inputProps={{
+                    sx: { typography: 'p' },
+                  }}
+                  // startAdornment={
+                  //   path !== '/' && (
+                  //     <InputAdornment position="start">
+                  //       <ArrowBackIcon
+                  //         sx={{
+                  //           color: 'grey',
+                  //           height: '20px',
+                  //           width: '20px',
+                  //           cursor: 'pointer',
+                  //         }}
+                  //         onClick={handleBack}
+                  //       />
+                  //     </InputAdornment>
+                  //   )
+                  // }
+                  endAdornment={
+                    <Iconify
+                      icon="uil:search"
+                      sx={{
+                        color: colors.themeSecondary,
+                        height: isMobile ? '20px' : '25px',
+                        width: isMobile ? '20px' : '25px',
+                      }}
+                    />
+                  }
+                  sx={{
+                    backgroundColor: '#fff',
+                    borderRadius: '4px',
+                    padding: '7px 10px',
+                    height: '35px',
+                  }}
+                />
+              </Stack>
+            </OspLink>
+          </>
         )}
 
         <NavMobile />

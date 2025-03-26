@@ -72,6 +72,7 @@ export const generateRoutes = (lang) => {
         { path: 'page/:id', element: <Section /> },
 
         { path: 'login', element: <LoginPage /> },
+        // { path: 'search', element: <SearchPage /> },
       ],
     },
     {
@@ -89,8 +90,11 @@ export const generateRoutes = (lang) => {
         { path: 'error/404', element: <Page404 /> },
       ],
     },
-
-    { path: 'search', element: <SearchPage /> },
+    {
+      path: basePath,
+      children: [{ path: 'search', element: <SearchPage /> }],
+    },
+    // { path: 'search', element: <SearchPage /> },
     { path: 'error/offline', element: <OfflinePage /> },
 
     {

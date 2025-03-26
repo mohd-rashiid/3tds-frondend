@@ -7,6 +7,7 @@ import Box from '@mui/material/Box';
 import InputBase from '@mui/material/InputBase';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ClickAwayListener from '@mui/material/ClickAwayListener';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined';
 import {
   Card,
@@ -24,6 +25,7 @@ import { useRouter, usePathname } from 'src/routes/hooks';
 import { useBoolean } from 'src/hooks/use-boolean';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
+import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import { useProductPathname } from 'src/hooks/useProductPathname';
 import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
@@ -53,6 +55,7 @@ function Searchbar({ isFullPage }) {
   const { productFilterObject, searchedProduct } = useSelector(getProductState);
   const searchQuery = searchParams?.get('search');
   const { isMobile } = useScreenWidth();
+  const rtl = useLayoutStyle();
 
   const handleClose = useCallback(() => {
     search.onFalse();
@@ -134,6 +137,21 @@ function Searchbar({ isFullPage }) {
       value={productFilterObject?.search || ''}
       onChange={handleSearch}
       onKeyDown={handleKeyDown}
+      // startAdornment={
+      //   // isMobile && (
+      //   <InputAdornment position="start">
+      //     <ArrowBackIcon
+      //       sx={{
+      //         color: colors.themeSecondary,
+      //         height: '20px',
+      //         width: '20px',
+      //         cursor: 'pointer',
+      //       }}
+      //       onClick={() => console.log('Back button clicked')}
+      //     />
+      //   </InputAdornment>
+      //   // )
+      // }
       endAdornment={
         productFilterObject?.search ? (
           <CancelOutlinedIcon sx={{ cursor: 'pointer' }} onClick={handleClose} fontSize="small" />
@@ -169,7 +187,11 @@ function Searchbar({ isFullPage }) {
       sx={{ borderBottom: '1px solid #eaeaea', backgroundColor: '#232B35' }}
     >
       <IconButton onClick={handleBack}>
-        <ArrowBackIcon size={27} sx={{ color: 'grey' }} />
+        {rtl ? (
+          <ArrowForwardIcon size={27} sx={{ color: 'grey' }} />
+        ) : (
+          <ArrowBackIcon size={27} sx={{ color: 'grey' }} />
+        )}
       </IconButton>
       {renderSearchBar}
     </Stack>

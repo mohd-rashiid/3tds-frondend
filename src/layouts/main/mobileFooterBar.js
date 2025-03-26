@@ -35,7 +35,7 @@ const MobileFooterBar = () => {
   const footerData = [
     {
       title: `${getText('home')}`,
-      link: '/',
+      link: `${paths.public.home} `,
       icon: (
         <HomeIcon
           sx={{ display: 'flex', alignItems: 'center' }}
