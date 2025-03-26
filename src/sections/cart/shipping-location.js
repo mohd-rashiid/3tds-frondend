@@ -8,6 +8,7 @@ import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined
 import { TextField, Typography, Autocomplete, InputAdornment } from '@mui/material';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 
@@ -29,6 +30,7 @@ export default function ShippingLocation({ weighCategory }) {
   const translateCurrencyText = useTranslatedText(currency?.title);
   const { localState } = useSelector(getOrderState);
   const { states, basicSettings } = useSelector(getSettingsState);
+  const { isMobile } = useScreenWidth();
 
   const [stateSearchText, setStateSearchText] = useState('');
   const [selectedState, setSelectedState] = useState('');
@@ -252,7 +254,7 @@ export default function ShippingLocation({ weighCategory }) {
         padding: '10px 15px',
         borderRadius: '12px',
         mt: 2,
-        minWidth: '500px',
+        minWidth: isMobile ? '100%' : '500px',
       }}
     >
       <Stack direction="row" alignItems="center" spacing={1} mb={1}>
