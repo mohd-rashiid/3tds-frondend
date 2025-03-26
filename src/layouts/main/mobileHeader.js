@@ -37,7 +37,7 @@ export default function MobileHeader() {
   const getText = useLocalizedText();
   const path = usePathname();
   const paths = usePaths();
-  const route = useRouter();
+  const router = useRouter();
   // console.log(path);
   // console.log(paths.public.search)
   // const { categoriesByHierarchy: serverCategoriesByHierarchy } = useSelector(getCategoriesState);
@@ -62,9 +62,11 @@ export default function MobileHeader() {
     },
     [onChangeLang]
   );
+
   const handleBack = () => {
-    route.back();
+    router.back();
   };
+
   return (
     <Box sx={{ backgroundColor: '#232B35' }} py={2} px={2} width="100%">
       <Stack
