@@ -36,7 +36,7 @@ const OrderSinglePageScreen = React.lazy(() => import('src/pages/my-account/Orde
 const Section = React.lazy(() => import('src/sections/webPages/view'));
 
 export const generateRoutes = (lang) => {
-  const basePath = lang === 'ar' ? '/ar' : '/';
+  const basePath = lang === 'ar' ? '/' : '/';
 
   const publicRoutes = [
     {
