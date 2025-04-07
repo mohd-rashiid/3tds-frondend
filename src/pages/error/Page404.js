@@ -6,6 +6,8 @@ import Typography from '@mui/material/Typography';
 
 import { RouterLink } from 'src/routes/components';
 
+import useLocalizedText from 'src/hooks/useLocalizedText';
+
 import { PageNotFoundIllustration } from 'src/assets/illustrations';
 
 import { varBounce, MotionContainer } from 'src/components/animate';
@@ -13,6 +15,8 @@ import { varBounce, MotionContainer } from 'src/components/animate';
 // ----------------------------------------------------------------------
 
 export default function Page404() {
+  const getText = useLocalizedText();
+
   return (
     <Box
       sx={{
@@ -28,14 +32,14 @@ export default function Page404() {
       <MotionContainer>
         <m.div variants={varBounce().in}>
           <Typography variant="h3" sx={{ mb: 2 }}>
-            Sorry, Page Not Found!
+            {/* Sorry, Page Not Found! */}
+            {getText('sorry_page_not_found')}
           </Typography>
         </m.div>
 
         <m.div variants={varBounce().in}>
           <Typography sx={{ color: 'text.secondary' }}>
-            Sorry, we couldn’t find the page you’re looking for. Perhaps you’ve mistyped the URL? Be
-            sure to check your spelling.
+            {getText('sorry_page_not_found_message')}
           </Typography>
         </m.div>
 
@@ -49,7 +53,7 @@ export default function Page404() {
         </m.div>
 
         <Button component={RouterLink} href="/" size="large" variant="contained">
-          Go to Home
+          {getText('go_to_home')}
         </Button>
       </MotionContainer>
     </Box>
