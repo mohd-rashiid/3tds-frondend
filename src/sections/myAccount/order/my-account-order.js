@@ -208,6 +208,7 @@ export default function MyAccountOrderProduct({ row, onView, orderId }) {
           <TableCell sx={{ color: '#1C252E', width: 100 }}>
             {currencyConvertedTotalProductItemPrice}
           </TableCell>
+          <TableCell sx={{ color: '#1C252E', width: 100 }}>00.00 </TableCell>
           {/* <TableCell sx={{ color: '#1C252E' }}>{currencyConvertedShippingPrice}</TableCell> */}
           <TableCell sx={{ color: '#1C252E' }}>{currencyConvertedProductItemPrice}</TableCell>
         </TableRow>

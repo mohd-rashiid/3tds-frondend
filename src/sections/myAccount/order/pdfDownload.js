@@ -293,24 +293,25 @@ function SingleViewPDFDownload({ data, componentRef }) {
       </Stack>
       <Stack pt={4} className="order-invoice-table">
         <Table size={table.dense ? 'small' : 'medium'}>
-          <TableHead
-            sx={{
+          <TableHead className='invoice-pdf-table-head' 
+          
+            style={{
               backgroundColor: 'transparent',
               borderTop: '1px solid #E2E2E2',
               borderBottom: '1px solid #E2E2E2',
             }}
           >
-            <TableRow>
-              <TableCell color="rgba(0, 0, 0, 1)">S.NO.</TableCell>
-              <TableCell>PRODUCT NAME</TableCell>
-              <TableCell>QTY</TableCell>
-              <TableCell align="center">UNIT PRICE</TableCell>
-              <TableCell>DISCOUNT</TableCell>
-              <TableCell align="center">GROSS AMOUNT</TableCell>
-              <TableCell textAlign="center" align="center">
+            <TableRow className='invoice-pdf-table-cell'>
+            <TableCell className='invoice-pdf-table-head'  color="rgba(0, 0, 0, 1)">S.NO.</TableCell>
+              <TableCell className='invoice-pdf-table-head' >PRODUCT NAME</TableCell>
+              <TableCell className='invoice-pdf-table-head' >QTY</TableCell>
+              <TableCell className='invoice-pdf-table-head'  align="center">UNIT PRICE</TableCell>
+              <TableCell className='invoice-pdf-table-head' >DISCOUNT</TableCell>
+              <TableCell className='invoice-pdf-table-head'  align="center">GROSS AMOUNT</TableCell>
+              <TableCell className='invoice-pdf-table-head'  textAlign="center" align="center">
                 TAX AMOUNT
               </TableCell>
-              <TableCell textAlign="center" align="center">
+              <TableCell  className='invoice-pdf-table-head'  textAlign="center" align="center">
                 TOTAL AMOUNT
               </TableCell>
             </TableRow>
@@ -320,7 +321,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
               <TableRow
                 key={key}
                 sx={{
-                  borderBottom: '1px dashed #E2E2E2',
+                  borderBottom: '1px solid #E2E2E2',
                 }}
               >
                 <TableCell
@@ -424,6 +425,9 @@ function SingleViewPDFDownload({ data, componentRef }) {
               <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
                 DELIVERY CHARGE
               </Typography>
+              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+                DELIVERY CHARGE TAX
+              </Typography>
               <Typography
                 variant="h4"
                 sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
@@ -449,6 +453,9 @@ function SingleViewPDFDownload({ data, componentRef }) {
               <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
                 {data?.total_shipping_price ? `OMR ${data.total_shipping_price}` : '--'}
               </Typography>
+              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+                {data?.total_shipping_price_tax ? `OMR ${data.total_shipping_price_tax}` : '--'}
+              </Typography>
               <Typography
                 variant="h4"
                 sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
@@ -457,6 +464,9 @@ function SingleViewPDFDownload({ data, componentRef }) {
               </Typography>
             </Stack>
           </Stack>
+      </Stack>
+      <Stack mt={1}>
+        <Divider color="#E2E2E2" />
       </Stack>
     </Stack>
     // </Container>

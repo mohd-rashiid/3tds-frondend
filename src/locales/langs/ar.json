@@ -440,6 +440,16 @@
 
   "zero_fee_when_you_collect_in_store": "رسوم صفرية عند جمعك من المتجر",
   "same_day": "في نفس اليوم",
-  "delivery": "التوصيل"
-
+  "delivery": "التوصيل",
+  "paid_date": "تاريخ الدفع",
+  "Unit_Price": "سعر الوحدة",
+  "gross_Amt.": "المبلغ الإجمالي",
+  "summary": "ملخص",
+"gross_total": "المجموع الإجمالي",
+"total_tax_amount": "إجمالي مبلغ الضريبة",
+"cancel_initiated_at": "الإلغاء بدأ في",
+"estimated_delivery": "التسليم المقدر",
+"advance_amount": "المبلغ المقدم",
+"balance_amount": "المبلغ المتبقي"
+ 
 }

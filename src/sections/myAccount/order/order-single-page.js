@@ -11,18 +11,33 @@ import { Stack } from '@mui/system';
 import { LoadingButton } from '@mui/lab';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import { Box, Grid, Tooltip, CardMedia, Typography, CircularProgress } from '@mui/material';
+import {
+  Box,
+  Grid,
+  Tooltip,
+  CardMedia,
+  Typography,
+  CircularProgress,
+  Chip,
+  Card,
+  Divider,
+  TableContainer,
+  Paper,
+} from '@mui/material';
 
 import { usePaths } from 'src/routes/paths';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
+import useTranslatedText from 'src/hooks/useTranslatedText';
+import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 
 import { fDate } from 'src/utils/format-time';
 
 import { CloseIcon } from 'src/assets/icon/CloseIcon';
 import { ReturnIcon } from 'src/assets/icon/ReturnIcon';
+import { useCurrency } from 'src/providers/CurrencyProvider';
 import downloadIcon from 'src/assets/images/order-download.png';
 import { getOrderState, getOrderSingleViewState } from 'src/server/selectors/selector';
 import { orderStatusUpdate, fetchOrderSingleView } from 'src/server/slice/cartOrderSlice';
@@ -48,11 +63,31 @@ export default function OrderSinglePage() {
   const params = useParams();
   const dispatch = useDispatch();
   const orderId = params?.id;
+  const { currency } = useCurrency();
+
+  const translateCurrencyText = useTranslatedText(currency?.title);
 
   const { orderSingleView: serverOrderSingleView } = useSelector(getOrderSingleViewState);
   const { orderStatusLoading, loading } = useSelector(getOrderState);
 
   const orderSingleView = serverOrderSingleView;
+  const currencyConvertedCouponDiscount = useCurrencyConversion(
+    orderSingleView?.total_coupon_discount
+  );
+  const currencyConvertedTotalDiscount = useCurrencyConversion(orderSingleView?.total_discount);
+  const currencyConvertedTotalTaxAmount = useCurrencyConversion(orderSingleView?.total_tax_amount);
+  const currencyConvertedSubTotal = useCurrencyConversion(orderSingleView?.items_price);
+  const currencyConvertedDeliveryCharge = useCurrencyConversion(
+    orderSingleView?.total_shipping_price
+  );
+  const currencyConvertedCODCharge = useCurrencyConversion(orderSingleView?.cod_charge);
+  const currencyConvertedTotalPrice = useCurrencyConversion(orderSingleView?.total_price);
+  const currencyConvertedPreorderAdvanceAmount = useCurrencyConversion(
+    orderSingleView?.preorder_advance_amount
+  );
+  const currencyConvertedPreorderBalanceAmount = useCurrencyConversion(
+    orderSingleView?.preorder_balance_amount
+  );
 
   useEffect(() => {
     dispatch(fetchOrderSingleView({ orderId }));
@@ -192,14 +227,26 @@ export default function OrderSinglePage() {
                 </Tooltip>
               </Box>
             </Stack>
-
-            <Stack direction="row" gap={3}>
+            <Stack direction="row" justifyContent="space-between" width={isMobile ? '100%' : '50%'}>
               <Stack gap={1}>
                 <Typography component="span" variant="body2">
                   {getText('order_id')}&nbsp;:
                   <Typography ml={1} component="span" variant="body2" display="inline">
                     {orderSingleView?.order_id}
                   </Typography>
+                  {/* { orderSingleView?.order_type='partialy_paid'&&( */}
+                  &nbsp;
+                  <Chip
+                    label="Preorder"
+                    size="small"
+                    style={{
+                      backgroundColor: '#E6F4EA',
+                      color: '#1E8E3E',
+                      fontWeight: 500,
+                      mr: 1,
+                    }}
+                  />
+                  {/* )} */}
                 </Typography>
 
                 <Typography component="span" variant="body2">
@@ -222,6 +269,14 @@ export default function OrderSinglePage() {
                     {fDate(orderSingleView?.order_initiated_at)}
                   </Typography>
                 </Typography>
+                {orderSingleView?.order_type === 'PREORDER' && (
+                  <Typography component="span" variant="body2">
+                    {getText('paid_date')}&nbsp;:
+                    <Typography ml={1} component="span" variant="body2" display="inline">
+                      {fDate(orderSingleView?.paid_at) || '--'}
+                    </Typography>
+                  </Typography>
+                )}
               </Stack>
               <Stack gap={1}>
                 <Typography component="span" variant="body2">
@@ -230,17 +285,77 @@ export default function OrderSinglePage() {
                     {fDate(orderSingleView?.createdAt)}
                   </Typography>
                 </Typography>
-                <Typography component="span" variant="body2">
+                {/* <Typography component="span" variant="body2">
                   {getText('payment_type')}&nbsp;:
                   <Typography ml={1} component="span" variant="body2" display="inline">
                     {orderSingleView?.payment_type || '--'}{' '}
                   </Typography>
-                </Typography>
+
+                </Typography> */}
+                <Box display="flex" alignItems="center">
+                  <Typography component="span" variant="body2">
+                    {getText('payment_type')}:
+                  </Typography>
+
+                  <Typography ml={1} component="span" variant="body2" display="inline" mr={1}>
+                    {orderSingleView?.payment_type || '--'}
+                  </Typography>
+
+                  {orderSingleView?.is_paid === true && (
+                    <Chip
+                      label="Paid"
+                      size="small"
+                      style={{
+                        backgroundColor: '#E6F4EA',
+                        color: '#1E8E3E',
+                        fontWeight: 500,
+                        mr: 1,
+                      }}
+                    />
+                  )}
+                  {orderSingleView?.order_type === 'PREORDER' &&
+                    orderSingleView?.is_preorder_advance_paid === true &&
+                    orderSingleView?.is_paid === false && (
+                      <Chip
+                        label="Partially Paid"
+                        size="small"
+                        style={{
+                          backgroundColor: '#EB212766',
+                          color: '#EB2127',
+                          fontWeight: 500,
+                        }}
+                      />
+                    )}
+                </Box>
+                {orderSingleView?.order_type === 'DIRECT' && orderSingleView?.paid_at && (
+                  <Typography component="span" variant="body2">
+                    {getText('paid_date')}&nbsp;:
+                    <Typography ml={1} component="span" variant="body2" display="inline">
+                      {fDate(orderSingleView?.paid_at) || '--'}
+                    </Typography>
+                  </Typography>
+                )}
                 {orderSingleView?.payment_transaction_id && (
                   <Typography component="span" variant="body2">
                     {getText('transaction_id')}&nbsp;:
                     <Typography ml={1} component="span" variant="body2" display="inline">
                       {orderSingleView?.payment_transaction_id || '--'}{' '}
+                    </Typography>
+                  </Typography>
+                )}
+                {orderSingleView?.preorder_balance_amount > 0 && (
+                  <Typography component="span" variant="body2">
+                    {getText('advance_amount')}&nbsp;:
+                    <Typography ml={1} component="span" variant="body2" display="inline">
+                      {translateCurrencyText} {currencyConvertedPreorderAdvanceAmount}
+                    </Typography>
+                  </Typography>
+                )}{' '}
+                {orderSingleView?.preorder_balance_amount > 0 && (
+                  <Typography component="span" variant="body2">
+                    {getText('balance_amount')}&nbsp;:
+                    <Typography ml={1} component="span" variant="body2" display="inline">
+                      {translateCurrencyText} {currencyConvertedPreorderBalanceAmount}
                     </Typography>
                   </Typography>
                 )}
@@ -321,7 +436,6 @@ export default function OrderSinglePage() {
                 </Grid>
               )}
             </Grid>
-
             <Stack p={0} spacing={1}>
               <Typography variant="subtitle1" mt={2}>
                 {getText('shipping_details')}
@@ -335,7 +449,8 @@ export default function OrderSinglePage() {
               </Typography>
               {orderSingleView?.cancel_initiated_at && (
                 <Typography component="span" variant="body2">
-                  Cancel initiated at&nbsp;:
+                  {getText('cancel_initiated')}
+                  &nbsp;:
                   <Typography ml={1} component="span" variant="body2" display="inline">
                     {fDate(orderSingleView?.cancel_initiated_at)}{' '}
                   </Typography>
@@ -343,16 +458,14 @@ export default function OrderSinglePage() {
               )}
               {orderSingleView?.estimated_delivery_date && currentStatus === 'PROCESSING' && (
                 <Typography component="span" variant="body2" color="green">
-                  Estimated Delivery &nbsp;:
+                  {getText('estimated_delivery')} &nbsp;:
                   <Typography ml={1} component="span" variant="body2" display="inline">
                     {fDate(orderSingleView?.estimated_delivery_date)}{' '}
                   </Typography>
                 </Typography>
               )}
             </Stack>
-
             <OrderTracking orderSingleView={orderSingleView} />
-
             <Stack
               direction={isMobile ? 'column' : 'row'}
               gap={3}
@@ -393,12 +506,101 @@ export default function OrderSinglePage() {
                 </Stack>
               </Stack>
             </Stack>
-
             <MyAccountOrderItems
-              orderData={orderSingleView}
+              orderSingleView={orderSingleView}
               orderItems={orderSingleView?.order_items}
               orderId={orderSingleView?.uid}
             />
+            <TableContainer
+              component={Paper}
+              sx={{
+                overflow: 'unset',
+                border: '1px solid #f4f3f3',
+                minHeight: '200px',
+                borderRadius: '12px',
+                mt: 2,
+                width: '100%',
+                p: 2,
+              }}
+            >
+              <Typography variant="h6" gutterBottom>
+                {getText('summary')}
+              </Typography>
+              <Stack>
+                {orderSingleView?.total_coupon_discount > 0 && (
+                  <Stack direction="row" justifyContent="space-between">
+                    <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(34, 197, 94, 1)' }}>
+                      <Box component="span" sx={{ color: 'rgba(34, 197, 94, 1)' }}>
+                        {getText('coupon_discount')}
+                      </Box>{' '}
+                      <Box component="span" sx={{ color: '#118cea' }}>
+                        {orderSingleView?.coupon_code}
+                      </Box>{' '}
+                    </Typography>
+                    <Typography variant="body2" sx={{ py: 0, color: 'rgba(34, 197, 94, 1)' }}>
+                      - {translateCurrencyText}
+                      {currencyConvertedCouponDiscount}
+                    </Typography>
+                  </Stack>
+                )}
+                <Stack direction="row" justifyContent="space-between">
+                  <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(34, 197, 94, 1)' }}>
+                    {getText('total_discount')}
+                  </Typography>
+                  <Typography variant="body2" sx={{ py: 0, color: 'rgba(34, 197, 94, 1)' }}>
+                    - {translateCurrencyText} {currencyConvertedTotalDiscount}
+                  </Typography>
+                </Stack>
+                {orderSingleView?.total_tax_amount && (
+                  <Stack direction="row" justifyContent="space-between">
+                    <Typography variant="body2" sx={{ py: 0.5 }}>
+                      {getText('total_tax_amount')}
+                    </Typography>
+                    <Typography variant="body2" sx={{ py: 0 }}>
+                      {translateCurrencyText} {currencyConvertedTotalTaxAmount}
+                    </Typography>
+                  </Stack>
+                )}
+                <Stack direction="row" justifyContent="space-between">
+                  <Typography variant="body2" sx={{ py: 0.5, fontWeight: 700 }}>
+                    {getText('sub_total')}
+                  </Typography>
+                  <Typography variant="body2" sx={{ py: 0, fontWeight: 700 }}>
+                    {translateCurrencyText}
+                    {currencyConvertedSubTotal}
+                  </Typography>
+                </Stack>
+                <Stack direction="row" justifyContent="space-between">
+                  <Typography variant="body2" sx={{ py: 0.5 }}>
+                    {getText('delivery_charge')}
+                  </Typography>
+                  <Typography variant="body2" sx={{ py: 0 }}>
+                    {translateCurrencyText}
+                    {currencyConvertedDeliveryCharge}
+                  </Typography>
+                </Stack>
+                {orderSingleView?.cod_charge && (
+                  <Stack direction="row" justifyContent="space-between">
+                    <Typography variant="body2" sx={{ py: 0.5 }}>
+                      {getText('cod_charge')}
+                    </Typography>
+                    <Typography variant="body2" sx={{ py: 0 }}>
+                      {translateCurrencyText} {currencyConvertedCODCharge}
+                    </Typography>
+                  </Stack>
+                )}
+                <Divider sx={{ my: 1 }} />
+                <Stack direction="row" justifyContent="space-between">
+                  <Typography variant="body2" sx={{ py: 0.5, fontWeight: 700 }}>
+                    {getText('gross_total')}
+                  </Typography>
+                  <Typography variant="body2" sx={{ py: 0, fontWeight: 700 }}>
+                    {translateCurrencyText}
+                    {currencyConvertedTotalPrice}
+                  </Typography>
+                </Stack>
+              </Stack>
+            </TableContainer>{' '}
           </Stack>
         </>
       )}

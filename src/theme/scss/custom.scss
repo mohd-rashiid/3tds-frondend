@@ -4,7 +4,16 @@ $themeprimary: #2874f0;
 $themeSecondary: #af291f;
 
 
+.invoice-pdf-table-cell .MuiTableCell-root{
 
+  background-color: white;
+  color:black;
+  font-weight: 400;
+}
+.invoice-pdf-table-head{
+  border-top: 1px solid #E2E2E2 !important;
+  border-bottom: 1px solid #E2E2E2 !important;
+}
 .order-invoice-table {
   .css-1t34lxw-MuiTableRow-root:last-of-type .MuiTableCell-root {
     background-color: transparent !important;

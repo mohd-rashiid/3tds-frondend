@@ -57,6 +57,7 @@ export default function TableHeadCustom({
               minWidth: headCell.minWidth,
               backgroundColor: custom ? '#F7FAFF' : '',
               color: custom ? 'black' : '',
+              whiteSpace: 'nowrap', 
               borderTopLeftRadius: custom && index === 0 ? '12px' : '', // Apply top-left border radius to the first cell
               borderTopRightRadius: custom && index === headLabel.length - 1 ? '12px' : '', // Apply top-right border radius to the last cell
             }}
