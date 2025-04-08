@@ -382,7 +382,16 @@
   "cancel_initiated_at":"Cancel initiated at",
   "estimated_delivery":"Estimated Delivery",
   "balance_amount":"Balance Amount",
-  "advance_amount":"Advance Amount"
+  "advance_amount":"Advance Amount",
+  "no_results_were_found_for_this_keyword":"No results were found for this keyword.",
+  "pickup_instructions":"Pickup Instructions",
+  "pickup_instructions_text":" Once your order is ready for pickup, we will notify you. Please ensure you collect your order within 24 hours of this notification. When you arrive, bring your order confirmation and a valid ID to help us verify your purchase quickly.",
+  "pre_order":"Preorder",
+  "download_order":"Download Order",
+  "estimated_pickup":"Estimated Pickup",
+  "instructions":"Instructions",
+  "get_store_location":"Get Store Location"
+  
 
 
 }

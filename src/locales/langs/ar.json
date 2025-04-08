@@ -450,6 +450,14 @@
 "cancel_initiated_at": "الإلغاء بدأ في",
 "estimated_delivery": "التسليم المقدر",
 "advance_amount": "المبلغ المقدم",
-"balance_amount": "المبلغ المتبقي"
+"balance_amount": "المبلغ المتبقي",
+"no_results_were_found_for_this_keyword": "لم يتم العثور على نتائج لهذا الكلمة الرئيسية.",
+"pickup_instructions_text": "بمجرد أن يكون طلبك جاهزًا للاستلام، سنقوم بإعلامك. يُرجى التأكد من استلام طلبك خلال 24 ساعة من هذا الإشعار. عند وصولك، أحضر تأكيد الطلب وبطاقة هوية صالحة لمساعدتنا في التحقق من عملية الشراء بسرعة.",
+"pickup-instructions": "تعليمات الاستلام",
+"pre_order": "طلب مسبق",
+"download_order":"تحميل الطلب",
+"estimated_pickup":"التقاط تقديري",
+"instructions": "تعليمات",
+"get_store_location":"احصل على موقع المتجر"
  
 }

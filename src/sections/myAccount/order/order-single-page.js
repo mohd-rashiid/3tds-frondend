@@ -198,7 +198,7 @@ export default function OrderSinglePage() {
                 {getText('order_details')}
               </Typography>
               <Box display="flex" alignItems="center" className="download-invoice">
-                <Tooltip title="Download invoice">
+                <Tooltip title={getText('download_invoice')}>
                   <LoadingButton
                     size="small"
                     variant="outlined"
@@ -222,7 +222,7 @@ export default function OrderSinglePage() {
                     onClick={handleDownloadPdf}
                     // onClick={handleRoute}
                   >
-                    {isMobile ? '' : ' Download Order'}
+                    {isMobile ? '' : getText('download_order')}
                   </LoadingButton>
                 </Tooltip>
               </Box>
@@ -236,16 +236,20 @@ export default function OrderSinglePage() {
                   </Typography>
                   {/* { orderSingleView?.order_type='partialy_paid'&&( */}
                   &nbsp;
-                  <Chip
-                    label="Preorder"
-                    size="small"
-                    style={{
-                      backgroundColor: '#E6F4EA',
-                      color: '#1E8E3E',
-                      fontWeight: 500,
-                      mr: 1,
-                    }}
-                  />
+                  {orderSingleView?.order_type === 'PREORDER' && (
+                    <Chip
+                      label={getText('pre_order')}
+                      size="small"
+                      style={{
+                        backgroundColor: '#E6F4EA',
+                        color: '#1E8E3E',
+                        fontWeight: 500,
+                        mr: 1,
+                        borderRadius: '3px',
+                        marginLeft: '8px',
+                      }}
+                    />
+                  )}
                   {/* )} */}
                 </Typography>
 
@@ -310,6 +314,8 @@ export default function OrderSinglePage() {
                         color: '#1E8E3E',
                         fontWeight: 500,
                         mr: 1,
+                        borderRadius: '3px',
+                        marginLeft: '8px',
                       }}
                     />
                   )}
@@ -320,9 +326,11 @@ export default function OrderSinglePage() {
                         label="Partially Paid"
                         size="small"
                         style={{
-                          backgroundColor: '#EB212766',
+                          backgroundColor: '#FCDEDF',
                           color: '#EB2127',
                           fontWeight: 500,
+                          borderRadius: '3px',
+                          marginLeft: '8px',
                         }}
                       />
                     )}
@@ -456,50 +464,76 @@ export default function OrderSinglePage() {
                   </Typography>
                 </Typography>
               )}
-              {orderSingleView?.estimated_delivery_date && currentStatus === 'PROCESSING' && (
-                <Typography component="span" variant="body2" color="green">
-                  {getText('estimated_delivery')} &nbsp;:
-                  <Typography ml={1} component="span" variant="body2" display="inline">
-                    {fDate(orderSingleView?.estimated_delivery_date)}{' '}
+              {orderSingleView?.estimated_delivery_date &&
+                currentStatus === 'PROCESSING' &&
+                orderSingleView?.delivery_type === 'HOME_DELIVERY' && (
+                  <Typography component="span" variant="body2" color="green">
+                    {getText('estimated_delivery')} &nbsp;:
+                    <Typography ml={1} component="span" variant="body2" display="inline">
+                      {fDate(orderSingleView?.estimated_delivery_date)}{' '}
+                    </Typography>
                   </Typography>
-                </Typography>
-              )}
+                )}
+                  {orderSingleView?.estimated_delivery_date &&
+                
+                orderSingleView?.delivery_type === 'STORE_PICKUP' && (
+                  <Typography component="span" variant="body2" color="green">
+                    {getText('estimated_pickup')} &nbsp;:
+                    <Typography ml={1} component="span" variant="body2" display="inline">
+                      {fDate(orderSingleView?.estimated_delivery_date)}{' '}
+                    </Typography>
+                  </Typography>
+                )}
             </Stack>
             <OrderTracking orderSingleView={orderSingleView} />
             <Stack
               direction={isMobile ? 'column' : 'row'}
-              gap={3}
+              gap={6}
               p={0}
               mb={isMobile ? 3 : 0}
-              width="100%"
+              // width="100%"
             >
-              <Stack flex={5} direction="row" alignItems="flex-start" gap={1}>
+              <Stack flex={5} direction="column" alignItems="flex-start" gap={1}>
                 <Stack sx={{ width: isMobile ? '70px' : 'auto' }}>
-                  <Typography component="span" variant="body2" sx={{ fontWeight: 500 }}>
+                  <Typography component="span" variant="body2" sx={{ fontWeight: 700 }}>
                     {getText('shipped_address')}&nbsp;:
                   </Typography>
                 </Stack>
 
                 {shippingAddress && (
-                  <Stack flex={1} ml={1}>
+                  <Stack flex={1}>
                     <AddressCard addressData={shippingAddress} />
                   </Stack>
                 )}
               </Stack>
+              {orderSingleView?.ORDER_DELIVERY_TYPE === 'STORE_PICKUP' && (
+                <Stack flex={5} direction="column" alignItems="flex-start" gap={1}>
+                  <Stack sx={{ width: isMobile ? '70px' : 'auto' }}>
+                    <Typography component="span" variant="body2" sx={{ fontWeight: 700 }}>
+                      {getText('pickup_instructions')}&nbsp;:
+                    </Typography>
+                  </Stack>
 
-              <Stack gap={1} flex={5} direction="row" alignItems="flex-start">
+                  <Stack>
+                    <Typography component="span" fontSize="10px">
+                      {getText('pickup_instructions_text')}
+                    </Typography>
+                  </Stack>
+                </Stack>
+              )}
+              <Stack gap={1} flex={5} direction="column" alignItems="flex-start">
                 <Stack sx={{ width: isMobile ? '70px' : 'auto' }}>
-                  <Typography component="span" variant="body2" sx={{ fontWeight: 500 }}>
+                  <Typography component="span" variant="body2" sx={{ fontWeight: 700 }}>
                     {getText('billing_address')}&nbsp;:
                   </Typography>
                 </Stack>
                 <Stack flex={8}>
                   {orderSingleView?.is_billing_same_as_shipping === true ? (
-                    <Stack flex={8} ml={1}>
+                    <Stack flex={8}>
                       <AddressCard addressData={shippingAddress} />
                     </Stack>
                   ) : (
-                    <Stack flex={8} ml={1}>
+                    <Stack flex={8}>
                       <AddressCard addressData={billingAddress} />
                     </Stack>
                   )}

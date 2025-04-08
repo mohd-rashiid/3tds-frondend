@@ -182,6 +182,7 @@ export default function CheckoutView() {
   const [pickupSearchText, setPickupSearchText] = useState('');
   const [selectedPickup, setSelectedPickup] = useState('');
   const [billingAddress, setBillingAddress] = useState({});
+  const SelectedPickupTitle = useTranslatedText(selectedPickup?.title);
 
   const handleRemoveAddressPopup = (addressId) => {
     confirmRemoveAddress?.onTrue();
@@ -416,7 +417,7 @@ export default function CheckoutView() {
   const handlePickupLocationChange = (event, newValue) => {
     setSelectedPickup(newValue);
   };
-
+  console.log('cordinates..............>>', selectedPickup?.location?.coordinates);
   const pickupOptions = pickupLocations?.pickupLocations?.map((item) => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const label = useTranslatedText(item?.title);
@@ -1333,37 +1334,78 @@ export default function CheckoutView() {
                   </FormControl>
                 </>
               ) : (
-                <Box sx={{ my: 3 }}>
-                  {pickupOptions && (
-                    <Autocomplete
-                      fullWidth
-                      size="small"
-                      options={pickupOptions}
-                      value={selectedPickup}
-                      onChange={handlePickupLocationChange}
-                      sx={{
-                        width: 'auto',
-                        maxHeight: '50px',
-                        maxWidth: '400px',
-                        mb: 3,
-                      }}
-                      required
-                      isOptionEqualToValue={(option, isEqualValue) =>
-                        option?.id === isEqualValue?.id
-                      }
-                      renderInput={(params) => (
-                        <TextField
-                          size="small"
-                          {...params}
-                          label={getText('search_pickup_point')}
-                          placeholder={getText('search_pickup_point')}
-                          required
-                          onChange={(e) => setPickupSearchText(e.target.value)}
-                        />
-                      )}
-                    />
+                <Stack sx={{ my: 3 }}>
+                  <Box>
+                    {pickupOptions && (
+                      <Autocomplete
+                        fullWidth
+                        size="small"
+                        options={pickupOptions}
+                        value={selectedPickup}
+                        onChange={handlePickupLocationChange}
+                        sx={{
+                          width: 'auto',
+                          maxHeight: '50px',
+                          maxWidth: '400px',
+                          mb: 3,
+                        }}
+                        required
+                        isOptionEqualToValue={(option, isEqualValue) =>
+                          option?.id === isEqualValue?.id
+                        }
+                        renderInput={(params) => (
+                          <TextField
+                            size="small"
+                            {...params}
+                            label={getText('search_pickup_point')}
+                            placeholder={getText('search_pickup_point')}
+                            required
+                            onChange={(e) => setPickupSearchText(e.target.value)}
+                          />
+                        )}
+                      />
+                    )}
+                  </Box>
+                  {selectedPickup && (
+                    <Stack direction="row" gap={isMobile ? 2 : 20}>
+                      <Stack sx={{ width: '30%' }}>
+                        <Typography variant="caption" color="#B50102">
+                          {SelectedPickupTitle}
+                        </Typography>
+                        <Typography variant="caption" mt={1}>
+                          {selectedPickup?.address},
+                        </Typography>
+                        <Typography variant="caption" mt={1}>
+                          {selectedPickup?.country_code} {selectedPickup?.phone}
+                        </Typography>
+
+                        <a
+                          href={`https://www.google.com/maps?q=${selectedPickup?.location?.coordinates[1]},${selectedPickup?.location?.coordinates[0]}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ textDecoration: 'none' }}
+                        >
+                          <Typography
+                            variant="caption"
+                            sx={{ textDecoration: 'underline', color: 'black' }}
+                            mt={2}
+                          >
+                            {getText('get_store_location')}
+                          </Typography>
+                        </a>
+                      </Stack>
+
+                      <Stack sx={{ width: '50%' }}>
+                        <Typography variant="caption" fontWeight={700}>
+                          {getText('instructions')}
+                        </Typography>
+                        <Typography variant="caption">
+                          {getText('pickup_instructions_text')}
+                        </Typography>
+                      </Stack>
+                    </Stack>
                   )}
-                </Box>
+                </Stack>
               )}
 
               <Stack direction="row" mt={4} alignItems="start" justifyContent="space-between">
