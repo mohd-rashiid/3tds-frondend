@@ -68,7 +68,7 @@ export default function MobileHeader() {
   };
 
   return (
-    <Box sx={{ backgroundColor: '#232B35',zIndex:5,position:'fixed' }} py={2} px={2} width="100%" >
+    <Box sx={{ backgroundColor: '#232B35',zIndex:15,position:'fixed' }} py={2} px={2} width="100%" >
       <Stack
         direction={screenWidth < 366 ? 'column' : 'row'}
         justifyContent="space-between"

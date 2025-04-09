@@ -390,8 +390,45 @@
   "download_order":"Download Order",
   "estimated_pickup":"Estimated Pickup",
   "instructions":"Instructions",
-  "get_store_location":"Get Store Location"
-  
+  "get_store_location":"Get Store Location",
+  "pickup_location":"Pickup Location",
+  "order_summary_capital":"  ORDER SUMMARY",
+  "sold_by":"Sold By",
+  "buildex_stores":"Buildex Stores",
+  "po_box_:_1869,_pc_112,_muscat":"PO Box : 1869, PC 112, Muscat",
+  "Sultanate_of_oman":"Sultanate of Oman",
+  "order_details_capital":"ORDER DETAILS",
+  "order_no_capital":"ORDER NO",
+  "payment_method_capital":"PAYMENT METHOD",
+  "order_date_capital":"ORDER DATE",
+  "payment_status_capital":"PAYMENT STATUS",
+  "delivery_type_capital":"DELIVERY TYPE",
+  "s_no":"S.No.",
+  "product_name_capital":"PRODUCT NAME",
+  "qty_capital":"QTY",
+  "unit_price_capital":"UNIT PRICE",
+  "discount_capital":"DISCOUNT",
+  "gross_amount_capital":"GROSS AMOUNT",
+  "tax_amount_capital":"TAX AMOUNT",
+  "total_amount_capital":"TOTAL AMOUNT",
+  "total_discount_capital":"TOTAL DISCOUNT",
+  "total_tax_amount_capital":"TOTAL TAX AMOUNT",
+  "sub_total_capital":"SUB TOTAL",
+  "delivery_charge_capital":"DELIVERY CHARGE",
+  "delivery_charge_tax_capital":"DELIVERY CHARGE TAX",
+  "net_amount_capital":"NET AMOUNT",
+  "preorder_now":"Preorder Now"
+
+
+
+
+
+
+
+
+
+
+
 
 
 }

@@ -16,6 +16,8 @@ import {
   Typography,
 } from '@mui/material';
 
+import useLocalizedText from 'src/hooks/useLocalizedText';
+
 import logo from 'src/assets/images/invoice -logo.png';
 import { table } from 'src/theme/overrides/components/table';
 
@@ -23,6 +25,7 @@ import TextMaxLine from 'src/components/text-max-line';
 
 function SingleViewPDFDownload({ data, componentRef }) {
   // console.log(data);
+  const getText = useLocalizedText();
 
   const handleOrderStatus = () => {
     switch (data?.order_status) {
@@ -107,23 +110,32 @@ function SingleViewPDFDownload({ data, componentRef }) {
             fontFamily: 'KoHo, sans-serif',
           }}
         >
-          ORDER SUMMARY
+           {getText('order_summary_capital')}
+          {/* ORDER SUMMARY */}
         </Typography>
       </Stack>
       <Divider color="#E2E2E2" />
       <Stack direction="row" alignItems="flex-start" spacing={4} py={3}>
         <Box sx={{ flex: 1, p: 2 }}>
           <Typography variant="h5" sx={{ fontWeight: 'bold', marginBottom: '25px' }}>
-            Sold By :
+            {/* Sold By : */}
+            {getText('sold_by')} :
+
           </Typography>
           <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
-            Bulldex Stores
+            {/* Bulldex Stores */}
+            {getText('buildex_stores')} :
+
           </Typography>
           <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
-            PO Box : 1869, PC 112, Muscat,
+            {/* PO Box : 1869, PC 112, Muscat, */}
+            {getText('po_box_:_1869,_pc_112,_muscat')} 
+
           </Typography>
           <Typography variant="body2" color="#000000">
-            Sultanate of Oman
+            {/* Sultanate of Oman */}
+            {getText('Sultanate_of_oman')} :
+
           </Typography>
         </Box>
         <Divider
@@ -136,7 +148,9 @@ function SingleViewPDFDownload({ data, componentRef }) {
         />
         <Box sx={{ flex: 1, p: 2 }}>
           <Typography variant="h5" sx={{ fontWeight: 'bold', marginBottom: '25px' }}>
-            Billing Address :
+            {/* Billing Address : */}
+            {getText('billing_address')} :
+
           </Typography>
           {data?.is_billing_same_as_shipping === true ? (
             <>
@@ -187,7 +201,9 @@ function SingleViewPDFDownload({ data, componentRef }) {
                   .join(', ')}
               </Typography>
               <Typography variant="body2" color="#000000">
-                Phone: +{data?.billing_address?.country_code} {data?.billing_address?.phone}{' '}
+              {getText('phone')} :
+              {/* Phone:  */}
+              +{data?.billing_address?.country_code} {data?.billing_address?.phone}{' '}
               </Typography>
             </>
           )}
@@ -202,7 +218,9 @@ function SingleViewPDFDownload({ data, componentRef }) {
         />
         <Box sx={{ flex: 1, p: 2 }}>
           <Typography variant="h5" sx={{ fontWeight: 'bold', marginBottom: '25px' }}>
-            Shipping Address :
+            {/* Shipping Address : */}
+            {getText('shipping_address')} :
+
           </Typography>
           <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
             {data?.shipping_address?.name}
@@ -239,13 +257,17 @@ function SingleViewPDFDownload({ data, componentRef }) {
       </Stack>
       <Stack>
         <Typography py={3} variant="h5">
-          ORDER DETAILS :
+          {/* ORDER DETAILS : */}
+          {getText('order_details_capital')} :
+
         </Typography>
         <Stack direction="row" alignItems="start" justifyContent="space-between">
           <Box>
             <Stack>
               <Typography variant="body2" color="text.secondary">
-                ORDER NO
+                {/* ORDER NO */}
+                {getText('order_no_capital')} :
+
               </Typography>
               <Typography variant="body2" color="text.primary">
                 {data?.order_id}
@@ -253,7 +275,9 @@ function SingleViewPDFDownload({ data, componentRef }) {
             </Stack>
             <Stack pt={3}>
               <Typography variant="body2" color="text.secondary">
-                PAYMENT METHOD
+                {/* PAYMENT METHOD */}
+                {getText('payment_method_capital')} :
+
               </Typography>
               <Typography variant="body2" color="text.primary">
                 {data?.payment_type}
@@ -263,7 +287,9 @@ function SingleViewPDFDownload({ data, componentRef }) {
           <Box>
             <Stack>
               <Typography variant="body2" color="text.secondary">
-                ORDER DATE
+                {/* ORDER DATE */}
+                {getText('order_date_capital')} :
+
               </Typography>
               <Typography variant="body2" color="text.primary">
                 {moment(data?.createdAt).format('DD/MM/YYYY')}
@@ -271,7 +297,9 @@ function SingleViewPDFDownload({ data, componentRef }) {
             </Stack>
             <Stack pt={3}>
               <Typography variant="body2" color="text.secondary">
-                PAYMENT STATUS
+                {/* PAYMENT STATUS */}
+                {getText('payment_status_capital')} :
+
               </Typography>
               <Typography variant="body2" color="text.primary">
                 {handleOrderStatus()?.label}
@@ -282,7 +310,9 @@ function SingleViewPDFDownload({ data, componentRef }) {
           <Box>
             <Stack>
               <Typography variant="body2" color="text.secondary">
-                DELIVERY TYPE
+                {/* DELIVERY TYPE */}
+                {getText('delivery_type_capital')} :
+
               </Typography>
               <Typography variant="body2" color="text.primary">
                 {data?.delivery_type === 'HOME_DELIVERY' ? 'Home Delivery' : 'Pickup'}
@@ -302,17 +332,44 @@ function SingleViewPDFDownload({ data, componentRef }) {
             }}
           >
             <TableRow className='invoice-pdf-table-cell'>
-            <TableCell className='invoice-pdf-table-head'  color="rgba(0, 0, 0, 1)">S.NO.</TableCell>
-              <TableCell className='invoice-pdf-table-head' >PRODUCT NAME</TableCell>
-              <TableCell className='invoice-pdf-table-head' >QTY</TableCell>
-              <TableCell className='invoice-pdf-table-head'  align="center">UNIT PRICE</TableCell>
-              <TableCell className='invoice-pdf-table-head' >DISCOUNT</TableCell>
-              <TableCell className='invoice-pdf-table-head'  align="center">GROSS AMOUNT</TableCell>
+            <TableCell className='invoice-pdf-table-head'  color="rgba(0, 0, 0, 1)">
+            {getText('s_no')}           
+                {/* S.NO. */}
+            </TableCell>
+              <TableCell className='invoice-pdf-table-head' >
+                {/* PRODUCT NAME */}
+                {getText('product_name_capital')}           
+
+                </TableCell>
+              <TableCell className='invoice-pdf-table-head' >
+              {getText('qty_capital')}           
+
+                {/* QTY */}
+                </TableCell>
+              <TableCell className='invoice-pdf-table-head'  align="center">
+                {/* UNIT PRICE */}
+                {getText('unit_price_capital')}           
+
+                </TableCell>
+              <TableCell className='invoice-pdf-table-head' >
+              {getText('discount_capital')}           
+
+                {/* DISCOUNT */}
+                </TableCell>
+              <TableCell className='invoice-pdf-table-head'  align="center">
+                {/* GROSS AMOUNT */}
+                {getText('gross_amount_capital')}           
+
+                </TableCell>
               <TableCell className='invoice-pdf-table-head'  textAlign="center" align="center">
-                TAX AMOUNT
+                {/* TAX AMOUNT */}
+                {getText('tax_amount_capital')}           
+
               </TableCell>
               <TableCell  className='invoice-pdf-table-head'  textAlign="center" align="center">
-                TOTAL AMOUNT
+                {/* TOTAL AMOUNT */}
+                {getText('total_amount_capital')}           
+
               </TableCell>
             </TableRow>
           </TableHead>
@@ -411,28 +468,39 @@ function SingleViewPDFDownload({ data, componentRef }) {
             {/* Left Column - Labels */}
             <Stack spacing={1} sx={{ textAlign: 'right' }}>
               <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
-                TOTAL DISCOUNT
+                {/* TOTAL DISCOUNT */}
+                {getText('total_discount_capital')}
               </Typography>
               <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
-                TOTAL TAX AMOUNT
+                {/* TOTAL TAX AMOUNT */}
+                {getText('total_tax_amount_capital')}
+
               </Typography>
               <Typography
                 variant="body2"
                 sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
               >
-                SUB TOTAL
+                {/* SUB TOTAL */}
+                {getText('sub_total_capital')}
+
               </Typography>
               <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
-                DELIVERY CHARGE
+                {/* DELIVERY CHARGE */}
+                {getText('delivery_charge_capital')}
+
               </Typography>
               <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
-                DELIVERY CHARGE TAX
+                {/* DELIVERY CHARGE TAX */}
+                {getText('delivery_charge_tax_capital')}
+
               </Typography>
               <Typography
                 variant="h4"
                 sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
               >
-                NET AMOUNT
+                {/* NET AMOUNT */}
+                {getText('net_amount_capital')}
+
               </Typography>
             </Stack>
 

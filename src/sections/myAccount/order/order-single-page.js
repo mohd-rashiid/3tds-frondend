@@ -14,15 +14,14 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import {
   Box,
   Grid,
+  Chip,
+  Paper,
   Tooltip,
+  Divider,
   CardMedia,
   Typography,
-  CircularProgress,
-  Chip,
-  Card,
-  Divider,
   TableContainer,
-  Paper,
+  CircularProgress,
 } from '@mui/material';
 
 import { usePaths } from 'src/routes/paths';

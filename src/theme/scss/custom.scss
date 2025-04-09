@@ -2,17 +2,19 @@
 
 $themeprimary: #2874f0;
 $themeSecondary: #af291f;
-
-
-.invoice-pdf-table-cell .MuiTableCell-root{
-
+@media screen and (max-width: 425px) {
+  .Ameen {
+    margin-top: 130px;
+  }
+}
+.invoice-pdf-table-cell .MuiTableCell-root {
   background-color: white;
-  color:black;
+  color: black;
   font-weight: 400;
 }
-.invoice-pdf-table-head{
-  border-top: 1px solid #E2E2E2 !important;
-  border-bottom: 1px solid #E2E2E2 !important;
+.invoice-pdf-table-head {
+  border-top: 1px solid #e2e2e2 !important;
+  border-bottom: 1px solid #e2e2e2 !important;
 }
 .order-invoice-table {
   .css-1t34lxw-MuiTableRow-root:last-of-type .MuiTableCell-root {
@@ -24,18 +26,16 @@ $themeSecondary: #af291f;
 // button animation
 
 // mfd
-.download-invoice{
+.download-invoice {
   @media screen and (max-width: 600px) {
-
-  .css-cstir9-MuiButton-startIcon{
-    margin-right: 0px !important;
-    margin-left: 0px !important;
+    .css-cstir9-MuiButton-startIcon {
+      margin-right: 0px !important;
+      margin-left: 0px !important;
+    }
+    .css-1lylztv-MuiButtonBase-root-MuiButton-root-MuiLoadingButton-root {
+      min-width: 42px !important;
+    }
   }
-  .css-1lylztv-MuiButtonBase-root-MuiButton-root-MuiLoadingButton-root{
-    min-width: 42px !important;
-
-  }
-}
 }
 
 .special-sale-static-banner {

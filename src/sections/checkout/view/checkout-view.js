@@ -798,13 +798,13 @@ export default function CheckoutView() {
       case 'BOTH':
         return [
           { label: getText('home_delivery'), value: 'HOME_DELIVERY' },
-          { label: getText('self_pickup'), value: 'STORE_PICKUP' },
+          { label: getText('store_pickup'), value: 'STORE_PICKUP' },
         ];
       case 'HOME_DELIVERY':
         return [{ label: getText('home_delivery'), value: 'HOME_DELIVERY' }];
 
       case 'STORE_PICKUP':
-        return [{ label: getText('self_pickup'), value: 'STORE_PICKUP' }];
+        return [{ label: getText('store_pickup'), value: 'STORE_PICKUP' }];
 
       default:
         return [];
@@ -1180,6 +1180,7 @@ export default function CheckoutView() {
                 <Typography variant="subtitle1"> {getText('shipping_method')}</Typography>
 
                 <RHFRadioGroup
+                  spacing={12}
                   row
                   defaultValue="HOME_DELIVERY"
                   name="payment.delivery_type"
@@ -1346,7 +1347,7 @@ export default function CheckoutView() {
                         sx={{
                           width: 'auto',
                           maxHeight: '50px',
-                          maxWidth: '400px',
+                          maxWidth: '280px',
                           mb: 3,
                         }}
                         required
@@ -1357,8 +1358,8 @@ export default function CheckoutView() {
                           <TextField
                             size="small"
                             {...params}
-                            label={getText('search_pickup_point')}
-                            placeholder={getText('search_pickup_point')}
+                            label={getText('pickup_location')}
+                            placeholder={getText('pickup_location')}
                             required
                             onChange={(e) => setPickupSearchText(e.target.value)}
                           />
@@ -1367,8 +1368,8 @@ export default function CheckoutView() {
                     )}
                   </Box>
                   {selectedPickup && (
-                    <Stack direction="row" gap={isMobile ? 2 : 20}>
-                      <Stack sx={{ width: '30%' }}>
+                    <Stack direction={isMobile?'column':"row"} justifyContent="space-between" gap={isMobile ? 2 : 20}>
+                      <Stack flex={3}>
                         <Typography variant="caption" color="#B50102">
                           {SelectedPickupTitle}
                         </Typography>
@@ -1395,7 +1396,7 @@ export default function CheckoutView() {
                         </a>
                       </Stack>
 
-                      <Stack sx={{ width: '50%' }}>
+                      <Stack flex={4}>
                         <Typography variant="caption" fontWeight={700}>
                           {getText('instructions')}
                         </Typography>
