@@ -417,7 +417,16 @@
   "delivery_charge_capital":"DELIVERY CHARGE",
   "delivery_charge_tax_capital":"DELIVERY CHARGE TAX",
   "net_amount_capital":"NET AMOUNT",
-  "preorder_now":"Preorder Now"
+  "preorder_now":"Preorder Now",
+  "preorder_with_an_advance_amount_of":"Preorder with an advance amount of",
+  "enquire_now":"Enquire Now",
+  "enquiry_form":"Enquiry Form",
+  "enter_the_following_details_and_our_team_will_respond_to_you_quickly":"Enter the following details and our team will respond to you quickly",
+  "submit":"Submit",
+  "by_submitting_i_agree_to":"By submitting, I agree to",
+  "explore_products":"Explore Products",
+  "your_enquiry_has_been_submitted_successfully": "Your enquiry has been submitted successfully",
+  "we_will_contact_you_soon": "We will contact you soon"
 
 
 

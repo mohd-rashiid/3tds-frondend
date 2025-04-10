@@ -485,6 +485,15 @@
 "delivery_charge_capital": "رسوم التوصيل",
 "delivery_charge_tax_capital": "ضريبة رسوم التوصيل",
 "net_amount_capital": "صافي المبلغ",
-"preorder_now": "اطلب مسبقًا الآن"
+"preorder_now": "اطلب مسبقًا الآن",
+"preorder_with_an_advance_amount_of": "اطلب مسبقًا بمبلغ مقدم قدره",
+"enquire_now": "استفسر الآن",
+ "enquiry_form": "نموذج الاستفسار",
+  "enter_the_following_details_and_our_team_will_respond_to_you_quickly": "أدخل التفاصيل التالية وسيرد عليك فريقنا بسرعة",
+  "submit": "إرسال",
+  "by_submitting_i_agree_to": "بإرسال، أوافق على",
+  "explore_products": "استكشاف المنتجات",
+  "your_enquiry_has_been_submitted_successfully": "تم إرسال استفسارك بنجاح",
+  "we_will_contact_you_soon": "سنتواصل معك قريبًا"
  
 }

@@ -7,6 +7,12 @@ $themeSecondary: #af291f;
     margin-top: 130px;
   }
 }
+.enquiry-popup{
+
+  .css-1s13gk4-MuiPaper-root-MuiDialog-paper {
+    max-width: 450px !important;
+  }
+}
 .invoice-pdf-table-cell .MuiTableCell-root {
   background-color: white;
   color: black;

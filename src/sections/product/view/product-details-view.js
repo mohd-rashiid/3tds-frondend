@@ -11,7 +11,6 @@ import Button from '@mui/material/Button';
 import BoltIcon from '@mui/icons-material/Bolt';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
-import UpdateIcon from '@mui/icons-material/Update';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import UpdateRoundedIcon from '@mui/icons-material/UpdateRounded';
 import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
@@ -68,6 +67,7 @@ import useHandleCart from 'src/sections/cart/hooks/useHandleCart';
 import ShippingLocation from 'src/sections/cart/shipping-location';
 
 import SocialShare from './social-share';
+import EnquiryDialog from './enquiryPopup';
 import ProductVariantItem from './product-variant-item';
 import ProductGroupWrapper from './product-group-wrapper';
 import IncrementorButton from '../common/incrementer-button';
@@ -89,9 +89,11 @@ export default function ProductShopDetailsView({ id: productName }) {
   const { currentLang } = useLocales();
   const { relatedProduct } = useSelector(getProductState);
   const { variantSummery } = useSelector(getProductDetailsSate);
+  const [openProfilePopup, setOpenProfilePopup] = useState(false);
 
   const product = useProductDetails(); // switch variant product and main product data
   const mainProductId = product?.is_variant ? product?.main_product?.uid : product?.uid;
+  // console.log('product>>>>>>>>>>>', product);
   // api call for product details
   useEffect(() => {
     if (productName) {
@@ -119,7 +121,7 @@ export default function ProductShopDetailsView({ id: productName }) {
 
   const productIsNotAvailable = product?.price <= 0 || !product?.is_active || product?.is_deleted;
   const productOrderType = product?.order_type;
-  console.log('productOrderType>>>>>>>', productOrderType);
+  // console.log('productOrderType>>>>>>>', productOrderType);
 
   const isOutOfStock = product?.stock <= 0;
   const isLowStock = product?.stock <= 5 && product?.stock !== 0;
@@ -476,6 +478,8 @@ export default function ProductShopDetailsView({ id: productName }) {
           buyLoading={buyLoading}
           productOrderType={productOrderType}
           productIsNotAvailable={productIsNotAvailable || isOutOfStock}
+          product={product}
+          setOpenProfilePopup={setOpenProfilePopup}
         />
       </Grid>
 
@@ -621,22 +625,26 @@ export default function ProductShopDetailsView({ id: productName }) {
                   ({getText('Inclusive_of_VAT')})
                 </Typography>
                 {product?.order_type === 'PREORDER' && (
-                    <Chip
-                      icon={<UpdateRoundedIcon style={{ color: '#1E8E3E' }} />}
-                      label={`Preorder with an advance amount of ${translateCurrencyText} ${currencyConversionPreOrderAdvanceAmount} only.`}
-                      size="small"
-                      style={{
-                        backgroundColor: '#E6F4EA',
-                        color: '#1E8E3E',
-                        fontWeight: 500,
-                        borderRadius: '3px',
-                        paddingRight:'6px',
-                        paddingLeft:'6px',
-                        marginTop: '6px',
-                        width: 'fit-content',
-                      }}
-                    />
-                   )} 
+                  <Chip
+                    icon={<UpdateRoundedIcon style={{ color: '#1E8E3E' }} />}
+                    label={` ${getText(
+                      'preorder_with_an_advance_amount_of'
+                    )} ${translateCurrencyText} ${currencyConversionPreOrderAdvanceAmount} ${getText(
+                      'only'
+                    )}.`}
+                    size="small"
+                    style={{
+                      backgroundColor: '#E6F4EA',
+                      color: '#1E8E3E',
+                      fontWeight: 500,
+                      borderRadius: '3px',
+                      paddingRight: '6px',
+                      paddingLeft: '6px',
+                      marginTop: '6px',
+                      width: 'fit-content',
+                    }}
+                  />
+                )}
                 {product?.is_free_delivery_product ? (
                   <Typography
                     mt={0.4}
@@ -898,6 +906,10 @@ export default function ProductShopDetailsView({ id: productName }) {
   }, [product?.uid]);
 
   return (
+   <>
+    {openProfilePopup && (
+      <EnquiryDialog setOpen={setOpenProfilePopup} open={openProfilePopup} />
+    )}
     <Container
       maxWidth={settings.themeStretch ? false : 'xl'}
       sx={{
@@ -918,6 +930,8 @@ export default function ProductShopDetailsView({ id: productName }) {
       {renderProductStickyEle}
       {renderProduct}
     </Container>
+    </>
+
   );
 }
 
@@ -961,12 +975,17 @@ function ProductBreadcrumb(product, getText, rtl) {
     </Stack>
   );
 }
+// const handleOpenProfilePopup = () => {
+//   setOpenProfilePopup(true);
+// };
 const ProductActionButtons = ({
   handleAddToCart,
   getText,
   buyLoading,
   productIsNotAvailable,
   productOrderType,
+  product,
+  setOpenProfilePopup
 }) => (
   <Stack
     direction="row"
@@ -976,75 +995,100 @@ const ProductActionButtons = ({
     justifyContent="space-between"
   >
     <Box width="150px" />
-    <Tooltip title={productIsNotAvailable ? 'Product not available' : ''}>
+    {/* <Tooltip title={productIsNotAvailable ? 'Product not available' : ''}> */}
+    <Tooltip
+      title={product?.type !== 'SPECIAL' && productIsNotAvailable ? 'Product not available' : ''}
+    >
       <Stack
         direction="row"
         spacing={2}
         width="100%"
         className="product-detail-action-button-group"
       >
-        {productOrderType === 'DIRECT' && (
-          <>
-            <Button
-              fullWidth
-              size="large"
-              color="inherit"
-              variant="outlined"
-              startIcon={<Iconify icon="solar:cart-plus-bold" width={24} />}
-              onClick={() => handleAddToCart()}
-              disabled={productIsNotAvailable}
-              sx={{
-                whiteSpace: 'nowrap',
-                backgroundColor: 'transparent',
-                '&:hover': { backgroundColor: '#e4e4e4' },
-                borderRadius: '8px',
-                border: `1px solid ${colors.themePrimary}`,
-                color: colors.themePrimary,
-              }}
-            >
-              {getText('add_to_cart')}
-            </Button>
-
-            <LoadingButton
-              fullWidth
-              size="large"
-              type="submit"
-              variant="contained"
-              disabled={productIsNotAvailable}
-              loading={buyLoading}
-              onClick={() => handleAddToCart('buy')}
-              startIcon={<BoltIcon />}
-              sx={{
-                backgroundColor: colors.themePrimary,
-                color: 'white',
-                '&:hover': { backgroundColor: colors.themePrimary },
-                borderRadius: '8px',
-              }}
-            >
-              {getText('buy_now')}
-            </LoadingButton>
-          </>
-        )}
-        {productOrderType === 'PREORDER' && (
-          <Button
+        {product?.type === 'SPECIAL' ? (
+          <LoadingButton
             fullWidth
             size="large"
-            color="inherit"
-            variant="outlined"
-            startIcon={<Iconify icon="solar:cart-plus-bold" width={24} />}
-            onClick={() => handleAddToCart()}
-            disabled={productIsNotAvailable}
+            type="submit"
+            variant="contained"
+            loading={buyLoading}
+            onClick={() => setOpenProfilePopup(true)}
+
             sx={{
-              whiteSpace: 'nowrap',
-              backgroundColor: 'transparent',
-              '&:hover': { backgroundColor: '#e4e4e4' },
+              backgroundColor: colors.themePrimary,
+              color: 'white',
+              '&:hover': { backgroundColor: colors.themePrimary },
               borderRadius: '8px',
-              border: `1px solid ${colors.themePrimary}`,
-              color: colors.themePrimary,
             }}
           >
-            {getText('preorder_now')}
-          </Button>
+            {getText('enquire_now')}
+          </LoadingButton>
+        ) : (
+          <>
+            {productOrderType === 'PREORDER' && (
+              <Button
+                fullWidth
+                size="large"
+                color="inherit"
+                variant="outlined"
+                startIcon={<Iconify icon="solar:cart-plus-bold" width={24} />}
+                onClick={() => handleAddToCart()}
+                disabled={productIsNotAvailable}
+                sx={{
+                  whiteSpace: 'nowrap',
+                  backgroundColor: 'transparent',
+                  '&:hover': { backgroundColor: '#e4e4e4' },
+                  borderRadius: '8px',
+                  border: `1px solid ${colors.themePrimary}`,
+                  color: colors.themePrimary,
+                }}
+              >
+                {getText('preorder_now')}
+              </Button>
+            )}
+            {productOrderType === 'DIRECT' && (
+              <>
+                <Button
+                  fullWidth
+                  size="large"
+                  color="inherit"
+                  variant="outlined"
+                  startIcon={<Iconify icon="solar:cart-plus-bold" width={24} />}
+                  onClick={() => handleAddToCart()}
+                  disabled={productIsNotAvailable}
+                  sx={{
+                    whiteSpace: 'nowrap',
+                    backgroundColor: 'transparent',
+                    '&:hover': { backgroundColor: '#e4e4e4' },
+                    borderRadius: '8px',
+                    border: `1px solid ${colors.themePrimary}`,
+                    color: colors.themePrimary,
+                  }}
+                >
+                  {getText('add_to_cart')}
+                </Button>
+
+                <LoadingButton
+                  fullWidth
+                  size="large"
+                  type="submit"
+                  variant="contained"
+                  disabled={productIsNotAvailable}
+                  loading={buyLoading}
+                  onClick={() => handleAddToCart('buy')}
+                  startIcon={<BoltIcon />}
+                  sx={{
+                    backgroundColor: colors.themePrimary,
+                    color: 'white',
+                    '&:hover': { backgroundColor: colors.themePrimary },
+                    borderRadius: '8px',
+                  }}
+                >
+                  {getText('buy_now')}
+                </LoadingButton>
+              </>
+            )}
+          </>
         )}
       </Stack>
     </Tooltip>
@@ -1057,6 +1101,8 @@ ProductActionButtons.propTypes = {
   buyLoading: PropTypes.any,
   productOrderType: PropTypes.any,
   productIsNotAvailable: PropTypes.bool,
+  product: PropTypes.any,
+  setOpenProfilePopup:PropTypes.any
 };
 
 const ProductBrands = ({ product }) => {
@@ -1085,6 +1131,7 @@ ProductBrands.propTypes = {
 
 function ProductSpecificationTable(product, getText, specifications) {
   return (
+
     <TableContainer component={Paper} sx={{ boxShadow: 'none' }}>
       <Table sx={{ borderCollapse: 'collapse' }}>
         <TableBody>

@@ -18,6 +18,8 @@ export default function RHFTextField({
   helperText,
   shrink,
   type,
+  multiline,
+  rows,
   ...other
 }) {
   const { control } = useFormContext();
@@ -46,6 +48,8 @@ export default function RHFTextField({
             shrink,
             required,
           }}
+          multiline={multiline}
+          rows={rows}
           {...other}
         />
       )}
@@ -60,4 +64,6 @@ RHFTextField.propTypes = {
   required: PropTypes.bool,
   size: PropTypes.string,
   shrink: PropTypes.bool,
+  multiline: PropTypes.bool,
+  rows: PropTypes.number,
 };

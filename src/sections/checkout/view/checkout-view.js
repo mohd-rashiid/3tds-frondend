@@ -1,8 +1,8 @@
 import * as Yup from 'yup';
 import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router';
-import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useForm, Controller } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
 import { useMemo, useState, Fragment, useEffect } from 'react';
 
@@ -417,7 +417,7 @@ export default function CheckoutView() {
   const handlePickupLocationChange = (event, newValue) => {
     setSelectedPickup(newValue);
   };
-  console.log('cordinates..............>>', selectedPickup?.location?.coordinates);
+  // console.log('cordinates..............>>', selectedPickup?.location?.coordinates);
   const pickupOptions = pickupLocations?.pickupLocations?.map((item) => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const label = useTranslatedText(item?.title);
@@ -792,7 +792,7 @@ export default function CheckoutView() {
         );
     }
   };
-
+console.log('deliveryOption', deliveryOption);
   const renderDeliveryOptions = () => {
     switch (deliveryOption) {
       case 'BOTH':
@@ -810,8 +810,35 @@ export default function CheckoutView() {
         return [];
     }
   };
+  // const { setValue } = useFormContext();
+
+  // useEffect(() => {
+  //   if (is_preorder_advance_needed === true) {
+  //     setValue('payment.method', 'ONLINE');
+  //   }
+  // }, [is_preorder_advance_needed]);
+  console.log(cart?.cart_items[0]?.product?.is_preorder_advance_needed)
 
   const renderPaymentOptions = () => {
+    // if (cart?.cart_items[0]?.product?.is_preorder_advance_needed === true) {
+    //   return (
+    //     <FormControlLabel
+    //       value="ONLINE"
+    //       control={<Radio />}
+    //       label={getText('online_payment')}
+    //     />
+    //   );
+    // }
+  
+    // if (cart?.cart_items[0]?.product?.is_preorder_advance_needed === false) {
+    //   return (
+    //     <FormControlLabel
+    //       value="COD"
+    //       control={<Radio />}
+    //       label={getText('cash_on_delivery')}
+    //     />
+    //   );
+    // }
     switch (paymentOption) {
       case 'BOTH':
         return (
@@ -833,7 +860,7 @@ export default function CheckoutView() {
         return (
           <FormControlLabel value="ONLINE" control={<Radio />} label={getText('online_payment')} />
         );
-
+      
       default:
         return null;
     }
