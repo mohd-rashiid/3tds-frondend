@@ -69,6 +69,7 @@ import ShippingLocation from 'src/sections/cart/shipping-location';
 import SocialShare from './social-share';
 import EnquiryDialog from './enquiryPopup';
 import ProductVariantItem from './product-variant-item';
+import EnquirySuccessModal from './enquiry-success-modal'
 import ProductGroupWrapper from './product-group-wrapper';
 import IncrementorButton from '../common/incrementer-button';
 import { product_label_layouts } from '../cards/product-card-one';
@@ -90,6 +91,7 @@ export default function ProductShopDetailsView({ id: productName }) {
   const { relatedProduct } = useSelector(getProductState);
   const { variantSummery } = useSelector(getProductDetailsSate);
   const [openProfilePopup, setOpenProfilePopup] = useState(false);
+  const [openEnquirySuccess, setOpenEnquirySuccess] = useState(false);
 
   const product = useProductDetails(); // switch variant product and main product data
   const mainProductId = product?.is_variant ? product?.main_product?.uid : product?.uid;
@@ -480,6 +482,7 @@ export default function ProductShopDetailsView({ id: productName }) {
           productIsNotAvailable={productIsNotAvailable || isOutOfStock}
           product={product}
           setOpenProfilePopup={setOpenProfilePopup}
+        
         />
       </Grid>
 
@@ -908,8 +911,14 @@ export default function ProductShopDetailsView({ id: productName }) {
   return (
    <>
     {openProfilePopup && (
-      <EnquiryDialog setOpen={setOpenProfilePopup} open={openProfilePopup} />
+      <EnquiryDialog setOpen={setOpenProfilePopup}setOpenEnquirySuccess={setOpenEnquirySuccess} openEnquirySuccess={openEnquirySuccess}open={openProfilePopup} />
     )}
+     {openEnquirySuccess && (
+            <EnquirySuccessModal
+              setOpen={setOpenEnquirySuccess}
+              open={openEnquirySuccess}
+            />
+          )}
     <Container
       maxWidth={settings.themeStretch ? false : 'xl'}
       sx={{
@@ -985,7 +994,8 @@ const ProductActionButtons = ({
   productIsNotAvailable,
   productOrderType,
   product,
-  setOpenProfilePopup
+  setOpenProfilePopup,
+ 
 }) => (
   <Stack
     direction="row"
@@ -1102,7 +1112,7 @@ ProductActionButtons.propTypes = {
   productOrderType: PropTypes.any,
   productIsNotAvailable: PropTypes.bool,
   product: PropTypes.any,
-  setOpenProfilePopup:PropTypes.any
+  setOpenProfilePopup:PropTypes.any,
 };
 
 const ProductBrands = ({ product }) => {

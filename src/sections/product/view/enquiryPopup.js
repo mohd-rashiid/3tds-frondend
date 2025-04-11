@@ -28,6 +28,7 @@ import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
 import { colors } from 'src/utils/colors';
 
+import { createEnquiry } from 'src/server/slice/enquirySlice';
 import { getProfileState } from 'src/server/selectors/selector';
 
 import Iconify from 'src/components/iconify';
@@ -35,21 +36,21 @@ import OspLink from 'src/components/link/osp-link';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import RHFPhoneField from 'src/components/hook-form/rhf-phone-input-new';
 
-import EnquirySuccessModal from './enquiry-success-modal'
 
 EnquiryDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
   isUpdate: PropTypes.object,
+  setOpenEnquirySuccess:PropTypes.any,
+  openEnquirySuccess: PropTypes.any,
 };
 
-export default function EnquiryDialog({ open, setOpen, isUpdate }) {
+export default function EnquiryDialog({ open, setOpen, isUpdate ,openEnquirySuccess,setOpenEnquirySuccess}) {
   // const theme = useTheme();
   // const router = useRouter();
   // const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { enqueueSnackbar } = useSnackbar();
     const product = useProductDetails(); 
-  const [openEnquirySuccess, setOpenEnquirySuccess] = useState(false);
 
   const { isMobile } = useScreenWidth();
   const paths = usePaths();
@@ -105,7 +106,7 @@ export default function EnquiryDialog({ open, setOpen, isUpdate }) {
         message: data?.message,
         phone: data?.phone,
         country_code: countryCode,
-        productId:product?.uid
+        product:product?.uid
       },
       setOpenEnquirySuccess,
       dispatch,
@@ -113,12 +114,12 @@ export default function EnquiryDialog({ open, setOpen, isUpdate }) {
       handleClear,
       enqueueSnackbar,
     };
-    setOpenEnquirySuccess(true);
+    // setOpenEnquirySuccess(true);
       // Optional: Add a delay before closing the main dialog
  
 
     console.log(Credentials);
-    // dispatch(createEnquiry(Credentials));
+    dispatch(createEnquiry(Credentials));
   });
   useEffect(() => {
     if (user?.country_code) {
@@ -211,12 +212,7 @@ export default function EnquiryDialog({ open, setOpen, isUpdate }) {
   );
   return (
     <div>
-        {openEnquirySuccess && (
-        <EnquirySuccessModal
-          setOpen={setOpenEnquirySuccess}
-          open={openEnquirySuccess}
-        />
-      )}
+       
       <Dialog
         // fullScreen={fullScreen/}
         open={open}
