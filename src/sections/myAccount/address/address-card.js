@@ -141,14 +141,14 @@ function AddressCard({ addressData = {}, addressOnly }) {
         </Typography>
       )}
 
-      <Typography variant="caption" color="#999" mt={2} mb={0.5}>
+      <Typography variant="caption" mt={2} mb={0.5}>
          
         {getText('contact_no')} :
       </Typography>
       {phone && country_code && (
         <Typography
           variant="body2"
-          sx={{ color: 'text.secondary', display: 'flex', alignItems: 'center', gap: 0.5 }}
+          sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}
         >
           {/* <LocalPhoneIcon fontSize="small" sx={{ height: '14px' }} /> */}+{country_code} {phone}
         </Typography>
@@ -157,7 +157,7 @@ function AddressCard({ addressData = {}, addressOnly }) {
       {whatsapp_number && (
         <Typography
           variant="body2"
-          sx={{ color: 'text.secondary', display: 'flex', alignItems: 'center', gap: 0.5 }}
+          sx={{  display: 'flex', alignItems: 'center', gap: 0.5 }}
         >
           <Iconify icon="basil:whatsapp-outline" sx={{ height: '14px' }} />+
           {whatsapp_number_country_code} {whatsapp_number}

@@ -1,8 +1,8 @@
 import * as Yup from 'yup';
 import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router';
-import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useForm, Controller } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
 import { useMemo, useState, Fragment, useEffect } from 'react';
 
@@ -182,6 +182,7 @@ export default function CheckoutView() {
   const [pickupSearchText, setPickupSearchText] = useState('');
   const [selectedPickup, setSelectedPickup] = useState('');
   const [billingAddress, setBillingAddress] = useState({});
+  const SelectedPickupTitle = useTranslatedText(selectedPickup?.title);
 
   const handleRemoveAddressPopup = (addressId) => {
     confirmRemoveAddress?.onTrue();
@@ -416,7 +417,7 @@ export default function CheckoutView() {
   const handlePickupLocationChange = (event, newValue) => {
     setSelectedPickup(newValue);
   };
-
+  // console.log('cordinates..............>>', selectedPickup?.location?.coordinates);
   const pickupOptions = pickupLocations?.pickupLocations?.map((item) => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const label = useTranslatedText(item?.title);
@@ -791,26 +792,53 @@ export default function CheckoutView() {
         );
     }
   };
-
+console.log('deliveryOption', deliveryOption);
   const renderDeliveryOptions = () => {
     switch (deliveryOption) {
       case 'BOTH':
         return [
           { label: getText('home_delivery'), value: 'HOME_DELIVERY' },
-          { label: getText('self_pickup'), value: 'STORE_PICKUP' },
+          { label: getText('store_pickup'), value: 'STORE_PICKUP' },
         ];
       case 'HOME_DELIVERY':
         return [{ label: getText('home_delivery'), value: 'HOME_DELIVERY' }];
 
       case 'STORE_PICKUP':
-        return [{ label: getText('self_pickup'), value: 'STORE_PICKUP' }];
+        return [{ label: getText('store_pickup'), value: 'STORE_PICKUP' }];
 
       default:
         return [];
     }
   };
+  // const { setValue } = useFormContext();
+
+  // useEffect(() => {
+  //   if (is_preorder_advance_needed === true) {
+  //     setValue('payment.method', 'ONLINE');
+  //   }
+  // }, [is_preorder_advance_needed]);
+  // console.log(cart?.cart_items[0]?.product?.is_preorder_advance_needed)
 
   const renderPaymentOptions = () => {
+    // if (cart?.cart_items[0]?.product?.is_preorder_advance_needed === true) {
+    //   return (
+    //     <FormControlLabel
+    //       value="ONLINE"
+    //       control={<Radio />}
+    //       label={getText('online_payment')}
+    //     />
+    //   );
+    // }
+  
+    // if (cart?.cart_items[0]?.product?.is_preorder_advance_needed === false) {
+    //   return (
+    //     <FormControlLabel
+    //       value="COD"
+    //       control={<Radio />}
+    //       label={getText('cash_on_delivery')}
+    //     />
+    //   );
+    // }
     switch (paymentOption) {
       case 'BOTH':
         return (
@@ -832,7 +860,7 @@ export default function CheckoutView() {
         return (
           <FormControlLabel value="ONLINE" control={<Radio />} label={getText('online_payment')} />
         );
-
+      
       default:
         return null;
     }
@@ -1179,6 +1207,7 @@ export default function CheckoutView() {
                 <Typography variant="subtitle1"> {getText('shipping_method')}</Typography>
 
                 <RHFRadioGroup
+                  spacing={12}
                   row
                   defaultValue="HOME_DELIVERY"
                   name="payment.delivery_type"
@@ -1333,37 +1362,78 @@ export default function CheckoutView() {
                   </FormControl>
                 </>
               ) : (
-                <Box sx={{ my: 3 }}>
-                  {pickupOptions && (
-                    <Autocomplete
-                      fullWidth
-                      size="small"
-                      options={pickupOptions}
-                      value={selectedPickup}
-                      onChange={handlePickupLocationChange}
-                      sx={{
-                        width: 'auto',
-                        maxHeight: '50px',
-                        maxWidth: '400px',
-                        mb: 3,
-                      }}
-                      required
-                      isOptionEqualToValue={(option, isEqualValue) =>
-                        option?.id === isEqualValue?.id
-                      }
-                      renderInput={(params) => (
-                        <TextField
-                          size="small"
-                          {...params}
-                          label={getText('search_pickup_point')}
-                          placeholder={getText('search_pickup_point')}
-                          required
-                          onChange={(e) => setPickupSearchText(e.target.value)}
-                        />
-                      )}
-                    />
+                <Stack sx={{ my: 3 }}>
+                  <Box>
+                    {pickupOptions && (
+                      <Autocomplete
+                        fullWidth
+                        size="small"
+                        options={pickupOptions}
+                        value={selectedPickup}
+                        onChange={handlePickupLocationChange}
+                        sx={{
+                          width: 'auto',
+                          maxHeight: '50px',
+                          maxWidth: '280px',
+                          mb: 3,
+                        }}
+                        required
+                        isOptionEqualToValue={(option, isEqualValue) =>
+                          option?.id === isEqualValue?.id
+                        }
+                        renderInput={(params) => (
+                          <TextField
+                            size="small"
+                            {...params}
+                            label={getText('pickup_location')}
+                            placeholder={getText('pickup_location')}
+                            required
+                            onChange={(e) => setPickupSearchText(e.target.value)}
+                          />
+                        )}
+                      />
+                    )}
+                  </Box>
+                  {selectedPickup && (
+                    <Stack direction={isMobile?'column':"row"} justifyContent="space-between" gap={isMobile ? 2 : 20}>
+                      <Stack flex={3}>
+                        <Typography variant="caption" color="#B50102">
+                          {SelectedPickupTitle}
+                        </Typography>
+                        <Typography variant="caption" mt={1}>
+                          {selectedPickup?.address},
+                        </Typography>
+                        <Typography variant="caption" mt={1}>
+                          {selectedPickup?.country_code} {selectedPickup?.phone}
+                        </Typography>
+
+                        <a
+                          href={`https://www.google.com/maps?q=${selectedPickup?.location?.coordinates[1]},${selectedPickup?.location?.coordinates[0]}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ textDecoration: 'none' }}
+                        >
+                          <Typography
+                            variant="caption"
+                            sx={{ textDecoration: 'underline', color: 'black' }}
+                            mt={2}
+                          >
+                            {getText('get_store_location')}
+                          </Typography>
+                        </a>
+                      </Stack>
+
+                      <Stack flex={4}>
+                        <Typography variant="caption" fontWeight={700}>
+                          {getText('instructions')}
+                        </Typography>
+                        <Typography variant="caption">
+                          {getText('pickup_instructions_text')}
+                        </Typography>
+                      </Stack>
+                    </Stack>
                   )}
-                </Box>
+                </Stack>
               )}
 
               <Stack direction="row" mt={4} alignItems="start" justifyContent="space-between">

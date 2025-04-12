@@ -1,0 +1,549 @@
+// eslint-disable-next-line import/no-extraneous-dependencies
+import moment from 'moment';
+import { React } from 'react';
+import PropTypes from 'prop-types';
+
+import {
+  Box,
+  Stack,
+  Table,
+  Divider,
+  TableRow,
+  TableBody,
+  TableCell,
+  TableHead,
+  CardMedia,
+  Typography,
+} from '@mui/material';
+
+import useLocalizedText from 'src/hooks/useLocalizedText';
+
+import logo from 'src/assets/images/invoice -logo.png';
+import { table } from 'src/theme/overrides/components/table';
+
+import TextMaxLine from 'src/components/text-max-line';
+
+function SingleViewPDFDownload({ data, componentRef }) {
+  // console.log(data);
+  const getText = useLocalizedText();
+
+  const handleOrderStatus = () => {
+    switch (data?.order_status) {
+      case 'PENDING':
+        return {
+          color: 'warning',
+          label: 'Pending',
+        };
+      case 'PROCESSING':
+        return {
+          color: 'primary',
+          label: 'Processing',
+        };
+      case 'PICKUP_SCHEDULED':
+        return {
+          color: 'info',
+          label: 'Pickup Scheduled',
+        };
+      case 'SHIPPED':
+        return {
+          color: 'info',
+          label: 'Shipped',
+        };
+      case 'DELIVERED':
+        return {
+          color: 'info',
+          label: 'Delivered',
+        };
+      case 'CANCELLED':
+        return {
+          color: 'error',
+          label: 'Cancelled',
+        };
+      case 'CANCEL_INITIATED':
+        return {
+          color: 'error',
+          label: 'Cancel Initiated',
+        };
+      case 'RETURNED':
+        return {
+          color: 'error',
+          label: 'Returned',
+        };
+      case 'RETURN_INITIATED':
+        return {
+          color: 'error',
+          label: 'Return Initiated',
+        };
+      default:
+        return {
+          color: 'default',
+          label: '',
+        };
+    }
+  };
+
+  return (
+    // <Container
+    //   sx={{
+    //     minWidth: '595px',
+    //   }}
+    // >
+    <Stack ref={componentRef} px={10}>
+      <Stack direction="row" alignItems="center" justifyContent="center" py={5}>
+        <CardMedia
+          component="img"
+          src={logo}
+          sx={{
+            height: '100px',
+            width: 'auto',
+            objectFit: 'contain',
+          }}
+        />
+      </Stack>
+      <Divider color="#d3d3d3" />
+      <Stack py={2} direction="row" alignItems="center" justifyContent="center">
+        <Typography
+          variant="h3"
+          color="black"
+          lineHeight={2}
+          sx={{
+            fontFamily: 'KoHo, sans-serif',
+          }}
+        >
+           {getText('order_summary_capital')}
+          {/* ORDER SUMMARY */}
+        </Typography>
+      </Stack>
+      <Divider color="#E2E2E2" />
+      <Stack direction="row" alignItems="flex-start" spacing={4} py={3}>
+        <Box sx={{ flex: 1, p: 2 }}>
+          <Typography variant="h5" sx={{ fontWeight: 'bold', marginBottom: '25px' }}>
+            {/* Sold By : */}
+            {getText('sold_by')} :
+
+          </Typography>
+          <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
+            {/* Bulldex Stores */}
+            {getText('buildex_stores')} :
+
+          </Typography>
+          <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
+            {/* PO Box : 1869, PC 112, Muscat, */}
+            {getText('po_box_:_1869,_pc_112,_muscat')} 
+
+          </Typography>
+          <Typography variant="body2" color="#000000">
+            {/* Sultanate of Oman */}
+            {getText('Sultanate_of_oman')} :
+
+          </Typography>
+        </Box>
+        <Divider
+          orientation="vertical"
+          flexItem
+          sx={{
+            margin: '0 16px',
+            border: '1.5px dashed rgba(151, 151, 151, 1)',
+          }}
+        />
+        <Box sx={{ flex: 1, p: 2 }}>
+          <Typography variant="h5" sx={{ fontWeight: 'bold', marginBottom: '25px' }}>
+            {/* Billing Address : */}
+            {getText('billing_address')} :
+
+          </Typography>
+          {data?.is_billing_same_as_shipping === true ? (
+            <>
+              <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
+                {data?.shipping_address?.name}
+              </Typography>
+              <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
+                {[
+                  data?.shipping_address?.district?.title?.english,
+                  data?.shipping_address?.state?.title?.english,
+                ]
+                  .filter(Boolean)
+                  .join(', ')}
+              </Typography>
+              <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
+                {data?.shipping_address?.address}
+              </Typography>
+              <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
+                {[data?.shipping_address?.address_line_1, data?.shipping_address?.address_line_2]
+                  .filter(Boolean)
+                  .join(', ')}
+              </Typography>
+              x
+              <Typography variant="body2" color="#000000">
+                {data?.shipping_address?.phone &&
+                  `Phone: ${
+                    data?.shipping_address?.country_code
+                      ? `${data?.shipping_address?.country_code} `
+                      : ''
+                  }${data?.shipping_address?.phone}`}
+              </Typography>
+            </>
+          ) : (
+            <>
+              <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
+                {data?.billing_address?.name}
+              </Typography>
+              <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
+                {data?.billing_address?.address},
+              </Typography>
+              <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
+                {[
+                  data?.billing_address?.country?.title?.english,
+                  data?.billing_address?.state?.title?.english,
+                  data?.billing_address?.district?.title?.english,
+                ]
+                  .filter(Boolean)
+                  .join(', ')}
+              </Typography>
+              <Typography variant="body2" color="#000000">
+              {getText('phone')} :
+              {/* Phone:  */}
+              +{data?.billing_address?.country_code} {data?.billing_address?.phone}{' '}
+              </Typography>
+            </>
+          )}
+        </Box>
+        <Divider
+          orientation="vertical"
+          flexItem
+          sx={{
+            border: '1.5px dashed rgba(151, 151, 151, 1)',
+            margin: '0 16px',
+          }}
+        />
+        <Box sx={{ flex: 1, p: 2 }}>
+          <Typography variant="h5" sx={{ fontWeight: 'bold', marginBottom: '25px' }}>
+            {/* Shipping Address : */}
+            {getText('shipping_address')} :
+
+          </Typography>
+          <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
+            {data?.shipping_address?.name}
+          </Typography>
+          <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
+            {[
+              data?.shipping_address?.district?.title?.english,
+              data?.shipping_address?.state?.title?.english,
+            ]
+              .filter(Boolean)
+              .join(', ')}
+          </Typography>
+          <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
+            {data?.shipping_address?.address}
+          </Typography>
+
+          <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
+            {[data?.shipping_address?.address_line_1, data?.shipping_address?.address_line_2]
+              .filter(Boolean)
+              .join(', ')}
+          </Typography>
+          <Typography variant="body2" color="#000000">
+            {data?.shipping_address?.phone &&
+              `Phone: ${
+                data?.shipping_address?.country_code
+                  ? `${data?.shipping_address?.country_code} `
+                  : ''
+              }${data?.shipping_address?.phone}`}
+          </Typography>
+        </Box>
+      </Stack>
+      <Stack>
+        <Divider color="#E2E2E2" />
+      </Stack>
+      <Stack>
+        <Typography py={3} variant="h5">
+          {/* ORDER DETAILS : */}
+          {getText('order_details_capital')} :
+
+        </Typography>
+        <Stack direction="row" alignItems="start" justifyContent="space-between">
+          <Box>
+            <Stack>
+              <Typography variant="body2" color="text.secondary">
+                {/* ORDER NO */}
+                {getText('order_no_capital')} :
+
+              </Typography>
+              <Typography variant="body2" color="text.primary">
+                {data?.order_id}
+              </Typography>
+            </Stack>
+            <Stack pt={3}>
+              <Typography variant="body2" color="text.secondary">
+                {/* PAYMENT METHOD */}
+                {getText('payment_method_capital')} :
+
+              </Typography>
+              <Typography variant="body2" color="text.primary">
+                {data?.payment_type}
+              </Typography>
+            </Stack>
+          </Box>
+          <Box>
+            <Stack>
+              <Typography variant="body2" color="text.secondary">
+                {/* ORDER DATE */}
+                {getText('order_date_capital')} :
+
+              </Typography>
+              <Typography variant="body2" color="text.primary">
+                {moment(data?.createdAt).format('DD/MM/YYYY')}
+              </Typography>
+            </Stack>
+            <Stack pt={3}>
+              <Typography variant="body2" color="text.secondary">
+                {/* PAYMENT STATUS */}
+                {getText('payment_status_capital')} :
+
+              </Typography>
+              <Typography variant="body2" color="text.primary">
+                {handleOrderStatus()?.label}
+              </Typography>
+            </Stack>
+          </Box>
+
+          <Box>
+            <Stack>
+              <Typography variant="body2" color="text.secondary">
+                {/* DELIVERY TYPE */}
+                {getText('delivery_type_capital')} :
+
+              </Typography>
+              <Typography variant="body2" color="text.primary">
+                {data?.delivery_type === 'HOME_DELIVERY' ? 'Home Delivery' : 'Pickup'}
+              </Typography>
+            </Stack>
+          </Box>
+        </Stack>
+      </Stack>
+      <Stack pt={4} className="order-invoice-table">
+        <Table size={table.dense ? 'small' : 'medium'}>
+          <TableHead className='invoice-pdf-table-head' 
+          
+            style={{
+              backgroundColor: 'transparent',
+              borderTop: '1px solid #E2E2E2',
+              borderBottom: '1px solid #E2E2E2',
+            }}
+          >
+            <TableRow className='invoice-pdf-table-cell'>
+            <TableCell className='invoice-pdf-table-head'  color="rgba(0, 0, 0, 1)">
+            {getText('s_no')}           
+                {/* S.NO. */}
+            </TableCell>
+              <TableCell className='invoice-pdf-table-head' >
+                {/* PRODUCT NAME */}
+                {getText('product_name_capital')}           
+
+                </TableCell>
+              <TableCell className='invoice-pdf-table-head' >
+              {getText('qty_capital')}           
+
+                {/* QTY */}
+                </TableCell>
+              <TableCell className='invoice-pdf-table-head'  align="center">
+                {/* UNIT PRICE */}
+                {getText('unit_price_capital')}           
+
+                </TableCell>
+              <TableCell className='invoice-pdf-table-head' >
+              {getText('discount_capital')}           
+
+                {/* DISCOUNT */}
+                </TableCell>
+              <TableCell className='invoice-pdf-table-head'  align="center">
+                {/* GROSS AMOUNT */}
+                {getText('gross_amount_capital')}           
+
+                </TableCell>
+              <TableCell className='invoice-pdf-table-head'  textAlign="center" align="center">
+                {/* TAX AMOUNT */}
+                {getText('tax_amount_capital')}           
+
+              </TableCell>
+              <TableCell  className='invoice-pdf-table-head'  textAlign="center" align="center">
+                {/* TOTAL AMOUNT */}
+                {getText('total_amount_capital')}           
+
+              </TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {data?.order_items?.map((item, key) => (
+              <TableRow
+                key={key}
+                sx={{
+                  borderBottom: '1px solid #E2E2E2',
+                }}
+              >
+                <TableCell
+                  sx={{
+                    width: 15,
+                  }}
+                >
+                  {key + 1}
+                </TableCell>
+                <TableCell>
+                  <TextMaxLine line={2} sx={{ maxWidth: 350, minWidth: 200, textAlign: 'start' }}>
+                    <Typography
+                      sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                    >
+                      {item?.product?.name?.english}
+                    </Typography>
+                  </TextMaxLine>
+                </TableCell>
+                <TableCell align="center">
+                  {' '}
+                  <Typography
+                    sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                  >
+                    {item?.quantity || '--'}
+                  </Typography>
+                </TableCell>
+                <TableCell align="center">
+                  <Typography
+                    sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                  >
+                    {item?.product_price ? `OMR ${item.product_price.toFixed(3)}` : '--'}
+                  </Typography>
+                </TableCell>
+
+                <TableCell align="center">
+                  <Typography
+                    sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                  >
+                    {item?.product_price_discount
+                      ? `OMR ${item.product_price_discount.toFixed(3)}`
+                      : '--'}
+                  </Typography>
+                </TableCell>
+                <TableCell align="center">
+                  <Typography
+                    sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                  >
+                    {item?.product_item_price ? `OMR ${item.product_item_price?.toFixed(3)}` : '--'}
+                  </Typography>
+                </TableCell>
+                <TableCell align="center">
+                  <Typography
+                    sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                  >
+                    {item?.tax_amount ? `OMR ${item.tax_amount?.toFixed(3)}` : '--'}
+                  </Typography>
+                </TableCell>
+                <TableCell align="center">
+                  <Typography
+                    sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                  >
+                    {item?.product_item_price
+                      ? `OMR ${item.total_amount || item?.product_item_price?.toFixed(3)}`
+                      : '--'}
+                  </Typography>
+                </TableCell>
+                <Divider
+                  sx={{
+                    width: '100%',
+                    border: '2px',
+                  }}
+                  color="#E2E2E2"
+                />
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </Stack>
+      <Stack
+        direction="row"
+        alignItems="center"
+        justifyContent="flex-end"
+        sx={{ width: '100%' }}
+        pt={3}
+      >
+          <Stack direction="row" justifyContent="space-between" spacing={10} width='fit-content'>
+            {/* Left Column - Labels */}
+            <Stack spacing={1} sx={{ textAlign: 'right' }}>
+              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+                {/* TOTAL DISCOUNT */}
+                {getText('total_discount_capital')}
+              </Typography>
+              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+                {/* TOTAL TAX AMOUNT */}
+                {getText('total_tax_amount_capital')}
+
+              </Typography>
+              <Typography
+                variant="body2"
+                sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
+              >
+                {/* SUB TOTAL */}
+                {getText('sub_total_capital')}
+
+              </Typography>
+              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+                {/* DELIVERY CHARGE */}
+                {getText('delivery_charge_capital')}
+
+              </Typography>
+              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+                {/* DELIVERY CHARGE TAX */}
+                {getText('delivery_charge_tax_capital')}
+
+              </Typography>
+              <Typography
+                variant="h4"
+                sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
+              >
+                {/* NET AMOUNT */}
+                {getText('net_amount_capital')}
+
+              </Typography>
+            </Stack>
+
+            {/* Right Column - Values */}
+            <Stack spacing={1} sx={{ textAlign: 'right' }}>
+              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+                {data?.total_discount ? `OMR ${data.total_discount}` : '--'}
+              </Typography>
+              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+                {data?.total_products_tax_amount ? `OMR ${data.total_products_tax_amount}` : '--'}
+              </Typography>
+              <Typography
+                variant="body2"
+                sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
+              >
+                {data?.total_products_amount ? `OMR ${data.total_products_amount.toFixed(3)}` : '--'}
+              </Typography>
+              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+                {data?.total_shipping_price ? `OMR ${data.total_shipping_price}` : '--'}
+              </Typography>
+              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+                {data?.shipping_price_tax_amount ? `OMR ${data.shipping_price_tax_amount}` : '--'}
+              </Typography>
+              <Typography
+                variant="h4"
+                sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
+              >
+                {data?.total_price ? `OMR ${data.total_price.toFixed(3)}` : '--'}
+              </Typography>
+            </Stack>
+          </Stack>
+      </Stack>
+      <Stack mt={1}>
+        <Divider color="#E2E2E2" />
+      </Stack>
+    </Stack>
+    // </Container>
+  );
+}
+
+export default SingleViewPDFDownload;
+
+SingleViewPDFDownload.propTypes = {
+  data: PropTypes.object,
+  componentRef: PropTypes.any,
+};

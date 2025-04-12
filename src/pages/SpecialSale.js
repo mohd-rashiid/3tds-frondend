@@ -15,19 +15,21 @@ export default function SpecialSalePage() {
     <>
       <MetaHead
         canonical={canonicalUrl}
-        title="Deals"
-        description="Browse and shop a wide variety of top brands available on Buildex. Get the best deals on quality products!"
+        title="Hot Deals & Discounts in Oman – Top Offers, Sales & Promo Codes"
+        description="Shop the best online deals in Oman! Get top discounts and exclusive offers on electronics, home appliances, and more. Limited-time sales with fast delivery across Oman!"
         keywords=""
         openGraph={{
-          title: 'Deals',
-          description: 'Browse top brands and find the best deals on quality products at Buildex.',
+          title: 'Hot Deals',
+          description:
+            'Shop the best online deals in Oman! Get top discounts and exclusive offers on electronics, home appliances, and more. Limited-time sales with fast delivery across Oman!',
           image: {
             url: saleBanner,
           },
         }}
         twitter={{
-          title: 'Deals',
-          description: 'Browse top brands and find the best deals on quality products at Buildex.',
+          title: 'Hot Deals',
+          description:
+            'Shop the best online deals in Oman! Get top discounts and exclusive offers on electronics, home appliances, and more. Limited-time sales with fast delivery across Oman!',
           image: {
             url: saleBanner,
           },

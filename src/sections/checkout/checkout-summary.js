@@ -40,7 +40,6 @@ export default function CheckoutSummary({ notShowShipping }) {
 
   const { cart } = useSelector(getCartState);
   const { bulkLoading, localState } = useSelector(getOrderState);
-
   const {
     total_price,
     // items_price,
