@@ -792,7 +792,6 @@ export default function CheckoutView() {
         );
     }
   };
-console.log('deliveryOption', deliveryOption);
   const renderDeliveryOptions = () => {
     switch (deliveryOption) {
       case 'BOTH':
@@ -810,45 +809,35 @@ console.log('deliveryOption', deliveryOption);
         return [];
     }
   };
-  // const { setValue } = useFormContext();
 
-  // useEffect(() => {
-  //   if (is_preorder_advance_needed === true) {
-  //     setValue('payment.method', 'ONLINE');
-  //   }
-  // }, [is_preorder_advance_needed]);
-  // console.log(cart?.cart_items[0]?.product?.is_preorder_advance_needed)
+  const cartItem = cart?.cart_items?.length ? cart?.cart_items[0] : null;
 
   const renderPaymentOptions = () => {
-    // if (cart?.cart_items[0]?.product?.is_preorder_advance_needed === true) {
-    //   return (
-    //     <FormControlLabel
-    //       value="ONLINE"
-    //       control={<Radio />}
-    //       label={getText('online_payment')}
-    //     />
-    //   );
-    // }
-  
-    // if (cart?.cart_items[0]?.product?.is_preorder_advance_needed === false) {
-    //   return (
-    //     <FormControlLabel
-    //       value="COD"
-    //       control={<Radio />}
-    //       label={getText('cash_on_delivery')}
-    //     />
-    //   );
-    // }
     switch (paymentOption) {
       case 'BOTH':
         return (
           <>
-            <FormControlLabel
-              value="ONLINE"
-              control={<Radio />}
-              label={getText('online_payment')}
-            />
-            <FormControlLabel value="COD" control={<Radio />} label={getText('cash_on_delivery')} />
+            {cartItem?.product?.order_type === 'PREORDER' &&
+            cartItem?.product?.is_preorder_advance_needed === true ? (
+              <FormControlLabel
+                value="ONLINE"
+                control={<Radio />}
+                label={getText('online_payment')}
+              />
+            ) : (
+              <>
+                <FormControlLabel
+                  value="ONLINE"
+                  control={<Radio />}
+                  label={getText('online_payment')}
+                />
+                <FormControlLabel
+                  value="COD"
+                  control={<Radio />}
+                  label={getText('cash_on_delivery')}
+                />
+              </>
+            )}
           </>
         );
       case 'COD':
@@ -860,7 +849,7 @@ console.log('deliveryOption', deliveryOption);
         return (
           <FormControlLabel value="ONLINE" control={<Radio />} label={getText('online_payment')} />
         );
-      
+
       default:
         return null;
     }
@@ -1395,7 +1384,11 @@ console.log('deliveryOption', deliveryOption);
                     )}
                   </Box>
                   {selectedPickup && (
-                    <Stack direction={isMobile?'column':"row"} justifyContent="space-between" gap={isMobile ? 2 : 20}>
+                    <Stack
+                      direction={isMobile ? 'column' : 'row'}
+                      justifyContent="space-between"
+                      gap={isMobile ? 2 : 20}
+                    >
                       <Stack flex={3}>
                         <Typography variant="caption" color="#B50102">
                           {SelectedPickupTitle}

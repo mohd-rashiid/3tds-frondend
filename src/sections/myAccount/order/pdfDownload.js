@@ -110,7 +110,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
             fontFamily: 'KoHo, sans-serif',
           }}
         >
-           {getText('order_summary_capital')}
+          {getText('order_summary_capital')}
           {/* ORDER SUMMARY */}
         </Typography>
       </Stack>
@@ -120,22 +120,18 @@ function SingleViewPDFDownload({ data, componentRef }) {
           <Typography variant="h5" sx={{ fontWeight: 'bold', marginBottom: '25px' }}>
             {/* Sold By : */}
             {getText('sold_by')} :
-
           </Typography>
           <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
             {/* Bulldex Stores */}
             {getText('buildex_stores')} :
-
           </Typography>
           <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
             {/* PO Box : 1869, PC 112, Muscat, */}
-            {getText('po_box_:_1869,_pc_112,_muscat')} 
-
+            {getText('po_box_:_1869,_pc_112,_muscat')}
           </Typography>
           <Typography variant="body2" color="#000000">
             {/* Sultanate of Oman */}
             {getText('Sultanate_of_oman')} :
-
           </Typography>
         </Box>
         <Divider
@@ -150,7 +146,6 @@ function SingleViewPDFDownload({ data, componentRef }) {
           <Typography variant="h5" sx={{ fontWeight: 'bold', marginBottom: '25px' }}>
             {/* Billing Address : */}
             {getText('billing_address')} :
-
           </Typography>
           {data?.is_billing_same_as_shipping === true ? (
             <>
@@ -201,9 +196,8 @@ function SingleViewPDFDownload({ data, componentRef }) {
                   .join(', ')}
               </Typography>
               <Typography variant="body2" color="#000000">
-              {getText('phone')} :
-              {/* Phone:  */}
-              +{data?.billing_address?.country_code} {data?.billing_address?.phone}{' '}
+                {getText('phone')} :{/* Phone:  */}+{data?.billing_address?.country_code}{' '}
+                {data?.billing_address?.phone}{' '}
               </Typography>
             </>
           )}
@@ -220,7 +214,6 @@ function SingleViewPDFDownload({ data, componentRef }) {
           <Typography variant="h5" sx={{ fontWeight: 'bold', marginBottom: '25px' }}>
             {/* Shipping Address : */}
             {getText('shipping_address')} :
-
           </Typography>
           <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
             {data?.shipping_address?.name}
@@ -259,7 +252,6 @@ function SingleViewPDFDownload({ data, componentRef }) {
         <Typography py={3} variant="h5">
           {/* ORDER DETAILS : */}
           {getText('order_details_capital')} :
-
         </Typography>
         <Stack direction="row" alignItems="start" justifyContent="space-between">
           <Box>
@@ -267,7 +259,6 @@ function SingleViewPDFDownload({ data, componentRef }) {
               <Typography variant="body2" color="text.secondary">
                 {/* ORDER NO */}
                 {getText('order_no_capital')} :
-
               </Typography>
               <Typography variant="body2" color="text.primary">
                 {data?.order_id}
@@ -277,7 +268,6 @@ function SingleViewPDFDownload({ data, componentRef }) {
               <Typography variant="body2" color="text.secondary">
                 {/* PAYMENT METHOD */}
                 {getText('payment_method_capital')} :
-
               </Typography>
               <Typography variant="body2" color="text.primary">
                 {data?.payment_type}
@@ -289,7 +279,6 @@ function SingleViewPDFDownload({ data, componentRef }) {
               <Typography variant="body2" color="text.secondary">
                 {/* ORDER DATE */}
                 {getText('order_date_capital')} :
-
               </Typography>
               <Typography variant="body2" color="text.primary">
                 {moment(data?.createdAt).format('DD/MM/YYYY')}
@@ -299,7 +288,6 @@ function SingleViewPDFDownload({ data, componentRef }) {
               <Typography variant="body2" color="text.secondary">
                 {/* PAYMENT STATUS */}
                 {getText('payment_status_capital')} :
-
               </Typography>
               <Typography variant="body2" color="text.primary">
                 {handleOrderStatus()?.label}
@@ -312,7 +300,6 @@ function SingleViewPDFDownload({ data, componentRef }) {
               <Typography variant="body2" color="text.secondary">
                 {/* DELIVERY TYPE */}
                 {getText('delivery_type_capital')} :
-
               </Typography>
               <Typography variant="body2" color="text.primary">
                 {data?.delivery_type === 'HOME_DELIVERY' ? 'Home Delivery' : 'Pickup'}
@@ -323,53 +310,48 @@ function SingleViewPDFDownload({ data, componentRef }) {
       </Stack>
       <Stack pt={4} className="order-invoice-table">
         <Table size={table.dense ? 'small' : 'medium'}>
-          <TableHead className='invoice-pdf-table-head' 
-          
+          <TableHead
+            className="invoice-pdf-table-head"
             style={{
               backgroundColor: 'transparent',
               borderTop: '1px solid #E2E2E2',
               borderBottom: '1px solid #E2E2E2',
             }}
           >
-            <TableRow className='invoice-pdf-table-cell'>
-            <TableCell className='invoice-pdf-table-head'  color="rgba(0, 0, 0, 1)">
-            {getText('s_no')}           
+            <TableRow className="invoice-pdf-table-cell">
+              <TableCell className="invoice-pdf-table-head" color="rgba(0, 0, 0, 1)">
+                {getText('s_no')}
                 {/* S.NO. */}
-            </TableCell>
-              <TableCell className='invoice-pdf-table-head' >
+              </TableCell>
+              <TableCell className="invoice-pdf-table-head">
                 {/* PRODUCT NAME */}
-                {getText('product_name_capital')}           
-
-                </TableCell>
-              <TableCell className='invoice-pdf-table-head' >
-              {getText('qty_capital')}           
+                {getText('product_name_capital')}
+              </TableCell>
+              <TableCell className="invoice-pdf-table-head">
+                {getText('qty_capital')}
 
                 {/* QTY */}
-                </TableCell>
-              <TableCell className='invoice-pdf-table-head'  align="center">
+              </TableCell>
+              <TableCell className="invoice-pdf-table-head" align="center">
                 {/* UNIT PRICE */}
-                {getText('unit_price_capital')}           
-
-                </TableCell>
-              <TableCell className='invoice-pdf-table-head' >
-              {getText('discount_capital')}           
+                {getText('unit_price_capital')}
+              </TableCell>
+              <TableCell className="invoice-pdf-table-head">
+                {getText('discount_capital')}
 
                 {/* DISCOUNT */}
-                </TableCell>
-              <TableCell className='invoice-pdf-table-head'  align="center">
-                {/* GROSS AMOUNT */}
-                {getText('gross_amount_capital')}           
-
-                </TableCell>
-              <TableCell className='invoice-pdf-table-head'  textAlign="center" align="center">
-                {/* TAX AMOUNT */}
-                {getText('tax_amount_capital')}           
-
               </TableCell>
-              <TableCell  className='invoice-pdf-table-head'  textAlign="center" align="center">
+              <TableCell className="invoice-pdf-table-head" align="center">
+                {/* GROSS AMOUNT */}
+                {getText('gross_amount_capital')}
+              </TableCell>
+              <TableCell className="invoice-pdf-table-head" textAlign="center" align="center">
+                {/* TAX AMOUNT */}
+                {getText('tax_amount_capital')}
+              </TableCell>
+              <TableCell className="invoice-pdf-table-head" textAlign="center" align="center">
                 {/* TOTAL AMOUNT */}
-                {getText('total_amount_capital')}           
-
+                {getText('total_amount_capital')}
               </TableCell>
             </TableRow>
           </TableHead>
@@ -464,74 +446,69 @@ function SingleViewPDFDownload({ data, componentRef }) {
         sx={{ width: '100%' }}
         pt={3}
       >
-          <Stack direction="row" justifyContent="space-between" spacing={10} width='fit-content'>
-            {/* Left Column - Labels */}
-            <Stack spacing={1} sx={{ textAlign: 'right' }}>
-              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
-                {/* TOTAL DISCOUNT */}
-                {getText('total_discount_capital')}
-              </Typography>
-              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
-                {/* TOTAL TAX AMOUNT */}
-                {getText('total_tax_amount_capital')}
-
-              </Typography>
-              <Typography
-                variant="body2"
-                sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
-              >
-                {/* SUB TOTAL */}
-                {getText('sub_total_capital')}
-
-              </Typography>
-              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
-                {/* DELIVERY CHARGE */}
-                {getText('delivery_charge_capital')}
-
-              </Typography>
-              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
-                {/* DELIVERY CHARGE TAX */}
-                {getText('delivery_charge_tax_capital')}
-
-              </Typography>
-              <Typography
-                variant="h4"
-                sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
-              >
-                {/* NET AMOUNT */}
-                {getText('net_amount_capital')}
-
-              </Typography>
-            </Stack>
-
-            {/* Right Column - Values */}
-            <Stack spacing={1} sx={{ textAlign: 'right' }}>
-              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
-                {data?.total_discount ? `OMR ${data.total_discount}` : '--'}
-              </Typography>
-              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
-                {data?.total_products_tax_amount ? `OMR ${data.total_products_tax_amount}` : '--'}
-              </Typography>
-              <Typography
-                variant="body2"
-                sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
-              >
-                {data?.total_products_amount ? `OMR ${data.total_products_amount.toFixed(3)}` : '--'}
-              </Typography>
-              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
-                {data?.total_shipping_price ? `OMR ${data.total_shipping_price}` : '--'}
-              </Typography>
-              <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
-                {data?.shipping_price_tax_amount ? `OMR ${data.shipping_price_tax_amount}` : '--'}
-              </Typography>
-              <Typography
-                variant="h4"
-                sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
-              >
-                {data?.total_price ? `OMR ${data.total_price.toFixed(3)}` : '--'}
-              </Typography>
-            </Stack>
+        <Stack direction="row" justifyContent="space-between" spacing={10} width="fit-content">
+          {/* Left Column - Labels */}
+          <Stack spacing={1} sx={{ textAlign: 'right' }}>
+            <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+              {/* TOTAL DISCOUNT */}
+              {getText('total_discount_capital')}
+            </Typography>
+            <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+              {/* TOTAL TAX AMOUNT */}
+              {getText('total_tax_amount_capital')}
+            </Typography>
+            <Typography
+              variant="body2"
+              sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
+            >
+              {/* SUB TOTAL */}
+              {getText('sub_total_capital')}
+            </Typography>
+            <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+              {/* DELIVERY CHARGE */}
+              {getText('delivery_charge_capital')}
+            </Typography>
+            <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+              {/* DELIVERY CHARGE TAX */}
+              {getText('delivery_charge_tax_capital')}
+            </Typography>
+            <Typography
+              variant="h4"
+              sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
+            >
+              {/* NET AMOUNT */}
+              {getText('net_amount_capital')}
+            </Typography>
           </Stack>
+
+          {/* Right Column - Values */}
+          <Stack spacing={1} sx={{ textAlign: 'right' }}>
+            <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+              {data?.total_discount ? `OMR ${data.total_discount}` : '--'}
+            </Typography>
+            <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+              {data?.total_products_tax_amount ? `OMR ${data.total_products_tax_amount}` : '--'}
+            </Typography>
+            <Typography
+              variant="body2"
+              sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
+            >
+              {data?.total_products_amount ? `OMR ${data.total_products_amount.toFixed(3)}` : '--'}
+            </Typography>
+            <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+              {data?.total_shipping_price ? `OMR ${data.total_shipping_price}` : '--'}
+            </Typography>
+            <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+              {data?.shipping_price_tax_amount ? `OMR ${data.shipping_price_tax_amount}` : '--'}
+            </Typography>
+            <Typography
+              variant="h4"
+              sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
+            >
+              {data?.total_price ? `OMR ${data.total_price.toFixed(3)}` : '--'}
+            </Typography>
+          </Stack>
+        </Stack>
       </Stack>
       <Stack mt={1}>
         <Divider color="#E2E2E2" />
