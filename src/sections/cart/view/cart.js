@@ -7,9 +7,10 @@ import { Box, Stack } from '@mui/system';
 import { LoadingButton } from '@mui/lab';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Unstable_Grid2';
+import InfoIcon from '@mui/icons-material/Info';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
-import { Divider, Container, IconButton, LinearProgress } from '@mui/material';
+import {  Divider, Container, IconButton, LinearProgress } from '@mui/material';
 
 import { usePaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
@@ -66,7 +67,32 @@ export default function CartView() {
 
   const cartItems = cart?.cart_items || [];
   const cartEmpty = !cartItems?.length;
+  // console.log('cartItems', cartItems);
+  const preOrderCount = cartItems.filter((item) => item?.product?.order_type === 'PREORDER').length;
+  const directCount = cartItems.filter((item) => item?.product?.order_type === 'DIRECT').length;
+  // console.log('preOrderCount', preOrderCount);
 
+  const totalItems = cartItems.length;
+  let disableButtonDueToPreOrder = false;
+  let disableMessage = '';
+
+  // Case 1: Mixed types
+
+  if (preOrderCount > 0 && directCount > 0) {
+    disableButtonDueToPreOrder = true;
+    disableMessage =
+      'Your order contains both pre-order and regular items. Please remove either the pre-order items or the regular items to proceed.';
+  }
+  // Case 2: Multiple PRE-ORDER items
+  else if (preOrderCount > 1) {
+    disableButtonDueToPreOrder = true;
+    disableMessage = 'Only one pre-order item can be purchased at a time.';
+  }
+  const isButtonDisabled = cartEmpty || disableButtonDueToPreOrder;
+
+  // Disable if more than one item and at least one is PRE-ORDER,
+  // or more than one PRE-ORDER item
+  const disableDueToPreOrder = (totalItems > 1 && preOrderCount > 0) || preOrderCount > 1;
   const handleScreenWidth = () => {
     if (screenWidth < 600) {
       return 0;
@@ -159,14 +185,36 @@ export default function CartView() {
 
           <Grid xs={12} md={4}>
             {!isSmallDevice && <CartSummary priceDetails={cart} />}
+            {disableDueToPreOrder && (
+              <Stack
+                direction="row"
+                spacing={1}
+                alignItems="center"
+                sx={{
+                  my: 2,
 
+                  p: 1.5,
+                  border: '1px solid',
+                  borderColor: 'primary.main',
+                  borderRadius: 2,
+                  backgroundColor: '#f0f4ff',
+                  maxWidth: 500,
+                }}
+              >
+                <InfoIcon color="primary" sx={{ mt: '2px' }} />
+                <Typography variant="body2" color="primary">
+                  {disableMessage}
+                </Typography>
+              </Stack>
+            )}
             <OspLink href={!cartEmpty ? paths.private.checkout : ''}>
               <LoadingButton
                 fullWidth
                 variant="contained"
                 size="large"
                 type="submit"
-                disabled={cartEmpty}
+                // disabled={cartEmpty}
+                disabled={isButtonDisabled}
                 sx={isSmallDevice ? checkoutButtonMobileStyles : checkoutButtonWebStyles}
                 loading={checkoutButtonLoading?.value}
                 onClick={() => checkoutButtonLoading?.onTrue()}
@@ -174,6 +222,7 @@ export default function CartView() {
                 {getText('Proceed_to_Buy')}
               </LoadingButton>
             </OspLink>
+          
           </Grid>
 
           {products?.products?.length >= 0 && (

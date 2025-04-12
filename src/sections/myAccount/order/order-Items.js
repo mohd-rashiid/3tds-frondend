@@ -31,7 +31,7 @@ export default function MyAccountOrderItems({ orderItems, orderId, orderData }) 
     { id: 'price', label: `${getText('Unit_Price')}` },
     { id: 'discount', label: `${getText('Discount')}` },
     { id: 'sub_total', label: `${getText('gross_Amt.')}` },
-    { id: 'sub_total', label: `${getText('tax')}` },
+    { id: 'sub_total', label: `${getText('tax_amt.')}` },
 
     // { id: 'delivery_fee', label: `${getText('delivery_fee')}` },
     // { id: 'tax', label: `${getText('tax')}` },

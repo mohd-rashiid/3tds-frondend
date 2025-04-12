@@ -510,19 +510,19 @@ function SingleViewPDFDownload({ data, componentRef }) {
                 {data?.total_discount ? `OMR ${data.total_discount}` : '--'}
               </Typography>
               <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
-                {data?.tax_value ? `OMR ${data.tax_value}` : '--'}
+                {data?.total_products_tax_amount ? `OMR ${data.total_products_tax_amount}` : '--'}
               </Typography>
               <Typography
                 variant="body2"
                 sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
               >
-                {data?.total_price ? `OMR ${data.total_price.toFixed(3)}` : '--'}
+                {data?.total_products_amount ? `OMR ${data.total_products_amount.toFixed(3)}` : '--'}
               </Typography>
               <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
                 {data?.total_shipping_price ? `OMR ${data.total_shipping_price}` : '--'}
               </Typography>
               <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
-                {data?.total_shipping_price_tax ? `OMR ${data.total_shipping_price_tax}` : '--'}
+                {data?.shipping_price_tax_amount ? `OMR ${data.shipping_price_tax_amount}` : '--'}
               </Typography>
               <Typography
                 variant="h4"

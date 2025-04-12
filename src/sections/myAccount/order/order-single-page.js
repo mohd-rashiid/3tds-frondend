@@ -74,8 +74,8 @@ export default function OrderSinglePage() {
     orderSingleView?.total_coupon_discount
   );
   const currencyConvertedTotalDiscount = useCurrencyConversion(orderSingleView?.total_discount);
-  const currencyConvertedTotalTaxAmount = useCurrencyConversion(orderSingleView?.total_tax_amount);
-  const currencyConvertedSubTotal = useCurrencyConversion(orderSingleView?.items_price);
+  const currencyConvertedTotalTaxAmount = useCurrencyConversion(orderSingleView?.total_products_tax_amount);
+  const currencyConvertedSubTotal = useCurrencyConversion(orderSingleView?.total_products_amount);
   const currencyConvertedDeliveryCharge = useCurrencyConversion(
     orderSingleView?.total_shipping_price
   );
@@ -170,6 +170,7 @@ export default function OrderSinglePage() {
     pdf.save(`${orderSingleView?.order_id}.pdf`);
     setNewLoading(false);
   };
+  console.log('orderSingleView',orderSingleView)
   return (
     <>
       <div style={{ position: 'absolute', left: '-9999px', top: '-9999px' }}>

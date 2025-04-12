@@ -817,7 +817,7 @@ console.log('deliveryOption', deliveryOption);
   //     setValue('payment.method', 'ONLINE');
   //   }
   // }, [is_preorder_advance_needed]);
-  console.log(cart?.cart_items[0]?.product?.is_preorder_advance_needed)
+  // console.log(cart?.cart_items[0]?.product?.is_preorder_advance_needed)
 
   const renderPaymentOptions = () => {
     // if (cart?.cart_items[0]?.product?.is_preorder_advance_needed === true) {
