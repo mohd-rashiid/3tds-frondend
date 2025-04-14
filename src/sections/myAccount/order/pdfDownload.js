@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 // eslint-disable-next-line import/no-extraneous-dependencies
 import moment from 'moment';
 import { React } from 'react';
@@ -9,7 +10,6 @@ import {
   Table,
   Divider,
   TableRow,
-  TableBody,
   TableCell,
   TableHead,
   CardMedia,
@@ -21,11 +21,12 @@ import useLocalizedText from 'src/hooks/useLocalizedText';
 import logo from 'src/assets/images/invoice -logo.png';
 import { table } from 'src/theme/overrides/components/table';
 
-import TextMaxLine from 'src/components/text-max-line';
+import MyAccountOrderProductPdf from './my-account-order-pdf';
 
 function SingleViewPDFDownload({ data, componentRef }) {
   // console.log(data);
   const getText = useLocalizedText();
+
 
   const handleOrderStatus = () => {
     switch (data?.order_status) {
@@ -123,7 +124,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
           </Typography>
           <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
             {/* Bulldex Stores */}
-            {getText('buildex_stores')} :
+            {getText('buildex_stores')} 
           </Typography>
           <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
             {/* PO Box : 1869, PC 112, Muscat, */}
@@ -131,7 +132,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
           </Typography>
           <Typography variant="body2" color="#000000">
             {/* Sultanate of Oman */}
-            {getText('Sultanate_of_oman')} :
+            {getText('Sultanate_of_oman')} 
           </Typography>
         </Box>
         <Divider
@@ -168,7 +169,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
                   .filter(Boolean)
                   .join(', ')}
               </Typography>
-              x
+              
               <Typography variant="body2" color="#000000">
                 {data?.shipping_address?.phone &&
                   `Phone: ${
@@ -258,7 +259,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
             <Stack>
               <Typography variant="body2" color="text.secondary">
                 {/* ORDER NO */}
-                {getText('order_no_capital')} :
+                {getText('order_no_capital')} 
               </Typography>
               <Typography variant="body2" color="text.primary">
                 {data?.order_id}
@@ -267,7 +268,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
             <Stack pt={3}>
               <Typography variant="body2" color="text.secondary">
                 {/* PAYMENT METHOD */}
-                {getText('payment_method_capital')} :
+                {getText('payment_method_capital')} 
               </Typography>
               <Typography variant="body2" color="text.primary">
                 {data?.payment_type}
@@ -278,7 +279,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
             <Stack>
               <Typography variant="body2" color="text.secondary">
                 {/* ORDER DATE */}
-                {getText('order_date_capital')} :
+                {getText('order_date_capital')} 
               </Typography>
               <Typography variant="body2" color="text.primary">
                 {moment(data?.createdAt).format('DD/MM/YYYY')}
@@ -287,7 +288,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
             <Stack pt={3}>
               <Typography variant="body2" color="text.secondary">
                 {/* PAYMENT STATUS */}
-                {getText('payment_status_capital')} :
+                {getText('payment_status_capital')} 
               </Typography>
               <Typography variant="body2" color="text.primary">
                 {handleOrderStatus()?.label}
@@ -299,7 +300,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
             <Stack>
               <Typography variant="body2" color="text.secondary">
                 {/* DELIVERY TYPE */}
-                {getText('delivery_type_capital')} :
+                {getText('delivery_type_capital')} 
               </Typography>
               <Typography variant="body2" color="text.primary">
                 {data?.delivery_type === 'HOME_DELIVERY' ? 'Home Delivery' : 'Pickup'}
@@ -320,123 +321,156 @@ function SingleViewPDFDownload({ data, componentRef }) {
           >
             <TableRow className="invoice-pdf-table-cell">
               <TableCell className="invoice-pdf-table-head" color="rgba(0, 0, 0, 1)">
-                {getText('s_no')}
-                {/* S.NO. */}
+                {/* {getText('s_no')} */}
+                S.NO.
+              </TableCell>
+              <TableCell className="invoice-pdf-table-head" sx={{ minWidth: 150 }}>
+                PRODUCT NAME
+                {/* {getText('product_name_capital')} */}
               </TableCell>
               <TableCell className="invoice-pdf-table-head">
-                {/* PRODUCT NAME */}
-                {getText('product_name_capital')}
+                {/* {getText('qty_capital')} */}
+                QTY
+              </TableCell>
+              <TableCell className="invoice-pdf-table-head" align="center" sx={{ minWidth: 120 }}>
+                UNIT PRICE
+                {/* {getText('unit_price_capital')} */}
               </TableCell>
               <TableCell className="invoice-pdf-table-head">
-                {getText('qty_capital')}
-
-                {/* QTY */}
+                {/* {getText('discount_capital')} */}
+                DISCOUNT
               </TableCell>
               <TableCell className="invoice-pdf-table-head" align="center">
-                {/* UNIT PRICE */}
-                {getText('unit_price_capital')}
+                GROSS AMOUNT
+                {/* {getText('gross_amount_capital')} */}
               </TableCell>
-              <TableCell className="invoice-pdf-table-head">
-                {getText('discount_capital')}
-
-                {/* DISCOUNT */}
-              </TableCell>
-              <TableCell className="invoice-pdf-table-head" align="center">
-                {/* GROSS AMOUNT */}
-                {getText('gross_amount_capital')}
-              </TableCell>
-              <TableCell className="invoice-pdf-table-head" textAlign="center" align="center">
-                {/* TAX AMOUNT */}
-                {getText('tax_amount_capital')}
+              <TableCell
+                className="invoice-pdf-table-head"
+                textAlign="center"
+                align="center"
+                sx={{ minWidth: 100 }}
+              >
+                TAX AMOUNT
+                {/* {getText('tax_amount_capital')} */}
               </TableCell>
               <TableCell className="invoice-pdf-table-head" textAlign="center" align="center">
-                {/* TOTAL AMOUNT */}
-                {getText('total_amount_capital')}
+                TOTAL AMOUNT
+                {/* {getText('total_amount_capital')} */}
               </TableCell>
             </TableRow>
           </TableHead>
-          <TableBody>
-            {data?.order_items?.map((item, key) => (
-              <TableRow
-                key={key}
-                sx={{
-                  borderBottom: '1px solid #E2E2E2',
-                }}
-              >
-                <TableCell
+          {/* <TableBody>
+            {data?.order_items?.map((item, key) => {
+              const currencyConvertedUnitPrice = useCurrencyConversion(item?.product_unit_price);
+              const currencyConvertedTotalOfferDiscount = useCurrencyConversion(
+                data?.product_price_discount
+              );
+              const currencyConvertedTotalGrossPrice = useCurrencyConversion(
+                data?.product_gross_amount
+              );
+              const currencyConvertedProductItemPrice = useCurrencyConversion(
+                data?.product_total_amount
+              );
+              const currencyConvertedTotalProductTaxAmount = useCurrencyConversion(
+                data?.product_tax_amount
+              );
+
+              return (
+                <TableRow
+                  key={key}
                   sx={{
-                    width: 15,
+                    borderBottom: '1px solid #E2E2E2',
                   }}
                 >
-                  {key + 1}
-                </TableCell>
-                <TableCell>
-                  <TextMaxLine line={2} sx={{ maxWidth: 350, minWidth: 200, textAlign: 'start' }}>
+                  <TableCell
+                    sx={{
+                      width: 15,
+                    }}
+                  >
+                    {key + 1}
+                  </TableCell>
+                  <TableCell>
+                    <TextMaxLine line={2} sx={{ maxWidth: 200, minWidth: 200, textAlign: 'start' }}>
+                      <Typography
+                        sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                      >
+                        {item?.product?.name?.english}
+                      </Typography>
+                    </TextMaxLine>
+                  </TableCell>
+                  <TableCell align="center">
+                    {' '}
                     <Typography
                       sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
                     >
-                      {item?.product?.name?.english}
+                      {item?.quantity || '--'}
                     </Typography>
-                  </TextMaxLine>
-                </TableCell>
-                <TableCell align="center">
-                  {' '}
-                  <Typography
-                    sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
-                  >
-                    {item?.quantity || '--'}
-                  </Typography>
-                </TableCell>
-                <TableCell align="center">
-                  <Typography
-                    sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
-                  >
-                    {item?.product_price ? `OMR ${item.product_price.toFixed(3)}` : '--'}
-                  </Typography>
-                </TableCell>
+                  </TableCell>
+                  <TableCell align="center">
+                    <Typography
+                      sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                    >
+                      {item?.product_unit_price
+                        ? `${translateCurrencyText} ${currencyConvertedUnitPrice}`
+                        : '--'}
+                    </Typography>
+                  </TableCell>
 
-                <TableCell align="center">
-                  <Typography
-                    sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
-                  >
-                    {item?.product_price_discount
-                      ? `OMR ${item.product_price_discount.toFixed(3)}`
-                      : '--'}
-                  </Typography>
-                </TableCell>
-                <TableCell align="center">
-                  <Typography
-                    sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
-                  >
-                    {item?.product_item_price ? `OMR ${item.product_item_price?.toFixed(3)}` : '--'}
-                  </Typography>
-                </TableCell>
-                <TableCell align="center">
-                  <Typography
-                    sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
-                  >
-                    {item?.tax_amount ? `OMR ${item.tax_amount?.toFixed(3)}` : '--'}
-                  </Typography>
-                </TableCell>
-                <TableCell align="center">
-                  <Typography
-                    sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
-                  >
-                    {item?.product_item_price
-                      ? `OMR ${item.total_amount || item?.product_item_price?.toFixed(3)}`
-                      : '--'}
-                  </Typography>
-                </TableCell>
-                <Divider
-                  sx={{
-                    width: '100%',
-                    border: '2px',
-                  }}
-                  color="#E2E2E2"
-                />
-              </TableRow>
-            ))}
-          </TableBody>
+                  <TableCell align="center">
+                    <Typography
+                      sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                    >
+                      {item?.product_price_discount
+                        ? `OMR ${item.product_price_discount.toFixed(3)}`
+                        : '--'}
+                    </Typography>
+                  </TableCell>
+                  <TableCell align="center">
+                    <Typography
+                      sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                    >
+                      {item?.product_item_price
+                        ? `OMR ${item.product_item_price?.toFixed(3)}`
+                        : '--'}
+                    </Typography>
+                  </TableCell>
+                  <TableCell align="center">
+                    <Typography
+                      sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                    >
+                      {item?.product_tax_amount
+                        ? `OMR ${item.product_tax_amount?.toFixed(3)}`
+                        : '--'}
+                    </Typography>
+                  </TableCell>
+                  <TableCell align="center">
+                    <Typography
+                      sx={{ fontSize: '14px', fontWeight: '400', color: 'rgba(0, 0, 0, 1)' }}
+                    >
+                      {item?.product_item_price
+                        ? `OMR ${item.total_amount || item?.product_item_price?.toFixed(3)}`
+                        : '--'}
+                    </Typography>
+                  </TableCell>
+                  <Divider
+                    sx={{
+                      width: '100%',
+                      border: '2px',
+                    }}
+                    color="#E2E2E2"
+                  />
+                </TableRow>
+              );
+            })}
+          </TableBody> */}
+          {/* {data?.order_items?.map((row, key) => (
+            console.log(key)
+            <MyAccountOrderProductPdf key={key} row={row}  />
+          ))} */}
+          {data?.order_items?.map((row, key) => {
+            console.log('key', key);
+            return <MyAccountOrderProductPdf index={key} row={row} />;
+          })}
         </Table>
       </Stack>
       <Stack
