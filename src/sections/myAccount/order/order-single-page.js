@@ -105,7 +105,7 @@ export default function OrderSinglePage() {
   })();
 
   const shippingAddress = orderSingleView?.shipping_address || {};
-  const billingAddress = orderSingleView?.shipping_address || {};
+  const billingAddress = orderSingleView?.billing_address || {};
   const currentStatus = orderSingleView?.order_status;
 
   const handleUpdateOrderStatus = (order_status) => {
@@ -452,7 +452,7 @@ export default function OrderSinglePage() {
               </Typography>
 
               <Typography component="span" variant="body2">
-                {getText('shipping_method')}&nbsp;:
+                {getText('delivery_type')}&nbsp;:
                 <Typography ml={1} component="span" variant="body2" display="inline">
                   {deliveryType}{' '}
                 </Typography>
@@ -507,7 +507,7 @@ export default function OrderSinglePage() {
                   </Stack>
                 )}
               </Stack>
-              {orderSingleView?.ORDER_DELIVERY_TYPE === 'STORE_PICKUP' && (
+              {orderSingleView?.delivery_type === 'STORE_PICKUP' && (
                 <Stack flex={5} direction="column" alignItems="flex-start" gap={1}>
                   <Stack sx={{ width: isMobile ? '70px' : 'auto' }}>
                     <Typography component="span" variant="body2" sx={{ fontWeight: 700 }}>
@@ -569,7 +569,7 @@ export default function OrderSinglePage() {
                         {getText('coupon_discount')}
                       </Box>{' '}
                       <Box component="span" sx={{ color: '#118cea' }}>
-                        {orderSingleView?.coupon_code}
+                       #{orderSingleView?.coupon_code}
                       </Box>{' '}
                     </Typography>
                     <Typography variant="body2" sx={{ py: 0, color: 'rgba(34, 197, 94, 1)' }}>
@@ -578,6 +578,8 @@ export default function OrderSinglePage() {
                     </Typography>
                   </Stack>
                 )}
+                {currencyConvertedTotalDiscount>0 &&(
+                  
                 <Stack direction="row" justifyContent="space-between">
                   <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(34, 197, 94, 1)' }}>
                     {getText('total_discount')}
@@ -586,6 +588,7 @@ export default function OrderSinglePage() {
                     - {translateCurrencyText} {currencyConvertedTotalDiscount}
                   </Typography>
                 </Stack>
+                )}
                 {orderSingleView?.total_tax_amount && (
                   <Stack direction="row" justifyContent="space-between">
                     <Typography variant="body2" sx={{ py: 0.5 }}>

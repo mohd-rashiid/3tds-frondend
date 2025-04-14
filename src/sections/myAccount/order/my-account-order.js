@@ -206,7 +206,7 @@ export default function MyAccountOrderProduct({ row, onView, orderId }) {
           </TableCell>
           <TableCell sx={{ color: 'green' }}>
             {currencyConvertedTotalOfferDiscount > 0 ? (
-              <>- {currencyConvertedTotalOfferDiscount}</>
+              <> {currencyConvertedTotalOfferDiscount}</>
             ) : (
               '---'
             )}{' '}
@@ -218,7 +218,7 @@ export default function MyAccountOrderProduct({ row, onView, orderId }) {
           <TableCell sx={{ color: '#1C252E' }}>
 
           {currencyConvertedTotalProductTaxAmount > 0 ? (
-              <>- {currencyConvertedTotalProductTaxAmount}</>
+              <> {currencyConvertedTotalProductTaxAmount}</>
             ) : (
               '---'
             )}{' '}
