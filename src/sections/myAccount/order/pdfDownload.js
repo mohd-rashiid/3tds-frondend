@@ -17,16 +17,21 @@ import {
 } from '@mui/material';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
+import useTranslatedText from 'src/hooks/useTranslatedText';
+import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 
 import logo from 'src/assets/images/invoice -logo.png';
 import { table } from 'src/theme/overrides/components/table';
+import { useCurrency } from 'src/providers/CurrencyProvider';
 
 import MyAccountOrderProductPdf from './my-account-order-pdf';
 
 function SingleViewPDFDownload({ data, componentRef }) {
   // console.log(data);
   const getText = useLocalizedText();
+  const { currency } = useCurrency();
 
+  const translateCurrencyText = useTranslatedText(currency?.title);
 
   const handleOrderStatus = () => {
     switch (data?.order_status) {
@@ -82,6 +87,12 @@ function SingleViewPDFDownload({ data, componentRef }) {
         };
     }
   };
+  const currencyConvertedTotalDiscount= useCurrencyConversion(data?.total_discount);
+  const currencyConvertedTotalProductsTaxAmount= useCurrencyConversion(data?.total_products_tax_amount);
+  const currencyConvertedTotalProductAmount = useCurrencyConversion(data?.total_products_amount);
+  const currencyConvertedTotalShippingPrice= useCurrencyConversion(data?.total_shipping_price);
+  const currencyConvertedShippingPriceTaxAmount = useCurrencyConversion(data?.shipping_price_tax_amount);
+  const currencyConvertedTotalProductTaxAmount = useCurrencyConversion(data?.total_price);
 
   return (
     // <Container
@@ -467,10 +478,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
             console.log(key)
             <MyAccountOrderProductPdf key={key} row={row}  />
           ))} */}
-          {data?.order_items?.map((row, key) => {
-            console.log('key', key);
-            return <MyAccountOrderProductPdf index={key} row={row} />;
-          })}
+          {data?.order_items?.map((row, key) => <MyAccountOrderProductPdf index={key} row={row} />)}
         </Table>
       </Stack>
       <Stack
@@ -518,28 +526,65 @@ function SingleViewPDFDownload({ data, componentRef }) {
           {/* Right Column - Values */}
           <Stack spacing={1} sx={{ textAlign: 'right' }}>
             <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
-              {data?.total_discount ? `OMR ${data.total_discount}` : '--'}
+              {/* {data?.total_discount ? `OMR ${data.total_discount}` : '--'} */}
+                  {data?.total_discount ? 
+                          <Box display="inline-flex" gap={.5}>
+                          <span>{translateCurrencyText}</span>
+                          <span>{currencyConvertedTotalDiscount}</span>
+                        </Box>
+                          : '--'}
             </Typography>
             <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
-              {data?.total_products_tax_amount ? `OMR ${data.total_products_tax_amount}` : '--'}
+            {data?.total_products_tax_amount ? 
+                          <Box display="inline-flex" gap={.5}>
+                          <span>{translateCurrencyText}</span>
+                          <span>{currencyConvertedTotalProductsTaxAmount}</span>
+                        </Box>
+                          : '--'}
+              {/* {data?.total_products_tax_amount ? `OMR ${data.total_products_tax_amount}` : '--'} */}
             </Typography>
             <Typography
               variant="body2"
               sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
             >
-              {data?.total_products_amount ? `OMR ${data.total_products_amount.toFixed(3)}` : '--'}
+            {data?.total_products_amount ? 
+                          <Box display="inline-flex" gap={.5}>
+                          <span>{translateCurrencyText}</span>
+                          <span>{currencyConvertedTotalProductAmount}</span>
+                        </Box>
+                          : '--'}
+              {/* {data?.total_products_amount ? `OMR ${data.total_products_amount.toFixed(3)}` : '--'} */}
             </Typography>
             <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
-              {data?.total_shipping_price ? `OMR ${data.total_shipping_price}` : '--'}
+             
+            {data?.total_shipping_price ? 
+                          <Box display="inline-flex" gap={.5}>
+                          <span>{translateCurrencyText}</span>
+                          <span>{currencyConvertedTotalShippingPrice}</span>
+                        </Box>
+                          : '--'}
+              {/* {data?.total_shipping_price ? `OMR ${data.total_shipping_price}` : '--'} */}
             </Typography>
             <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
-              {data?.shipping_price_tax_amount ? `OMR ${data.shipping_price_tax_amount}` : '--'}
+            {data?.shipping_price_tax_amount ? 
+                          <Box display="inline-flex" gap={.5}>
+                          <span>{translateCurrencyText}</span>
+                          <span>{currencyConvertedShippingPriceTaxAmount}</span>
+                        </Box>
+                          : '--'}
+              {/* {data?.shipping_price_tax_amount ? `OMR ${data.shipping_price_tax_amount}` : '--'} */}
             </Typography>
             <Typography
               variant="h4"
               sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
             >
-              {data?.total_price ? `OMR ${data.total_price.toFixed(3)}` : '--'}
+                {data?.total_price ? 
+                          <Box display="inline-flex" gap={.5}>
+                          <span>{translateCurrencyText}</span>
+                          <span>{currencyConvertedTotalProductTaxAmount}</span>
+                        </Box>
+                          : '--'}
+              {/* {data?.total_price ? `OMR ${data.total_price.toFixed(3)}` : '--'} */}
             </Typography>
           </Stack>
         </Stack>
