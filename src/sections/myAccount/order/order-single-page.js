@@ -578,6 +578,8 @@ export default function OrderSinglePage() {
                     </Typography>
                   </Stack>
                 )}
+                {currencyConvertedTotalDiscount>0 &&(
+                  
                 <Stack direction="row" justifyContent="space-between">
                   <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(34, 197, 94, 1)' }}>
                     {getText('total_discount')}
@@ -586,6 +588,7 @@ export default function OrderSinglePage() {
                     - {translateCurrencyText} {currencyConvertedTotalDiscount}
                   </Typography>
                 </Stack>
+                )}
                 {orderSingleView?.total_tax_amount && (
                   <Stack direction="row" justifyContent="space-between">
                     <Typography variant="body2" sx={{ py: 0.5 }}>

@@ -627,7 +627,7 @@ export default function ProductShopDetailsView({ id: productName }) {
                 <Typography variant="caption" sx={{ fontStyle: 'italic' }}>
                   ({getText('Inclusive_of_VAT')})
                 </Typography>
-                {product?.order_type === 'PREORDER' && (
+                {product?.is_preorder_advance_needed === true && product?.preorder_advance_amount>0 && (
                   <Chip
                     icon={<UpdateRoundedIcon style={{ color: '#1E8E3E' }} />}
                     label={` ${getText(
@@ -1041,16 +1041,21 @@ const ProductActionButtons = ({
                 size="large"
                 color="inherit"
                 variant="outlined"
-                startIcon={<Iconify icon="solar:cart-plus-bold" width={24} />}
                 onClick={() => handleAddToCart()}
                 disabled={productIsNotAvailable}
+                // sx={{
+                //   whiteSpace: 'nowrap',
+                //   backgroundColor: 'transparent',
+                //   '&:hover': { backgroundColor: '#e4e4e4' },
+                //   borderRadius: '8px',
+                //   border: `1px solid ${colors.themePrimary}`,
+                //   color: colors.themePrimary,
+                // }}
                 sx={{
-                  whiteSpace: 'nowrap',
-                  backgroundColor: 'transparent',
-                  '&:hover': { backgroundColor: '#e4e4e4' },
+                  backgroundColor: colors.themePrimary,
+                  color: 'white',
+                  '&:hover': { backgroundColor: colors.themePrimary },
                   borderRadius: '8px',
-                  border: `1px solid ${colors.themePrimary}`,
-                  color: colors.themePrimary,
                 }}
               >
                 {getText('preorder_now')}
