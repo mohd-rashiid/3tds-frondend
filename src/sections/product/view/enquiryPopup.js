@@ -134,7 +134,7 @@ export default function EnquiryDialog({ open, setOpen, isUpdate ,openEnquirySucc
         </Grid>
 
         <Grid xs={12} md={12} item>
-          <Stack>
+          <Stack mb={1}>
             <Box>
               <RHFPhoneField
                 name="phone"
