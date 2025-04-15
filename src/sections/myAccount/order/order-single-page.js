@@ -520,7 +520,6 @@ export default function OrderSinglePage() {
                           {orderSingleView?.pickup_location?.address}
                         </Typography>
                       )}
-
                     </Stack>
                   )}
                 </Stack>
@@ -601,9 +600,11 @@ export default function OrderSinglePage() {
                       <Box component="span" sx={{ color: 'rgba(34, 197, 94, 1)' }}>
                         {getText('coupon_discount')}
                       </Box>{' '}
-                      <Box component="span" sx={{ color: '#118cea' }}>
-                        #{orderSingleView?.coupon_code}
-                      </Box>{' '}
+                      {orderSingleView?.coupon_code && (
+                        <Box component="span" sx={{ color: '#118cea' }}>
+                          #{orderSingleView.coupon_code}
+                        </Box>
+                      )}
                     </Typography>
                     <Typography variant="body2" sx={{ py: 0, color: 'rgba(34, 197, 94, 1)' }}>
                       - {translateCurrencyText}
