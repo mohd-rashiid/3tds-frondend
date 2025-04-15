@@ -106,6 +106,8 @@ export default function OrderSinglePage() {
 
   const shippingAddress = orderSingleView?.shipping_address || {};
   const billingAddress = orderSingleView?.billing_address || {};
+  const pickupAddress = orderSingleView?.billing_address || {};
+
   const currentStatus = orderSingleView?.order_status;
 
   const handleUpdateOrderStatus = (order_status) => {
@@ -173,6 +175,10 @@ export default function OrderSinglePage() {
     setNewLoading(false);
   };
   console.log('orderSingleView', orderSingleView);
+  const translatePickupLocationTitle = useTranslatedText(
+    orderSingleView?.pickup_location?.title || {}
+  );
+
   return (
     <>
       <div style={{ position: 'absolute', left: '-9999px', top: '-9999px' }}>
@@ -494,19 +500,46 @@ export default function OrderSinglePage() {
               mb={isMobile ? 3 : 0}
               // width="100%"
             >
-              <Stack flex={5} direction="column" alignItems="flex-start" gap={1}>
-                <Stack sx={{ width: isMobile ? '70px' : 'auto' }}>
-                  <Typography component="span" variant="body2" sx={{ fontWeight: 700 }}>
-                    {getText('shipped_address')}&nbsp;:
-                  </Typography>
-                </Stack>
-
-                {shippingAddress && (
-                  <Stack flex={1}>
-                    <AddressCard addressData={shippingAddress} />
+              {orderSingleView?.delivery_type === 'STORE_PICKUP' ? (
+                <Stack flex={5} direction="column" alignItems="flex-start" gap={1}>
+                  <Stack sx={{ width: isMobile ? '70px' : 'auto' }}>
+                    <Typography component="span" variant="body2" sx={{ fontWeight: 700 }}>
+                      {getText('pickup_location')}&nbsp;:
+                    </Typography>
                   </Stack>
-                )}
-              </Stack>
+
+                  {pickupAddress && (
+                    <Stack flex={1}>
+                      {translatePickupLocationTitle && (
+                        <Typography variant="body2" component="span" pl={0.5}>
+                          {translatePickupLocationTitle},
+                        </Typography>
+                      )}
+                      {orderSingleView?.pickup_location?.address && (
+                        <Typography variant="body2" component="span" pl={0.5}>
+                          {orderSingleView?.pickup_location?.address}
+                        </Typography>
+                      )}
+
+                    </Stack>
+                  )}
+                </Stack>
+              ) : (
+                <Stack flex={5} direction="column" alignItems="flex-start" gap={1}>
+                  <Stack sx={{ width: isMobile ? '70px' : 'auto' }}>
+                    <Typography component="span" variant="body2" sx={{ fontWeight: 700 }}>
+                      {getText('shipped_address')}&nbsp;:
+                    </Typography>
+                  </Stack>
+
+                  {shippingAddress && (
+                    <Stack flex={1}>
+                      <AddressCard addressData={shippingAddress} />
+                    </Stack>
+                  )}
+                </Stack>
+              )}
+
               {orderSingleView?.delivery_type === 'STORE_PICKUP' && (
                 <Stack flex={5} direction="column" alignItems="flex-start" gap={1}>
                   <Stack sx={{ width: isMobile ? '70px' : 'auto' }}>
@@ -569,7 +602,7 @@ export default function OrderSinglePage() {
                         {getText('coupon_discount')}
                       </Box>{' '}
                       <Box component="span" sx={{ color: '#118cea' }}>
-                       #{orderSingleView?.coupon_code}
+                        #{orderSingleView?.coupon_code}
                       </Box>{' '}
                     </Typography>
                     <Typography variant="body2" sx={{ py: 0, color: 'rgba(34, 197, 94, 1)' }}>
@@ -578,16 +611,15 @@ export default function OrderSinglePage() {
                     </Typography>
                   </Stack>
                 )}
-                {currencyConvertedTotalDiscount>0 &&(
-                  
-                <Stack direction="row" justifyContent="space-between">
-                  <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(34, 197, 94, 1)' }}>
-                    {getText('total_discount')}
-                  </Typography>
-                  <Typography variant="body2" sx={{ py: 0, color: 'rgba(34, 197, 94, 1)' }}>
-                    - {translateCurrencyText} {currencyConvertedTotalDiscount}
-                  </Typography>
-                </Stack>
+                {currencyConvertedTotalDiscount > 0 && (
+                  <Stack direction="row" justifyContent="space-between">
+                    <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(34, 197, 94, 1)' }}>
+                      {getText('total_discount')}
+                    </Typography>
+                    <Typography variant="body2" sx={{ py: 0, color: 'rgba(34, 197, 94, 1)' }}>
+                      - {translateCurrencyText} {currencyConvertedTotalDiscount}
+                    </Typography>
+                  </Stack>
                 )}
                 {orderSingleView?.total_tax_amount && (
                   <Stack direction="row" justifyContent="space-between">
