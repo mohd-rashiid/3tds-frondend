@@ -5,6 +5,7 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import { TableBody, Typography } from '@mui/material';
 
+import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 
@@ -27,8 +28,9 @@ export default function MyAccountOrderProductPdf({ row, onView, index }) {
 
   const { currency } = useCurrency();
   const translatedProductName = useTranslatedText(name);
+  const rtl = useLayoutStyle();
 
-  const translateCurrencyText = useTranslatedText(currency?.title);
+  // const translateCurrencyText = useTranslatedText(currency?.title);
 
   const currencyConvertedUnitPrice = useCurrencyConversion(product_unit_price);
   const currencyConvertedTotalOfferDiscount = useCurrencyConversion(product_price_discount);
@@ -39,21 +41,22 @@ export default function MyAccountOrderProductPdf({ row, onView, index }) {
   return (
     <TableBody>
       <TableRow>
-        <TableCell
+        <TableCell className={rtl&&'rtl-left'} 
           sx={{
             width: 15,
+            borderBottom: '1px solid #E2E2E2 !important',
           }}
         >
           {index + 1}
         </TableCell>
-        <TableCell sx={{ color: '#1C252E' }}>
+        <TableCell sx={{ color: '#1C252E', borderBottom: '1px solid #E2E2E2 !important' }}>
           <Stack>
-            <TextMaxLine line={2} sx={{ fontWeight: 'fontWeightSemiBold', fontSize: '11px' }}>
+            <TextMaxLine line={2} className={rtl&&'rtl-left'} sx={{ fontWeight: 'fontWeightSemiBold', fontSize: '11px' }}>
               {translatedProductName}
             </TextMaxLine>
           </Stack>
         </TableCell>
-        <TableCell sx={{ color: '#1C252E' }}>
+        <TableCell sx={{ color: '#1C252E', borderBottom: '1px solid #E2E2E2 !important' }}>
           <Typography
             sx={{
               fontSize: '13px',
@@ -65,7 +68,7 @@ export default function MyAccountOrderProductPdf({ row, onView, index }) {
             {quantity}
           </Typography>
         </TableCell>
-        <TableCell sx={{ color: '#1C252E' }}>
+        <TableCell sx={{ color: '#1C252E', borderBottom: '1px solid #E2E2E2 !important' }}>
           <Typography
             sx={{
               fontSize: '13px',
@@ -74,15 +77,17 @@ export default function MyAccountOrderProductPdf({ row, onView, index }) {
               justifyContent: 'center',
             }}
           >
-            {product_unit_price ? 
-            <Box display="inline-flex" gap={.5}>
-            <span>{translateCurrencyText}</span>
-            <span>{currencyConvertedUnitPrice}</span>
-          </Box>
-            : '--'}
+            {product_unit_price ? (
+              <Box display="inline-flex" gap={0.5}>
+                <span>{currency?.title?.english}</span>
+                <span>{currencyConvertedUnitPrice}</span>
+              </Box>
+            ) : (
+              '--'
+            )}
           </Typography>
         </TableCell>
-        <TableCell>
+        <TableCell sx={{ borderBottom: '1px solid #E2E2E2 !important' }}>
           <Typography
             sx={{
               fontSize: '13px',
@@ -91,16 +96,19 @@ export default function MyAccountOrderProductPdf({ row, onView, index }) {
               justifyContent: 'center',
             }}
           >
-            {product_price_discount
-              ? 
-              <Box display="inline-flex" gap={.5}>
-              <span>{translateCurrencyText}</span>
-              <span>{currencyConvertedTotalOfferDiscount}</span>
-            </Box>
-              : '--'}
+            {product_price_discount ? (
+              <Box display="inline-flex" gap={0.5}>
+                <span>{currency?.title?.english}</span>
+                <span>{currencyConvertedTotalOfferDiscount}</span>
+              </Box>
+            ) : (
+              '--'
+            )}
           </Typography>
         </TableCell>
-        <TableCell sx={{ color: '#1C252E', width: 100 }}>
+        <TableCell
+          sx={{ color: '#1C252E', width: 100, borderBottom: '1px solid #E2E2E2 !important' }}
+        >
           <Typography
             sx={{
               fontSize: '13px',
@@ -110,8 +118,8 @@ export default function MyAccountOrderProductPdf({ row, onView, index }) {
             }}
           >
             {product_gross_amount ? (
-              <Box display="inline-flex" gap={.5}>
-                <span>{translateCurrencyText}</span>
+              <Box display="inline-flex" gap={0.5}>
+                <span>{currency?.title?.english}</span>
                 <span>{currencyConvertedTotalGrossPrice}</span>
               </Box>
             ) : (
@@ -120,7 +128,7 @@ export default function MyAccountOrderProductPdf({ row, onView, index }) {
           </Typography>
         </TableCell>
         {/* <TableCell sx={{ color: '#1C252E', width: 100 }}>00.00 </TableCell> */}
-        <TableCell sx={{ color: '#1C252E' }}>
+        <TableCell sx={{ color: '#1C252E', borderBottom: '1px solid #E2E2E2 !important' }}>
           <Typography
             sx={{
               fontSize: '13px',
@@ -129,16 +137,17 @@ export default function MyAccountOrderProductPdf({ row, onView, index }) {
               justifyContent: 'center',
             }}
           >
-            {product_tax_amount
-              ? 
-              <Box display="inline-flex" gap={.5}>
-              <span>{translateCurrencyText}</span>
-              <span>{currencyConvertedTotalProductTaxAmount}</span>
-            </Box>
-              : '--'}
+            {product_tax_amount ? (
+              <Box display="inline-flex" gap={0.5}>
+                <span>{currency?.title?.english}</span>
+                <span>{currencyConvertedTotalProductTaxAmount}</span>
+              </Box>
+            ) : (
+              '--'
+            )}
           </Typography>
         </TableCell>
-        <TableCell sx={{ color: '#1C252E' }}>
+        <TableCell sx={{ color: '#1C252E', borderBottom: '1px solid #E2E2E2 !important' }}>
           <Typography
             sx={{
               fontSize: '13px',
@@ -148,10 +157,10 @@ export default function MyAccountOrderProductPdf({ row, onView, index }) {
             }}
           >
             {product_total_amount ? (
-              <Box display="inline-flex" gap={.5}>
-              <span>{translateCurrencyText}</span>
-              <span>{currencyConvertedProductItemPrice}</span>
-            </Box>
+              <Box display="inline-flex" gap={0.5}>
+                <span>{currency?.title?.english}</span>
+                <span>{currencyConvertedProductItemPrice}</span>
+              </Box>
             ) : (
               '--'
             )}

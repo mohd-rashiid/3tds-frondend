@@ -181,9 +181,9 @@ export default function OrderSinglePage() {
 
   return (
     <>
-      <div style={{ position: 'absolute', left: '-9999px', top: '-9999px' }}>
+      {/* <div style={{ position: 'absolute', left: '-9999px', top: '-9999px' }}> */}
         <SingleViewPDFDownload data={orderSingleView} componentRef={ref} />
-      </div>
+      {/* </div> */}
       {loading ? (
         <OrderDetailsSkeleton />
       ) : (

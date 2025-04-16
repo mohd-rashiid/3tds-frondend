@@ -1,6 +1,7 @@
-import { Fragment } from 'react';
 import PropTypes from 'prop-types';
-import { useSelector } from 'react-redux';
+import { useSnackbar } from 'notistack';
+import { Fragment, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -9,18 +10,24 @@ import Divider from '@mui/material/Divider';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import CardContent from '@mui/material/CardContent';
+import CancelIcon from '@mui/icons-material/Cancel';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { Button, Accordion, AccordionDetails, AccordionSummary } from '@mui/material';
+import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
+import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
+import { Chip, Button, Tooltip, Accordion, TextField, InputAdornment, AccordionDetails, AccordionSummary, CircularProgress } from '@mui/material';
 
 import { usePaths } from 'src/routes/paths';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
+import { useGetToken } from 'src/hooks/useHandleSessions';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 
+import { TOKEN_PREFIX } from 'src/server/http';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 import { getCartState, getOrderState } from 'src/server/selectors/selector';
+import { resetCoupon, validateCoupon } from 'src/server/slice/cartOrderSlice';
 
 import Image from 'src/components/image';
 import Scrollbar from 'src/components/scrollbar';
@@ -34,12 +41,17 @@ export default function CheckoutSummary({ notShowShipping }) {
   const { currency } = useCurrency();
   const getText = useLocalizedText();
   const paths = usePaths();
+    const { enqueueSnackbar } = useSnackbar();
+    const dispatch = useDispatch();
+
+    const { token } = useGetToken(TOKEN_PREFIX);
+  
   const { isMobile } = useScreenWidth();
 
   const translateCurrencyText = useTranslatedText(currency?.title);
 
   const { cart } = useSelector(getCartState);
-  const { bulkLoading, localState } = useSelector(getOrderState);
+  const {couponLoading, bulkLoading, localState, isValidCoupon, resetCouponData } = useSelector(getOrderState);
   const {
     total_price,
     // items_price,
@@ -89,7 +101,27 @@ export default function CheckoutSummary({ notShowShipping }) {
     total_shipping_price || total_shipping_discount
   );
   const currencyConvertedTotalShippingDiscount = useCurrencyConversion(total_shipping_discount);
+  const [discountCode, setDiscountCode] = useState('');
 
+  const onApplyDiscount = () => {
+    const credentials = {
+      state: {
+        code: discountCode,
+      },
+      customNotification: enqueueSnackbar,
+      dispatch,
+      setDiscountCode,
+    };
+    dispatch(validateCoupon(credentials));
+  };
+    const handleDelete = () => {
+      const credentials = {
+        customNotification: enqueueSnackbar,
+        setDiscountCode,
+        dispatch,
+      };
+      dispatch(resetCoupon(credentials));
+    };
   const renderSummeryInfo = (
     <>
       <Stack direction="row" justifyContent="space-between">
@@ -180,9 +212,131 @@ export default function CheckoutSummary({ notShowShipping }) {
           </Typography>
         </Stack>
       )}
+       {cod_charge ? (
+              <Stack direction="row" justifyContent="space-between">
+                <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                  {getText('cod_charge')}{' '}
+                  <Tooltip title="This can be adjusted in the payment section">
+                    <span style={{ cursor: 'pointer' }}>*</span>
+                  </Tooltip>
+                </Typography>
+                <Typography variant="subtitle2">
+                  {translateCurrencyText} {cod_charge}
+                </Typography>
+              </Stack>
+            ) : (
+              ''
+            )}
+      
+     {!isMobile&& (
+
+
+            <Divider sx={{ borderStyle: 'dashed' ,mb:1.5,mt:1}} />
+     )}
+            {total_coupon_discount ? (
+              <>
+              {isMobile&&(
+
+                          <Divider sx={{ borderStyle: 'dashed' ,}} />
+              )}
+
+              <Stack direction="row" justifyContent="space-between" mb={!isMobile&&2}>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: 'text.secondary',
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                  }}
+                >
+                  {getText('coupon_discount')}&nbsp;
+                  {/* <Typography variant="caption" sx={{ fontStyle: 'italic' }}>
+                    (#{coupon_code})
+                  </Typography> */}
+                  {/* <Label variant="soft" color="success">
+                    {coupon_code}
+                  </Label> */}
+                  <Chip
+                    label={coupon_code}
+                    variant="filled"
+                    color="success"
+                    size="small"
+                    onDelete={handleDelete}
+                    deleteIcon={
+                      <Tooltip title="Remove coupon">
+                        <CancelIcon />
+                      </Tooltip>
+                    }
+                  />
+                </Typography>
+                <Typography variant="subtitle2" sx={{ color: 'green' }}>
+                  {total_coupon_discount ? (
+                    <>
+                      - {translateCurrencyText} {currencyConvertedTotalCouponDiscount}
+                    </>
+                  ) : (
+                    '-'
+                  )}
+                </Typography>
+              </Stack>
+              </>
+            ) : (
+              ''
+            )}
     </>
   );
-
+  const renderCouponForm = (
+    <>
+      {token && (
+        <>
+          <TextField
+            sx={{ mt: 0.5 }}
+            fullWidth
+            placeholder={getText('discount_codes_/_gifts')}
+            value={discountCode}
+            onChange={(e) => setDiscountCode(e.target.value)}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <Button
+                    
+                    onClick={onApplyDiscount}
+                    sx={{ mr: -0.5 ,color:"#00a76f"}}
+                    disabled={!discountCode}
+                  >
+                    {couponLoading ? <CircularProgress size={24} /> : getText('apply')}
+                  </Button>
+                </InputAdornment>
+              ),
+            }}
+          />
+          {!resetCouponData?.uid && isValidCoupon?.uid && (
+            <Typography
+              variant="caption"
+              
+              sx={{ display: 'flex', alignItems: 'center',mt:2,color:"#00a76f" }}
+            >
+              <CheckCircleOutlineIcon sx={{ fontSize: 16, mr: 0.5 }} />
+              {getText('coupon_applied')}
+            </Typography>
+          )}
+          {!resetCouponData?.uid && isValidCoupon === 'Invalid Coupon!' ? (
+            <Typography
+              variant="caption"
+              color="error"
+              sx={{ display: 'flex', alignItems: 'center',mt:2 }}
+            >
+              <ErrorOutlineIcon sx={{ fontSize: 16, mr: 0.5 }} />
+              {getText('invalid_coupon')}
+            </Typography>
+          ) : (
+            ''
+          )}
+        </>
+      )}
+    </>
+  );
   const renderWebCheckoutItem = (
     <Card sx={{ mb: 3 }}>
       <CardHeader
@@ -256,6 +410,8 @@ export default function CheckoutSummary({ notShowShipping }) {
           </Scrollbar>
         </Card>
         <Stack spacing={1}>{renderSummeryInfo}</Stack>
+{/* <Divider sx={{ borderStyle: 'dashed',my:1.5 }} /> */}
+{renderCouponForm}
 
         <Stack spacing={2} mt={2}>
           <Divider sx={{ borderStyle: 'dashed' }} />
@@ -277,6 +433,7 @@ export default function CheckoutSummary({ notShowShipping }) {
   );
 
   const renderMobileCheckout = (
+    <>
     <Accordion
       defaultExpanded
       sx={{
@@ -313,6 +470,8 @@ export default function CheckoutSummary({ notShowShipping }) {
         <Stack spacing={2}>{renderSummeryInfo}</Stack>
       </AccordionDetails>
     </Accordion>
+          <Box sx={{ mb: 2.5, mx: '0px' }}>{renderCouponForm}</Box>
+</>
   );
 
   return <>{isMobile ? renderMobileCheckout : renderWebCheckoutItem}</>;

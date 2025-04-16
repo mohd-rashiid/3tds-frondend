@@ -1,27 +1,16 @@
-import { useState } from 'react';
 import PropTypes from 'prop-types';
-import { useSnackbar } from 'notistack';
-import { useDispatch, useSelector } from 'react-redux';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
-import TextField from '@mui/material/TextField';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import CardContent from '@mui/material/CardContent';
-import CancelIcon from '@mui/icons-material/Cancel';
-import InputAdornment from '@mui/material/InputAdornment';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
-import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import {
-  Chip,
   Tooltip,
   Accordion,
-  CircularProgress,
   AccordionSummary,
   AccordionDetails,
 } from '@mui/material';
@@ -36,28 +25,26 @@ import { colors } from 'src/utils/colors';
 
 import { TOKEN_PREFIX } from 'src/server/http';
 import { useCurrency } from 'src/providers/CurrencyProvider';
-import { getOrderState } from 'src/server/selectors/selector';
-import { resetCoupon, validateCoupon } from 'src/server/slice/cartOrderSlice';
 
 // ----------------------------------------------------------------------
 
 export default function CartSummary({ priceDetails }) {
   const { currency } = useCurrency();
   const { token } = useGetToken(TOKEN_PREFIX);
-  const { enqueueSnackbar } = useSnackbar();
+  // const { enqueueSnackbar } = useSnackbar();
   const { screenWidth } = useScreenWidth();
 
   const translateCurrencyText = useTranslatedText(currency?.title);
   const getText = useLocalizedText();
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
 
-  const { couponLoading, isValidCoupon, resetCouponData } = useSelector(getOrderState);
+  // const { couponLoading, isValidCoupon, resetCouponData } = useSelector(getOrderState);
 
   const {
     total_price,
     items_price,
-    total_coupon_discount,
-    coupon_code,
+    // total_coupon_discount,
+    // coupon_code,
     cod_charge,
     total_shipping_price,
     // shipping_price,
@@ -68,19 +55,19 @@ export default function CartSummary({ priceDetails }) {
     // total_offer_discount,
   } = priceDetails;
 
-  const [discountCode, setDiscountCode] = useState('');
+  // const [discountCode, setDiscountCode] = useState('');
 
-  const onApplyDiscount = () => {
-    const credentials = {
-      state: {
-        code: discountCode,
-      },
-      customNotification: enqueueSnackbar,
-      dispatch,
-      setDiscountCode,
-    };
-    dispatch(validateCoupon(credentials));
-  };
+  // const onApplyDiscount = () => {
+  //   const credentials = {
+  //     state: {
+  //       code: discountCode,
+  //     },
+  //     customNotification: enqueueSnackbar,
+  //     dispatch,
+  //     setDiscountCode,
+  //   };
+  //   dispatch(validateCoupon(credentials));
+  // };
 
   const cartItems = priceDetails?.cart_items;
 
@@ -120,18 +107,18 @@ export default function CartSummary({ priceDetails }) {
   const currencyConvertedTotalOfferDiscount = useCurrencyConversion(totalOfferDiscount);
   const currencyConvertedTotalOfferDiscountLocal = useCurrencyConversion(totalOfferDiscountLocal);
   const currencyConvertedItemsPrice = useCurrencyConversion(items_price);
-  const currencyConvertedTotalCouponDiscount = useCurrencyConversion(total_coupon_discount);
+  // const currencyConvertedTotalCouponDiscount = useCurrencyConversion(total_coupon_discount);
   const currencyConvertedTotalShippingPrice = useCurrencyConversion(total_shipping_price);
   const currencyConvertedTotalPrice = useCurrencyConversion(total_price);
 
-  const handleDelete = () => {
-    const credentials = {
-      customNotification: enqueueSnackbar,
-      setDiscountCode,
-      dispatch,
-    };
-    dispatch(resetCoupon(credentials));
-  };
+  // const handleDelete = () => {
+  //   const credentials = {
+  //     customNotification: enqueueSnackbar,
+  //     setDiscountCode,
+  //     dispatch,
+  //   };
+  //   dispatch(resetCoupon(credentials));
+  // };
 
   const renderSummeryInfo = (
     <>
@@ -202,7 +189,7 @@ export default function CartSummary({ priceDetails }) {
 
       <Divider sx={{ borderStyle: 'dashed' }} />
 
-      {total_coupon_discount ? (
+      {/* {total_coupon_discount ? (
         <Stack direction="row" justifyContent="space-between">
           <Typography
             variant="body2"
@@ -214,12 +201,7 @@ export default function CartSummary({ priceDetails }) {
             }}
           >
             {getText('coupon_discount')}&nbsp;
-            {/* <Typography variant="caption" sx={{ fontStyle: 'italic' }}>
-              (#{coupon_code})
-            </Typography> */}
-            {/* <Label variant="soft" color="success">
-              {coupon_code}
-            </Label> */}
+           
             <Chip
               label={coupon_code}
               variant="filled"
@@ -236,7 +218,7 @@ export default function CartSummary({ priceDetails }) {
           <Typography variant="subtitle2" sx={{ color: 'green' }}>
             {total_coupon_discount ? (
               <>
-                - {translateCurrencyText} {currencyConvertedTotalCouponDiscount}
+                // - {translateCurrencyText} {currencyConvertedTotalCouponDiscount}
               </>
             ) : (
               '-'
@@ -245,61 +227,61 @@ export default function CartSummary({ priceDetails }) {
         </Stack>
       ) : (
         ''
-      )}
+      )} */}
     </>
   );
 
-  const renderCouponForm = (
-    <>
-      {token && (
-        <>
-          <TextField
-            sx={{ mt: 0.5 }}
-            fullWidth
-            placeholder={getText('discount_codes_/_gifts')}
-            value={discountCode}
-            onChange={(e) => setDiscountCode(e.target.value)}
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <Button
-                    color="primary"
-                    onClick={onApplyDiscount}
-                    sx={{ mr: -0.5 }}
-                    disabled={!discountCode}
-                  >
-                    {couponLoading ? <CircularProgress size={24} /> : getText('apply')}
-                  </Button>
-                </InputAdornment>
-              ),
-            }}
-          />
-          {!resetCouponData?.uid && isValidCoupon?.uid && (
-            <Typography
-              variant="caption"
-              color="primary"
-              sx={{ display: 'flex', alignItems: 'center' }}
-            >
-              <CheckCircleOutlineIcon sx={{ fontSize: 16, mr: 0.5 }} />
-              {getText('coupon_applied')}
-            </Typography>
-          )}
-          {!resetCouponData?.uid && isValidCoupon === 'Invalid Coupon!' ? (
-            <Typography
-              variant="caption"
-              color="error"
-              sx={{ display: 'flex', alignItems: 'center' }}
-            >
-              <ErrorOutlineIcon sx={{ fontSize: 16, mr: 0.5 }} />
-              {getText('invalid_coupon')}
-            </Typography>
-          ) : (
-            ''
-          )}
-        </>
-      )}
-    </>
-  );
+  // const renderCouponForm = (
+  //   <>
+  //     {token && (
+  //       <>
+  //         <TextField
+  //           sx={{ mt: 0.5 }}
+  //           fullWidth
+  //           placeholder={getText('discount_codes_/_gifts')}
+  //           value={discountCode}
+  //           onChange={(e) => setDiscountCode(e.target.value)}
+  //           InputProps={{
+  //             endAdornment: (
+  //               <InputAdornment position="end">
+  //                 <Button
+  //                   color="primary"
+  //                   onClick={onApplyDiscount}
+  //                   sx={{ mr: -0.5 }}
+  //                   disabled={!discountCode}
+  //                 >
+  //                   {couponLoading ? <CircularProgress size={24} /> : getText('apply')}
+  //                 </Button>
+  //               </InputAdornment>
+  //             ),
+  //           }}
+  //         />
+  //         {!resetCouponData?.uid && isValidCoupon?.uid && (
+  //           <Typography
+  //             variant="caption"
+  //             color="primary"
+  //             sx={{ display: 'flex', alignItems: 'center' }}
+  //           >
+  //             <CheckCircleOutlineIcon sx={{ fontSize: 16, mr: 0.5 }} />
+  //             {getText('coupon_applied')}
+  //           </Typography>
+  //         )}
+  //         {!resetCouponData?.uid && isValidCoupon === 'Invalid Coupon!' ? (
+  //           <Typography
+  //             variant="caption"
+  //             color="error"
+  //             sx={{ display: 'flex', alignItems: 'center' }}
+  //           >
+  //             <ErrorOutlineIcon sx={{ fontSize: 16, mr: 0.5 }} />
+  //             {getText('invalid_coupon')}
+  //           </Typography>
+  //         ) : (
+  //           ''
+  //         )}
+  //       </>
+  //     )}
+  //   </>
+  // );
 
   const renderSummeryWeb = (
     <Card sx={{ mb: 3 }}>
@@ -315,9 +297,9 @@ export default function CartSummary({ priceDetails }) {
             </Typography>
           )}
 
-          {renderCouponForm}
+          {/* {renderCouponForm} */}
 
-          <Divider sx={{ borderStyle: 'dashed' }} />
+          {/* <Divider sx={{ borderStyle: 'dashed' }} /> */}
 
           <Stack direction="row" justifyContent="space-between" alignItems="center">
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
@@ -422,7 +404,7 @@ export default function CartSummary({ priceDetails }) {
           </Stack>
         </AccordionDetails>
       </Accordion>
-      <Box sx={{ mb: 4, mx: '10px' }}>{renderCouponForm}</Box>
+      {/* <Box sx={{ mb: 4, mx: '10px' }}>{renderCouponForm}</Box> */}
       {/* <ShippingLocation /> */}
     </>
   );

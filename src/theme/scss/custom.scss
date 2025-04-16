@@ -7,8 +7,23 @@ $themeSecondary: #af291f;
     margin-top: 130px;
   }
 }
-.enquiry-popup{
 
+//arabic pdf to english
+.arabic-pdf-default {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.arabic-pdf-default-text {
+  display: flex;
+  flex-direction: row-reverse;
+  text-align: right;
+  justify-content: flex-end;
+}
+.rtl-left{
+  text-align: left;
+}
+.enquiry-popup {
   .css-1s13gk4-MuiPaper-root-MuiDialog-paper {
     max-width: 450px !important;
   }
@@ -458,7 +473,7 @@ $themeSecondary: #af291f;
 .cart-summery-box {
   box-shadow: none !important;
   margin: 0 10px !important;
-
+  margin-bottom: 20px !important;
   &::before {
     display: none !important;
   }
