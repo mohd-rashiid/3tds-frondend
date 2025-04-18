@@ -171,6 +171,7 @@ export default function CheckoutView() {
   const { cart } = useSelector(getCartState);
   const translateCurrencyText = useTranslatedText(currency?.title);
   const currencyConvertedTotalPrice = useCurrencyConversion(cart?.total_price);
+
   const addressConfirmation = useBoolean();
   const confirmRemoveAddress = useBoolean();
   const addressForm = useBoolean();
@@ -811,6 +812,7 @@ export default function CheckoutView() {
   };
 
   const cartItem = cart?.cart_items?.length ? cart?.cart_items[0] : null;
+  const currencyConvertedPreorderPrice = useCurrencyConversion(cartItem?.product?.preorder_advance_amount);
 
   const renderPaymentOptions = () => {
     switch (paymentOption) {
@@ -1100,7 +1102,9 @@ export default function CheckoutView() {
     shippingSate,
     defaultSettingsState?.value,
   ]);
-
+  const isPreorderProduct = cartItem?.is_preorder_product;
+// console.log('isPreorderProduct>>>>>',cartItem)
+// console.log('cart>>>',cart)
   return (
     <Container
       maxWidth={settings.themeStretch ? false : 'xl'}
@@ -1290,7 +1294,7 @@ export default function CheckoutView() {
                             onAddressChange={setCurrentSelectedAddress}
                             action={
                               <Stack
-                                flexDirection={isMobile?'column':"row"}
+                                flexDirection={isMobile ? 'column' : 'row'}
                                 spacing={1.5}
                                 flexWrap="wrap"
                                 justifyContent="end"
@@ -1534,24 +1538,43 @@ export default function CheckoutView() {
                 justifyContent="space-between"
                 alignItems="center"
               >
-                <LoadingButton
-                  size="medium"
-                  type="submit"
-                  variant="contained"
-                  fullWidth
-                  sx={{
-                    px: 8,
-                    borderRadius: '4px',
-                    backgroundColor: colors.themePrimary,
-                    '&:hover': { backgroundColor: '#1968e9' },
-                  }}
-                  loading={isSubmitting || customLoading.value}
-                  className={isMobile && 'checkout-mobile-button'}
-                >
-                  {payment_type === 'ONLINE'
-                    ? `${getText('pay')} ${translateCurrencyText} ${currencyConvertedTotalPrice}`
-                    : getText('complete_order')}
-                </LoadingButton>
+                {isPreorderProduct&& cartItem?.product?.is_preorder_advance_needed===true &&cartItem?.product?.preorder_advance_amount>0?(
+                  <LoadingButton
+                    size="medium"
+                    type="submit"
+                    variant="contained"
+                    fullWidth
+                    sx={{
+                      px: 8,
+                      borderRadius: '4px',
+                      backgroundColor: colors.themePrimary,
+                      '&:hover': { backgroundColor: '#1968e9' },
+                    }}
+                    loading={isSubmitting || customLoading.value}
+                    className={isMobile && 'checkout-mobile-button'}
+                  >
+                    {getText('pay_advance')} {translateCurrencyText} {currencyConvertedPreorderPrice}
+                  </LoadingButton>
+                ) : (
+                  <LoadingButton
+                    size="medium"
+                    type="submit"
+                    variant="contained"
+                    fullWidth
+                    sx={{
+                      px: 8,
+                      borderRadius: '4px',
+                      backgroundColor: colors.themePrimary,
+                      '&:hover': { backgroundColor: '#1968e9' },
+                    }}
+                    loading={isSubmitting || customLoading.value}
+                    className={isMobile && 'checkout-mobile-button'}
+                  >
+                    {payment_type === 'ONLINE'
+                      ? `${getText('pay')} ${translateCurrencyText} ${currencyConvertedTotalPrice}`
+                      : getText('complete_order')}
+                  </LoadingButton>
+                )}
               </Stack>
               <Stack justifyContent="end" alignItems="end" mt={0.5}>
                 <Typography variant="caption" color="gray">

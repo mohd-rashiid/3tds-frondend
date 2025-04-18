@@ -65,8 +65,8 @@ export default function CheckoutSummary({ notShowShipping }) {
   const { cart } = useSelector(getCartState);
   const { couponLoading, bulkLoading, localState, isValidCoupon, resetCouponData } =
     useSelector(getOrderState);
-  console.log(isValidCoupon, 'isValidCoupon');
-  console.log(resetCouponData, 'resetCouponData');
+  // console.log(isValidCoupon, 'isValidCoupon');
+  // console.log(resetCouponData, 'resetCouponData');
   const {
     total_price,
     // items_price,
@@ -138,6 +138,8 @@ export default function CheckoutSummary({ notShowShipping }) {
     dispatch(resetCoupon(credentials));
     dispatch(clearResetUserState());
   };
+  const isPreorderProduct = checkoutItemList?.[0]?.is_preorder_product;
+
   const renderSummeryInfo = (
     <>
       <Stack direction="row" justifyContent="space-between">
@@ -416,9 +418,9 @@ export default function CheckoutSummary({ notShowShipping }) {
                 boxShadow: 'unset',
                 color: '#00A76F',
                 '&:hover': {
-                  backgroundColor: '#E5FFF6', 
-                  color: '#00A76F',           
-                  boxShadow: 'unset',        
+                  backgroundColor: '#E5FFF6',
+                  color: '#00A76F',
+                  boxShadow: 'unset',
                 },
               }}
               width="73px"
@@ -445,10 +447,18 @@ export default function CheckoutSummary({ notShowShipping }) {
           sx={{
             color: 'text.secondary',
           }}
-          title={`${getText('order_summery')} (${checkoutItemList?.length || 0} ${getText(
-            'items'
-          )})`}
+          title={
+            <Box display="flex" justifyContent="space-between" alignItems="center">
+              <span>
+                {`${getText('order_summery')} (${checkoutItemList?.length || 0} ${getText(
+                  'items'
+                )})`}
+              </span>
+              {isPreorderProduct && <Chip label="Preorder" color="info" size="small" />}
+            </Box>
+          }
         />
+        {/* {isPreorderProduct && <Chip label="Preorder" color="info" size="small" />} */}
 
         <CardContent sx={{ pt: 2 }}>
           <Card
@@ -581,6 +591,11 @@ export default function CheckoutSummary({ notShowShipping }) {
         }}
         className="mobile-checkout-accordion"
       >
+        {isPreorderProduct && (
+          <Stack p={2} justifyContent="flex-end" alignItems="end">
+            <Chip label="Preorder" color="info" size="small" sx={{ width: 'fit-content' }} />
+          </Stack>
+        )}
         <AccordionSummary
           expandIcon={<ExpandMoreIcon />}
           aria-controls="panel3-content"

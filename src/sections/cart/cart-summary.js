@@ -8,12 +8,7 @@ import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import CardContent from '@mui/material/CardContent';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import {
-  Tooltip,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
-} from '@mui/material';
+import { Chip, Tooltip, Accordion, AccordionSummary, AccordionDetails } from '@mui/material';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useGetToken } from 'src/hooks/useHandleSessions';
@@ -282,10 +277,19 @@ export default function CartSummary({ priceDetails }) {
   //     )}
   //   </>
   // );
-
+  const isPreorderProduct = cartItems?.[0]?.is_preorder_product;
+  // console.log('cartItems>>>>>',cartItems?.[0]?.is_preorder_product)
+  // console.log('isPreorderProduct',isPreorderProduct)
   const renderSummeryWeb = (
     <Card sx={{ mb: 3 }}>
-      <CardHeader title={`${getText('price_details')}`} />
+      <CardHeader
+        title={
+          <Box display="flex" justifyContent="space-between" alignItems="center">
+            <span>{getText('price_details')}</span>
+            {isPreorderProduct && <Chip label="Preorder" color="info" size="small" />}
+          </Box>
+        }
+      />
 
       <CardContent>
         <Stack spacing={2}>
@@ -363,6 +367,12 @@ export default function CartSummary({ priceDetails }) {
         }}
         className="cart-summery-box"
       >
+        {isPreorderProduct && (
+          <Stack p={2} justifyContent="flex-end" alignItems="end">
+            <Chip label="Preorder" color="info" size="small" sx={{ width: 'fit-content' }} />
+          </Stack>
+        )}
+
         <AccordionSummary
           expandIcon={<ExpandMoreIcon />}
           aria-controls="panel3-content"

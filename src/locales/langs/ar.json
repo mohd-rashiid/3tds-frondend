@@ -497,6 +497,7 @@
   "we_will_contact_you_soon": "سنتواصل معك قريبًا",
   "tax_amt.": ".قيمة الضريبة",
   "delivery_type": "نوع التوصيل",
-  "pickup_address": "عنوان الاستلام"
+  "pickup_address": "عنوان الاستلام",
+"pay_advance": "دفع مقدّم"
  
 }
