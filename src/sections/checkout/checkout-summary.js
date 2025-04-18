@@ -369,14 +369,18 @@ export default function CheckoutSummary({ notShowShipping }) {
             </Stack>
             <Typography mt={0.5} variant="caption">
               Bronze Level
+
             </Typography>
           </Stack>
           <Typography variant="subtitle2">
-            Save more with Buildex Store <br /> Loyalty Points
+           {getText('save_more_with_buildex_store')}  <br />  {getText('loyalty_points')}
           </Typography>
           <Stack direction="row" justifyContent="space-between" alignItems="center">
             <Stack direction="row" gap={1} alignContent="center">
-              <Typography variant="caption">Your Current balance</Typography>
+              <Typography variant="caption">
+
+              {getText('your_current_balance')}
+              </Typography>
               <Stack alignItems="center">
                 <Image
                   alt={translatedText || 'coin'}
@@ -408,7 +412,9 @@ export default function CheckoutSummary({ notShowShipping }) {
               width="73px"
               height="36px"
             >
-              Remove
+              
+                            {getText('remove')}
+
             </Button> */}
             <Button
               size="small"
@@ -426,15 +432,19 @@ export default function CheckoutSummary({ notShowShipping }) {
               width="73px"
               height="36px"
             >
-              Redeem
+              {getText('redeem')}
+              
             </Button>
           </Stack>
           <Typography variant="caption">
-            You saved{' '}
+            {getText('you_saved')}
+            {' '}
             <Typography variant="caption" component="span" color="#00A76F">
-              OMR 33.986
+            {translateCurrencyText} 33.986
             </Typography>{' '}
-            on this booking!
+            
+            {getText('on_this_booking')}
+
           </Typography>
         </Card>
       )}
@@ -529,7 +539,7 @@ export default function CheckoutSummary({ notShowShipping }) {
           {renderLoyaltyLevelForm}
 
           <Stack spacing={2} mt={2}>
-            <Divider sx={{ borderStyle: 'dashed' }} />
+            <Divider sx={{ borderStyle: 'double' }} />
 
             <Stack direction="row" justifyContent="space-between">
               <Typography variant="subtitle1">{getText('Total')} </Typography>
@@ -560,19 +570,21 @@ export default function CheckoutSummary({ notShowShipping }) {
           flexWrap: 'wrap',
         }}
       >
-        <Typography variant="body2" sx={{ mr: 0.5 }}>
-          You will earn
+        <Typography variant="caption" sx={{ mr: 0.5 }}>
+          {getText('you_will_earn')}
         </Typography>
 
         <Box sx={{ display: 'flex', alignItems: 'center', mx: 0.5 }}>
           <Box component="img" src={Coin} alt="coin" sx={{ width: 20, height: 20, mr: 0.5 }} />
-          <Typography variant="subtitle2" sx={{ color: 'green' }}>
-            3.986 Points
+          <Typography variant="body2" sx={{ color: 'green' }}>
+            3.986 {getText('points')}
+
           </Typography>
         </Box>
 
-        <Typography variant="body2" sx={{ ml: 0.5 }}>
-          on this Order
+        <Typography variant="caption" sx={{ ml: 0.5 }}>
+            {getText('on_this_order_capo')}
+
         </Typography>
       </Box>
     </>
@@ -622,6 +634,10 @@ export default function CheckoutSummary({ notShowShipping }) {
         </AccordionDetails>
       </Accordion>
       <Box sx={{ mb: 2.5, mx: '0px' }}>{renderCouponForm}</Box>
+      <Box mb={2.5}>
+
+      {renderLoyaltyLevelForm}
+      </Box>
     </>
   );
 

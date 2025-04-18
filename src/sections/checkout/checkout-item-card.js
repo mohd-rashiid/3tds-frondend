@@ -1,8 +1,9 @@
 import PropTypes from 'prop-types';
 
 import { Box, Stack } from '@mui/system';
-import { IconButton, Typography } from '@mui/material';
 import ClearIcon from '@mui/icons-material/Clear';
+import { IconButton, Typography } from '@mui/material';
+
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
