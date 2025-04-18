@@ -20,12 +20,18 @@ import useLocalizedText from 'src/hooks/useLocalizedText';
 import { colors } from 'src/utils/colors';
 import Storage from 'src/utils/localStorage';
 
+import Coin from 'src/assets/images/Coin.png';
+import CoinGold from 'src/assets/images/CoinGold.png';
 import { logOutUser } from 'src/server/slice/authentication';
 import { updateAccountTab } from 'src/server/slice/settingsSlice';
 import { getProfileState, getSettingsState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
+
+import BronzeIcon from 'src/assets/images/loyalty.png';
+import SilverIcon from 'src/assets/images/silver.png';
+import GoldIcon from 'src/assets/images/gold.png';
 
 import MyAccountProfileDialog from 'src/sections/myAccount/account/accountPopup';
 
@@ -102,7 +108,51 @@ export default function AccountLayout({ children }) {
       dispatch(updateAccountTab(item.path));
     }
   };
+  // // eslint-disable-next-line react/no-unstable-nested-components
+  // const MedalIcon = ({ type }) => (
+  //   <Box component="span" sx={{ fontSize: 20 }}>
+  //     {type === 'bronze' && '🥉'}
+  //     {type === 'silver' && '🥈'}
+  //     {type === 'gold' && '🥇'}
+  //     {type === 'platinum' && '🏆'}
+  //   </Box>
+  // );
+  // MedalIcon.propTypes = {
+  //   type: PropTypes.oneOf(['bronze', 'silver', 'gold', 'platinum']).isRequired,
+  // };
+  // eslint-disable-next-line react/no-unstable-nested-components
+  const MedalImageIcon = ({ type }) => {
+    let icon;
 
+    switch (type) {
+      case 'bronze':
+        icon = BronzeIcon;
+        break;
+      case 'silver':
+        icon = SilverIcon;
+        break;
+      case 'gold':
+        icon = GoldIcon;
+        break;
+      case 'platinum':
+        icon = BronzeIcon;
+        break;
+      default:
+        icon = BronzeIcon;
+    }
+
+    return (
+      <Image
+        alt={`${type} medal`}
+        src={icon}
+        sx={{ width: 20, height: 20, mr: 1 }}
+        imageStyle={{ width: '20px', height: '20px' }}
+      />
+    );
+  };
+  MedalImageIcon.propTypes = {
+    type: PropTypes.oneOf(['bronze', 'silver', 'gold', 'platinum']).isRequired,
+  };
   return (
     <>
       {openProfilePopup && (
@@ -122,27 +172,20 @@ export default function AccountLayout({ children }) {
               gap={isMobile ? 2 : ''}
               sx={{ border: isMobile ? '' : '1px solid #e9e9e9' }}
             >
-              <Stack
-                direction="row"
-                width="100%"
-                spacing={2}
-                alignItems="center"
-                justifyContent="center"
-              >
-                <Stack>
-                  <Image
-                    alt="account-logo"
-                    src="/assets/images/default/male.jpg"
-                    sx={{}}
-                    imageStyle={{
-                      objectFit: 'contain',
-                      aspectRatio: 1 / 1,
-                      width: '85px',
-                      borderRadius: '10px',
-                    }}
-                  />
-                </Stack>
-                <Stack width="100%" spacing={2}>
+              <Stack direction="row">
+                <Image
+                  alt="account-logo"
+                  src="/assets/images/default/male.jpg"
+                  sx={{}}
+                  imageStyle={{
+                    objectFit: 'cover',
+                    // aspectRatio: 1 / 1,
+                    height: '160px',
+                    width: '85px',
+                    borderRadius: '10px',
+                  }}
+                />
+                <Stack width="100%" justifyContent="space-between">
                   <Stack>
                     <Typography variant="subtitle2">{getText('hello')},</Typography>
                     {isGuest ? (
@@ -192,47 +235,144 @@ export default function AccountLayout({ children }) {
                         )}
                       </>
                     )}
+                    {user?.loyalty_point_balance > 0 && (
+                      <Typography variant="body2">
+                        {getText('level')}: {user?.loyalty_point_balance}
+                      </Typography>
+                    )}
                   </Stack>
-                  {user?.loyalty_point_balance > 0 && (
-                    <Typography variant="body2">
-                      {getText('level')}: {user?.loyalty_point_balance}
-                    </Typography>
+                  {!isGuest && (
+                    <Stack sx={{ alignItems: 'flex-start' }}>
+                      <Stack gap={2} direction="row" justifyContent="end">
+                        <Tooltip title={getText('logout')} arrow>
+                          <Box
+                            onClick={handleLogOut}
+                            py={0.5}
+                            // px={1.5}
+                            sx={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              // justifyContent: 'center',
+                              borderRadius: '12px',
+                              cursor: 'pointer',
+                              // '&:hover': {
+                              //   backgroundColor: 'grey.300',
+                              // },
+                              gap: '10px',
+                            }}
+                          >
+                            <Typography variant="body2">{getText('logout')}</Typography>
+                            <Iconify
+                              width={18}
+                              icon="mdi-light:logout"
+                              className="caption"
+                              onClick={handleOpenProfilePopup}
+                              sx={{ color: colors.themeBlack }}
+                            />
+                          </Box>
+                        </Tooltip>
+                      </Stack>
+                    </Stack>
                   )}
                 </Stack>
               </Stack>
-              {!isGuest && (
-                <Stack sx={{ alignSelf: 'center !important' }}>
-                  <Stack gap={2} direction="row" justifyContent="end">
-                    <Tooltip title={getText('logout')} arrow>
-                      <Box
-                        onClick={handleLogOut}
-                        py={0.5}
-                        px={1.5}
-                        sx={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          borderRadius: '12px',
-                          cursor: 'pointer',
-                          '&:hover': {
-                            backgroundColor: 'grey.300',
-                          },
-                          gap: '10px',
-                        }}
-                      >
-                        <Typography variant="body2">{getText('logout')}</Typography>
-                        <Iconify
-                          width={18}
-                          icon="mdi-light:logout"
-                          className="caption"
-                          onClick={handleOpenProfilePopup}
-                          sx={{ color: colors.themeBlack }}
-                        />
-                      </Box>
-                    </Tooltip>
+              <Stack direction="row" spacing={2}>
+                {/* Active Card - Bronze */}
+                <Card
+                  sx={{
+                    flex: 1,
+                    p: 2,
+                    background: 'linear-gradient(to right, #E0FFF6, #C3F4EC)',
+                    color: '#000',
+                    borderRadius: 2,
+                    width: '100%',
+                  }}
+                >
+                  <Stack mb={1} gap={2} direction='row'>
+                    <MedalImageIcon type="bronze" />
+                    <Typography variant="body2" fontWeight="bold">
+                      Bronze Level
+                    </Typography>
                   </Stack>
-                </Stack>
-              )}
+                  <Box display="flex" justifyContent="space-between">
+                    <Box>
+                      <Typography variant="caption" color="text.secondary">
+                        Total Points
+                      </Typography>
+                      <Typography fontWeight="bold">
+                        <Stack alignItems="center">
+                          <Image
+                            alt="coin"
+                            src={Coin}
+                            sx={{ mt: -0.5 }}
+                            imageStyle={{
+                              width: '20px',
+                              height: '20px',
+                            }}
+                          />
+                        </Stack>
+                        43.986
+                      </Typography>
+                    </Box>
+                    <Box>
+                      <Typography variant="caption" color="text.secondary">
+                        Available Points
+                      </Typography>
+                      <Typography fontWeight="bold">
+                        <Stack alignItems="center">
+                          <Image
+                            alt="coin"
+                            src={Coin}
+                            sx={{ mt: -0.5 }}
+                            imageStyle={{
+                              width: '20px',
+                              height: '20px',
+                            }}
+                          />
+                        </Stack>{' '}
+                        23.986
+                      </Typography>
+                    </Box>
+                  </Box>
+                </Card>
+
+                {/* Inactive Cards */}
+                {['Silver', 'Gold', 'Platinum'].map((level) => (
+                  <Card
+                    key={level}
+                    sx={{
+                      flex: 1,
+                      p: 2,
+                      backgroundColor: '#3B3B3B',
+                      color: '#fff',
+                      borderRadius: 2,
+                    }}
+                  >
+                    <Typography fontWeight="bold" mb={1}>
+                      <MedalImageIcon type={level.toLowerCase()} />
+                      {level} Level
+                    </Typography>
+                    <Typography variant="caption" color="#bbb">
+                      Minimum Points
+                    </Typography>
+                    <Typography fontWeight="bold">
+                      {' '}
+                      <Stack alignItems="center">
+                        <Image
+                          alt="coin"
+                          src={CoinGold}
+                          sx={{ mt: -0.5 }}
+                          imageStyle={{
+                            width: '20px',
+                            height: '20px',
+                          }}
+                        />
+                      </Stack>{' '}
+                      60.000
+                    </Typography>
+                  </Card>
+                ))}
+              </Stack>{' '}
             </Stack>
           </Grid>
           <Grid
@@ -252,7 +392,6 @@ export default function AccountLayout({ children }) {
                 spacing={0}
                 sx={{ border: '1px solid #E5E5E5', borderRadius: '12px', padding: '10px' }}
               >
-                {/* ?.filter((i) => i.path !== '') */}
                 {linkData?.map((item, index) => (
                   <Box
                     sx={{

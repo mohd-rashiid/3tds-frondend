@@ -1290,7 +1290,7 @@ export default function CheckoutView() {
                             onAddressChange={setCurrentSelectedAddress}
                             action={
                               <Stack
-                                flexDirection="row"
+                                flexDirection={isMobile?'column':"row"}
                                 spacing={1.5}
                                 flexWrap="wrap"
                                 justifyContent="end"

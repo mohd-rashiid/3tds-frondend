@@ -363,6 +363,9 @@ const cartOrderSlice = createSlice({
     clearCartState: (state) => {
       state.cart = [];
     },
+    clearResetUserState: (state) => {
+      state.resetCoupon = {};
+    },
     handleOrderLocalData: (state, action) => {
       state.localState = {
         ...state.localState,
@@ -533,6 +536,6 @@ const cartOrderSlice = createSlice({
   },
 });
 
-export const { clearCartState, handleOrderLocalData } = cartOrderSlice.actions;
+export const { clearCartState, handleOrderLocalData,clearResetUserState } = cartOrderSlice.actions;
 
 export default cartOrderSlice.reducer;
