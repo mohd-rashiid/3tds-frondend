@@ -39,7 +39,7 @@ import { TOKEN_PREFIX } from 'src/server/http';
 import loyaltyImg from 'src/assets/images/loyalty.png';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 import { getCartState, getOrderState } from 'src/server/selectors/selector';
-import { resetCoupon, validateCoupon, clearResetUserState } from 'src/server/slice/cartOrderSlice';
+import { resetCoupon, validateCoupon } from 'src/server/slice/cartOrderSlice';
 
 import Image from 'src/components/image';
 import Scrollbar from 'src/components/scrollbar';
@@ -136,7 +136,6 @@ export default function CheckoutSummary({ notShowShipping }) {
       dispatch,
     };
     dispatch(resetCoupon(credentials));
-    dispatch(clearResetUserState());
   };
   const isPreorderProduct = checkoutItemList?.[0]?.is_preorder_product;
 
@@ -464,8 +463,8 @@ export default function CheckoutSummary({ notShowShipping }) {
                   'items'
                 )})`}
               </span>
-              {isPreorderProduct && <Chip label="Preorder" color="info" size="small" />}
-            </Box>
+              {isPreorderProduct && <Typography  variant='body2'color='blue'>
+                {getText('preorder')}</Typography>}            </Box>
           }
         />
         {/* {isPreorderProduct && <Chip label="Preorder" color="info" size="small" />} */}
@@ -605,8 +604,9 @@ export default function CheckoutSummary({ notShowShipping }) {
       >
         {isPreorderProduct && (
           <Stack p={2} justifyContent="flex-end" alignItems="end">
-            <Chip label="Preorder" color="info" size="small" sx={{ width: 'fit-content' }} />
-          </Stack>
+          <Typography  variant='body2'color='blue' >
+              {getText('preorder')}</Typography>
+          </Stack>         
         )}
         <AccordionSummary
           expandIcon={<ExpandMoreIcon />}

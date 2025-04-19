@@ -20,12 +20,12 @@ import useLocalizedText from 'src/hooks/useLocalizedText';
 import { colors } from 'src/utils/colors';
 import Storage from 'src/utils/localStorage';
 
-import goldLevel from 'src/assets/images/GoldLevel.png';
-import silverLevel from 'src/assets/images/SilvelLevel.png';
 import { logOutUser } from 'src/server/slice/authentication';
-import platinumLevel from 'src/assets/images/PlatinumLevel.png';
+// import goldLevel from 'src/assets/images/GoldLevel.png';
+// import silverLevel from 'src/assets/images/SilvelLevel.png';
+// import platinumLevel from 'src/assets/images/PlatinumLevel.png';
+// import currentLoyality from 'src/assets/images/currentLoyality.png';
 import { updateAccountTab } from 'src/server/slice/settingsSlice';
-import currentLoyality from 'src/assets/images/currentLoyality.png';
 import { getProfileState, getSettingsState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
@@ -135,14 +135,22 @@ export default function AccountLayout({ children }) {
                     sx={{}}
                     imageStyle={{
                       objectFit: 'cover',
-                      aspectRatio: screenWidth < 1200?'1 / .8':'1/1.1',
-                      // height: '160px',
-                      // width: '180px',
+                      // aspectRatio: screenWidth < 1200?'1 / .8':'1/1.1',
+                      // height: '100px',
+                      // width: '110px',
+                      aspectRatio:.7/.5,
                       borderRadius: '10px',
                     }}
                   />
-                <Stack width="100%" justifyContent="space-between" py={screenWidth < 1200?0:2}>
-                  <Stack mt={3}>
+                <Stack 
+                width="100%"
+                 justifyContent="space-between" 
+                // py={screenWidth < 1200?0:2}
+                py={1.5}
+                >
+                  <Stack 
+                  // mt={3}
+                  >
                     <Typography variant="subtitle2">{getText('hello')},</Typography>
                     {isGuest ? (
                       <Typography variant="subtitle2">{getText('guest_user')}</Typography>
@@ -192,8 +200,8 @@ export default function AccountLayout({ children }) {
                       </>
                     )}
                     {user?.loyalty_point_balance > 0 && (
-                      <Typography variant="body2">
-                        {getText('level')}: {user?.loyalty_point_balance}
+                      <Typography variant="caption">
+                        {getText('level')}: {user?.loyalty_point_balance.toFixed(2)}
                       </Typography>
                     )}
                   </Stack>
@@ -286,7 +294,7 @@ export default function AccountLayout({ children }) {
                   />
                 </Grid>
               </Grid> */}
-              <Grid container spacing={2} justifyContent="end">
+              {/* <Grid container spacing={2} justifyContent="end">
                 {[currentLoyality, silverLevel, goldLevel, platinumLevel].map((imgSrc, index) => (
                   <Grid item key={index} md={2.5} letterSpacing={2.5} xs={6}>
                     <Box
@@ -317,7 +325,7 @@ export default function AccountLayout({ children }) {
                     </Box>
                   </Grid>
                 ))}
-              </Grid>
+              </Grid> */}
             </Stack>
           </Grid>
           <Grid

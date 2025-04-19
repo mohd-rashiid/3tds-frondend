@@ -1082,7 +1082,7 @@ export default function CheckoutView() {
       state: {
         payment_type,
         delivery_type,
-        order_type: 'DIRECT',
+        // order_type: 'DIRECT',
         pickup_location: selectedPickup?.uid,
         shipping_address: currentSelectedAddress,
         is_billing_same_as_shipping,

@@ -8,7 +8,7 @@ import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import CardContent from '@mui/material/CardContent';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { Chip, Tooltip, Accordion, AccordionSummary, AccordionDetails } from '@mui/material';
+import {  Tooltip, Accordion, AccordionSummary, AccordionDetails } from '@mui/material';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useGetToken } from 'src/hooks/useHandleSessions';
@@ -286,7 +286,8 @@ export default function CartSummary({ priceDetails }) {
         title={
           <Box display="flex" justifyContent="space-between" alignItems="center">
             <span>{getText('price_details')}</span>
-            {isPreorderProduct && <Chip label="Preorder" color="info" size="small" />}
+            {isPreorderProduct && <Typography  variant='body2'color='blue'>
+              {getText('preorder')}</Typography>}
           </Box>
         }
       />
@@ -369,7 +370,8 @@ export default function CartSummary({ priceDetails }) {
       >
         {isPreorderProduct && (
           <Stack p={2} justifyContent="flex-end" alignItems="end">
-            <Chip label="Preorder" color="info" size="small" sx={{ width: 'fit-content' }} />
+          <Typography  variant='body2'color='blue' >
+              {getText('preorder')}</Typography>
           </Stack>
         )}
 

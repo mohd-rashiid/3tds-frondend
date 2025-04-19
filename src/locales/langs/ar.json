@@ -506,5 +506,6 @@
   "loyalty_points": "نقاط الولاء",
   "your_current_balance": "رصيدك الحالي",
   "redeem": "استرداد",
-  "on_this_booking": "على هذا الحجز!"
+  "on_this_booking": "على هذا الحجز!",
+  "preorder": "طلب مسبق"
 }

@@ -951,7 +951,7 @@ export default function ProductShopDetailsView({ id: productName }) {
 
         {renderProductStickyEle}
 
-        {!isSpecialProduct && renderProduct}
+        { renderProduct}
       </Container>
     </>
   );

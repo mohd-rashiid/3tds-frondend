@@ -458,7 +458,7 @@ const cartOrderSlice = createSlice({
       })
       .addCase(resetCoupon.fulfilled, (state, action) => {
         state.couponLoading = false;
-        state.resetCoupon = action.payload;
+        state.resetCoupon = {}
         state.error = null;
       })
       .addCase(resetCoupon.rejected, (state, action) => {
