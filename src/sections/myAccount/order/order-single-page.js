@@ -650,7 +650,7 @@ export default function OrderSinglePage() {
                     {currencyConvertedDeliveryCharge}
                   </Typography>
                 </Stack>
-                {orderSingleView?.cod_charge && (
+                {orderSingleView?.cod_charge >0 && (
                   <Stack direction="row" justifyContent="space-between">
                     <Typography variant="body2" sx={{ py: 0.5 }}>
                       {getText('cod_charge')}
