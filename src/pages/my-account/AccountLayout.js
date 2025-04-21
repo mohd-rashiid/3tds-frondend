@@ -21,6 +21,10 @@ import { colors } from 'src/utils/colors';
 import Storage from 'src/utils/localStorage';
 
 import { logOutUser } from 'src/server/slice/authentication';
+// import goldLevel from 'src/assets/images/GoldLevel.png';
+// import silverLevel from 'src/assets/images/SilvelLevel.png';
+// import platinumLevel from 'src/assets/images/PlatinumLevel.png';
+// import currentLoyality from 'src/assets/images/currentLoyality.png';
 import { updateAccountTab } from 'src/server/slice/settingsSlice';
 import { getProfileState, getSettingsState } from 'src/server/selectors/selector';
 
@@ -114,36 +118,39 @@ export default function AccountLayout({ children }) {
           <Grid item xs={12} sm={12} md={12} lg={12} xl={12}>
             <Stack
               p={1.5}
-              px={isMobile ? 0 : 1.5}
-              direction={isMobile ? 'row' : 'row'}
-              justifyContent="space-between"
-              alignItems={isMobile ? 'start' : 'center'}
+              gap={4}
+              // px={isMobile ? 0 :''}
+              direction={screenWidth < 786 ? 'column' : 'row'}
+              // justifyContent="space-between"
+              // alignItems={isMobile ? 'start' : 'center'}
               borderRadius="12px"
-              gap={isMobile ? 2 : ''}
+              // gap={isMobile ? 2 : ''}
+
               sx={{ border: isMobile ? '' : '1px solid #e9e9e9' }}
             >
-              <Stack
-                direction="row"
-                width="100%"
-                spacing={2}
-                alignItems="center"
-                justifyContent="center"
-              >
-                <Stack>
+              <Stack direction="row" gap={2}>
                   <Image
                     alt="account-logo"
                     src="/assets/images/default/male.jpg"
                     sx={{}}
                     imageStyle={{
-                      objectFit: 'contain',
-                      aspectRatio: 1 / 1,
-                      width: '85px',
+                      objectFit: 'cover',
+                      // aspectRatio: screenWidth < 1200?'1 / .8':'1/1.1',
+                      // height: '100px',
+                      // width: '110px',
+                      aspectRatio:.7/.5,
                       borderRadius: '10px',
                     }}
                   />
-                </Stack>
-                <Stack width="100%" spacing={2}>
-                  <Stack>
+                <Stack 
+                width="100%"
+                 justifyContent="space-between" 
+                // py={screenWidth < 1200?0:2}
+                py={1.5}
+                >
+                  <Stack 
+                  // mt={3}
+                  >
                     <Typography variant="subtitle2">{getText('hello')},</Typography>
                     {isGuest ? (
                       <Typography variant="subtitle2">{getText('guest_user')}</Typography>
@@ -192,54 +199,140 @@ export default function AccountLayout({ children }) {
                         )}
                       </>
                     )}
+                    {user?.loyalty_point_balance > 0 && (
+                      <Typography variant="caption">
+                        {getText('level')}: {user?.loyalty_point_balance.toFixed(2)}
+                      </Typography>
+                    )}
                   </Stack>
-                  {user?.loyalty_point_balance > 0 && (
-                    <Typography variant="body2">
-                      {getText('level')}: {user?.loyalty_point_balance}
-                    </Typography>
+                  {!isGuest && (
+                    <Stack sx={{ alignItems: 'flex-start' }}>
+                      <Stack gap={2} direction="row" justifyContent="end">
+                        <Tooltip title={getText('logout')} arrow>
+                          <Box
+                            onClick={handleLogOut}
+                            py={0.5}
+                            // px={1.5}
+                            sx={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              // justifyContent: 'center',
+                              borderRadius: '12px',
+                              cursor: 'pointer',
+                              // '&:hover': {
+                              //   backgroundColor: 'grey.300',
+                              // },
+                              gap: '10px',
+                            }}
+                          >
+                            <Typography variant="body2">{getText('logout')}</Typography>
+                            <Iconify
+                              width={18}
+                              icon="mdi-light:logout"
+                              className="caption"
+                              onClick={handleOpenProfilePopup}
+                              sx={{ color: colors.themeBlack }}
+                            />
+                          </Box>
+                        </Tooltip>
+                      </Stack>
+                    </Stack>
                   )}
                 </Stack>
               </Stack>
-              {!isGuest && (
-                <Stack sx={{ alignSelf: 'center !important' }}>
-                  <Stack gap={2} direction="row" justifyContent="end">
-                    <Tooltip title={getText('logout')} arrow>
-                      <Box
-                        onClick={handleLogOut}
-                        py={0.5}
-                        px={1.5}
+              {/* <Grid container spacing={2} justifyContent='end'>
+                <Grid item md={2.5} xs={6}>
+                  <Image
+                    alt="current loyality"
+                    src={currentLoyality}
+                    sx={{}}
+                    imageStyle={{
+                      objectFit: 'cover',
+                      height: '100%',
+                      width: 'auto',
+                      borderRadius: '10px',
+                    }}
+                  />
+                </Grid>
+                <Grid item md={2.5} xs={6}>
+                  <Image
+                    alt="silver level"
+                    src={silverLevel}
+                    sx={{}}
+                    imageStyle={{
+                      objectFit: 'cover',
+                      height: '100%',
+                      width: '100%',
+                      borderRadius: '10px',
+                    }}
+                  />
+                </Grid>
+                <Grid item md={2.5} xs={6}>
+                  <Image
+                    alt="gold level"
+                    src={goldLevel}
+                    sx={{}}
+                    imageStyle={{
+                      objectFit: 'cover',
+                      height: '100%',
+                      width: '100%',
+                      borderRadius: '10px',
+                    }}
+                  />
+                </Grid>
+                <Grid item md={2.5} xs={6}>
+                  <Image
+                    alt="platinum level"
+                    src={platinumLevel}
+                    sx={{}}
+                    imageStyle={{
+                      objectFit: 'cover',
+                      height: '100%',
+                      width: '100%',
+                      borderRadius: '10px',
+                    }}
+                  />
+                </Grid>
+              </Grid> */}
+              {/* <Grid container spacing={2} justifyContent="end">
+                {[currentLoyality, silverLevel, goldLevel, platinumLevel].map((imgSrc, index) => (
+                  <Grid item key={index} md={2.5} letterSpacing={2.5} xs={6}>
+                    <Box
+                      sx={{
+                        // position: 'relative',
+                        width: '100%',
+                        aspectRatio: '187 / 143',
+                        borderRadius: '10px',
+                        overflow: 'hidden',
+                      }}
+                    >
+                      <Image
+                        alt={`loyalty-image-${index}`}
+                        src={imgSrc}
                         sx={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          borderRadius: '12px',
-                          cursor: 'pointer',
-                          '&:hover': {
-                            backgroundColor: 'grey.300',
-                          },
-                          gap: '10px',
+                          // position: 'absolute',
+                          // top: 0,
+                          // left: 0,
+                          width: '100%',
+                          height: '100%',
                         }}
-                      >
-                        <Typography variant="body2">{getText('logout')}</Typography>
-                        <Iconify
-                          width={18}
-                          icon="mdi-light:logout"
-                          className="caption"
-                          onClick={handleOpenProfilePopup}
-                          sx={{ color: colors.themeBlack }}
-                        />
-                      </Box>
-                    </Tooltip>
-                  </Stack>
-                </Stack>
-              )}
+                        imageStyle={{
+                          objectFit: 'cover',
+                          // width: '100%',
+                          height: '100%',
+                        }}
+                      />
+                    </Box>
+                  </Grid>
+                ))}
+              </Grid> */}
             </Stack>
           </Grid>
           <Grid
             item
             xs={12}
             sm={12}
-            md={3}
+            md={2.5}
             lg={3}
             xl={3}
             sx={{ borderTop: isMobile ? '1px solid #f4f3f3' : '' }}
@@ -252,7 +345,6 @@ export default function AccountLayout({ children }) {
                 spacing={0}
                 sx={{ border: '1px solid #E5E5E5', borderRadius: '12px', padding: '10px' }}
               >
-                {/* ?.filter((i) => i.path !== '') */}
                 {linkData?.map((item, index) => (
                   <Box
                     sx={{

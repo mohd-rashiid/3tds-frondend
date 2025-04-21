@@ -69,7 +69,7 @@ import ShippingLocation from 'src/sections/cart/shipping-location';
 import SocialShare from './social-share';
 import EnquiryDialog from './enquiryPopup';
 import ProductVariantItem from './product-variant-item';
-import EnquirySuccessModal from './enquiry-success-modal'
+import EnquirySuccessModal from './enquiry-success-modal';
 import ProductGroupWrapper from './product-group-wrapper';
 import IncrementorButton from '../common/incrementer-button';
 import { product_label_layouts } from '../cards/product-card-one';
@@ -96,6 +96,7 @@ export default function ProductShopDetailsView({ id: productName }) {
   const product = useProductDetails(); // switch variant product and main product data
   const mainProductId = product?.is_variant ? product?.main_product?.uid : product?.uid;
   // console.log('product>>>>>>>>>>>', product);
+  const isSpecialProduct = product?.type === 'SPECIAL';
   // api call for product details
   useEffect(() => {
     if (productName) {
@@ -296,31 +297,37 @@ export default function ProductShopDetailsView({ id: productName }) {
 
   const renderSubDescription = (
     <Typography component="div" variant="body2" sx={{}}>
-      <m.div
-        initial={false}
-        animate={isExpanded ? 'expanded' : 'collapsed'}
-        variants={descriptionVariants}
-        transition={{ duration: 0.5, ease: 'easeInOut' }}
-        style={{ overflow: 'hidden' }}
-      >
-        {parse(translatedProductDescription)}
-      </m.div>
+      {isSpecialProduct ? (
+        <div>{parse(translatedProductDescription)}</div>
+      ) : (
+        <>
+          <m.div
+            initial={false}
+            animate={isExpanded ? 'expanded' : 'collapsed'}
+            variants={descriptionVariants}
+            transition={{ duration: 0.5, ease: 'easeInOut' }}
+            style={{ overflow: 'hidden' }}
+          >
+            {parse(translatedProductDescription)}
+          </m.div>
 
-      {translatedProductDescription?.length >= 250 && (
-        <Button
-          color="inherit"
-          variant="text"
-          onClick={handleReadMoreClick}
-          sx={{
-            color: '#1F59B8',
-            fontWeight: 400,
-            p: 0,
-            background: 'transparent',
-            '&:hover': { backgroundColor: 'transparent' },
-          }}
-        >
-          {!isExpanded ? getText('read_more') : getText('read_less')}
-        </Button>
+          {translatedProductDescription?.length >= 250 && (
+            <Button
+              color="inherit"
+              variant="text"
+              onClick={handleReadMoreClick}
+              sx={{
+                color: '#1F59B8',
+                fontWeight: 400,
+                p: 0,
+                background: 'transparent',
+                '&:hover': { backgroundColor: 'transparent' },
+              }}
+            >
+              {!isExpanded ? getText('read_more') : getText('read_less')}
+            </Button>
+          )}
+        </>
       )}
     </Typography>
   );
@@ -482,7 +489,7 @@ export default function ProductShopDetailsView({ id: productName }) {
           productIsNotAvailable={productIsNotAvailable || isOutOfStock}
           product={product}
           setOpenProfilePopup={setOpenProfilePopup}
-        
+          isSpecialProduct={isSpecialProduct}
         />
       </Grid>
 
@@ -622,68 +629,73 @@ export default function ProductShopDetailsView({ id: productName }) {
                     </Label>
                   </m.div>
                 )}
+                {!isSpecialProduct && (
+                  <>
+                    {renderPriceBox}
+                    <Typography variant="caption" sx={{ fontStyle: 'italic' }}>
+                      ({getText('Inclusive_of_VAT')})
+                    </Typography>
+                    {product?.is_preorder_advance_needed === true &&
+                      product?.preorder_advance_amount > 0 && (
+                        <Chip
+                          icon={<UpdateRoundedIcon style={{ color: '#1E8E3E' }} />}
+                          label={` ${getText(
+                            'preorder_with_an_advance_amount_of'
+                          )} ${translateCurrencyText} ${currencyConversionPreOrderAdvanceAmount} ${getText(
+                            'only'
+                          )}.`}
+                          size="small"
+                          style={{
+                            backgroundColor: '#E6F4EA',
+                            color: '#1E8E3E',
+                            fontWeight: 500,
+                            borderRadius: '3px',
+                            paddingRight: '6px',
+                            paddingLeft: '6px',
+                            marginTop: '6px',
+                            width: 'fit-content',
+                          }}
+                        />
+                      )}
+                    {product?.is_free_delivery_product ? (
+                      <Typography
+                        mt={0.4}
+                        variant="subtitle2"
+                        color="#26883A"
+                        sx={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          padding: '0 2px',
+                          fontWeight: 600,
+                        }}
+                      >
+                        <Iconify
+                          icon="la:shipping-fast"
+                          sx={{ mr: 1.2, height: '18px', width: '18px' }}
+                        />
 
-                {renderPriceBox}
-                <Typography variant="caption" sx={{ fontStyle: 'italic' }}>
-                  ({getText('Inclusive_of_VAT')})
-                </Typography>
-                {product?.is_preorder_advance_needed === true && product?.preorder_advance_amount>0 && (
-                  <Chip
-                    icon={<UpdateRoundedIcon style={{ color: '#1E8E3E' }} />}
-                    label={` ${getText(
-                      'preorder_with_an_advance_amount_of'
-                    )} ${translateCurrencyText} ${currencyConversionPreOrderAdvanceAmount} ${getText(
-                      'only'
-                    )}.`}
-                    size="small"
-                    style={{
-                      backgroundColor: '#E6F4EA',
-                      color: '#1E8E3E',
-                      fontWeight: 500,
-                      borderRadius: '3px',
-                      paddingRight: '6px',
-                      paddingLeft: '6px',
-                      marginTop: '6px',
-                      width: 'fit-content',
-                    }}
-                  />
+                        {getText('free_delivery')}
+                      </Typography>
+                    ) : (
+                      <ShippingLocation weighCategory={product?.weight_category} />
+                    )}
+                  </>
                 )}
-                {product?.is_free_delivery_product ? (
-                  <Typography
-                    mt={0.4}
-                    variant="subtitle2"
-                    color="#26883A"
-                    sx={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      padding: '0 2px',
-                      fontWeight: 600,
-                    }}
-                  >
-                    <Iconify
-                      icon="la:shipping-fast"
-                      sx={{ mr: 1.2, height: '18px', width: '18px' }}
+              </Stack>
+              {!isSpecialProduct && (
+                <Stack sx={{ width: '80%' }}>
+                  {renderQuantity}
+                  <Divider sx={{ my: '16px' }} />
+
+                  {productVariations?.map((item, key) => (
+                    <ProductVariantItem
+                      key={key}
+                      item={item}
+                      handleSelectedVariant={handleSelectedVariant}
                     />
-
-                    {getText('free_delivery')}
-                  </Typography>
-                ) : (
-                  <ShippingLocation weighCategory={product?.weight_category} />
-                )}
-              </Stack>
-
-              <Stack sx={{ width: '80%' }}>
-                {renderQuantity}
-                <Divider sx={{ my: '16px' }} />
-
-                {productVariations?.map((item, key) => (
-                  <ProductVariantItem
-                    key={key}
-                    item={item}
-                    handleSelectedVariant={handleSelectedVariant}
-                  />
-                ))}
-              </Stack>
+                  ))}
+                </Stack>
+              )}
 
               {/* <Stack sx={{ width: '100%' }}>
                 <ShippingFee isFullWidth />
@@ -907,40 +919,41 @@ export default function ProductShopDetailsView({ id: productName }) {
       clearTimeout(timeoutId);
     };
   }, [product?.uid]);
-
   return (
-   <>
-    {openProfilePopup && (
-      <EnquiryDialog setOpen={setOpenProfilePopup}setOpenEnquirySuccess={setOpenEnquirySuccess} openEnquirySuccess={openEnquirySuccess}open={openProfilePopup} />
-    )}
-     {openEnquirySuccess && (
-            <EnquirySuccessModal
-              setOpen={setOpenEnquirySuccess}
-              open={openEnquirySuccess}
-            />
-          )}
-    <Container
-      maxWidth={settings.themeStretch ? false : 'xl'}
-      sx={{
-        mt: handleScreenWidth(),
-        mb: 20,
-        p: isMobile && 0,
-      }}
-    >
-      {!isMobile && (
-        <Box pb={2}>
-          <TopSlider />
-        </Box>
+    <>
+      {openProfilePopup && (
+        <EnquiryDialog
+          setOpen={setOpenProfilePopup}
+          setOpenEnquirySuccess={setOpenEnquirySuccess}
+          openEnquirySuccess={openEnquirySuccess}
+          open={openProfilePopup}
+        />
       )}
-      {/* {(detailLoading || !product?.uid) && renderSkeleton} */}
+      {openEnquirySuccess && (
+        <EnquirySuccessModal setOpen={setOpenEnquirySuccess} open={openEnquirySuccess} />
+      )}
+      <Container
+        maxWidth={settings.themeStretch ? false : 'xl'}
+        sx={{
+          mt: handleScreenWidth(),
+          mb: 20,
+          p: isMobile && 0,
+        }}
+      >
+        {!isMobile && (
+          <Box pb={2}>
+            <TopSlider />
+          </Box>
+        )}
+        {/* {(detailLoading || !product?.uid) && renderSkeleton} */}
 
-      {showProduct404 && <Product404 />}
+        {showProduct404 && <Product404 />}
 
-      {renderProductStickyEle}
-      {renderProduct}
-    </Container>
+        {renderProductStickyEle}
+
+        { renderProduct}
+      </Container>
     </>
-
   );
 }
 
@@ -995,7 +1008,7 @@ const ProductActionButtons = ({
   productOrderType,
   product,
   setOpenProfilePopup,
- 
+  isSpecialProduct,
 }) => (
   <Stack
     direction="row"
@@ -1015,7 +1028,7 @@ const ProductActionButtons = ({
         width="100%"
         className="product-detail-action-button-group"
       >
-        {product?.type === 'SPECIAL' ? (
+        {isSpecialProduct ? (
           <LoadingButton
             fullWidth
             size="large"
@@ -1023,7 +1036,6 @@ const ProductActionButtons = ({
             variant="contained"
             loading={buyLoading}
             onClick={() => setOpenProfilePopup(true)}
-
             sx={{
               backgroundColor: colors.themePrimary,
               color: 'white',
@@ -1117,7 +1129,8 @@ ProductActionButtons.propTypes = {
   productOrderType: PropTypes.any,
   productIsNotAvailable: PropTypes.bool,
   product: PropTypes.any,
-  setOpenProfilePopup:PropTypes.any,
+  setOpenProfilePopup: PropTypes.any,
+  isSpecialProduct: PropTypes.bool,
 };
 
 const ProductBrands = ({ product }) => {
@@ -1146,7 +1159,6 @@ ProductBrands.propTypes = {
 
 function ProductSpecificationTable(product, getText, specifications) {
   return (
-
     <TableContainer component={Paper} sx={{ boxShadow: 'none' }}>
       <Table sx={{ borderCollapse: 'collapse' }}>
         <TableBody>
