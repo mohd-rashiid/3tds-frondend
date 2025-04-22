@@ -171,7 +171,11 @@ export default function CheckoutView() {
   const { cart } = useSelector(getCartState);
   const translateCurrencyText = useTranslatedText(currency?.title);
   const currencyConvertedTotalPrice = useCurrencyConversion(cart?.total_price);
-
+  const cartItems = cart?.cart_items || [];
+  const cartEmpty = !cartItems?.length;
+  // console.log('cartItems>>>',cartItems)
+  // console.log('cartEmpty>>>>>>>',cartEmpty)
+const isButtonDisabled = cartEmpty
   const addressConfirmation = useBoolean();
   const confirmRemoveAddress = useBoolean();
   const addressForm = useBoolean();
@@ -305,7 +309,7 @@ export default function CheckoutView() {
   const [stateSearchText, setStateSearchText] = useState('');
   const stateClicked = useBoolean(false);
   const default_state = basicSettings?.setup?.default_state;
-
+ 
   const defaultSettingsState = useMemo(
     () =>
       ({
@@ -1550,6 +1554,8 @@ export default function CheckoutView() {
                       backgroundColor: colors.themePrimary,
                       '&:hover': { backgroundColor: '#1968e9' },
                     }}
+                    disabled={isButtonDisabled}
+
                     loading={isSubmitting || customLoading.value}
                     className={isMobile && 'checkout-mobile-button'}
                   >
@@ -1561,6 +1567,8 @@ export default function CheckoutView() {
                     type="submit"
                     variant="contained"
                     fullWidth
+                    disabled={isButtonDisabled}
+
                     sx={{
                       px: 8,
                       borderRadius: '4px',

@@ -99,7 +99,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
   const currencyConvertedShippingPriceTaxAmount = useCurrencyConversion(
     data?.shipping_price_tax_amount
   );
-  const currencyConvertedTotalProductTaxAmount = useCurrencyConversion(data?.total_price);
+  const currencyConvertedTotalProductTaxAmount = useCurrencyConversion(data?.gross_total_amount);
 
   return (
     // <Container
