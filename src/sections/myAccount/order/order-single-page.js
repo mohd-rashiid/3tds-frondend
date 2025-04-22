@@ -82,7 +82,7 @@ export default function OrderSinglePage() {
     orderSingleView?.total_shipping_price
   );
   const currencyConvertedCODCharge = useCurrencyConversion(orderSingleView?.cod_charge);
-  const currencyConvertedTotalPrice = useCurrencyConversion(orderSingleView?.total_price);
+  const currencyConvertedGrossTotalPrice = useCurrencyConversion(orderSingleView?.gross_total_amount);
   const currencyConvertedPreorderAdvanceAmount = useCurrencyConversion(
     orderSingleView?.preorder_advance_amount
   );
@@ -667,7 +667,7 @@ export default function OrderSinglePage() {
                   </Typography>
                   <Typography variant="body2" sx={{ py: 0, fontWeight: 700 }}>
                     {translateCurrencyText}
-                    {currencyConvertedTotalPrice}
+                    {currencyConvertedGrossTotalPrice}
                   </Typography>
                 </Stack>
               </Stack>
