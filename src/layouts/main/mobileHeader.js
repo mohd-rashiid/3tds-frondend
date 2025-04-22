@@ -141,6 +141,7 @@ export default function MobileHeader() {
               <Stack direction="row" alignItems="center">
                 <InputBase
                   fullWidth
+                  className='search_for_products'
                   placeholder={getText('search_for_products')}
                   inputProps={{
                     sx: { typography: 'p' },

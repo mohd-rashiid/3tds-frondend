@@ -133,6 +133,7 @@ function Searchbar({ isFullPage }) {
     <InputBase
       fullWidth
       // autoFocus
+      className="search_for_products"
       placeholder={getText('search_for_products')}
       value={productFilterObject?.search || ''}
       onChange={handleSearch}
