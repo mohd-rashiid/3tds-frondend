@@ -173,8 +173,8 @@ export default function CheckoutView() {
   const currencyConvertedTotalPrice = useCurrencyConversion(cart?.total_price);
   const cartItems = cart?.cart_items || [];
   const cartEmpty = !cartItems?.length;
-  console.log('cartItems>>>',cartItems)
-  console.log('cartEmpty>>>>>>>',cartEmpty)
+  // console.log('cartItems>>>',cartItems)
+  // console.log('cartEmpty>>>>>>>',cartEmpty)
 const isButtonDisabled = cartEmpty
   const addressConfirmation = useBoolean();
   const confirmRemoveAddress = useBoolean();
