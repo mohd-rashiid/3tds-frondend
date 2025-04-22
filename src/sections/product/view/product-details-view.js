@@ -677,7 +677,7 @@ export default function ProductShopDetailsView({ id: productName }) {
                         {getText('free_delivery')}
                       </Typography>
                     ) : (
-                      <ShippingLocation weighCategory={product?.weight_category} />
+                      <ShippingLocation weighCategory={product?.weight_category} orderType={product?.order_type}/>
                     )}
                   </>
                 )}

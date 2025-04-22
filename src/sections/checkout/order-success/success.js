@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useParams } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Stack, Container } from '@mui/system';
+import { Box, Stack, Container } from '@mui/system';
 import { Button, Divider, Typography } from '@mui/material';
 import TaskAltRoundedIcon from '@mui/icons-material/TaskAltRounded';
 
@@ -76,6 +76,25 @@ export const OrderSuccess = () => {
         <Typography variant="subtitle1" sx={{ fontSize: '22px' }} mb={1.5} color="black">
           {getText('order_successfully')}
         </Typography>
+        {orderSingleView?.order_loyalty_points > 0 && (
+          <Box
+            display="flex"
+            alignItems="center"
+            gap={1}
+            sx={{
+              // backgroundColor: '#f5faff',
+              padding: '8px 16px',
+              borderRadius: '12px',
+              // boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)',
+              width: 'fit-content',
+            }}
+          >
+            <Typography variant="subtitle1" fontWeight="bold" color="primary">
+              {getText('you_earned')} {orderSingleView?.order_loyalty_points?.toFixed(3)}{' '}
+              {getText('loyalty_points')} 🎉
+            </Typography>
+          </Box>
+        )}
         <Typography variant="body1">
           {getText('your_order_has_been_placed_successfully')}
         </Typography>
