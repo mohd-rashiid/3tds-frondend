@@ -10,6 +10,7 @@ import { usePaths } from 'src/routes/paths';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
+import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 
 import { colors } from 'src/utils/colors';
 
@@ -34,6 +35,7 @@ export const OrderSuccess = () => {
   const { orderSingleView } = useSelector(getOrderSingleViewState);
 
   const orderId = params?.id;
+  const currencyConversionLoyaltyPoint = useCurrencyConversion(orderSingleView?.order_loyalty_points);
 
   useEffect(() => {
     if (orderId) {
@@ -90,7 +92,7 @@ export const OrderSuccess = () => {
             }}
           >
             <Typography variant="subtitle1" fontWeight="bold" color="primary">
-              {getText('you_earned')} {orderSingleView?.order_loyalty_points?.toFixed(3)}{' '}
+              {getText('you_earned')} {currencyConversionLoyaltyPoint}{' '}
               {getText('loyalty_points')} 🎉
             </Typography>
           </Box>
