@@ -10,7 +10,6 @@ import { usePaths } from 'src/routes/paths';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
-import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 
 import { colors } from 'src/utils/colors';
 
@@ -35,7 +34,6 @@ export const OrderSuccess = () => {
   const { orderSingleView } = useSelector(getOrderSingleViewState);
 
   const orderId = params?.id;
-  const currencyConversionLoyaltyPoint = useCurrencyConversion(orderSingleView?.order_loyalty_points);
 
   useEffect(() => {
     if (orderId) {
@@ -78,6 +76,9 @@ export const OrderSuccess = () => {
         <Typography variant="subtitle1" sx={{ fontSize: '22px' }} mb={1.5} color="black">
           {getText('order_successfully')}
         </Typography>
+        <Typography variant="body1">
+          {getText('your_order_has_been_placed_successfully')}
+        </Typography>
         {orderSingleView?.order_loyalty_points > 0 && (
           <Box
             display="flex"
@@ -91,15 +92,14 @@ export const OrderSuccess = () => {
               width: 'fit-content',
             }}
           >
-            <Typography variant="subtitle1" fontWeight="bold" color="primary">
-              {getText('you_earned')} {currencyConversionLoyaltyPoint}{' '}
+            <Typography variant="body2" color="primary">
+              {getText('you_earned')}{' '}
+              <strong>{orderSingleView?.order_loyalty_points?.toFixed(3)}</strong>{' '}
               {getText('loyalty_points')} 🎉
             </Typography>
           </Box>
         )}
-        <Typography variant="body1">
-          {getText('your_order_has_been_placed_successfully')}
-        </Typography>
+
         <Stack direction={isMobile ? 'column' : 'row'} mt={4} spacing={3}>
           <OspLink href={paths.private.my_account.root}>
             <Button size="large" sx={{ px: 6, borderRadius: '4px' }} variant="outlined">
