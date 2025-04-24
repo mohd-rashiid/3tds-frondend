@@ -734,8 +734,7 @@ export default function CheckoutSummary({ notShowShipping }) {
                   <Typography variant="body2" sx={{ color: 'green' }}>
                     {cart?.order_data?.next_order_loyalty_points != null
                       ? cart.order_data.next_order_loyalty_points.toFixed(3)
-                      : '0.000'}
-                    {getText('points')}
+                      : '0.000'}{''} {getText('points')}
                   </Typography>
                 </Box>
 
