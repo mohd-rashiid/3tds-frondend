@@ -357,6 +357,12 @@ export default function CartSummary({ priceDetails }) {
 
   const renderSummeryMobile = (
     <>
+      {isPreorderProduct && (
+          <Stack p={2} justifyContent="flex-end" alignItems="end">
+          <Typography  variant='body2'color='blue' >
+              {getText('preorder')}</Typography>
+          </Stack>
+        )}
       <Accordion
         defaultExpanded
         sx={{
@@ -368,12 +374,7 @@ export default function CartSummary({ priceDetails }) {
         }}
         className="cart-summery-box"
       >
-        {isPreorderProduct && (
-          <Stack p={2} justifyContent="flex-end" alignItems="end">
-          <Typography  variant='body2'color='blue' >
-              {getText('preorder')}</Typography>
-          </Stack>
-        )}
+      
 
         <AccordionSummary
           expandIcon={<ExpandMoreIcon />}

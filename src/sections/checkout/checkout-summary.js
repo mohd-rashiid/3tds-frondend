@@ -368,18 +368,14 @@ export default function CheckoutSummary({ notShowShipping }) {
             </Stack>
             <Typography mt={0.5} variant="caption">
               Bronze Level
-
             </Typography>
           </Stack>
           <Typography variant="subtitle2">
-           {getText('save_more_with_buildex_store')}  <br />  {getText('loyalty_points')}
+            {getText('save_more_with_buildex_store')} <br /> {getText('loyalty_points')}
           </Typography>
           <Stack direction="row" justifyContent="space-between" alignItems="center">
             <Stack direction="row" gap={1} alignContent="center">
-              <Typography variant="caption">
-
-              {getText('your_current_balance')}
-              </Typography>
+              <Typography variant="caption">{getText('your_current_balance')}</Typography>
               <Stack alignItems="center">
                 <Image
                   alt={translatedText || 'coin'}
@@ -432,18 +428,14 @@ export default function CheckoutSummary({ notShowShipping }) {
               height="36px"
             >
               {getText('redeem')}
-              
             </Button>
           </Stack>
           <Typography variant="caption">
-            {getText('you_saved')}
-            {' '}
+            {getText('you_saved')}{' '}
             <Typography variant="caption" component="span" color="#00A76F">
-            {translateCurrencyText} 33.986
+              {translateCurrencyText} 33.986
             </Typography>{' '}
-            
             {getText('on_this_booking')}
-
           </Typography>
         </Card>
       )}
@@ -463,8 +455,12 @@ export default function CheckoutSummary({ notShowShipping }) {
                   'items'
                 )})`}
               </span>
-              {isPreorderProduct && <Typography  variant='body2'color='blue'>
-                {getText('preorder')}</Typography>}            </Box>
+              {isPreorderProduct && (
+                <Typography variant="body2" color="blue">
+                  {getText('preorder')}
+                </Typography>
+              )}{' '}
+            </Box>
           }
         />
         {/* {isPreorderProduct && <Chip label="Preorder" color="info" size="small" />} */}
@@ -561,9 +557,9 @@ export default function CheckoutSummary({ notShowShipping }) {
           pb: 2,
           px: 2,
           mb: 2,
-          backgroundColor: '#F0F0F0',
+          backgroundColor: '#F7FAFF',
           borderRadius: '12px',
-          border: '1px solid #f5f5f5',
+          border: '1px solid #F0F0F0',
           display: 'flex',
           alignItems: 'center',
           flexWrap: 'wrap',
@@ -577,13 +573,11 @@ export default function CheckoutSummary({ notShowShipping }) {
           <Box component="img" src={Coin} alt="coin" sx={{ width: 20, height: 20, mr: 0.5 }} />
           <Typography variant="body2" sx={{ color: 'green' }}>
             3.986 {getText('points')}
-
           </Typography>
         </Box>
 
         <Typography variant="caption" sx={{ ml: 0.5 }}>
-            {getText('on_this_order_capo')}
-
+          {getText('on_this_order_capo')}
         </Typography>
       </Box>
     </>
@@ -591,6 +585,13 @@ export default function CheckoutSummary({ notShowShipping }) {
 
   const renderMobileCheckout = (
     <>
+      {isPreorderProduct && (
+        <Stack px={2} py={0.5} justifyContent="flex-end" alignItems="end">
+          <Typography variant="body2" color="blue">
+            {getText('preorder')}
+          </Typography>
+        </Stack>
+      )}
       <Accordion
         defaultExpanded
         sx={{
@@ -602,12 +603,6 @@ export default function CheckoutSummary({ notShowShipping }) {
         }}
         className="mobile-checkout-accordion"
       >
-        {isPreorderProduct && (
-          <Stack p={2} justifyContent="flex-end" alignItems="end">
-          <Typography  variant='body2'color='blue' >
-              {getText('preorder')}</Typography>
-          </Stack>         
-        )}
         <AccordionSummary
           expandIcon={<ExpandMoreIcon />}
           aria-controls="panel3-content"
@@ -629,15 +624,49 @@ export default function CheckoutSummary({ notShowShipping }) {
           </Stack>
         </AccordionSummary>
 
-        <AccordionDetails>
-          <Stack spacing={2}>{renderSummeryInfo}</Stack>
+        <AccordionDetails sx={{ p: 0 }}>
+          <Stack p={2} spacing={2}>
+            {renderSummeryInfo}
+          </Stack>
+          <Stack>
+            <Box
+              sx={{
+                py:2,
+                px:1,
+                backgroundColor: '#F7FAFF',
+                borderBottomRightRadius: '8px',
+                borderBottomLeftRadius: '8px',
+                border: '1px solid #F0F0F0',
+                display: 'flex',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+              }}
+            >
+              <Typography variant="caption" sx={{ mr: 0.5 }}>
+                {getText('you_will_earn')}
+              </Typography>
+
+              <Box sx={{ display: 'flex', alignItems: 'center', mx: 0.5 }}>
+                <Box
+                  component="img"
+                  src={Coin}
+                  alt="coin"
+                  sx={{ width: 20, height: 20, mr: 0.5 }}
+                />
+                <Typography variant="body2" sx={{ color: 'green' }}>
+                  3.986 {getText('points')}
+                </Typography>
+              </Box>
+
+              <Typography variant="caption" sx={{ ml: 0.5 }}>
+                {getText('on_this_order_capo')}
+              </Typography>
+            </Box>
+          </Stack>
         </AccordionDetails>
       </Accordion>
       <Box sx={{ mb: 2.5, mx: '0px' }}>{renderCouponForm}</Box>
-      <Box mb={2.5}>
-
-      {renderLoyaltyLevelForm}
-      </Box>
+      <Box mb={2.5}>{renderLoyaltyLevelForm}</Box>
     </>
   );
 

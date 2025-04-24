@@ -20,7 +20,7 @@ $themeSecondary: #af291f;
   text-align: right;
   justify-content: flex-end;
 }
-.rtl-left{
+.rtl-left {
   text-align: left;
 }
 .enquiry-popup {
@@ -46,6 +46,13 @@ $themeSecondary: #af291f;
 }
 // button animation
 
+// checkout accordion
+
+// .mobile-checkout-accordion {
+  .css-t0rq3m-MuiPaper-root-MuiAccordion-root:before {
+    height: 0px !important;
+  }
+// }
 // mfd
 .download-invoice {
   @media screen and (max-width: 600px) {
