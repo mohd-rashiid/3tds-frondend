@@ -440,5 +440,9 @@
   "redeem": "Redeem",
   "on_this_booking": "on this booking!",
   "preorder":"Preorder",
-  "you_earned":"You earned"
+  "you_earned":"You earned",
+  "on_this_Order": "on this Order",
+  "points_redeemed":"Points Redeemed",
+  "not_eligible_text":"You are not eligible for loyalty point deduction as your previous order has not been delivered."
+
 }

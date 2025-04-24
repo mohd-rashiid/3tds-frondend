@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
-import { Fragment, useState } from 'react';
+import { Fragment, useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Box from '@mui/material/Box';
@@ -39,7 +39,13 @@ import { TOKEN_PREFIX } from 'src/server/http';
 import loyaltyImg from 'src/assets/images/loyalty.png';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 import { getCartState, getOrderState } from 'src/server/selectors/selector';
-import { resetCoupon, validateCoupon } from 'src/server/slice/cartOrderSlice';
+import {
+  resetCoupon,
+  resetLoyalty,
+  validateCoupon,
+  redeemLoyaltyOrder,
+  fetchLoyaltyLevelCheck,
+} from 'src/server/slice/cartOrderSlice';
 
 import Image from 'src/components/image';
 import Scrollbar from 'src/components/scrollbar';
@@ -63,10 +69,25 @@ export default function CheckoutSummary({ notShowShipping }) {
   const translateCurrencyText = useTranslatedText(currency?.title);
 
   const { cart } = useSelector(getCartState);
-  const { couponLoading, bulkLoading, localState, isValidCoupon, resetCouponData } =
-    useSelector(getOrderState);
-  // console.log(isValidCoupon, 'isValidCoupon');
-  // console.log(resetCouponData, 'resetCouponData');
+  const {
+    couponLoading,
+    bulkLoading,
+    localState,
+    isValidCoupon,
+    resetCouponData,
+    loyaltyLevelDetails,
+    loyaltyLoading,
+    // eslint-disable-next-line no-unused-vars
+    loyaltyLevel,
+  } = useSelector(getOrderState);
+  // console.log(cart, 'cart>>>>>>>>');
+  // console.log(loyaltyLevelDetails, 'loyaltyLevelDetails>>>>');
+  // console.log(loyaltyLevel, 'loyaltyLevel redeem>>>>');
+
+  useEffect(() => {
+    dispatch(fetchLoyaltyLevelCheck());
+  }, [dispatch]);
+
   const {
     total_price,
     // items_price,
@@ -78,6 +99,7 @@ export default function CheckoutSummary({ notShowShipping }) {
     // tax_value,
     // total_discount,
     cod_charge,
+    redeemed_loyalty_points,
     // total_offer_discount,
     total_shipping_price,
     total_shipping_discount,
@@ -128,6 +150,20 @@ export default function CheckoutSummary({ notShowShipping }) {
       setDiscountCode,
     };
     dispatch(validateCoupon(credentials));
+  };
+  const HandleResetLoyalty = () => {
+    const credentials = {
+      customNotification: enqueueSnackbar,
+      dispatch,
+    };
+    dispatch(resetLoyalty(credentials));
+  };
+  const redeemLoyalty = () => {
+    const credentials = {
+      customNotification: enqueueSnackbar,
+      dispatch,
+    };
+    dispatch(redeemLoyaltyOrder(credentials));
   };
   const handleDelete = () => {
     const credentials = {
@@ -241,7 +277,18 @@ export default function CheckoutSummary({ notShowShipping }) {
       ) : (
         ''
       )}
-
+      {redeemed_loyalty_points > 0 ? (
+        <Stack direction="row" justifyContent="space-between">
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            {getText('points_redeemed')}{' '}
+          </Typography>
+          <Typography variant="subtitle2" color="#30AE4A">
+            - {translateCurrencyText} {redeemed_loyalty_points?.toFixed(3)}
+          </Typography>
+        </Stack>
+      ) : (
+        ''
+      )}
       {!isMobile && <Divider sx={{ borderStyle: 'dashed', mb: 1.5, mt: 1 }} />}
       {total_coupon_discount ? (
         <>
@@ -367,7 +414,8 @@ export default function CheckoutSummary({ notShowShipping }) {
               />
             </Stack>
             <Typography mt={0.5} variant="caption">
-              Bronze Level
+              {/* Bronze Level */}
+              {loyaltyLevelDetails?.loyaltyLevel?.title?.english}
             </Typography>
           </Stack>
           <Typography variant="subtitle2">
@@ -388,55 +436,70 @@ export default function CheckoutSummary({ notShowShipping }) {
                 />
               </Stack>
               <Typography variant="caption" color="#00A722">
-                13.9658
+                {loyaltyLevelDetails?.loyalty_point_balance
+                  ? loyaltyLevelDetails?.loyalty_point_balance.toFixed(3)
+                  : '0'}
               </Typography>
             </Stack>
-            {/* <Button
-              size="small"
-              variant="contained"
-              sx={{
-                backgroundColor: '#FFE5E5',
-                boxShadow: 'unset',
-                color: '#FF0909',
-                 '&:hover': {
-                  backgroundColor: '#FFE5E5', 
-                  color: '#FF0909',           
-                  boxShadow: 'unset',        
-                },
-              }}
-              width="73px"
-              height="36px"
-            >
-              
-                            {getText('remove')}
-
-            </Button> */}
-            <Button
-              size="small"
-              variant="contained"
-              sx={{
-                backgroundColor: '#E5FFF6',
-                boxShadow: 'unset',
-                color: '#00A76F',
-                '&:hover': {
-                  backgroundColor: '#E5FFF6',
-                  color: '#00A76F',
+            {redeemed_loyalty_points > 0 ? (
+              <Button
+                size="small"
+                onClick={HandleResetLoyalty}
+                variant="contained"
+                sx={{
+                  backgroundColor: '#FFE5E5',
                   boxShadow: 'unset',
-                },
-              }}
-              width="73px"
-              height="36px"
-            >
-              {getText('redeem')}
-            </Button>
+                  color: '#FF0909',
+                  '&:hover': {
+                    backgroundColor: '#FFE5E5',
+                    color: '#FF0909',
+                    boxShadow: 'unset',
+                  },
+                }}
+                width="73px"
+                height="36px"
+              >
+                {loyaltyLoading ? <CircularProgress size={24} /> : getText('remove')}
+              </Button>
+            ) : (
+              <Tooltip title={loyaltyLevelDetails?.is_eligible_to_redeem ? '' : ''}>
+                <Button
+                  size="small"
+                  onClick={redeemLoyalty}
+                  disabled={!loyaltyLevelDetails?.is_eligible_to_redeem}
+                  variant="contained"
+                  sx={{
+                    backgroundColor: '#E5FFF6',
+                    boxShadow: 'unset',
+                    color: '#00A76F',
+                    '&:hover': {
+                      backgroundColor: '#E5FFF6',
+                      color: '#00A76F',
+                      boxShadow: 'unset',
+                    },
+                  }}
+                  width="73px"
+                  height="36px"
+                >
+                  {loyaltyLoading ? <CircularProgress size={24} /> : getText('redeem')}
+                </Button>
+              </Tooltip>
+            )}
           </Stack>
-          <Typography variant="caption">
-            {getText('you_saved')}{' '}
-            <Typography variant="caption" component="span" color="#00A76F">
-              {translateCurrencyText} 33.986
-            </Typography>{' '}
-            {getText('on_this_booking')}
-          </Typography>
+          {!loyaltyLevelDetails?.is_eligible_to_redeem && (
+            <Typography variant="caption" color="red">
+              {getText('not_eligible_text')}
+            </Typography>
+          )}
+          {redeemed_loyalty_points > 0 && (
+            <Typography variant="caption">
+              {getText('you_saved')}{' '}
+              <Typography variant="caption" component="span" color="#00A76F">
+                {translateCurrencyText} {redeemed_loyalty_points?.toFixed(3)}
+              </Typography>{' '}
+              {getText('on_this_Order')} !
+            </Typography>
+          )}
         </Card>
       )}
     </>
@@ -531,7 +594,9 @@ export default function CheckoutSummary({ notShowShipping }) {
           <Stack spacing={1}>{renderSummeryInfo}</Stack>
           {/* <Divider sx={{ borderStyle: 'dashed',my:1.5 }} /> */}
           {renderCouponForm}
-          {renderLoyaltyLevelForm}
+          {loyaltyLevelDetails?.is_eligible_to_redeem || loyaltyLevelDetails?.loyaltyLevel?.uid
+            ? renderLoyaltyLevelForm
+            : ''}
 
           <Stack spacing={2} mt={2}>
             <Divider sx={{ borderStyle: 'double' }} />
@@ -550,41 +615,53 @@ export default function CheckoutSummary({ notShowShipping }) {
           </Stack>
         </CardContent>
       </Card>
-      <Box
-        sx={{
-          mt: -5,
-          pt: 4,
-          pb: 2,
-          px: 2,
-          mb: 2,
-          backgroundColor: '#F7FAFF',
-          borderRadius: '12px',
-          border: '1px solid #F0F0F0',
-          display: 'flex',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-        }}
-      >
-        <Typography variant="caption" sx={{ mr: 0.5 }}>
-          {getText('you_will_earn')}
-        </Typography>
+      {cart?.order_data?.next_order_loyalty_points > 0 && (
+        <Box
+          sx={{
+            mt: -5,
+            pt: 4,
+            pb: 2,
+            px: 2,
+            mb: 2,
+            backgroundColor: '#F7FAFF',
+            borderRadius: '12px',
+            border: '1px solid #F0F0F0',
+            display: 'flex',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+          }}
+        >
+          <Typography variant="caption" sx={{ mr: 0.5 }}>
+            {getText('you_will_earn')}
+          </Typography>
 
-        <Box sx={{ display: 'flex', alignItems: 'center', mx: 0.5 }}>
-          <Box component="img" src={Coin} alt="coin" sx={{ width: 20, height: 20, mr: 0.5 }} />
-          <Typography variant="body2" sx={{ color: 'green' }}>
-            3.986 {getText('points')}
+          <Box sx={{ display: 'flex', alignItems: 'center', mx: 0.5 }}>
+            <Box component="img" src={Coin} alt="coin" sx={{ width: 20, height: 20, mr: 0.5 }} />
+            <Typography variant="body2" sx={{ color: 'green' }}>
+              {cart?.order_data?.next_order_loyalty_points != null
+                ? cart.order_data.next_order_loyalty_points.toFixed(3)
+                : '0.000'}{' '}
+              {getText('points')}
+            </Typography>
+          </Box>
+
+          <Typography variant="caption" sx={{ ml: 0.5 }}>
+            {getText('on_this_order_capo')}
           </Typography>
         </Box>
-
-        <Typography variant="caption" sx={{ ml: 0.5 }}>
-          {getText('on_this_order_capo')}
-        </Typography>
-      </Box>
+      )}
     </>
   );
 
   const renderMobileCheckout = (
     <>
+      <Box sx={{ mb: 2.5, mx: '0px' }}>{renderCouponForm}</Box>
+      <Box mb={2.5}>
+        {/* {renderLoyaltyLevelForm} */}
+        {loyaltyLevelDetails?.is_eligible_to_redeem || loyaltyLevelDetails?.loyaltyLevel?.uid
+          ? renderLoyaltyLevelForm
+          : ''}
+      </Box>
       {isPreorderProduct && (
         <Stack px={2} py={0.5} justifyContent="flex-end" alignItems="end">
           <Typography variant="body2" color="blue">
@@ -628,45 +705,48 @@ export default function CheckoutSummary({ notShowShipping }) {
           <Stack p={2} spacing={2}>
             {renderSummeryInfo}
           </Stack>
-          <Stack>
-            <Box
-              sx={{
-                py:2,
-                px:1,
-                backgroundColor: '#F7FAFF',
-                borderBottomRightRadius: '8px',
-                borderBottomLeftRadius: '8px',
-                border: '1px solid #F0F0F0',
-                display: 'flex',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-              }}
-            >
-              <Typography variant="caption" sx={{ mr: 0.5 }}>
-                {getText('you_will_earn')}
-              </Typography>
+          {cart?.order_data?.next_order_loyalty_points > 0 && (
+            <Stack>
+              <Box
+                sx={{
+                  py: 2,
+                  px: 1,
+                  backgroundColor: '#F7FAFF',
+                  borderBottomRightRadius: '8px',
+                  borderBottomLeftRadius: '8px',
+                  border: '1px solid #F0F0F0',
+                  display: 'flex',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <Typography variant="caption" sx={{ mr: 0.5 }}>
+                  {getText('you_will_earn')}
+                </Typography>
 
-              <Box sx={{ display: 'flex', alignItems: 'center', mx: 0.5 }}>
-                <Box
-                  component="img"
-                  src={Coin}
-                  alt="coin"
-                  sx={{ width: 20, height: 20, mr: 0.5 }}
-                />
-                <Typography variant="body2" sx={{ color: 'green' }}>
-                  3.986 {getText('points')}
+                <Box sx={{ display: 'flex', alignItems: 'center', mx: 0.5 }}>
+                  <Box
+                    component="img"
+                    src={Coin}
+                    alt="coin"
+                    sx={{ width: 20, height: 20, mr: 0.5 }}
+                  />
+                  <Typography variant="body2" sx={{ color: 'green' }}>
+                    {cart?.order_data?.next_order_loyalty_points != null
+                      ? cart.order_data.next_order_loyalty_points.toFixed(3)
+                      : '0.000'}
+                    {getText('points')}
+                  </Typography>
+                </Box>
+
+                <Typography variant="caption" sx={{ ml: 0.5 }}>
+                  {getText('on_this_order_capo')}
                 </Typography>
               </Box>
-
-              <Typography variant="caption" sx={{ ml: 0.5 }}>
-                {getText('on_this_order_capo')}
-              </Typography>
-            </Box>
-          </Stack>
+            </Stack>
+          )}
         </AccordionDetails>
       </Accordion>
-      <Box sx={{ mb: 2.5, mx: '0px' }}>{renderCouponForm}</Box>
-      <Box mb={2.5}>{renderLoyaltyLevelForm}</Box>
     </>
   );
 

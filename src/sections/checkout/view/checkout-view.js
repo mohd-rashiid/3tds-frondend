@@ -175,7 +175,7 @@ export default function CheckoutView() {
   const cartEmpty = !cartItems?.length;
   // console.log('cartItems>>>',cartItems)
   // console.log('cartEmpty>>>>>>>',cartEmpty)
-const isButtonDisabled = cartEmpty
+  const isButtonDisabled = cartEmpty;
   const addressConfirmation = useBoolean();
   const confirmRemoveAddress = useBoolean();
   const addressForm = useBoolean();
@@ -309,7 +309,7 @@ const isButtonDisabled = cartEmpty
   const [stateSearchText, setStateSearchText] = useState('');
   const stateClicked = useBoolean(false);
   const default_state = basicSettings?.setup?.default_state;
- 
+
   const defaultSettingsState = useMemo(
     () =>
       ({
@@ -816,7 +816,9 @@ const isButtonDisabled = cartEmpty
   };
 
   const cartItem = cart?.cart_items?.length ? cart?.cart_items[0] : null;
-  const currencyConvertedPreorderPrice = useCurrencyConversion(cartItem?.product?.preorder_advance_amount);
+  const currencyConvertedPreorderPrice = useCurrencyConversion(
+    cartItem?.product?.preorder_advance_amount
+  );
 
   const renderPaymentOptions = () => {
     switch (paymentOption) {
@@ -1107,8 +1109,8 @@ const isButtonDisabled = cartEmpty
     defaultSettingsState?.value,
   ]);
   const isPreorderProduct = cartItem?.is_preorder_product;
-// console.log('isPreorderProduct>>>>>',cartItem)
-// console.log('cart>>>',cart)
+  // console.log('isPreorderProduct>>>>>',cartItem)
+  // console.log('cart>>>',cart)
   return (
     <Container
       maxWidth={settings.themeStretch ? false : 'xl'}
@@ -1493,25 +1495,26 @@ const isButtonDisabled = cartEmpty
                 </Typography>
               </Stack>
             </Card>
-
-            <Stack direction="row" justifyContent="space-between" alignItems="center">
-              <Button
-                size="small"
-                color="inherit"
-                onClick={() => router?.push(paths.public.cart)}
-                startIcon={
-                  <Iconify
-                    icon={
-                      rtl
-                        ? 'material-symbols-light:keyboard-arrow-right'
-                        : 'eva:arrow-ios-back-fill'
-                    }
-                  />
-                }
-              >
-                {getText('back')}
-              </Button>
-            </Stack>
+            {!isMobile && (
+              <Stack direction="row" justifyContent="space-between" alignItems="center">
+                <Button
+                  size="small"
+                  color="inherit"
+                  onClick={() => router?.push(paths.public.cart)}
+                  startIcon={
+                    <Iconify
+                      icon={
+                        rtl
+                          ? 'material-symbols-light:keyboard-arrow-right'
+                          : 'eva:arrow-ios-back-fill'
+                      }
+                    />
+                  }
+                >
+                  {getText('back')}
+                </Button>
+              </Stack>
+            )}
           </Grid>
           <Grid xs={12} md={4}>
             <CheckoutSummary />
@@ -1542,7 +1545,9 @@ const isButtonDisabled = cartEmpty
                 justifyContent="space-between"
                 alignItems="center"
               >
-                {isPreorderProduct&& cartItem?.product?.is_preorder_advance_needed===true &&cartItem?.product?.preorder_advance_amount>0?(
+                {isPreorderProduct &&
+                cartItem?.product?.is_preorder_advance_needed === true &&
+                cartItem?.product?.preorder_advance_amount > 0 ? (
                   <LoadingButton
                     size="medium"
                     type="submit"
@@ -1555,11 +1560,11 @@ const isButtonDisabled = cartEmpty
                       '&:hover': { backgroundColor: '#1968e9' },
                     }}
                     disabled={isButtonDisabled}
-
                     loading={isSubmitting || customLoading.value}
                     className={isMobile && 'checkout-mobile-button'}
                   >
-                    {getText('pay_advance')} {translateCurrencyText} {currencyConvertedPreorderPrice}
+                    {getText('pay_advance')} {translateCurrencyText}{' '}
+                    {currencyConvertedPreorderPrice}
                   </LoadingButton>
                 ) : (
                   <LoadingButton
@@ -1568,7 +1573,6 @@ const isButtonDisabled = cartEmpty
                     variant="contained"
                     fullWidth
                     disabled={isButtonDisabled}
-
                     sx={{
                       px: 8,
                       borderRadius: '4px',
