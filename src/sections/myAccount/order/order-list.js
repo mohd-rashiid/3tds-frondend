@@ -122,10 +122,12 @@ export default function MyAccountOrderList() {
                             {getText('order_id')}: {orderItem?.order_id}
                           </Typography>
                         </Box>
-                        {!isMobile && <Divider orientation="vertical" flexItem sx={{ mx: 2 }} />}
 
                         {orderItem?.delivered_at ? (
-                          <>
+                          <Stack direction="row">
+                            {!isMobile && (
+                              <Divider orientation="vertical" flexItem sx={{ mx: 2 }} />
+                            )}
                             <Typography variant="body2" sx={{ color: colors.themeGreen }}>
                               {getText('delivered_on')} :&nbsp;
                               <Typography
@@ -136,21 +138,27 @@ export default function MyAccountOrderList() {
                                 {fDate(orderItem?.delivered_at)}
                               </Typography>
                             </Typography>{' '}
-                          </>
+                          </Stack>
                         ) : (
                           <>
-                            {orderItem?.estimated_delivery_date && (
-                              <Typography variant="body2" sx={{ color: colors.themeOrange }}>
-                                {getText('delivery_by')} :&nbsp;
-                                <Typography
-                                  variant="body2"
-                                  component="span"
-                                  sx={{ fontWeight: 'bold' }}
-                                >
-                                  {fDate(orderItem?.estimated_delivery_date)}
-                                </Typography>
-                              </Typography>
-                            )}
+                            {orderItem?.estimated_delivery_date &&
+                              orderItem?.order_type !== 'PREORDER' && (
+                                <Stack direction="row">
+                                  {!isMobile && (
+                                    <Divider orientation="vertical" flexItem sx={{ mx: 2 }} />
+                                  )}
+                                  <Typography variant="body2" sx={{ color: colors.themeOrange }}>
+                                    {getText('delivery_by')} :&nbsp;
+                                    <Typography
+                                      variant="body2"
+                                      component="span"
+                                      sx={{ fontWeight: 'bold' }}
+                                    >
+                                      {fDate(orderItem?.estimated_delivery_date)}
+                                    </Typography>
+                                  </Typography>
+                                </Stack>
+                              )}
                           </>
                         )}
                       </Stack>

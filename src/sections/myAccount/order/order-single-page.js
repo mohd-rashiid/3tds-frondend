@@ -472,17 +472,17 @@ export default function OrderSinglePage() {
                   </Typography>
                 </Typography>
               )}
-              {/* {orderSingleView?.estimated_delivery_date &&
-                currentStatus === 'PROCESSING' &&
-                orderSingleView?.delivery_type === 'HOME_DELIVERY' && (
+              {orderSingleView?.estimated_delivery_date &&
+                currentStatus === 'PROCESSING' && 
+                orderSingleView?.delivery_type === 'HOME_DELIVERY' && orderSingleView?.order_type==='DIRECT' &&(
                   <Typography component="span" variant="body2" color="green">
                     {getText('estimated_delivery')} &nbsp;:
                     <Typography ml={1} component="span" variant="body2" display="inline">
                       {fDate(orderSingleView?.estimated_delivery_date)}{' '}
                     </Typography>
                   </Typography>
-                )} */}
-              {orderSingleView?.estimated_delivery_date &&
+                )}
+              {/* {orderSingleView?.estimated_delivery_date &&
                 orderSingleView?.delivery_type === 'STORE_PICKUP' && (
                   <Typography component="span" variant="body2" color="green">
                     {getText('estimated_pickup')} &nbsp;:
@@ -490,7 +490,7 @@ export default function OrderSinglePage() {
                       {fDate(orderSingleView?.estimated_delivery_date)}{' '}
                     </Typography>
                   </Typography>
-                )}
+                )} */}
             </Stack>
             <OrderTracking orderSingleView={orderSingleView} />
             <Stack

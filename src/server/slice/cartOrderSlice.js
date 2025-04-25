@@ -336,6 +336,87 @@ export const orderStatusUpdate = createAsyncThunk(
   }
 );
 
+export const fetchLoyaltyLevelCheck = createAsyncThunk(
+  'loyalty/check',
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await get(`/loyalty-level/user/check`);
+      if (response.status === 2000) {
+        return response.data;
+      }
+      return rejectWithValue(response.message || 'Something went wrong');
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.message || 'Network Error');
+    }
+  }
+);
+export const redeemLoyaltyOrder = createAsyncThunk(
+  'redeem/loyalty',
+  async ({ customNotification, dispatch }, { rejectWithValue }) => {
+    const { token } = useGetToken(TOKEN_PREFIX);
+    try {
+      const response = await post(`/loyalty-level/user/apply`);
+      if (response.status === 2000) {
+        customNotification('Loyalty Redeemed', {
+          variant: 'success',
+        });
+        if (token) {
+          dispatch(fetchMyCart());
+        } else {
+          dispatch(getLocalCart());
+        }
+       
+        return response.data;
+      }
+      if (response.status === 2001) {
+        customNotification(response.message, {
+          variant: 'error',
+        });
+        return response.message;
+      }
+      // customNotification(response?.message, {
+      //   variant: 'success',
+      // });
+
+      return rejectWithValue(response.message || 'Something went wrong');
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.message || 'Network Error');
+    }
+  }
+);
+export const resetLoyalty= createAsyncThunk(
+  'reset/loyalty',
+  async ({ customNotification, dispatch }, { rejectWithValue }) => {
+    const { token } = useGetToken(TOKEN_PREFIX);
+    try {
+      const response = await get(`/cart/user/loyalty-level/reset`);
+      if (response.status === 2000) {
+        customNotification('Loyalty Removed', {
+          variant: 'success',
+        });
+        if (token) {
+          dispatch(fetchMyCart());
+        } else {
+          dispatch(getLocalCart());
+        }
+        return response.data;
+      }
+      if (response.status === 2001) {
+        customNotification(response.message, {
+          variant: 'error',
+        });
+        return response.message;
+      }
+      // customNotification(response?.message, {
+      //   variant: 'success',
+      // });
+
+      return rejectWithValue(response.message || 'Something went wrong');
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.message || 'Network Error');
+    }
+  }
+);
 const cartOrderSlice = createSlice({
   name: 'orders',
   initialState: {
@@ -343,7 +424,7 @@ const cartOrderSlice = createSlice({
     bulkLoading: false,
     cartUpdateLoading: false,
     couponLoading: false,
-
+    loyaltyLoading:false,
     error: null,
     cart: [],
     coupon: [],
@@ -351,6 +432,8 @@ const cartOrderSlice = createSlice({
     orders: [],
     orderSingleView: {},
     onlineOrderData: {},
+    loyaltyLevelDetails: {},
+    loyaltyLevel:{},
     localState: {
       payment_type: defaultPaymentMethod,
       delivery_type: 'HOME_DELIVERY',
@@ -458,7 +541,7 @@ const cartOrderSlice = createSlice({
       })
       .addCase(resetCoupon.fulfilled, (state, action) => {
         state.couponLoading = false;
-        state.resetCoupon = {}
+        state.resetCoupon = {};
         state.error = null;
       })
       .addCase(resetCoupon.rejected, (state, action) => {
@@ -494,6 +577,48 @@ const cartOrderSlice = createSlice({
         state.loading = false;
         state.error = action.error.message;
       });
+
+    builder
+      .addCase(fetchLoyaltyLevelCheck.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(fetchLoyaltyLevelCheck.fulfilled, (state, action) => {
+        state.loading = false;
+        state.loyaltyLevelDetails = action.payload;
+
+        state.error = null;
+      })
+      .addCase(fetchLoyaltyLevelCheck.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      });
+      builder
+      .addCase(redeemLoyaltyOrder.pending, (state) => {
+        state.loyaltyLoading = true;
+      })
+      .addCase(redeemLoyaltyOrder.fulfilled, (state, action) => {
+        state.loyaltyLoading = false;
+        state.loyaltyLevel = action.payload;
+        state.error = null;
+      })
+      .addCase(redeemLoyaltyOrder.rejected, (state, action) => {
+        state.loyaltyLoading = false;
+        state.error = action.error.message;
+      });
+      builder
+      .addCase(resetLoyalty.pending, (state) => {
+        state.loyaltyLoading = true;
+      })
+      .addCase(resetLoyalty.fulfilled, (state, action) => {
+        state.loyaltyLoading = false;
+        state.loyaltyLevel = {};
+        state.error = null;
+      })
+      .addCase(resetLoyalty.rejected, (state, action) => {
+        state.loyaltyLoading = false;
+        state.error = action.error.message;
+      });
+
     builder
       .addCase(orderStatusUpdate.pending, (state) => {
         state.orderStatusLoading = true;
@@ -536,6 +661,6 @@ const cartOrderSlice = createSlice({
   },
 });
 
-export const { clearCartState, handleOrderLocalData,clearResetUserState } = cartOrderSlice.actions;
+export const { clearCartState, handleOrderLocalData, clearResetUserState } = cartOrderSlice.actions;
 
 export default cartOrderSlice.reducer;

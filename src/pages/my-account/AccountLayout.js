@@ -115,16 +115,131 @@ export default function AccountLayout({ children }) {
 
       <Container maxWidth="xl">
         <Grid container spacing={2} p={isMobile ? 0 : 2} mt={getScreenValue()}>
-          <Grid item xs={12} sm={12} md={12} lg={12} xl={12}>
+          {/* old */}
+          {/* <Grid item xs={12} sm={12} md={12} lg={12} xl={12}>
             <Stack
               p={1.5}
               gap={4}
-              // px={isMobile ? 0 :''}
               direction={screenWidth < 786 ? 'column' : 'row'}
-              // justifyContent="space-between"
-              // alignItems={isMobile ? 'start' : 'center'}
+             
               borderRadius="12px"
-              // gap={isMobile ? 2 : ''}
+
+              sx={{ border: isMobile ? '' : '1px solid #e9e9e9' }}
+            >
+              <Stack direction="row" gap={2}>
+                  <Image
+                    alt="account-logo"
+                    src="/assets/images/default/male.jpg"
+                    sx={{}}
+                    imageStyle={{
+                      objectFit: 'cover',
+                   
+                      aspectRatio:.7/.5,
+                      borderRadius: '10px',
+                    }}
+                  />
+                <Stack 
+                width="100%"
+                 justifyContent="space-between" 
+                py={1.5}
+                >
+                  <Stack 
+                  >
+                    <Typography variant="subtitle2">{getText('hello')},</Typography>
+                    {isGuest ? (
+                      <Typography variant="subtitle2">{getText('guest_user')}</Typography>
+                    ) : (
+                      <>
+                        {user?.name ? (
+                          <Stack
+                            flexDirection={isMobile ? 'column' : 'row'}
+                            alignItems={isMobile ? 'start' : 'center'}
+                            spacing={1}
+                          >
+                            <Typography variant="subtitle2">{user?.name}</Typography>
+                            <Tooltip title={getText('edit_profile')} arrow>
+                              <Box
+                                p={0}
+                                sx={{
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  borderRadius: '50%',
+                                  cursor: 'pointer',
+                               
+                                }}
+                              >
+                                <Iconify
+                                  width={10}
+                                  icon="fluent:edit-16-filled"
+                                  className="caption"
+                                  onClick={handleOpenProfilePopup}
+                                  sx={{ color: 'grey.500' }}
+                                />
+                              </Box>
+                            </Tooltip>
+                          </Stack>
+                        ) : (
+                          <Typography
+                            variant="subtitle2"
+                            onClick={handleOpenProfilePopup}
+                            color="darkblue"
+                            sx={{ textDecoration: 'underline', cursor: 'pointer' }}
+                          >
+                            {getText('edit_profile')}
+                          </Typography>
+                        )}
+                      </>
+                    )}
+                    {user?.loyalty_point_balance > 0 && (
+                      <Typography variant="caption">
+                        {getText('level')}: {user?.loyalty_point_balance.toFixed(2)}
+                      </Typography>
+                    )}
+                  </Stack>
+                  {!isGuest && (
+                    <Stack sx={{ alignItems: 'flex-start' }}>
+                      <Stack gap={2} direction="row" justifyContent="end">
+                        <Tooltip title={getText('logout')} arrow>
+                          <Box
+                            onClick={handleLogOut}
+                            py={0.5}
+                            sx={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              borderRadius: '12px',
+                              cursor: 'pointer',
+                             
+                              gap: '10px',
+                            }}
+                          >
+                            <Typography variant="body2">{getText('logout')}</Typography>
+                            <Iconify
+                              width={18}
+                              icon="mdi-light:logout"
+                              className="caption"
+                              onClick={handleOpenProfilePopup}
+                              sx={{ color: colors.themeBlack }}
+                            />
+                          </Box>
+                        </Tooltip>
+                      </Stack>
+                    </Stack>
+                  )}
+                </Stack>
+              </Stack>
+             
+            </Stack>
+          </Grid> */}
+          <Grid item xs={12} sm={12} md={12} lg={12} xl={12}>
+            <Stack
+              p={1.5}
+              gap={2}
+              px={isMobile ? 0 :''}
+              direction={screenWidth < 786 ? 'column' : 'row'}
+              justifyContent="space-between"
+              alignItems={isMobile ? 'start' : 'center'}
+              borderRadius="12px"
 
               sx={{ border: isMobile ? '' : '1px solid #e9e9e9' }}
             >

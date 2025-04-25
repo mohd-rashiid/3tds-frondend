@@ -507,5 +507,10 @@
   "your_current_balance": "رصيدك الحالي",
   "redeem": "استرداد",
   "on_this_booking": "على هذا الحجز!",
-  "preorder": "طلب مسبق"
+  "preorder": "طلب مسبق",
+  "you_earned": "لقد كسبت",
+  "on_this_Order": "على هذا الطلب",
+  "not_eligible_text": "أنت غير مؤهل لخصم نقاط الولاء لأن طلبك السابق لم يتم تسليمه."
+
+
 }
