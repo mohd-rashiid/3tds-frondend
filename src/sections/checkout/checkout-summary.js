@@ -89,9 +89,9 @@ export default function CheckoutSummary({ notShowShipping }) {
   }, [dispatch]);
 
   const {
-    total_price,
-    // items_price,
-    total_coupon_discount,
+    total_offer_discount,
+    items_price,    total_coupon_discount,
+    gross_total_amount,
     coupon_code,
     // shipping_price,
     // shipping_discount,
@@ -107,21 +107,21 @@ export default function CheckoutSummary({ notShowShipping }) {
 
   const checkoutItemList = cart?.cart_items;
 
-  const modifiedCartItem = checkoutItemList?.map((i) => ({
-    price: i.product?.price,
-    quantity: i.quantity,
-    product_price_discount: i.product_price_discount,
-  }));
+  // const modifiedCartItem = checkoutItemList?.map((i) => ({
+  //   price: i.product?.price,
+  //   quantity: i.quantity,
+  //   product_price_discount: i.product_price_discount,
+  // }));
 
-  const totalPriceWithoutOffer = modifiedCartItem?.reduce(
-    (accumulator, item) => accumulator + item.price * item.quantity,
-    0
-  );
+  // const totalPriceWithoutOffer = modifiedCartItem?.reduce(
+  //   (accumulator, item) => accumulator + item.price * item.quantity,
+  //   0
+  // );
 
-  const totalOfferDiscount = modifiedCartItem?.reduce(
-    (accumulator, item) => accumulator + item.product_price_discount * item.quantity,
-    0
-  );
+  // const totalOfferDiscount = modifiedCartItem?.reduce(
+  //   (accumulator, item) => accumulator + item.product_price_discount * item.quantity,
+  //   0
+  // );
 
   // const priceWithoutOffer = checkoutItemList?.map((i) => i.product?.price);
   // const totalPriceWithoutOffer = priceWithoutOffer?.reduce(
@@ -129,15 +129,24 @@ export default function CheckoutSummary({ notShowShipping }) {
   //   0
   // );
 
-  const currencyConvertedTotalPriceWithoutOffer = useCurrencyConversion(totalPriceWithoutOffer);
-  const currencyConvertedTotalOfferDiscount = useCurrencyConversion(totalOfferDiscount);
-  const currencyConvertedTotalCouponDiscount = useCurrencyConversion(total_coupon_discount);
-  const currencyConvertedCodCharge = useCurrencyConversion(cod_charge);
-  const currencyConvertedTotalPrice = useCurrencyConversion(total_price);
-  const currencyConvertedTotalShippingPrice = useCurrencyConversion(
-    total_shipping_price || total_shipping_discount
-  );
-  const currencyConvertedTotalShippingDiscount = useCurrencyConversion(total_shipping_discount);
+  // const currencyConvertedTotalPriceWithoutOffer = useCurrencyConversion(totalPriceWithoutOffer);
+  // const currencyConvertedTotalOfferDiscount = useCurrencyConversion(totalOfferDiscount);
+  // const currencyConvertedTotalCouponDiscount = useCurrencyConversion(total_coupon_discount);
+  // const currencyConvertedCodCharge = useCurrencyConversion(cod_charge);
+  // const currencyConvertedTotalPrice = useCurrencyConversion(total_price);
+  // const currencyConvertedTotalShippingPrice = useCurrencyConversion(
+  //   total_shipping_price || total_shipping_discount
+  // );
+  // const currencyConvertedTotalShippingDiscount = useCurrencyConversion(total_shipping_discount);
+    const currencyConvertedTotalPriceWithoutOffer = useCurrencyConversion(items_price);
+    const currencyConvertedTotalOfferDiscount = useCurrencyConversion(total_offer_discount);
+    const currencyConvertedTotalCouponDiscount = useCurrencyConversion(total_coupon_discount);
+    const currencyConvertedCodCharge = useCurrencyConversion(cod_charge);
+    const currencyConvertedTotalPrice = useCurrencyConversion(gross_total_amount);
+    const currencyConvertedTotalShippingPrice = useCurrencyConversion(total_shipping_price);
+    const currencyConvertedTotalShippingDiscount = useCurrencyConversion(total_shipping_discount);
+    const currencyConvertedLoyaltyPoints= useCurrencyConversion(redeemed_loyalty_points);
+
   const [discountCode, setDiscountCode] = useState('');
 
   const onApplyDiscount = () => {
@@ -283,7 +292,7 @@ export default function CheckoutSummary({ notShowShipping }) {
             {getText('points_redeemed')}{' '}
           </Typography>
           <Typography variant="subtitle2" color="#30AE4A">
-            - {translateCurrencyText} {redeemed_loyalty_points?.toFixed(3)}
+            - {translateCurrencyText} {currencyConvertedLoyaltyPoints}
           </Typography>
         </Stack>
       ) : (
@@ -495,7 +504,7 @@ export default function CheckoutSummary({ notShowShipping }) {
             <Typography variant="caption">
               {getText('you_saved')}{' '}
               <Typography variant="caption" component="span" color="#00A76F">
-                {translateCurrencyText} {redeemed_loyalty_points?.toFixed(3)}
+                {translateCurrencyText} {currencyConvertedLoyaltyPoints}
               </Typography>{' '}
               {getText('on_this_Order')} !
             </Typography>

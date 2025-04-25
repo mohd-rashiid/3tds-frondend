@@ -42,10 +42,11 @@ export default function CheckoutSummary({ notShowShipping }) {
   const { bulkLoading, localState } = useSelector(getOrderState);
 
   const {
-    total_price,
+    gross_total_amount,
     // items_price,
     total_coupon_discount,
     coupon_code,
+    items_price,
     // shipping_price,
     // shipping_discount,
     // tax_summary,
@@ -54,26 +55,27 @@ export default function CheckoutSummary({ notShowShipping }) {
     cod_charge,
     // total_offer_discount,
     total_shipping_price,
+    total_offer_discount,
     total_shipping_discount,
   } = cart;
 
   const checkoutItemList = cart?.cart_items;
 
-  const modifiedCartItem = checkoutItemList?.map((i) => ({
-    price: i.product?.price,
-    quantity: i.quantity,
-    product_price_discount: i.product_price_discount,
-  }));
+  // const modifiedCartItem = checkoutItemList?.map((i) => ({
+  //   price: i.product?.price,
+  //   quantity: i.quantity,
+  //   product_price_discount: i.product_price_discount,
+  // }));
 
-  const totalPriceWithoutOffer = modifiedCartItem?.reduce(
-    (accumulator, item) => accumulator + item.price * item.quantity,
-    0
-  );
+  // const totalPriceWithoutOffer = modifiedCartItem?.reduce(
+  //   (accumulator, item) => accumulator + item.price * item.quantity,
+  //   0
+  // );
 
-  const totalOfferDiscount = modifiedCartItem?.reduce(
-    (accumulator, item) => accumulator + item.product_price_discount * item.quantity,
-    0
-  );
+  // const totalOfferDiscount = modifiedCartItem?.reduce(
+  //   (accumulator, item) => accumulator + item.product_price_discount * item.quantity,
+  //   0
+  // );
 
   // const priceWithoutOffer = checkoutItemList?.map((i) => i.product?.price);
   // const totalPriceWithoutOffer = priceWithoutOffer?.reduce(
@@ -81,11 +83,11 @@ export default function CheckoutSummary({ notShowShipping }) {
   //   0
   // );
 
-  const currencyConvertedTotalPriceWithoutOffer = useCurrencyConversion(totalPriceWithoutOffer);
-  const currencyConvertedTotalOfferDiscount = useCurrencyConversion(totalOfferDiscount);
+  const currencyConvertedTotalPriceWithoutOffer = useCurrencyConversion(items_price);
+  const currencyConvertedTotalOfferDiscount = useCurrencyConversion(total_offer_discount);
   const currencyConvertedTotalCouponDiscount = useCurrencyConversion(total_coupon_discount);
   const currencyConvertedCodCharge = useCurrencyConversion(cod_charge);
-  const currencyConvertedTotalPrice = useCurrencyConversion(total_price);
+  const currencyConvertedTotalPrice = useCurrencyConversion(gross_total_amount);
   const currencyConvertedTotalShippingPrice = useCurrencyConversion(total_shipping_price);
   const currencyConvertedTotalShippingDiscount = useCurrencyConversion(total_shipping_discount);
 
@@ -101,7 +103,7 @@ export default function CheckoutSummary({ notShowShipping }) {
         </Typography>
       </Stack>
 
-      {currencyConvertedTotalOfferDiscount > 0 && (
+      {total_offer_discount > 0 && (
         <Stack direction="row" justifyContent="space-between">
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {getText('offer_discount')}
