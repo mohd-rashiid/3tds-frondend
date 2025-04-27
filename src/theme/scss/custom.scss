@@ -7,7 +7,26 @@ $themeSecondary: #af291f;
     margin-top: 130px;
   }
 }
+// my account swiper
+.account-layout-swiper{
 
+  .swiper-horizontal{
+
+     width:100% !important;
+  }
+  .swiper-wrapper{
+    justify-content: flex-end;
+  }
+  .swiper-slide:last-child {
+    margin-right: 0 !important;
+  }
+  @media screen and (max-width: 1029px) {
+    .swiper-wrapper{
+      justify-content: flex-start;
+    }
+  }
+  
+}
 //arabic pdf to english
 .arabic-pdf-default {
   display: flex;

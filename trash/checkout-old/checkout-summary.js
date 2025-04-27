@@ -90,7 +90,6 @@ export default function CheckoutSummary({ notShowShipping }) {
   const currencyConvertedTotalPrice = useCurrencyConversion(gross_total_amount);
   const currencyConvertedTotalShippingPrice = useCurrencyConversion(total_shipping_price);
   const currencyConvertedTotalShippingDiscount = useCurrencyConversion(total_shipping_discount);
-
   const renderSummeryInfo = (
     <>
       <Stack direction="row" justifyContent="space-between">
