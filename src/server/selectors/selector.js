@@ -149,7 +149,8 @@ export const getOrderState = createSelector([selectOrder], (order) => ({
   onlineOrderData: order?.onlineOrderData,
   loyaltyLevelDetails:order?.loyaltyLevelDetails,
   loyaltyLoading:order?.loyaltyLoading,
-  loyaltyLevel:order?.loyaltyLevel
+  loyaltyLevel:order?.loyaltyLevel,
+  loyaltyList:order?.loyaltyList
 }));
 
 export const getCollectionState = createSelector([selectCollection], (collections) => ({
