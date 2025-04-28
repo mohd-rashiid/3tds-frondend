@@ -56,6 +56,7 @@ export default function AccountLayout({ children }) {
   const isOrderDetails = pathname.startsWith('/my-account/orders/');
 
   const { user, logoutLoading } = useSelector(getProfileState);
+  console.log('user', user);
   const { accountTab } = useSelector(getSettingsState);
 
   const [openProfilePopup, setOpenProfilePopup] = useState(false);
@@ -259,7 +260,7 @@ export default function AccountLayout({ children }) {
                   <>
                     <Stack direction="column">
                       <Typography variant="caption" color="#626262">
-                        Total Points
+                        {getText('total_points')}
                       </Typography>
                       <Stack direction="row" alignItems="center">
                         <Box
@@ -269,13 +270,13 @@ export default function AccountLayout({ children }) {
                           sx={{ width: 20, height: 20, mr: 0.5 }}
                         />
                         <Typography variant="caption" fontWeight="bold">
-                          43,986
+                          {user?.total_loyalty_points.toFixed(3)}{' '}
                         </Typography>
                       </Stack>
                     </Stack>
                     <Stack direction="column" sx={{ zIndex: 5 }}>
                       <Typography variant="caption" color="#626262">
-                        Available Points
+                        {getText('available_points')}
                       </Typography>
                       <Stack direction="row" alignItems="center">
                         <Box
@@ -285,7 +286,7 @@ export default function AccountLayout({ children }) {
                           sx={{ width: 20, height: 20, mr: 0.5 }}
                         />
                         <Typography variant="caption" fontWeight="bold">
-                          43,986
+                          {user?.loyalty_point_balance.toFixed(3)}{' '}
                         </Typography>
                       </Stack>
                     </Stack>
@@ -293,7 +294,7 @@ export default function AccountLayout({ children }) {
                 ) : (
                   <Stack direction="column">
                     <Typography variant="caption" color="white">
-                      Minimum Points
+                      {getText('minimum_points')}
                     </Typography>
                     <Stack direction="row" alignItems="center">
                       <Box
@@ -303,7 +304,7 @@ export default function AccountLayout({ children }) {
                         sx={{ width: 20, height: 20, mr: 0.5 }}
                       />
                       <Typography variant="caption" fontWeight="bold" color="white">
-                        43,986
+                        {level?.point_per_order_value.toFixed(3)}{' '}
                       </Typography>
                     </Stack>
                   </Stack>
@@ -382,22 +383,26 @@ export default function AccountLayout({ children }) {
                 mb: isMobile ? 2 : '',
               }}
             >
-              <Stack direction="row" gap={3} className="test" width={isMobile ? '100%' : 'auto'}>
+              <Stack direction="row" gap={3} className="test" width={isMobile ? '100%' : 'auto'} minHeight={isMobile?'auto':'140px'}>
+                <Stack>
+
                 <Image
                   alt="account-logo"
+                  profile='profile'
                   src="/assets/images/default/male.jpg"
                   sx={{
-                    width: isMobile ? 'auto' : '100%',
+                    width: isMobile ? 'auto' : '100% !important',
                     display: isMobile ? 'flex' : '',
                     alignItems: isMobile ? 'center' : '',
                   }}
                   imageStyle={{
-                    width: isMobile ? '100px' : '110px',
+                    width: isMobile ? '100px' : '120px',
                     height: isMobile ? '85%' : '100%',
                     objectFit: 'cover',
                     borderRadius: '10px',
                   }}
                 />
+                </Stack>
                 <Stack
                   width="100%"
                   justifyContent="space-between"
@@ -456,11 +461,11 @@ export default function AccountLayout({ children }) {
                         )}
                       </>
                     )}
-                    {user?.loyalty_point_balance > 0 && (
+                    {/* {user?.loyalty_point_balance > 0 && (
                       <Typography variant="caption">
                         {getText('level')}: {user?.loyalty_point_balance.toFixed(2)}
                       </Typography>
-                    )}
+                    )} */}
                   </Stack>
                   {!isGuest && (
                     <Stack sx={{ alignItems: 'flex-start' }} justifyContent={isMobile && 'center'}>
