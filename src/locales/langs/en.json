@@ -443,6 +443,10 @@
   "you_earned":"You earned",
   "on_this_Order": "on this Order",
   "points_redeemed":"Points Redeemed",
-  "not_eligible_text":"You are not eligible for loyalty point deduction as your previous order has not been delivered."
+  "not_eligible_text":"You are not eligible for loyalty point deduction as your previous order has not been delivered.",
+  "total_points":"Total Points",
+  "available_points":"Available Points",
+  "minimum_points":"Minimum Points"
+
 
 }
