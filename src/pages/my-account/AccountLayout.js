@@ -180,7 +180,7 @@ export default function AccountLayout({ children }) {
           1280: { slidesPerView: 4 },
         }}
         style={{
-          padding: isMobile?'0px 0px 0px 15px':'0px 0px 0px 10px',
+          padding: isMobile?'0px 0px 0px 13px':'0px 0px 0px 10px',
           position: 'relative',
         }}
       >
