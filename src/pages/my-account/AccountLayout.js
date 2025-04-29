@@ -167,6 +167,7 @@ export default function AccountLayout({ children }) {
           swiperRef.current = swiper;
           updateArrowVisibility(swiper);
         }}
+        onSlideChange={(swiper) => updateArrowVisibility(swiper)}
         className="custom-class position-relative account-layout-swiper"
         // slidesPerView={2.2}
         pagination={{ clickable: true }}
@@ -179,7 +180,7 @@ export default function AccountLayout({ children }) {
           1280: { slidesPerView: 4 },
         }}
         style={{
-          padding: '0px 0px 0px 10px',
+          padding: isMobile?'0px 0px 0px 15px':'0px 0px 0px 10px',
           position: 'relative',
         }}
       >
@@ -325,6 +326,7 @@ export default function AccountLayout({ children }) {
             zIndex: 9,
             transform: 'translateY(-50%)',
             color: colors.themeSecondary,
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
             backgroundColor: 'white',
             ':hover': {
               color: colors.themeSecondary,
@@ -341,6 +343,7 @@ export default function AccountLayout({ children }) {
           onClick={() => swiperRef.current?.slideNext()}
           sx={{
             position: 'absolute',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
             top: '42%',
             // left: '10px',
             right: '10px',
@@ -383,25 +386,30 @@ export default function AccountLayout({ children }) {
                 mb: isMobile ? 2 : '',
               }}
             >
-              <Stack direction="row" gap={3} className="test" width={isMobile ? '100%' : 'auto'} minHeight={isMobile?'auto':'140px'}>
+              <Stack
+                direction="row"
+                gap={3}
+                className="test"
+                width={isMobile ? '100%' : 'auto'}
+                minHeight={isMobile ? 'auto' : '140px'}
+              >
                 <Stack>
-
-                <Image
-                  alt="account-logo"
-                  profile='profile'
-                  src="/assets/images/default/male.jpg"
-                  sx={{
-                    width: isMobile ? 'auto' : '100% !important',
-                    display: isMobile ? 'flex' : '',
-                    alignItems: isMobile ? 'center' : '',
-                  }}
-                  imageStyle={{
-                    width: isMobile ? '100px' : '120px',
-                    height: isMobile ? '85%' : '100%',
-                    objectFit: 'cover',
-                    borderRadius: '10px',
-                  }}
-                />
+                  <Image
+                    alt="account-logo"
+                    profile="profile"
+                    src="/assets/images/default/male.jpg"
+                    sx={{
+                      width: isMobile ? 'auto' : '100% !important',
+                      display: isMobile ? 'flex' : '',
+                      alignItems: isMobile ? 'center' : '',
+                    }}
+                    imageStyle={{
+                      width: isMobile ? '100px' : '120px',
+                      height: isMobile ? '85%' : '100%',
+                      objectFit: 'cover',
+                      borderRadius: '10px',
+                    }}
+                  />
                 </Stack>
                 <Stack
                   width="100%"

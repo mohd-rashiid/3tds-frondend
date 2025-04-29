@@ -94,6 +94,7 @@ export default function ProductShopDetailsView({ id: productName }) {
   const [openEnquirySuccess, setOpenEnquirySuccess] = useState(false);
 
   const product = useProductDetails(); // switch variant product and main product data
+  console.log('product>>>>>>>>',product)
   const mainProductId = product?.is_variant ? product?.main_product?.uid : product?.uid;
   // console.log('product>>>>>>>>>>>', product);
   const isSpecialProduct = product?.type === 'SPECIAL';
@@ -657,6 +658,7 @@ export default function ProductShopDetailsView({ id: productName }) {
                           }}
                         />
                       )}
+                    {/* /* orderType !== 'PREORDER' */} 
                     {product?.is_free_delivery_product ? (
                       <Typography
                         mt={0.4}
@@ -677,7 +679,14 @@ export default function ProductShopDetailsView({ id: productName }) {
                         {getText('free_delivery')}
                       </Typography>
                     ) : (
-                      <ShippingLocation weighCategory={product?.weight_category} orderType={product?.order_type}/>
+                      <>
+                        {productOrderType !== 'PREORDER' && (
+                          <ShippingLocation
+                            weighCategory={product?.weight_category}
+                            orderType={product?.order_type}
+                          />
+                        )}
+                      </>
                     )}
                   </>
                 )}
@@ -951,7 +960,7 @@ export default function ProductShopDetailsView({ id: productName }) {
 
         {renderProductStickyEle}
 
-        { renderProduct}
+        {renderProduct}
       </Container>
     </>
   );
