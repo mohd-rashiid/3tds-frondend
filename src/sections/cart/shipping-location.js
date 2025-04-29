@@ -275,7 +275,7 @@ export default function ShippingLocation({ weighCategory, orderType }) {
         <Typography variant="body2" sx={{ fontWeight: '700' }}>
           {translateCurrencyText} {currencyConvertedShippingCharge}
         </Typography>
-        {orderType !== 'PREORDER' && <Box>{deliveryMessage}</Box>}
+         <Box>{deliveryMessage}</Box>
       </Typography>
 
       <Stack
