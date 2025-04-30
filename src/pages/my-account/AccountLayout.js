@@ -180,7 +180,7 @@ export default function AccountLayout({ children }) {
           1280: { slidesPerView: 4 },
         }}
         style={{
-          padding: isMobile?'0px 0px 0px 13px':'0px 0px 0px 10px',
+          padding: isMobile ? '0px 0px 0px 13px' : '0px 0px 0px 10px',
           position: 'relative',
         }}
       >
@@ -271,7 +271,11 @@ export default function AccountLayout({ children }) {
                           sx={{ width: 20, height: 20, mr: 0.5 }}
                         />
                         <Typography variant="caption" fontWeight="bold">
-                          {user?.total_loyalty_points.toFixed(3)}{' '}
+                          {/* {user?.total_loyalty_points.toFixed(3)}{' '} */}
+                          {user?.total_loyalty_points !== undefined &&
+                          user?.total_loyalty_points !== null
+                            ? user.total_loyalty_points.toFixed(3)
+                            : '0.000'}
                         </Typography>
                       </Stack>
                     </Stack>
@@ -287,7 +291,11 @@ export default function AccountLayout({ children }) {
                           sx={{ width: 20, height: 20, mr: 0.5 }}
                         />
                         <Typography variant="caption" fontWeight="bold">
-                          {user?.loyalty_point_balance.toFixed(3)}{' '}
+                          {/* {user?.loyalty_point_balance.toFixed(3)}{' '} */}
+                          {user?.loyalty_point_balance !== undefined &&
+                          user?.loyalty_point_balance !== null
+                            ? user.loyalty_point_balance.toFixed(3)
+                            : '0.000'}
                         </Typography>
                       </Stack>
                     </Stack>
@@ -305,7 +313,11 @@ export default function AccountLayout({ children }) {
                         sx={{ width: 20, height: 20, mr: 0.5 }}
                       />
                       <Typography variant="caption" fontWeight="bold" color="white">
-                        {level?.point_per_order_value.toFixed(3)}{' '}
+                        {/* {level?.point_per_order_value.toFixed(3)}{' '} */}
+                        {level?.point_per_order_value !== undefined &&
+                        level?.point_per_order_value !== null
+                          ? level.point_per_order_value.toFixed(3)
+                          : '0.000'}
                       </Typography>
                     </Stack>
                   </Stack>
