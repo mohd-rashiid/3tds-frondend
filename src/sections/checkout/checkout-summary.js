@@ -496,7 +496,7 @@ export default function CheckoutSummary({ notShowShipping }) {
             )}
           </Stack>
           {!loyaltyLevelDetails?.is_eligible_to_redeem && (
-            <Typography variant="caption" color="red">
+            <Typography fontSize='10px' color="red">
               {getText('not_eligible_text')}
             </Typography>
           )}
