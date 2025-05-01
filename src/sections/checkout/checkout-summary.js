@@ -90,7 +90,8 @@ export default function CheckoutSummary({ notShowShipping }) {
 
   const {
     total_offer_discount,
-    items_price,    total_coupon_discount,
+    items_price,
+    total_coupon_discount,
     gross_total_amount,
     coupon_code,
     // shipping_price,
@@ -138,14 +139,14 @@ export default function CheckoutSummary({ notShowShipping }) {
   //   total_shipping_price || total_shipping_discount
   // );
   // const currencyConvertedTotalShippingDiscount = useCurrencyConversion(total_shipping_discount);
-    const currencyConvertedTotalPriceWithoutOffer = useCurrencyConversion(items_price);
-    const currencyConvertedTotalOfferDiscount = useCurrencyConversion(total_offer_discount);
-    const currencyConvertedTotalCouponDiscount = useCurrencyConversion(total_coupon_discount);
-    const currencyConvertedCodCharge = useCurrencyConversion(cod_charge);
-    const currencyConvertedTotalPrice = useCurrencyConversion(gross_total_amount);
-    const currencyConvertedTotalShippingPrice = useCurrencyConversion(total_shipping_price);
-    const currencyConvertedTotalShippingDiscount = useCurrencyConversion(total_shipping_discount);
-    const currencyConvertedLoyaltyPoints= useCurrencyConversion(redeemed_loyalty_points);
+  const currencyConvertedTotalPriceWithoutOffer = useCurrencyConversion(items_price);
+  const currencyConvertedTotalOfferDiscount = useCurrencyConversion(total_offer_discount);
+  const currencyConvertedTotalCouponDiscount = useCurrencyConversion(total_coupon_discount);
+  const currencyConvertedCodCharge = useCurrencyConversion(cod_charge);
+  const currencyConvertedTotalPrice = useCurrencyConversion(gross_total_amount);
+  const currencyConvertedTotalShippingPrice = useCurrencyConversion(total_shipping_price);
+  const currencyConvertedTotalShippingDiscount = useCurrencyConversion(total_shipping_discount);
+  const currencyConvertedLoyaltyPoints = useCurrencyConversion(redeemed_loyalty_points);
 
   const [discountCode, setDiscountCode] = useState('');
 
@@ -402,6 +403,7 @@ export default function CheckoutSummary({ notShowShipping }) {
   // product?.images[0]?.alt_text ? product?.images[0]?.alt_text : {}
   // const transformedImage = useImageTransformation(
   //   product?.images[0]?.url, 'w_500');
+  const translatedTitle = useTranslatedText(loyaltyLevelDetails?.loyaltyLevel?.title);
 
   const renderLoyaltyLevelForm = (
     <>
@@ -410,23 +412,36 @@ export default function CheckoutSummary({ notShowShipping }) {
           variant="outlined"
           sx={{ mt: 2, p: 2, display: 'flex', flexDirection: 'column', gap: 1, boxShadow: 'unset' }}
         >
-          <Stack gap={1} direction="row" alignItems="center">
-            <Stack alignItems="center">
-              <Image
-                alt={translatedText || 'loyalty'}
-                src={loyaltyImg}
-                sx={{}}
-                imageStyle={{
-                  width: '20px',
-                  height: '20px',
-                }}
-              />
+          <Stack direction="row" justifyContent="space-between">
+            <Stack gap={1} direction="row" alignItems="center">
+              <Stack alignItems="center">
+                <Image
+                  alt={translatedText || 'loyalty'}
+                  src={loyaltyImg}
+                  sx={{}}
+                  imageStyle={{
+                    width: '20px',
+                    height: '20px',
+                  }}
+                />
+              </Stack>
+              <Typography mt={0.5} variant="caption">
+                {/* Bronze Level */}
+                {translatedTitle}
+              </Typography>
             </Stack>
-            <Typography mt={0.5} variant="caption">
-              {/* Bronze Level */}
-              {loyaltyLevelDetails?.loyaltyLevel?.title?.english}
-            </Typography>
+            <OspLink href={paths.legal.termsAndConditions}>
+              <Typography
+                color="info"
+                variant="caption"
+                fontSize={12}
+                sx={{ textDecoration: 'underline', cursor: 'pointer' }}
+              >
+                {getText('terms')}
+              </Typography>{' '}
+            </OspLink>
           </Stack>
+
           <Typography variant="subtitle2">
             {getText('save_more_with_buildex_store')} <br /> {getText('loyalty_points')}
           </Typography>
@@ -496,7 +511,7 @@ export default function CheckoutSummary({ notShowShipping }) {
             )}
           </Stack>
           {!loyaltyLevelDetails?.is_eligible_to_redeem && (
-            <Typography fontSize='10px' color="red">
+            <Typography fontSize="10px" color="red">
               {getText('not_eligible_text')}
             </Typography>
           )}
@@ -743,7 +758,8 @@ export default function CheckoutSummary({ notShowShipping }) {
                   <Typography variant="body2" sx={{ color: 'green' }}>
                     {cart?.order_data?.next_order_loyalty_points != null
                       ? cart.order_data.next_order_loyalty_points.toFixed(3)
-                      : '0.000'}{''} {getText('points')}
+                      : '0.000'}
+                  {getText('points')}
                   </Typography>
                 </Box>
 
