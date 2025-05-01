@@ -834,11 +834,14 @@ export default function CheckoutView() {
               />
             ) : (
               <>
-                <FormControlLabel
-                  value="ONLINE"
-                  control={<Radio />}
-                  label={getText('online_payment')}
-                />
+                {cartItem?.product?.preorder_advance_amount > 0 && (
+                  <FormControlLabel
+                    value="ONLINE"
+                    control={<Radio />}
+                    label={getText('online_payment')}
+                  />
+                )}
+
                 <FormControlLabel
                   value="COD"
                   control={<Radio />}
