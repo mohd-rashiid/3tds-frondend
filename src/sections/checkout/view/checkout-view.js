@@ -827,7 +827,7 @@ export default function CheckoutView() {
           <>
             {cartItem?.product?.order_type === 'PREORDER' &&
             cartItem?.product?.is_preorder_advance_needed === true &&
-            cartItem?.product?.preorder_advance_amount ? (
+            cartItem?.product?.preorder_advance_amount>0 ? (
               <FormControlLabel
                 value="ONLINE"
                 control={<Radio />}
