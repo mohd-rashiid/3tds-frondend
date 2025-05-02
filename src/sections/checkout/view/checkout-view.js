@@ -826,7 +826,8 @@ export default function CheckoutView() {
         return (
           <>
             {cartItem?.product?.order_type === 'PREORDER' &&
-            cartItem?.product?.is_preorder_advance_needed === true ? (
+            cartItem?.product?.is_preorder_advance_needed === true &&
+            cartItem?.product?.preorder_advance_amount>0 ? (
               <FormControlLabel
                 value="ONLINE"
                 control={<Radio />}
@@ -834,11 +835,14 @@ export default function CheckoutView() {
               />
             ) : (
               <>
+                {/* {cartItem?.product?.preorder_advance_amount > 0 && ( */}
                 <FormControlLabel
                   value="ONLINE"
                   control={<Radio />}
                   label={getText('online_payment')}
                 />
+                {/* )} */}
+
                 <FormControlLabel
                   value="COD"
                   control={<Radio />}
