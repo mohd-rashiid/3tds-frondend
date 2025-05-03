@@ -342,7 +342,7 @@ export const fetchLoyaltyLevelCheck = createAsyncThunk(
     try {
       const response = await get(`/loyalty-level/user/check`);
       if (response.status === 2000) {
-        return response.data;
+        return response;
       }
       return rejectWithValue(response.message || 'Something went wrong');
     } catch (error) {
@@ -453,6 +453,7 @@ const cartOrderSlice = createSlice({
     orderSingleView: {},
     onlineOrderData: {},
     loyaltyLevelDetails: {},
+    loyaltyIneligibleMessage:{},
     loyaltyLevel:{},
     localState: {
       payment_type: defaultPaymentMethod,
@@ -604,7 +605,8 @@ const cartOrderSlice = createSlice({
       })
       .addCase(fetchLoyaltyLevelCheck.fulfilled, (state, action) => {
         state.loading = false;
-        state.loyaltyLevelDetails = action.payload;
+        state.loyaltyLevelDetails = action.payload.data;
+        state.loyaltyIneligibleMessage= action.payload.message;
 
         state.error = null;
       })

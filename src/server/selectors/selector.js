@@ -148,6 +148,7 @@ export const getOrderState = createSelector([selectOrder], (order) => ({
   orderStatusLoading: order.orderStatusLoading,
   onlineOrderData: order?.onlineOrderData,
   loyaltyLevelDetails:order?.loyaltyLevelDetails,
+  loyaltyIneligibleMessage:order?.loyaltyIneligibleMessage,
   loyaltyLoading:order?.loyaltyLoading,
   loyaltyLevel:order?.loyaltyLevel,
   loyaltyList:order?.loyaltyList
