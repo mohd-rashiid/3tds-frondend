@@ -77,6 +77,8 @@ export default function CheckoutSummary({ notShowShipping }) {
     resetCouponData,
     loyaltyLevelDetails,
     loyaltyLoading,
+
+    loyaltyIneligibleMessage,
     // eslint-disable-next-line no-unused-vars
     loyaltyLevel,
   } = useSelector(getOrderState);
@@ -512,7 +514,8 @@ export default function CheckoutSummary({ notShowShipping }) {
           </Stack>
           {!loyaltyLevelDetails?.is_eligible_to_redeem && (
             <Typography fontSize="10px" color="red">
-              {getText('not_eligible_text')}
+              {/* {getText('not_eligible_text')} */}
+              {loyaltyIneligibleMessage}
             </Typography>
           )}
           {redeemed_loyalty_points > 0 && (
