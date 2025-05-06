@@ -76,6 +76,7 @@ export const usePaths = () => {
       my_account: {
         root: `${pathPrefix}${ROOTS.MY_ACCOUNT}`,
         orderView: (slug) => `${pathPrefix}${ROOTS.MY_ACCOUNT}/orders/${slug}`,
+        wishlist: `${pathPrefix}${ROOTS.MY_ACCOUNT}?tab=wishlist`,
       },
     },
   };
