@@ -36,31 +36,34 @@ import OspLink from 'src/components/link/osp-link';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import RHFPhoneField from 'src/components/hook-form/rhf-phone-input-new';
 
-
 EnquiryDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
   isUpdate: PropTypes.object,
-  setOpenEnquirySuccess:PropTypes.any,
+  setOpenEnquirySuccess: PropTypes.any,
   openEnquirySuccess: PropTypes.any,
 };
 
-export default function EnquiryDialog({ open, setOpen, isUpdate ,openEnquirySuccess,setOpenEnquirySuccess}) {
+export default function EnquiryDialog({
+  open,
+  setOpen,
+  isUpdate,
+  openEnquirySuccess,
+  setOpenEnquirySuccess,
+}) {
   // const theme = useTheme();
   // const router = useRouter();
   // const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { enqueueSnackbar } = useSnackbar();
-    const product = useProductDetails(); 
+  const product = useProductDetails();
 
   const { isMobile } = useScreenWidth();
   const paths = usePaths();
 
-  const handleClose = () => {
-    setOpen(false);
-  };
+ 
   const dispatch = useDispatch();
   const getText = useLocalizedText();
-// console.log('product',product)
+  // console.log('product',product)
   const [countryCode, setCountryCode] = useState('968');
   const { loading, user } = useSelector(getProfileState);
   const ProfileSchema = Yup.object().shape({
@@ -92,9 +95,19 @@ export default function EnquiryDialog({ open, setOpen, isUpdate ,openEnquirySucc
   const {
     reset,
     handleSubmit,
+    watch,
+    setValue,
     formState: { isSubmitting },
   } = methods;
-
+  const phone = watch('phone');
+  // console.log(countryCode)
+  const expectedLength = countryCode === '968' ? 8 : 10;
+  const showLengthError = phone && phone.length !== expectedLength;
+  const handleClose = () => {
+    setOpen(false);
+    setValue('phone', '');
+  };
+  console.log(showLengthError)
   const handleClear = () => {
     reset(defaultValues);
   };
@@ -106,7 +119,7 @@ export default function EnquiryDialog({ open, setOpen, isUpdate ,openEnquirySucc
         message: data?.message,
         phone: data?.phone,
         country_code: countryCode,
-        product:product?.uid
+        product: product?.uid,
       },
       setOpenEnquirySuccess,
       dispatch,
@@ -115,8 +128,7 @@ export default function EnquiryDialog({ open, setOpen, isUpdate ,openEnquirySucc
       enqueueSnackbar,
     };
     // setOpenEnquirySuccess(true);
-      // Optional: Add a delay before closing the main dialog
- 
+    // Optional: Add a delay before closing the main dialog
 
     console.log(Credentials);
     dispatch(createEnquiry(Credentials));
@@ -143,6 +155,13 @@ export default function EnquiryDialog({ open, setOpen, isUpdate ,openEnquirySucc
                 setCountryCode={setCountryCode}
               />
             </Box>
+            <Typography variant="caption" color={showLengthError ? 'error' : 'text.secondary'}>
+              {showLengthError && (
+                <span style={{ marginLeft: 8 }}>
+                  Phone number must be exactly {expectedLength} digits
+                </span>
+              )}{' '}
+            </Typography>
           </Stack>
         </Grid>
         <Grid xs={12} md={12} item>
@@ -212,7 +231,6 @@ export default function EnquiryDialog({ open, setOpen, isUpdate ,openEnquirySucc
   );
   return (
     <div>
-       
       <Dialog
         // fullScreen={fullScreen/}
         open={open}
