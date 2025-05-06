@@ -155,7 +155,7 @@ export default function EnquiryDialog({
                 setCountryCode={setCountryCode}
               />
             </Box>
-            <Typography variant="caption" color={showLengthError ? 'error' : 'text.secondary'}>
+            <Typography variant="caption" mt={1} color={showLengthError ? 'error' : 'text.secondary'}>
               {showLengthError && (
                 <span style={{ marginLeft: 8 }}>
                   Phone number must be exactly {expectedLength} digits
