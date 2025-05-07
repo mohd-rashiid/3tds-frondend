@@ -2,10 +2,89 @@
 
 $themeprimary: #2874f0;
 $themeSecondary: #af291f;
+@media screen and (max-width: 425px) {
+  .Ameen {
+    margin-top: 130px;
+  }
+}
+// my account swiper
+.account-layout-swiper{
 
+  .swiper-horizontal{
+
+     width:100% !important;
+  }
+  .swiper-wrapper{
+    justify-content: flex-end;
+  }
+  .swiper-slide:last-child {
+    margin-right: 0 !important;
+  }
+  @media screen and (max-width: 1029px) {
+    .swiper-wrapper{
+      justify-content: flex-start;
+    }
+  }
+  
+}
+//arabic pdf to english
+.arabic-pdf-default {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.arabic-pdf-default-text {
+  display: flex;
+  flex-direction: row-reverse;
+  text-align: right;
+  justify-content: flex-end;
+}
+.rtl-left {
+  text-align: left;
+}
+.enquiry-popup {
+  .css-1s13gk4-MuiPaper-root-MuiDialog-paper {
+    max-width: 450px !important;
+  }
+}
+.invoice-pdf-table-cell .MuiTableCell-root {
+  background-color: white;
+  color: black;
+  font-weight: 400;
+}
+.invoice-pdf-table-head {
+  border-top: 1px solid #e2e2e2 !important;
+  border-bottom: 1px solid #e2e2e2 !important;
+}
+.order-invoice-table {
+  .css-1t34lxw-MuiTableRow-root:last-of-type .MuiTableCell-root {
+    background-color: transparent !important;
+    color: #000 !important;
+    font-weight: 300 !important;
+  }
+}
 // button animation
 
-// mufeeda
+// checkout accordion
+
+// .mobile-checkout-accordion {
+  .css-t0rq3m-MuiPaper-root-MuiAccordion-root:before {
+    height: 0px !important;
+  }
+// }
+// mfd
+.download-invoice {
+  @media screen and (max-width: 600px) {
+    .css-cstir9-MuiButton-startIcon {
+      margin-right: 0px !important;
+      margin-left: 0px !important;
+    }
+    .css-1lylztv-MuiButtonBase-root-MuiButton-root-MuiLoadingButton-root {
+      min-width: 42px !important;
+    }
+  }
+}
+
 .special-sale-static-banner {
   border-radius: 15px !important;
 }
@@ -425,7 +504,7 @@ $themeSecondary: #af291f;
 .cart-summery-box {
   box-shadow: none !important;
   margin: 0 10px !important;
-
+  margin-bottom: 20px !important;
   &::before {
     display: none !important;
   }

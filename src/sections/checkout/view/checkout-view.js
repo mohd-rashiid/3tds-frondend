@@ -1,8 +1,8 @@
 import * as Yup from 'yup';
 import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router';
-import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useForm, Controller } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
 import { useMemo, useState, Fragment, useEffect } from 'react';
 
@@ -170,7 +170,12 @@ export default function CheckoutView() {
   const { currency } = useCurrency();
   const { cart } = useSelector(getCartState);
   const translateCurrencyText = useTranslatedText(currency?.title);
-  const currencyConvertedTotalPrice = useCurrencyConversion(cart?.total_price);
+  const currencyConvertedTotalPrice = useCurrencyConversion(cart?.gross_total_amount);
+  const cartItems = cart?.cart_items || [];
+  const cartEmpty = !cartItems?.length;
+  // console.log('cartItems>>>',cartItems)
+  // console.log('cartEmpty>>>>>>>',cartEmpty)
+  const isButtonDisabled = cartEmpty;
   const addressConfirmation = useBoolean();
   const confirmRemoveAddress = useBoolean();
   const addressForm = useBoolean();
@@ -182,6 +187,7 @@ export default function CheckoutView() {
   const [pickupSearchText, setPickupSearchText] = useState('');
   const [selectedPickup, setSelectedPickup] = useState('');
   const [billingAddress, setBillingAddress] = useState({});
+  const SelectedPickupTitle = useTranslatedText(selectedPickup?.title);
 
   const handleRemoveAddressPopup = (addressId) => {
     confirmRemoveAddress?.onTrue();
@@ -416,7 +422,7 @@ export default function CheckoutView() {
   const handlePickupLocationChange = (event, newValue) => {
     setSelectedPickup(newValue);
   };
-
+  // console.log('cordinates..............>>', selectedPickup?.location?.coordinates);
   const pickupOptions = pickupLocations?.pickupLocations?.map((item) => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const label = useTranslatedText(item?.title);
@@ -791,36 +797,59 @@ export default function CheckoutView() {
         );
     }
   };
-
   const renderDeliveryOptions = () => {
     switch (deliveryOption) {
       case 'BOTH':
         return [
           { label: getText('home_delivery'), value: 'HOME_DELIVERY' },
-          { label: getText('self_pickup'), value: 'STORE_PICKUP' },
+          { label: getText('store_pickup'), value: 'STORE_PICKUP' },
         ];
       case 'HOME_DELIVERY':
         return [{ label: getText('home_delivery'), value: 'HOME_DELIVERY' }];
 
       case 'STORE_PICKUP':
-        return [{ label: getText('self_pickup'), value: 'STORE_PICKUP' }];
+        return [{ label: getText('store_pickup'), value: 'STORE_PICKUP' }];
 
       default:
         return [];
     }
   };
 
+  const cartItem = cart?.cart_items?.length ? cart?.cart_items[0] : null;
+  const currencyConvertedPreorderPrice = useCurrencyConversion(
+    cartItem?.product?.preorder_advance_amount
+  );
+
   const renderPaymentOptions = () => {
     switch (paymentOption) {
       case 'BOTH':
         return (
           <>
-            <FormControlLabel
-              value="ONLINE"
-              control={<Radio />}
-              label={getText('online_payment')}
-            />
-            <FormControlLabel value="COD" control={<Radio />} label={getText('cash_on_delivery')} />
+            {cartItem?.product?.order_type === 'PREORDER' &&
+            cartItem?.product?.is_preorder_advance_needed === true &&
+            cartItem?.product?.preorder_advance_amount>0 ? (
+              <FormControlLabel
+                value="ONLINE"
+                control={<Radio />}
+                label={getText('online_payment')}
+              />
+            ) : (
+              <>
+                {/* {cartItem?.product?.preorder_advance_amount > 0 && ( */}
+                <FormControlLabel
+                  value="ONLINE"
+                  control={<Radio />}
+                  label={getText('online_payment')}
+                />
+                {/* )} */}
+
+                <FormControlLabel
+                  value="COD"
+                  control={<Radio />}
+                  label={getText('cash_on_delivery')}
+                />
+              </>
+            )}
           </>
         );
       case 'COD':
@@ -1063,7 +1092,7 @@ export default function CheckoutView() {
       state: {
         payment_type,
         delivery_type,
-        order_type: 'DIRECT',
+        // order_type: 'DIRECT',
         pickup_location: selectedPickup?.uid,
         shipping_address: currentSelectedAddress,
         is_billing_same_as_shipping,
@@ -1083,7 +1112,9 @@ export default function CheckoutView() {
     shippingSate,
     defaultSettingsState?.value,
   ]);
-
+  const isPreorderProduct = cartItem?.is_preorder_product;
+  // console.log('isPreorderProduct>>>>>',cartItem)
+  // console.log('cart>>>',cart)
   return (
     <Container
       maxWidth={settings.themeStretch ? false : 'xl'}
@@ -1179,6 +1210,7 @@ export default function CheckoutView() {
                 <Typography variant="subtitle1"> {getText('shipping_method')}</Typography>
 
                 <RHFRadioGroup
+                  spacing={12}
                   row
                   defaultValue="HOME_DELIVERY"
                   name="payment.delivery_type"
@@ -1272,7 +1304,7 @@ export default function CheckoutView() {
                             onAddressChange={setCurrentSelectedAddress}
                             action={
                               <Stack
-                                flexDirection="row"
+                                flexDirection={isMobile ? 'column' : 'row'}
                                 spacing={1.5}
                                 flexWrap="wrap"
                                 justifyContent="end"
@@ -1333,37 +1365,82 @@ export default function CheckoutView() {
                   </FormControl>
                 </>
               ) : (
-                <Box sx={{ my: 3 }}>
-                  {pickupOptions && (
-                    <Autocomplete
-                      fullWidth
-                      size="small"
-                      options={pickupOptions}
-                      value={selectedPickup}
-                      onChange={handlePickupLocationChange}
-                      sx={{
-                        width: 'auto',
-                        maxHeight: '50px',
-                        maxWidth: '400px',
-                        mb: 3,
-                      }}
-                      required
-                      isOptionEqualToValue={(option, isEqualValue) =>
-                        option?.id === isEqualValue?.id
-                      }
-                      renderInput={(params) => (
-                        <TextField
-                          size="small"
-                          {...params}
-                          label={getText('search_pickup_point')}
-                          placeholder={getText('search_pickup_point')}
-                          required
-                          onChange={(e) => setPickupSearchText(e.target.value)}
-                        />
-                      )}
-                    />
+                <Stack sx={{ my: 3 }}>
+                  <Box>
+                    {pickupOptions && (
+                      <Autocomplete
+                        fullWidth
+                        size="small"
+                        options={pickupOptions}
+                        value={selectedPickup}
+                        onChange={handlePickupLocationChange}
+                        sx={{
+                          width: 'auto',
+                          maxHeight: '50px',
+                          maxWidth: '280px',
+                          mb: 3,
+                        }}
+                        required
+                        isOptionEqualToValue={(option, isEqualValue) =>
+                          option?.id === isEqualValue?.id
+                        }
+                        renderInput={(params) => (
+                          <TextField
+                            size="small"
+                            {...params}
+                            label={getText('pickup_location')}
+                            placeholder={getText('pickup_location')}
+                            required
+                            onChange={(e) => setPickupSearchText(e.target.value)}
+                          />
+                        )}
+                      />
+                    )}
+                  </Box>
+                  {selectedPickup && (
+                    <Stack
+                      direction={isMobile ? 'column' : 'row'}
+                      justifyContent="space-between"
+                      gap={isMobile ? 2 : 20}
+                    >
+                      <Stack flex={3}>
+                        <Typography variant="caption" color="#B50102">
+                          {SelectedPickupTitle}
+                        </Typography>
+                        <Typography variant="caption" mt={1}>
+                          {selectedPickup?.address},
+                        </Typography>
+                        <Typography variant="caption" mt={1}>
+                          {selectedPickup?.country_code} {selectedPickup?.phone}
+                        </Typography>
+
+                        <a
+                          href={`https://www.google.com/maps?q=${selectedPickup?.location?.coordinates[1]},${selectedPickup?.location?.coordinates[0]}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ textDecoration: 'none' }}
+                        >
+                          <Typography
+                            variant="caption"
+                            sx={{ textDecoration: 'underline', color: 'black' }}
+                            mt={2}
+                          >
+                            {getText('get_store_location')}
+                          </Typography>
+                        </a>
+                      </Stack>
+
+                      <Stack flex={4}>
+                        <Typography variant="caption" fontWeight={700}>
+                          {getText('instructions')}
+                        </Typography>
+                        <Typography variant="caption">
+                          {getText('pickup_instructions_text')}
+                        </Typography>
+                      </Stack>
+                    </Stack>
                   )}
-                </Box>
+                </Stack>
               )}
 
               <Stack direction="row" mt={4} alignItems="start" justifyContent="space-between">
@@ -1422,25 +1499,26 @@ export default function CheckoutView() {
                 </Typography>
               </Stack>
             </Card>
-
-            <Stack direction="row" justifyContent="space-between" alignItems="center">
-              <Button
-                size="small"
-                color="inherit"
-                onClick={() => router?.push(paths.public.cart)}
-                startIcon={
-                  <Iconify
-                    icon={
-                      rtl
-                        ? 'material-symbols-light:keyboard-arrow-right'
-                        : 'eva:arrow-ios-back-fill'
-                    }
-                  />
-                }
-              >
-                {getText('back')}
-              </Button>
-            </Stack>
+            {!isMobile && (
+              <Stack direction="row" justifyContent="space-between" alignItems="center">
+                <Button
+                  size="small"
+                  color="inherit"
+                  onClick={() => router?.push(paths.public.cart)}
+                  startIcon={
+                    <Iconify
+                      icon={
+                        rtl
+                          ? 'material-symbols-light:keyboard-arrow-right'
+                          : 'eva:arrow-ios-back-fill'
+                      }
+                    />
+                  }
+                >
+                  {getText('back')}
+                </Button>
+              </Stack>
+            )}
           </Grid>
           <Grid xs={12} md={4}>
             <CheckoutSummary />
@@ -1471,24 +1549,48 @@ export default function CheckoutView() {
                 justifyContent="space-between"
                 alignItems="center"
               >
-                <LoadingButton
-                  size="medium"
-                  type="submit"
-                  variant="contained"
-                  fullWidth
-                  sx={{
-                    px: 8,
-                    borderRadius: '4px',
-                    backgroundColor: colors.themePrimary,
-                    '&:hover': { backgroundColor: '#1968e9' },
-                  }}
-                  loading={isSubmitting || customLoading.value}
-                  className={isMobile && 'checkout-mobile-button'}
-                >
-                  {payment_type === 'ONLINE'
-                    ? `${getText('pay')} ${translateCurrencyText} ${currencyConvertedTotalPrice}`
-                    : getText('complete_order')}
-                </LoadingButton>
+                {isPreorderProduct &&
+                cartItem?.product?.is_preorder_advance_needed === true &&
+                cartItem?.product?.preorder_advance_amount > 0 ? (
+                  <LoadingButton
+                    size="medium"
+                    type="submit"
+                    variant="contained"
+                    fullWidth
+                    sx={{
+                      px: 8,
+                      borderRadius: '4px',
+                      backgroundColor: colors.themePrimary,
+                      '&:hover': { backgroundColor: '#1968e9' },
+                    }}
+                    disabled={isButtonDisabled}
+                    loading={isSubmitting || customLoading.value}
+                    className={isMobile && 'checkout-mobile-button'}
+                  >
+                    {getText('pay_advance')} {translateCurrencyText}{' '}
+                    {currencyConvertedPreorderPrice}
+                  </LoadingButton>
+                ) : (
+                  <LoadingButton
+                    size="medium"
+                    type="submit"
+                    variant="contained"
+                    fullWidth
+                    disabled={isButtonDisabled}
+                    sx={{
+                      px: 8,
+                      borderRadius: '4px',
+                      backgroundColor: colors.themePrimary,
+                      '&:hover': { backgroundColor: '#1968e9' },
+                    }}
+                    loading={isSubmitting || customLoading.value}
+                    className={isMobile && 'checkout-mobile-button'}
+                  >
+                    {payment_type === 'ONLINE'
+                      ? `${getText('pay')} ${translateCurrencyText} ${currencyConvertedTotalPrice}`
+                      : getText('complete_order')}
+                  </LoadingButton>
+                )}
               </Stack>
               <Stack justifyContent="end" alignItems="end" mt={0.5}>
                 <Typography variant="caption" color="gray">

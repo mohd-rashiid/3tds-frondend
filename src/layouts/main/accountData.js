@@ -43,7 +43,7 @@ const AccountData = ({ closeAccountData }) => {
     },
     {
       title: `${getText('Wishlist')}`,
-      link: paths.private.my_account.root,
+      link: paths.private.my_account.wishlist,
       icon: <FavoriteIcon fontSize="small" />,
     },
   ];

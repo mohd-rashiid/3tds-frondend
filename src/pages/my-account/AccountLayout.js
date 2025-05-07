@@ -1,6 +1,8 @@
 import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
-import { useState, useEffect } from 'react';
+// import { Swiper, SwiperSlide } from 'swiper/react';
+import React, {  useState, useEffect } from 'react';
+// import { Autoplay, Navigation } from 'swiper/modules';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -9,6 +11,8 @@ import SendIcon from '@mui/icons-material/Send';
 import { Box, Stack, Container } from '@mui/system';
 import WidgetsIcon from '@mui/icons-material/Widgets';
 import FavoriteIcon from '@mui/icons-material/Favorite';
+// import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
+// import KeyboardArrowLeftRoundedIcon from '@mui/icons-material/KeyboardArrowLeftRounded';
 import { Grid, Card, Tooltip, Typography, CircularProgress } from '@mui/material';
 
 import { usePaths } from 'src/routes/paths';
@@ -16,13 +20,18 @@ import { useRouter, usePathname } from 'src/routes/hooks';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
+// import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 
 import { colors } from 'src/utils/colors';
 import Storage from 'src/utils/localStorage';
 
+// import Lock from 'src/assets/images/lock.png';
+// import Coin from 'src/assets/images/CoinGold.png';
+// import unLock from 'src/assets/images/unloack.png';
 import { logOutUser } from 'src/server/slice/authentication';
+import { fetchLoyalty } from 'src/server/slice/cartOrderSlice';
 import { updateAccountTab } from 'src/server/slice/settingsSlice';
-import { getProfileState, getSettingsState } from 'src/server/selectors/selector';
+import {  getProfileState, getSettingsState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
@@ -32,6 +41,8 @@ import MyAccountProfileDialog from 'src/sections/myAccount/account/accountPopup'
 // ----------------------------------------------------------------------
 
 export default function AccountLayout({ children }) {
+  // const rtl = useLayoutStyle();
+
   const { isMobile, screenWidth } = useScreenWidth();
   const pathname = usePathname();
   const location = useLocation();
@@ -45,14 +56,49 @@ export default function AccountLayout({ children }) {
   const isOrderDetails = pathname.startsWith('/my-account/orders/');
 
   const { user, logoutLoading } = useSelector(getProfileState);
+  // console.log('user', user);
   const { accountTab } = useSelector(getSettingsState);
 
   const [openProfilePopup, setOpenProfilePopup] = useState(false);
+  // const [showPrevArrow, setShowPrevArrow] = useState(false);
+  // const [showNextArrow, setShowNextArrow] = useState(false);
+  // const swiperRef = useRef(null);
+
+  // const updateArrowVisibility = (swiper) => {
+  //   console.log(swiper);
+  //   setShowPrevArrow(swiper.activeIndex > 0);
+  //   setShowNextArrow(!swiper.isEnd);
+  // };
 
   const handleLogOut = () => {
     dispatch(logOutUser({ enqueueSnackbar, dispatch, route, paths }));
   };
+  // const { loyaltyList } = useSelector(getOrderState);
 
+  useEffect(() => {
+    dispatch(fetchLoyalty());
+  }, [dispatch]);
+  // const currentUid = user?.current_loyalty_level?.uid;
+  // const levels = loyaltyList?.loyaltyLevels || [];
+
+  // const currentIndex = levels.findIndex((item) => item.uid === currentUid);
+
+  // const [futureLevels, setFutureLevels] = useState([]);
+  // useEffect(() => {
+  //   if (loyaltyList?.loyaltyLevels && user?.current_loyalty_level?.uid) {
+  //     const currentIndexs = loyaltyList.loyaltyLevels.findIndex(
+  //       (item) => item.uid === user?.current_loyalty_level.uid
+  //     );
+  //     const rest = currentIndexs !== -1 ? loyaltyList.loyaltyLevels.slice(currentIndexs) : [];
+  //     setFutureLevels(rest);
+  //   }
+  // }, [currentIndex, loyaltyList, user?.current_loyalty_level]);
+
+  // useEffect(() => {
+  //   if (swiperRef?.current) {
+  //     updateArrowVisibility(swiperRef.current);
+  //   }
+  // }, [futureLevels]);
   useEffect(() => {
     const path = location?.search?.split('?tab=')[1];
     if (path) {
@@ -103,6 +149,230 @@ export default function AccountLayout({ children }) {
     }
   };
 
+  // console.log('all list loyalty>>>>', loyaltyList?.loyaltyLevels);
+  // console.log('userLoyalty>>>', user?.current_loyalty_level);
+  // console.log('futureLevels>>>>>', futureLevels);
+  // const cardCarousal = (
+  //   <React.Fragment sx={{}}>
+  //     <Swiper
+  //       autoplay={false}
+  //       modules={[Navigation, Autoplay]}
+  //       navigation={{
+  //         prevEl: '.custom_prev_i1',
+  //         nextEl: '.custom_next_i1',
+  //       }}
+  //       spaceBetween={10}
+  //       onSwiper={(swiper) => {
+  //         swiperRef.current = swiper;
+  //         updateArrowVisibility(swiper);
+  //       }}
+  //       onSlideChange={(swiper) => updateArrowVisibility(swiper)}
+  //       className="custom-class position-relative account-layout-swiper"
+  //       // slidesPerView={2.2}
+  //       pagination={{ clickable: true }}
+  //       breakpoints={{
+  //         0: { slidesPerView: 1.3 },
+  //         450: { slidesPerView: 3 },
+  //         600: { slidesPerView: 2 },
+  //         960: { slidesPerView: 3 },
+  //         1029: { slidesPerView: 3 },
+  //         1280: { slidesPerView: 4 },
+  //       }}
+  //       style={{
+  //         padding: isMobile ? '0px 0px 0px 13px' : '0px 0px 0px 10px',
+  //         position: 'relative',
+  //       }}
+  //     >
+  //       {futureLevels?.map((level, index) => (
+  //         <SwiperSlide key={index}>
+  //           {/* <Box
+  //             sx={{
+  //               position: 'relative',
+  //               width: '100%',
+  //               borderRadius: '10px',
+  //               overflow: 'hidden',
+  //               // background:
+  //               //   index === 0 ? 'linear-gradient(90deg, #B1FFE5 0%, #A6F6FF 100%)' : '#535760',
+  //               backgroundSize: 'cover',
+  //               backgroundPosition: 'center',
+  //               backgroundImage: `url(${level?.card_bg_image?.public_id})`,
+  //               // p: 2,
+  //               display: 'flex',
+  //               flexDirection: 'column',
+  //               justifyContent: 'space-between',
+  //               gap: 6,
+  //             }}
+  //           > */}
+  //           <Box
+  //             sx={{
+  //               position: 'relative',
+  //               width: '100%',
+  //               borderRadius: '10px',
+  //               overflow: 'hidden',
+  //               // background:
+  //               //   index === 0 ? 'linear-gradient(90deg, #B1FFE5 0%, #A6F6FF 100%)' : '#535760',
+  //               //   backgroundImage: index === 0 && `url(${level?.card_bg_image?.url})`,
+  //               // eslint-disable-next-line no-nested-ternary
+  //               background:
+  //                 // eslint-disable-next-line no-nested-ternary
+  //                 index === 0
+  //                   ? level?.card_bg_image?.url
+  //                     ? `url(${level?.card_bg_image?.url})`
+  //                     : 'linear-gradient(90deg, #B1FFE5 0%, #A6F6FF 100%)'
+  //                   : '#535760',
+  //               backgroundSize: 'cover',
+  //               backgroundPosition: 'center',
+  //               p: 2,
+  //               display: 'flex',
+  //               flexDirection: 'column',
+  //               justifyContent: 'space-between',
+  //               gap: 6,
+  //             }}
+  //           >
+  //             {(index !== 0 || (index === 0 && !level?.card_bg_image?.url)) && (
+  //               <Box
+  //                 component="img"
+  //                 src={index === 0 ? unLock : Lock}
+  //                 alt="Lock Icon"
+  //                 sx={{
+  //                   position: 'absolute',
+  //                   right: index === 0 ? -2 : 0,
+  //                   top: '50%',
+  //                   transform: 'translateY(-50%)',
+  //                   height: '100%',
+  //                   opacity: index === 0 ? 1 : 0.2,
+  //                 }}
+  //               />
+  //             )}
+
+  //             <Stack>
+  //               <Typography
+  //                 fontWeight="bold"
+  //                 fontSize="1.1rem"
+  //                 color={index === 0 ? 'black' : 'white'}
+  //               >
+  //                 🥉 {level?.title?.english}
+  //               </Typography>
+  //             </Stack>
+
+  //             <Stack direction="row" alignItems="center" justifyContent="space-between">
+  //               {index === 0 ? (
+  //                 <>
+  //                   <Stack direction="column">
+  //                     <Typography variant="caption" color="#626262">
+  //                       {getText('total_points')}
+  //                     </Typography>
+  //                     <Stack direction="row" alignItems="center">
+  //                       <Box
+  //                         component="img"
+  //                         src={Coin}
+  //                         alt="coin"
+  //                         sx={{ width: 20, height: 20, mr: 0.5 }}
+  //                       />
+  //                       <Typography variant="caption" fontWeight="bold">
+  //                         {/* {user?.total_loyalty_points.toFixed(3)}{' '} */}
+  //                         {user?.total_loyalty_points !== undefined &&
+  //                         user?.total_loyalty_points !== null
+  //                           ? user.total_loyalty_points.toFixed(3)
+  //                           : '0.000'}
+  //                       </Typography>
+  //                     </Stack>
+  //                   </Stack>
+  //                   <Stack direction="column" sx={{ zIndex: 5 }}>
+  //                     <Typography variant="caption" color="#626262">
+  //                       {getText('available_points')}
+  //                     </Typography>
+  //                     <Stack direction="row" alignItems="center">
+  //                       <Box
+  //                         component="img"
+  //                         src={Coin}
+  //                         alt="coin"
+  //                         sx={{ width: 20, height: 20, mr: 0.5 }}
+  //                       />
+  //                       <Typography variant="caption" fontWeight="bold">
+  //                         {/* {user?.loyalty_point_balance.toFixed(3)}{' '} */}
+  //                         {user?.loyalty_point_balance !== undefined &&
+  //                         user?.loyalty_point_balance !== null
+  //                           ? user.loyalty_point_balance.toFixed(3)
+  //                           : '0.000'}
+  //                       </Typography>
+  //                     </Stack>
+  //                   </Stack>
+  //                 </>
+  //               ) : (
+  //                 <Stack direction="column">
+  //                   <Typography variant="caption" color="white">
+  //                     {getText('minimum_points')}
+  //                   </Typography>
+  //                   <Stack direction="row" alignItems="center">
+  //                     <Box
+  //                       component="img"
+  //                       src={Coin}
+  //                       alt="coin"
+  //                       sx={{ width: 20, height: 20, mr: 0.5 }}
+  //                     />
+  //                     <Typography variant="caption" fontWeight="bold" color="white">
+  //                       {/* {level?.point_per_order_value.toFixed(3)}{' '} */}
+  //                       {level?.point_per_order_value !== undefined &&
+  //                       level?.point_per_order_value !== null
+  //                         ? level.point_per_order_value.toFixed(3)
+  //                         : '0.000'}
+  //                     </Typography>
+  //                   </Stack>
+  //                 </Stack>
+  //               )}
+  //             </Stack>
+  //           </Box>{' '}
+  //           {/* </Box> */}
+  //         </SwiperSlide>
+  //       ))}
+  //     </Swiper>
+  //     {isMobile && showPrevArrow && (
+  //       <IconButton
+  //         sx={{
+  //           position: 'absolute',
+  //           top: '42%',
+  //           // right: '10px',
+  //           left: '10px',
+  //           zIndex: 9,
+  //           transform: 'translateY(-50%)',
+  //           color: colors.themeSecondary,
+  //           boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+  //           backgroundColor: 'white',
+  //           ':hover': {
+  //             color: colors.themeSecondary,
+  //             backgroundColor: 'white',
+  //           },
+  //         }}
+  //         onClick={() => swiperRef.current?.slidePrev()}
+  //       >
+  //         {rtl ? <ChevronRightRoundedIcon /> : <KeyboardArrowLeftRoundedIcon />}
+  //       </IconButton>
+  //     )}
+  //     {isMobile && showNextArrow && (
+  //       <IconButton
+  //         onClick={() => swiperRef.current?.slideNext()}
+  //         sx={{
+  //           position: 'absolute',
+  //           boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+  //           top: '42%',
+  //           // left: '10px',
+  //           right: '10px',
+  //           color: colors.themeSecondary,
+  //           backgroundColor: 'white',
+  //           zIndex: 9,
+  //           transform: 'translateY(-50%)',
+  //           ':hover': {
+  //             color: colors.themeSecondary,
+  //             backgroundColor: 'white',
+  //           },
+  //         }}
+  //       >
+  //         {rtl ? <KeyboardArrowLeftRoundedIcon /> : <ChevronRightRoundedIcon />}
+  //       </IconButton>
+  //     )}
+  //   </React.Fragment>
+  // );
   return (
     <>
       {openProfilePopup && (
@@ -111,39 +381,57 @@ export default function AccountLayout({ children }) {
 
       <Container maxWidth="xl">
         <Grid container spacing={2} p={isMobile ? 0 : 2} mt={getScreenValue()}>
-          <Grid item xs={12} sm={12} md={12} lg={12} xl={12}>
+          <Grid item xs={12} sm={12} md={12} lg={12} xl={12} className="account-layout-swiper">
             <Stack
-              p={1.5}
-              px={isMobile ? 0 : 1.5}
-              direction={isMobile ? 'row' : 'row'}
+              px={!isMobile && 1.5}
+              gap={isMobile ? 2 : 10}
+              py={isMobile ? 0 : 1}
+              // px={isMobile ? 0 : ''}
+              direction={screenWidth < 786 ? 'column' : 'row'}
               justifyContent="space-between"
               alignItems={isMobile ? 'start' : 'center'}
-              borderRadius="12px"
-              gap={isMobile ? 2 : ''}
-              sx={{ border: isMobile ? '' : '1px solid #e9e9e9' }}
+              borderRadius={!isMobile && '12px'}
+              sx={{
+                border: isMobile ? '' : '1px solid #e9e9e9',
+                borderBottom: isMobile && '1px solid #f4f3f3',
+                mb: isMobile ? 2 : '',
+              }}
             >
               <Stack
                 direction="row"
-                width="100%"
-                spacing={2}
-                alignItems="center"
-                justifyContent="center"
+                gap={3}
+                className="test"
+                width={isMobile ? '100%' : 'auto'}
+                minHeight={isMobile ? 'auto' : '140px'}
               >
                 <Stack>
                   <Image
                     alt="account-logo"
+                    profile="profile"
                     src="/assets/images/default/male.jpg"
-                    sx={{}}
+                    sx={{
+                      width: isMobile ? 'auto' : '100% !important',
+                      display: isMobile ? 'flex' : '',
+                      alignItems: isMobile ? 'center' : '',
+                    }}
                     imageStyle={{
-                      objectFit: 'contain',
-                      aspectRatio: 1 / 1,
-                      width: '85px',
+                      width: isMobile ? '100px' : '120px',
+                      height: isMobile ? '85%' : '100%',
+                      objectFit: 'cover',
                       borderRadius: '10px',
                     }}
                   />
                 </Stack>
-                <Stack width="100%" spacing={2}>
-                  <Stack>
+                <Stack
+                  width="100%"
+                  justifyContent="space-between"
+                  direction={isMobile ? 'row' : 'column'}
+                  py={isMobile ? 0.5 : 1.5}
+                  gap={isMobile ? 10 : 2}
+                >
+                  <Stack
+                  // mt={3}
+                  >
                     <Typography variant="subtitle2">{getText('hello')},</Typography>
                     {isGuest ? (
                       <Typography variant="subtitle2">{getText('guest_user')}</Typography>
@@ -151,8 +439,8 @@ export default function AccountLayout({ children }) {
                       <>
                         {user?.name ? (
                           <Stack
-                            flexDirection={isMobile ? 'column' : 'row'}
-                            alignItems={isMobile ? 'start' : 'center'}
+                            flexDirection={isMobile ? 'row' : 'row'}
+                            alignItems={isMobile ? 'center' : 'center'}
                             spacing={1}
                           >
                             <Typography variant="subtitle2">{user?.name}</Typography>
@@ -192,57 +480,62 @@ export default function AccountLayout({ children }) {
                         )}
                       </>
                     )}
+                    {/* {user?.loyalty_point_balance > 0 && (
+                      <Typography variant="caption">
+                        {getText('level')}: {user?.loyalty_point_balance.toFixed(2)}
+                      </Typography>
+                    )} */}
                   </Stack>
-                  {user?.loyalty_point_balance > 0 && (
-                    <Typography variant="body2">
-                      {getText('level')}: {user?.loyalty_point_balance}
-                    </Typography>
+                  {!isGuest && (
+                    <Stack sx={{ alignItems: 'flex-start' }} justifyContent={isMobile && 'center'}>
+                      <Stack gap={2} direction="row" justifyContent="end">
+                        <Tooltip title={getText('logout')} arrow>
+                          <Box
+                            onClick={handleLogOut}
+                            py={0.5}
+                            // px={1.5}
+                            sx={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              // justifyContent: 'center',
+                              borderRadius: '12px',
+                              cursor: 'pointer',
+                              // '&:hover': {
+                              //   backgroundColor: 'grey.300',
+                              // },
+                              gap: '10px',
+                            }}
+                          >
+                            {!isMobile && (
+                              <Typography variant="body2">{getText('logout')}</Typography>
+                            )}
+                            <Iconify
+                              width={18}
+                              icon="mdi-light:logout"
+                              className="caption"
+                              onClick={handleOpenProfilePopup}
+                              sx={{ color: colors.themeBlack }}
+                            />
+                          </Box>
+                        </Tooltip>
+                      </Stack>
+                    </Stack>
                   )}
                 </Stack>
               </Stack>
-              {!isGuest && (
-                <Stack sx={{ alignSelf: 'center !important' }}>
-                  <Stack gap={2} direction="row" justifyContent="end">
-                    <Tooltip title={getText('logout')} arrow>
-                      <Box
-                        onClick={handleLogOut}
-                        py={0.5}
-                        px={1.5}
-                        sx={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          borderRadius: '12px',
-                          cursor: 'pointer',
-                          '&:hover': {
-                            backgroundColor: 'grey.300',
-                          },
-                          gap: '10px',
-                        }}
-                      >
-                        <Typography variant="body2">{getText('logout')}</Typography>
-                        <Iconify
-                          width={18}
-                          icon="mdi-light:logout"
-                          className="caption"
-                          onClick={handleOpenProfilePopup}
-                          sx={{ color: colors.themeBlack }}
-                        />
-                      </Box>
-                    </Tooltip>
-                  </Stack>
-                </Stack>
-              )}
+              {/* {!isMobile && cardCarousal} */}
             </Stack>
           </Grid>
+          {/* {isMobile && cardCarousal} */}
+
           <Grid
             item
             xs={12}
             sm={12}
-            md={3}
+            md={2.5}
             lg={3}
             xl={3}
-            sx={{ borderTop: isMobile ? '1px solid #f4f3f3' : '' }}
+            // sx={{ borderTop: isMobile ? '1px solid #f4f3f3' : '' }}
           >
             {isMobile ? (
               <Stack
@@ -252,7 +545,6 @@ export default function AccountLayout({ children }) {
                 spacing={0}
                 sx={{ border: '1px solid #E5E5E5', borderRadius: '12px', padding: '10px' }}
               >
-                {/* ?.filter((i) => i.path !== '') */}
                 {linkData?.map((item, index) => (
                   <Box
                     sx={{

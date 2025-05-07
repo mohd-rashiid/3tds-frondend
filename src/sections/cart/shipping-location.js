@@ -23,7 +23,7 @@ import { getOrderState, getSettingsState } from 'src/server/selectors/selector';
 
 // ----------------------------------------------------------------------
 
-export default function ShippingLocation({ weighCategory }) {
+export default function ShippingLocation({ weighCategory, orderType }) {
   const dispatch = useDispatch();
   const getText = useLocalizedText();
   const { currency } = useCurrency();
@@ -275,7 +275,7 @@ export default function ShippingLocation({ weighCategory }) {
         <Typography variant="body2" sx={{ fontWeight: '700' }}>
           {translateCurrencyText} {currencyConvertedShippingCharge}
         </Typography>
-        <Box>{deliveryMessage}</Box>
+         <Box>{deliveryMessage}</Box>
       </Typography>
 
       <Stack
@@ -301,4 +301,5 @@ export default function ShippingLocation({ weighCategory }) {
 
 ShippingLocation.propTypes = {
   weighCategory: PropTypes.any,
+  orderType: PropTypes.any,
 };

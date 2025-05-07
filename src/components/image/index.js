@@ -6,11 +6,11 @@ import { Box } from '@mui/material';
 // ----------------------------------------------------------------------
 
 const Image = forwardRef(
-  ({ alt, src, loading = 'lazy', sx, width = 100, height = 100, className, imageStyle }) => (
+  ({ alt, src, loading = 'lazy', sx, width = 100, height = 100, className, imageStyle,profile }) => (
     <Box
       sx={{
         width: '100%',
-        height: 'auto',
+        height: profile?'100%':'auto',
         position: 'relative',
         ...sx,
       }}
@@ -42,6 +42,7 @@ Image.propTypes = {
   className: PropTypes.string,
   sx: PropTypes.object,
   imageStyle: PropTypes.object,
+  profile:PropTypes.string
 };
 
 export default Image;

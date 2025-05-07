@@ -29,13 +29,18 @@ export default function MyAccountOrderProduct({ row, onView, orderId }) {
   const {
     quantity,
     product,
-    product_item_price,
+    // product_item_price,
     name,
+    product_unit_price,
     product_price_discount,
+    product_gross_amount,
+    product_tax_amount,
+    product_total_amount,
     image_url,
     // product_price,
   } = row;
-
+// console.log('row',row)
+// console.log('product',product)
   const { orderSingleView } = useSelector(getOrderSingleViewState);
 
   const getText = useLocalizedText();
@@ -48,19 +53,20 @@ export default function MyAccountOrderProduct({ row, onView, orderId }) {
   const { offerPrice } = useProductOfferPriceCalculator(product);
 
   const currencyConversionOfferPrice = useCurrencyConversion(offerPrice);
-  const currencyConversionPrice = useCurrencyConversion(product?.price);
+  const currencyConversionPrice = useCurrencyConversion(product_unit_price);
 
-  const totalPrice = quantity * currencyConversionPrice;
+  // const totalPrice = quantity * currencyConversionPrice;
   const handleButtonClick = () => {
     setOpenReviewPopup(true);
   };
-  const totalOfferDiscount = product_price_discount * quantity;
+  // const totalOfferDiscount = product_price_discount * quantity;
   const translateCurrencyText = useTranslatedText(currency?.title);
 
-  const currencyConvertedTotalPrice = useCurrencyConversion(totalPrice);
-  const currencyConvertedTotalOfferDiscount = useCurrencyConversion(totalOfferDiscount);
-  const currencyConvertedTotalProductItemPrice = useCurrencyConversion(product_item_price);
-  const currencyConvertedProductItemPrice = useCurrencyConversion(product_item_price);
+  const currencyConvertedUnitPrice = useCurrencyConversion(product_unit_price);
+  const currencyConvertedTotalOfferDiscount = useCurrencyConversion(product_price_discount);
+  const currencyConvertedTotalGrossPrice = useCurrencyConversion(product_gross_amount);
+  const currencyConvertedProductItemPrice = useCurrencyConversion(product_total_amount);
+  const currencyConvertedTotalProductTaxAmount = useCurrencyConversion(product_tax_amount);
 
   return (
     <>
@@ -195,20 +201,28 @@ export default function MyAccountOrderProduct({ row, onView, orderId }) {
                 gap: 0.8,
               }}
             >
-              {currencyConvertedTotalPrice}
+              {currencyConvertedUnitPrice}
             </Typography>
           </TableCell>
           <TableCell sx={{ color: 'green' }}>
             {currencyConvertedTotalOfferDiscount > 0 ? (
-              <>- {currencyConvertedTotalOfferDiscount}</>
+              <> {currencyConvertedTotalOfferDiscount}</>
             ) : (
               '---'
             )}{' '}
           </TableCell>
           <TableCell sx={{ color: '#1C252E', width: 100 }}>
-            {currencyConvertedTotalProductItemPrice}
+            {currencyConvertedTotalGrossPrice}
           </TableCell>
-          {/* <TableCell sx={{ color: '#1C252E' }}>{currencyConvertedShippingPrice}</TableCell> */}
+          {/* <TableCell sx={{ color: '#1C252E', width: 100 }}>00.00 </TableCell> */}
+          <TableCell sx={{ color: '#1C252E' }}>
+
+          {currencyConvertedTotalProductTaxAmount > 0 ? (
+              <> {currencyConvertedTotalProductTaxAmount}</>
+            ) : (
+              '---'
+            )}{' '}
+          </TableCell>
           <TableCell sx={{ color: '#1C252E' }}>{currencyConvertedProductItemPrice}</TableCell>
         </TableRow>
       </TableBody>

@@ -276,7 +276,7 @@ function Searchbar({ isFullPage }) {
       )}
     </Box>
   );
-
+ 
   return (
     <>
       {isFullPage ? (
@@ -290,7 +290,11 @@ function Searchbar({ isFullPage }) {
               {searchInformation}
             </>
           ) : (
-            <EmptyContent description="No results were found for this keyword." />
+            <>
+              {productFilterObject?.search?.length > 0 && (
+                <EmptyContent description={getText('no_results_were_found_for_this_keyword')} />
+              )}
+            </>
           )}
         </Box>
       ) : (
