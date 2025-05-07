@@ -55,7 +55,7 @@ export default function MyAccountProfileDialog({ open, setOpen, isUpdate }) {
 console.log('user', user);
   const ProfileSchema = Yup.object().shape({
     name: Yup.string(),
-    email: Yup.string().email(getText('email_error')).required(getText('email_required')),
+    email: Yup.string().email(getText('email_error')).required(getText('Email required')),
   });
 
   const defaultValues = useMemo(() => {
@@ -111,7 +111,7 @@ console.log('user', user);
           <RHFTextField name="name" label="Name" type="string" placeholder="Name" size="medium" />
         </Grid>
         <Grid xs={12} md={12} item>
-          <RHFTextField name="email" label="Email" type="email" placeholder="Email" size="medium" />
+          <RHFTextField required name="email" label="Email" type="email" placeholder="Email" size="medium" />
         </Grid>
         <Grid xs={12} md={12} item>
           <Stack>
