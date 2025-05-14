@@ -1,10 +1,10 @@
 import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import React, { useState, useEffect, useRef } from 'react';
 import { Autoplay, Navigation } from 'swiper/modules';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
+import React, { useRef, useState, useEffect } from 'react';
 
 import StarIcon from '@mui/icons-material/Star';
 import SendIcon from '@mui/icons-material/Send';
@@ -13,7 +13,7 @@ import WidgetsIcon from '@mui/icons-material/Widgets';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import KeyboardArrowLeftRoundedIcon from '@mui/icons-material/KeyboardArrowLeftRounded';
-import { Grid, Card, Tooltip, Typography, CircularProgress, IconButton } from '@mui/material';
+import { Grid, Card, Tooltip, Typography, IconButton, CircularProgress } from '@mui/material';
 
 import { usePaths } from 'src/routes/paths';
 import { useRouter, usePathname } from 'src/routes/hooks';
@@ -25,9 +25,6 @@ import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import { colors } from 'src/utils/colors';
 import Storage from 'src/utils/localStorage';
 
-import Lock from 'src/assets/images/lock.png';
-import Coin from 'src/assets/images/CoinGold.png';
-import unLock from 'src/assets/images/unloack.png';
 import { logOutUser } from 'src/server/slice/authentication';
 import { fetchLoyalty } from 'src/server/slice/cartOrderSlice';
 import { updateAccountTab } from 'src/server/slice/settingsSlice';
@@ -153,8 +150,7 @@ export default function AccountLayout({ children }) {
   console.log('userLoyalty>>>', user?.current_loyalty_level);
   console.log('futureLevels>>>>>', futureLevels);
   const cardCarousal = (
-    <React.Fragment sx={{}}>
-      <Swiper
+    <Swiper
       // loop
         autoplay={false}
         modules={[Navigation, Autoplay]}
@@ -227,12 +223,11 @@ export default function AccountLayout({ children }) {
             />
           </SwiperSlide>
         ))}
-      </Swiper>
       {isMobile && showPrevArrow && (
         <IconButton
           sx={{
             position: 'absolute',
-            top: '57%',
+            top: '50%',
             // right: '10px',
             left: '10px',
             zIndex: 9,
@@ -256,7 +251,7 @@ export default function AccountLayout({ children }) {
           sx={{
             position: 'absolute',
             boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-            top: '57%',
+            top: '50%',
             // left: '10px',
             right: '10px',
             color: colors.themeSecondary,
@@ -272,94 +267,9 @@ export default function AccountLayout({ children }) {
           {rtl ? <KeyboardArrowLeftRoundedIcon /> : <ChevronRightRoundedIcon />}
         </IconButton>
       )}
-    </React.Fragment>
-  );
-  const FirstCardCarousal = (
-    <React.Fragment sx={{}}>
-      <Swiper
-        autoplay={false}
-        modules={[Navigation, Autoplay]}
-        navigation={{
-          prevEl: '.custom_prev_i1',
-          nextEl: '.custom_next_i1',
-        }}
-        spaceBetween={10}
-        onSwiper={(swiper) => {
-          swiperRef.current = swiper;
-          updateArrowVisibility(swiper);
-        }}
-        onSlideChange={(swiper) => updateArrowVisibility(swiper)}
-        className="custom-class position-relative account-layout-swiper"
-        slidesPerView={1}
-        pagination={{ clickable: true }}
-       
-        style={{
-          padding: isMobile ? '0px 0px 0px 13px' : '0px 0px 0px 10px',
-          position: 'relative',
-        }}
-      >
-        <SwiperSlide>
-          <Image
-            alt="loyaltySlide"
-            src={futureLevels[0]?.card_bg_image?.url}
-            sx={{
-              width: '100%',
-              borderRadius: '10px',
-            }}
-            imageStyle={{
-              width: '100%',
-              height: '100%',
-              borderRadius: '10px',
-            }}
-          />
-        </SwiperSlide>
       </Swiper>
-      {isMobile && showPrevArrow && (
-        <IconButton
-          sx={{
-            position: 'absolute',
-            top: '42%',
-            // right: '10px',
-            left: '10px',
-            zIndex: 9,
-            transform: 'translateY(-50%)',
-            color: colors.themeSecondary,
-            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-            backgroundColor: 'white',
-            ':hover': {
-              color: colors.themeSecondary,
-              backgroundColor: 'white',
-            },
-          }}
-          onClick={() => swiperRef.current?.slidePrev()}
-        >
-          {rtl ? <ChevronRightRoundedIcon /> : <KeyboardArrowLeftRoundedIcon />}
-        </IconButton>
-      )}
-      {isMobile && showNextArrow && (
-        <IconButton
-          onClick={() => swiperRef.current?.slideNext()}
-          sx={{
-            position: 'absolute',
-            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-            top: '42%',
-            // left: '10px',
-            right: '10px',
-            color: colors.themeSecondary,
-            backgroundColor: 'white',
-            zIndex: 9,
-            transform: 'translateY(-50%)',
-            ':hover': {
-              color: colors.themeSecondary,
-              backgroundColor: 'white',
-            },
-          }}
-        >
-          {rtl ? <KeyboardArrowLeftRoundedIcon /> : <ChevronRightRoundedIcon />}
-        </IconButton>
-      )}
-    </React.Fragment>
   );
+  
   return (
     <>
       {openProfilePopup && (
@@ -509,37 +419,12 @@ export default function AccountLayout({ children }) {
                     </Stack>
                   )}
                 </Stack>
+
+              
               </Stack>
               {!isMobile && (
                 <>
-                  {/* {futureLevels?.[0] && (
-      <Box
-        sx={{
-          flex: '0 0 auto',
-          width: '180px', // fixed width for sticky card
-          position: 'sticky',
-          left: 0,
-          zIndex: 10,
-        }}
-      >
-        <Image
-          alt="stickyLoyalty"
-          src={futureLevels[0].card_bg_image?.url}
-          sx={{
-            width: '100%',
-            borderRadius: '10px',
-            overflow: 'hidden',
-          }}
-          imageStyle={{
-            width: '100%',
-            height: '100%',
-            borderRadius: '10px',
-          }}
-        />
-      </Box>
-    )} */}
-                  {/* {FirstCardCarousal} */}
-                  {/* {FirstCardCarousal} */}
+              
                   {cardCarousal}
                 </>
               )}
