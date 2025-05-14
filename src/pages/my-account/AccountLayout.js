@@ -1,37 +1,34 @@
 import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
-// import { Swiper, SwiperSlide } from 'swiper/react';
-import React, {  useState, useEffect } from 'react';
-// import { Autoplay, Navigation } from 'swiper/modules';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay, Navigation } from 'swiper/modules';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
+import React, { useRef, useState, useEffect } from 'react';
 
 import StarIcon from '@mui/icons-material/Star';
 import SendIcon from '@mui/icons-material/Send';
 import { Box, Stack, Container } from '@mui/system';
 import WidgetsIcon from '@mui/icons-material/Widgets';
 import FavoriteIcon from '@mui/icons-material/Favorite';
-// import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
-// import KeyboardArrowLeftRoundedIcon from '@mui/icons-material/KeyboardArrowLeftRounded';
-import { Grid, Card, Tooltip, Typography, CircularProgress } from '@mui/material';
+import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
+import KeyboardArrowLeftRoundedIcon from '@mui/icons-material/KeyboardArrowLeftRounded';
+import { Grid, Card, Tooltip, Typography, IconButton, CircularProgress } from '@mui/material';
 
 import { usePaths } from 'src/routes/paths';
 import { useRouter, usePathname } from 'src/routes/hooks';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useLocalizedText from 'src/hooks/useLocalizedText';
-// import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
+import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 
 import { colors } from 'src/utils/colors';
 import Storage from 'src/utils/localStorage';
 
-// import Lock from 'src/assets/images/lock.png';
-// import Coin from 'src/assets/images/CoinGold.png';
-// import unLock from 'src/assets/images/unloack.png';
 import { logOutUser } from 'src/server/slice/authentication';
 import { fetchLoyalty } from 'src/server/slice/cartOrderSlice';
 import { updateAccountTab } from 'src/server/slice/settingsSlice';
-import {  getProfileState, getSettingsState } from 'src/server/selectors/selector';
+import { getOrderState, getProfileState, getSettingsState } from 'src/server/selectors/selector';
 
 import Image from 'src/components/image';
 import Iconify from 'src/components/iconify';
@@ -41,7 +38,7 @@ import MyAccountProfileDialog from 'src/sections/myAccount/account/accountPopup'
 // ----------------------------------------------------------------------
 
 export default function AccountLayout({ children }) {
-  // const rtl = useLayoutStyle();
+  const rtl = useLayoutStyle();
 
   const { isMobile, screenWidth } = useScreenWidth();
   const pathname = usePathname();
@@ -60,45 +57,45 @@ export default function AccountLayout({ children }) {
   const { accountTab } = useSelector(getSettingsState);
 
   const [openProfilePopup, setOpenProfilePopup] = useState(false);
-  // const [showPrevArrow, setShowPrevArrow] = useState(false);
-  // const [showNextArrow, setShowNextArrow] = useState(false);
-  // const swiperRef = useRef(null);
+  const [showPrevArrow, setShowPrevArrow] = useState(false);
+  const [showNextArrow, setShowNextArrow] = useState(false);
+  const swiperRef = useRef(null);
 
-  // const updateArrowVisibility = (swiper) => {
-  //   console.log(swiper);
-  //   setShowPrevArrow(swiper.activeIndex > 0);
-  //   setShowNextArrow(!swiper.isEnd);
-  // };
+  const updateArrowVisibility = (swiper) => {
+    console.log(swiper);
+    setShowPrevArrow(swiper.activeIndex > 0);
+    setShowNextArrow(!swiper.isEnd);
+  };
 
   const handleLogOut = () => {
     dispatch(logOutUser({ enqueueSnackbar, dispatch, route, paths }));
   };
-  // const { loyaltyList } = useSelector(getOrderState);
+  const { loyaltyList } = useSelector(getOrderState);
 
   useEffect(() => {
     dispatch(fetchLoyalty());
   }, [dispatch]);
-  // const currentUid = user?.current_loyalty_level?.uid;
-  // const levels = loyaltyList?.loyaltyLevels || [];
+  const currentUid = user?.current_loyalty_level?.uid;
+  const levels = loyaltyList?.loyaltyLevels || [];
 
-  // const currentIndex = levels.findIndex((item) => item.uid === currentUid);
+  const currentIndex = levels.findIndex((item) => item.uid === currentUid);
 
-  // const [futureLevels, setFutureLevels] = useState([]);
-  // useEffect(() => {
-  //   if (loyaltyList?.loyaltyLevels && user?.current_loyalty_level?.uid) {
-  //     const currentIndexs = loyaltyList.loyaltyLevels.findIndex(
-  //       (item) => item.uid === user?.current_loyalty_level.uid
-  //     );
-  //     const rest = currentIndexs !== -1 ? loyaltyList.loyaltyLevels.slice(currentIndexs) : [];
-  //     setFutureLevels(rest);
-  //   }
-  // }, [currentIndex, loyaltyList, user?.current_loyalty_level]);
+  const [futureLevels, setFutureLevels] = useState([]);
+  useEffect(() => {
+    if (loyaltyList?.loyaltyLevels && user?.current_loyalty_level?.uid) {
+      const currentIndexs = loyaltyList.loyaltyLevels.findIndex(
+        (item) => item.uid === user?.current_loyalty_level.uid
+      );
+      const rest = currentIndexs !== -1 ? loyaltyList.loyaltyLevels.slice(currentIndexs) : [];
+      setFutureLevels(rest);
+    }
+  }, [currentIndex, loyaltyList, user?.current_loyalty_level]);
 
-  // useEffect(() => {
-  //   if (swiperRef?.current) {
-  //     updateArrowVisibility(swiperRef.current);
-  //   }
-  // }, [futureLevels]);
+  useEffect(() => {
+    if (swiperRef?.current) {
+      updateArrowVisibility(swiperRef.current);
+    }
+  }, [futureLevels]);
   useEffect(() => {
     const path = location?.search?.split('?tab=')[1];
     if (path) {
@@ -149,230 +146,130 @@ export default function AccountLayout({ children }) {
     }
   };
 
-  // console.log('all list loyalty>>>>', loyaltyList?.loyaltyLevels);
-  // console.log('userLoyalty>>>', user?.current_loyalty_level);
-  // console.log('futureLevels>>>>>', futureLevels);
-  // const cardCarousal = (
-  //   <React.Fragment sx={{}}>
-  //     <Swiper
-  //       autoplay={false}
-  //       modules={[Navigation, Autoplay]}
-  //       navigation={{
-  //         prevEl: '.custom_prev_i1',
-  //         nextEl: '.custom_next_i1',
-  //       }}
-  //       spaceBetween={10}
-  //       onSwiper={(swiper) => {
-  //         swiperRef.current = swiper;
-  //         updateArrowVisibility(swiper);
-  //       }}
-  //       onSlideChange={(swiper) => updateArrowVisibility(swiper)}
-  //       className="custom-class position-relative account-layout-swiper"
-  //       // slidesPerView={2.2}
-  //       pagination={{ clickable: true }}
-  //       breakpoints={{
-  //         0: { slidesPerView: 1.3 },
-  //         450: { slidesPerView: 3 },
-  //         600: { slidesPerView: 2 },
-  //         960: { slidesPerView: 3 },
-  //         1029: { slidesPerView: 3 },
-  //         1280: { slidesPerView: 4 },
-  //       }}
-  //       style={{
-  //         padding: isMobile ? '0px 0px 0px 13px' : '0px 0px 0px 10px',
-  //         position: 'relative',
-  //       }}
-  //     >
-  //       {futureLevels?.map((level, index) => (
-  //         <SwiperSlide key={index}>
-  //           {/* <Box
-  //             sx={{
-  //               position: 'relative',
-  //               width: '100%',
-  //               borderRadius: '10px',
-  //               overflow: 'hidden',
-  //               // background:
-  //               //   index === 0 ? 'linear-gradient(90deg, #B1FFE5 0%, #A6F6FF 100%)' : '#535760',
-  //               backgroundSize: 'cover',
-  //               backgroundPosition: 'center',
-  //               backgroundImage: `url(${level?.card_bg_image?.public_id})`,
-  //               // p: 2,
-  //               display: 'flex',
-  //               flexDirection: 'column',
-  //               justifyContent: 'space-between',
-  //               gap: 6,
-  //             }}
-  //           > */}
-  //           <Box
-  //             sx={{
-  //               position: 'relative',
-  //               width: '100%',
-  //               borderRadius: '10px',
-  //               overflow: 'hidden',
-  //               // background:
-  //               //   index === 0 ? 'linear-gradient(90deg, #B1FFE5 0%, #A6F6FF 100%)' : '#535760',
-  //               //   backgroundImage: index === 0 && `url(${level?.card_bg_image?.url})`,
-  //               // eslint-disable-next-line no-nested-ternary
-  //               background:
-  //                 // eslint-disable-next-line no-nested-ternary
-  //                 index === 0
-  //                   ? level?.card_bg_image?.url
-  //                     ? `url(${level?.card_bg_image?.url})`
-  //                     : 'linear-gradient(90deg, #B1FFE5 0%, #A6F6FF 100%)'
-  //                   : '#535760',
-  //               backgroundSize: 'cover',
-  //               backgroundPosition: 'center',
-  //               p: 2,
-  //               display: 'flex',
-  //               flexDirection: 'column',
-  //               justifyContent: 'space-between',
-  //               gap: 6,
-  //             }}
-  //           >
-  //             {(index !== 0 || (index === 0 && !level?.card_bg_image?.url)) && (
-  //               <Box
-  //                 component="img"
-  //                 src={index === 0 ? unLock : Lock}
-  //                 alt="Lock Icon"
-  //                 sx={{
-  //                   position: 'absolute',
-  //                   right: index === 0 ? -2 : 0,
-  //                   top: '50%',
-  //                   transform: 'translateY(-50%)',
-  //                   height: '100%',
-  //                   opacity: index === 0 ? 1 : 0.2,
-  //                 }}
-  //               />
-  //             )}
+  console.log('all list loyalty>>>>', loyaltyList?.loyaltyLevels);
+  console.log('userLoyalty>>>', user?.current_loyalty_level);
+  console.log('futureLevels>>>>>', futureLevels);
+  const cardCarousal = (
+    <Swiper
+      // loop
+        autoplay={false}
+        modules={[Navigation, Autoplay]}
+        navigation={{
+          prevEl: '.custom_prev_i1',
+          nextEl: '.custom_next_i1',
+        }}
+        spaceBetween={10}
+        onSwiper={(swiper) => {
+          swiperRef.current = swiper;
+          updateArrowVisibility(swiper);
+        }}
+        onSlideChange={(swiper) => updateArrowVisibility(swiper)}
+        className="custom-class position-relative account-layout-swiper"
+        // slidesPerView={2.2}
+        pagination={{ clickable: true }}
+        breakpoints={{
+          0: { slidesPerView: 1.4 },
+          450: { slidesPerView: 3 },
+          600: { slidesPerView: 3 },
+          960: { slidesPerView: 3 },
+          1029: { slidesPerView: 3 },
+          1280: { slidesPerView: 4 },
+        }}
+        style={{
+          padding: isMobile ? '0px 0px 0px 13px' : '0px 0px 0px 10px',
+          position: 'relative',
+        }}
+      >
+         <SwiperSlide style={{
+          position:"fixed",
+          zIndex:1
+         }}>
+            <Image 
+              alt="loyaltySlide"
+              src={futureLevels[0]?.card_bg_image?.url}
+              sx={{
+                width: '100%',
+                // position: index === 0 ? 'sticky' : 'absolute',
+                // right: index === 0 ? '41px' : '-10px',
+                // zIndex: index === 0 ? 10 : 50,
+                borderRadius: '10px',
+              }}
+              imageStyle={{
+                width: '100%',
+                height: '100%',
+                borderRadius: '10px',
+              }}
+            />
+          </SwiperSlide>
 
-  //             <Stack>
-  //               <Typography
-  //                 fontWeight="bold"
-  //                 fontSize="1.1rem"
-  //                 color={index === 0 ? 'black' : 'white'}
-  //               >
-  //                 🥉 {level?.title?.english}
-  //               </Typography>
-  //             </Stack>
-
-  //             <Stack direction="row" alignItems="center" justifyContent="space-between">
-  //               {index === 0 ? (
-  //                 <>
-  //                   <Stack direction="column">
-  //                     <Typography variant="caption" color="#626262">
-  //                       {getText('total_points')}
-  //                     </Typography>
-  //                     <Stack direction="row" alignItems="center">
-  //                       <Box
-  //                         component="img"
-  //                         src={Coin}
-  //                         alt="coin"
-  //                         sx={{ width: 20, height: 20, mr: 0.5 }}
-  //                       />
-  //                       <Typography variant="caption" fontWeight="bold">
-  //                         {/* {user?.total_loyalty_points.toFixed(3)}{' '} */}
-  //                         {user?.total_loyalty_points !== undefined &&
-  //                         user?.total_loyalty_points !== null
-  //                           ? user.total_loyalty_points.toFixed(3)
-  //                           : '0.000'}
-  //                       </Typography>
-  //                     </Stack>
-  //                   </Stack>
-  //                   <Stack direction="column" sx={{ zIndex: 5 }}>
-  //                     <Typography variant="caption" color="#626262">
-  //                       {getText('available_points')}
-  //                     </Typography>
-  //                     <Stack direction="row" alignItems="center">
-  //                       <Box
-  //                         component="img"
-  //                         src={Coin}
-  //                         alt="coin"
-  //                         sx={{ width: 20, height: 20, mr: 0.5 }}
-  //                       />
-  //                       <Typography variant="caption" fontWeight="bold">
-  //                         {/* {user?.loyalty_point_balance.toFixed(3)}{' '} */}
-  //                         {user?.loyalty_point_balance !== undefined &&
-  //                         user?.loyalty_point_balance !== null
-  //                           ? user.loyalty_point_balance.toFixed(3)
-  //                           : '0.000'}
-  //                       </Typography>
-  //                     </Stack>
-  //                   </Stack>
-  //                 </>
-  //               ) : (
-  //                 <Stack direction="column">
-  //                   <Typography variant="caption" color="white">
-  //                     {getText('minimum_points')}
-  //                   </Typography>
-  //                   <Stack direction="row" alignItems="center">
-  //                     <Box
-  //                       component="img"
-  //                       src={Coin}
-  //                       alt="coin"
-  //                       sx={{ width: 20, height: 20, mr: 0.5 }}
-  //                     />
-  //                     <Typography variant="caption" fontWeight="bold" color="white">
-  //                       {/* {level?.point_per_order_value.toFixed(3)}{' '} */}
-  //                       {level?.point_per_order_value !== undefined &&
-  //                       level?.point_per_order_value !== null
-  //                         ? level.point_per_order_value.toFixed(3)
-  //                         : '0.000'}
-  //                     </Typography>
-  //                   </Stack>
-  //                 </Stack>
-  //               )}
-  //             </Stack>
-  //           </Box>{' '}
-  //           {/* </Box> */}
-  //         </SwiperSlide>
-  //       ))}
-  //     </Swiper>
-  //     {isMobile && showPrevArrow && (
-  //       <IconButton
-  //         sx={{
-  //           position: 'absolute',
-  //           top: '42%',
-  //           // right: '10px',
-  //           left: '10px',
-  //           zIndex: 9,
-  //           transform: 'translateY(-50%)',
-  //           color: colors.themeSecondary,
-  //           boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-  //           backgroundColor: 'white',
-  //           ':hover': {
-  //             color: colors.themeSecondary,
-  //             backgroundColor: 'white',
-  //           },
-  //         }}
-  //         onClick={() => swiperRef.current?.slidePrev()}
-  //       >
-  //         {rtl ? <ChevronRightRoundedIcon /> : <KeyboardArrowLeftRoundedIcon />}
-  //       </IconButton>
-  //     )}
-  //     {isMobile && showNextArrow && (
-  //       <IconButton
-  //         onClick={() => swiperRef.current?.slideNext()}
-  //         sx={{
-  //           position: 'absolute',
-  //           boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-  //           top: '42%',
-  //           // left: '10px',
-  //           right: '10px',
-  //           color: colors.themeSecondary,
-  //           backgroundColor: 'white',
-  //           zIndex: 9,
-  //           transform: 'translateY(-50%)',
-  //           ':hover': {
-  //             color: colors.themeSecondary,
-  //             backgroundColor: 'white',
-  //           },
-  //         }}
-  //       >
-  //         {rtl ? <KeyboardArrowLeftRoundedIcon /> : <ChevronRightRoundedIcon />}
-  //       </IconButton>
-  //     )}
-  //   </React.Fragment>
-  // );
+        {futureLevels?.map((level, index) => (
+          <SwiperSlide key={index}>
+            <Image
+              alt="loyaltySlide"
+              src={level?.card_bg_image?.url}
+              sx={{
+                width: '100%',
+                filter: index === 0 ? 'none' : 'grayscale(1)',
+                // position: index === 0 ? 'sticky' : 'absolute',
+                // right: index === 0 ? '41px' : '-10px',
+                // zIndex: index === 0 ? 10 : 50,
+                borderRadius: '10px',
+              }}
+              imageStyle={{
+                width: '100%',
+                height: '100%',
+                borderRadius: '10px',
+              }}
+            />
+          </SwiperSlide>
+        ))}
+      {isMobile && showPrevArrow && (
+        <IconButton
+          sx={{
+            position: 'absolute',
+            top: '50%',
+            // right: '10px',
+            left: '10px',
+            zIndex: 9,
+            transform: 'translateY(-50%)',
+            color: colors.themeSecondary,
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+            backgroundColor: 'white',
+            ':hover': {
+              color: colors.themeSecondary,
+              backgroundColor: 'white',
+            },
+          }}
+          onClick={() => swiperRef.current?.slidePrev()}
+        >
+          {rtl ? <ChevronRightRoundedIcon /> : <KeyboardArrowLeftRoundedIcon />}
+        </IconButton>
+      )}
+      {isMobile && showNextArrow && (
+        <IconButton
+          onClick={() => swiperRef.current?.slideNext()}
+          sx={{
+            position: 'absolute',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+            top: '50%',
+            // left: '10px',
+            right: '10px',
+            color: colors.themeSecondary,
+            backgroundColor: 'white',
+            zIndex: 9,
+            transform: 'translateY(-50%)',
+            ':hover': {
+              color: colors.themeSecondary,
+              backgroundColor: 'white',
+            },
+          }}
+        >
+          {rtl ? <KeyboardArrowLeftRoundedIcon /> : <ChevronRightRoundedIcon />}
+        </IconButton>
+      )}
+      </Swiper>
+  );
+  
   return (
     <>
       {openProfilePopup && (
@@ -388,7 +285,7 @@ export default function AccountLayout({ children }) {
               py={isMobile ? 0 : 1}
               // px={isMobile ? 0 : ''}
               direction={screenWidth < 786 ? 'column' : 'row'}
-              justifyContent="space-between"
+              justifyContent="end"
               alignItems={isMobile ? 'start' : 'center'}
               borderRadius={!isMobile && '12px'}
               sx={{
@@ -522,11 +419,18 @@ export default function AccountLayout({ children }) {
                     </Stack>
                   )}
                 </Stack>
+
+              
               </Stack>
-              {/* {!isMobile && cardCarousal} */}
+              {!isMobile && (
+                <>
+              
+                  {cardCarousal}
+                </>
+              )}
             </Stack>
           </Grid>
-          {/* {isMobile && cardCarousal} */}
+          {isMobile && cardCarousal}
 
           <Grid
             item
