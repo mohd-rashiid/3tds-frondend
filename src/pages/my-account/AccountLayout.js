@@ -62,7 +62,7 @@ export default function AccountLayout({ children }) {
   const swiperRef = useRef(null);
 
   const updateArrowVisibility = (swiper) => {
-    console.log(swiper);
+    // console.log(swiper);
     setShowPrevArrow(swiper.activeIndex > 0);
     setShowNextArrow(!swiper.isEnd);
   };
@@ -146,9 +146,9 @@ export default function AccountLayout({ children }) {
     }
   };
 
-  console.log('all list loyalty>>>>', loyaltyList?.loyaltyLevels);
-  console.log('userLoyalty>>>', user?.current_loyalty_level);
-  console.log('futureLevels>>>>>', futureLevels);
+  // console.log('all list loyalty>>>>', loyaltyList?.loyaltyLevels);
+  // console.log('userLoyalty>>>', user?.current_loyalty_level);
+  // console.log('futureLevels>>>>>', futureLevels);
   const cardCarousal = (
     <Swiper
       // loop
