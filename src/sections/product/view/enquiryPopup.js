@@ -107,7 +107,7 @@ export default function EnquiryDialog({
     setOpen(false);
     setValue('phone', '');
   };
-  console.log(showLengthError)
+  // console.log(showLengthError)
   const handleClear = () => {
     reset(defaultValues);
   };
@@ -130,7 +130,7 @@ export default function EnquiryDialog({
     // setOpenEnquirySuccess(true);
     // Optional: Add a delay before closing the main dialog
 
-    console.log(Credentials);
+    // console.log(Credentials);
     dispatch(createEnquiry(Credentials));
   });
   useEffect(() => {

@@ -94,7 +94,7 @@ export default function ProductShopDetailsView({ id: productName }) {
   const [openEnquirySuccess, setOpenEnquirySuccess] = useState(false);
 
   const product = useProductDetails(); // switch variant product and main product data
-  console.log('product>>>>>>>>',product)
+  // console.log('product>>>>>>>>',product)
   const mainProductId = product?.is_variant ? product?.main_product?.uid : product?.uid;
   // console.log('product>>>>>>>>>>>', product);
   const isSpecialProduct = product?.type === 'SPECIAL';
