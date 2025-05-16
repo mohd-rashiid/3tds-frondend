@@ -54,7 +54,7 @@ export default function AccountLayout({ children }) {
   const isOrderDetails = pathname.startsWith('/my-account/orders/');
 
   const { user, logoutLoading } = useSelector(getProfileState);
-  console.log('user', user);
+  // console.log('user', user);
   const { accountTab } = useSelector(getSettingsState);
 
   const [openProfilePopup, setOpenProfilePopup] = useState(false);
