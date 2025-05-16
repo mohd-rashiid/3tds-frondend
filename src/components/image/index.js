@@ -9,9 +9,12 @@ const Image = forwardRef(
   ({ alt, src, loading = 'lazy', sx, width = 100, height = 100, className, imageStyle,profile }) => (
     <Box
       sx={{
-        width: '100%',
-        height: profile?'100%':'auto',
+        height:  'auto', // make square if profile
+        // width: profile ? `${width}px` : '100%',
+        width:profile?'auto':'100%',
         position: 'relative',
+        // aspectRatio: profile ? '150 / 150' : undefined,
+
         ...sx,
       }}
       className={className}
