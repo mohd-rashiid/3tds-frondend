@@ -447,5 +447,7 @@
   "total_points":"Total Points",
   "available_points":"Available Points",
   "minimum_points":"Minimum Points",
-  "terms":"terms"
+  "terms":"terms",
+ "loyalty_point_balance":"Loyalty point balance",
+ "total_loyalty_points":"Total loyalty points"
 }

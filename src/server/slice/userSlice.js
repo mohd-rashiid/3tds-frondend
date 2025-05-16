@@ -170,7 +170,7 @@ export const makeDefaultAddress = createAsyncThunk(
   }
 );
 
-export const fetchUser = createAsyncThunk('user/me', async (_, { rejectWithValue }) => {
+export const fetchUser = createAsyncThunk('user/me/', async (_, { rejectWithValue }) => {
   const { isSuccess, token } = useGetToken(TOKEN_PREFIX);
   try {
     if (isSuccess && token) {

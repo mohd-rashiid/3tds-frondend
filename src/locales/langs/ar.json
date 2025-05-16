@@ -514,7 +514,8 @@
   "total_points": "إجمالي النقاط",
   "available_points": "النقاط المتاحة",
   "minimum_points": "الحد الأدنى للنقاط",
-  "terms": "الشروط"
-
+  "terms": "الشروط",
+  "total_loyalty_points": "إجمالي نقاط الولاء",
+  "loyalty_point_balance": "رصيد نقاط الولاء"
 
 }
