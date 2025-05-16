@@ -474,6 +474,8 @@ export default function AccountLayout({ children }) {
                         )}
                       </>
                     )}
+                    {isMobile&&(
+                    
                     <Stack
                   // mt={3}
                   >
@@ -490,6 +492,7 @@ export default function AccountLayout({ children }) {
                       </Typography>
                     )}
                   </Stack>
+                    )}
                   </Stack>
                   {isMobile&&(
                   <Stack ml={6}>
