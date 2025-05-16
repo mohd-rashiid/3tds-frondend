@@ -25,6 +25,7 @@ import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import { colors } from 'src/utils/colors';
 import Storage from 'src/utils/localStorage';
 
+import { fetchUser } from 'src/server/slice/userSlice';
 import { logOutUser } from 'src/server/slice/authentication';
 import { fetchLoyalty } from 'src/server/slice/cartOrderSlice';
 import { updateAccountTab } from 'src/server/slice/settingsSlice';
@@ -75,6 +76,11 @@ export default function AccountLayout({ children }) {
   useEffect(() => {
     dispatch(fetchLoyalty());
   }, [dispatch]);
+
+  useEffect(() => {
+    dispatch(fetchUser());
+  }, [dispatch]);
+
   const currentUid = user?.current_loyalty_level?.uid;
   const levels = loyaltyList?.loyaltyLevels || [];
 
@@ -379,7 +385,7 @@ export default function AccountLayout({ children }) {
           <Grid item xs={12} sm={12} md={12} lg={12} xl={12} className="account-layout-swiper">
             <Stack
               px={!isMobile && 1.5}
-              gap={isMobile ? 2 : 10}
+              gap={isMobile ? 2 : 8}
               py={isMobile ? 0 : 1}
               // px={isMobile ? 0 : ''}
               direction={screenWidth < 786 ? 'column' : 'row'}
@@ -393,40 +399,33 @@ export default function AccountLayout({ children }) {
               }}
             >
               <Stack
-                direction="row"
-                gap={3}
+                direction="column"
+                gap={1}
                 className="test"
                 width={isMobile ? '100%' : 'auto'}
+                minWidth="250px"
+                ml={1}
+                justifyContent='space-between'
                 minHeight={isMobile ? 'auto' : '140px'}
               >
-                <Stack>
+                <Stack alignItems="center" gap={1} justifyContent="start" direction="row">
                   <Image
                     alt="account-logo"
                     profile="profile"
                     src="/assets/images/default/male.jpg"
                     sx={{
-                      width: isMobile ? 'auto' : '100% !important',
+                      width: isMobile ? 'auto' : 'auto !important',
                       display: isMobile ? 'flex' : '',
                       alignItems: isMobile ? 'center' : '',
                     }}
                     imageStyle={{
-                      width: isMobile ? '100px' : '120px',
-                      height: isMobile ? '85%' : '100%',
+                      width: isMobile ? '100px' : '50px',
+                      height: isMobile ? '85%' : '50px',
                       objectFit: 'cover',
                       borderRadius: '10px',
                     }}
                   />
-                </Stack>
-                <Stack
-                  width="100%"
-                  justifyContent="space-between"
-                  direction={isMobile ? 'row' : 'column'}
-                  py={isMobile ? 0.5 : 1.5}
-                  gap={isMobile ? 10 : 2}
-                >
-                  <Stack
-                  // mt={3}
-                  >
+                  <Stack ml={2}>
                     <Typography variant="subtitle2">{getText('hello')},</Typography>
                     {isGuest ? (
                       <Typography variant="subtitle2">{getText('guest_user')}</Typography>
@@ -475,12 +474,32 @@ export default function AccountLayout({ children }) {
                         )}
                       </>
                     )}
-                    {/* {user?.loyalty_point_balance > 0 && (
-                      <Typography variant="caption">
-                        {getText('level')}: {user?.loyalty_point_balance.toFixed(2)}
-                      </Typography>
-                    )} */}
                   </Stack>
+                </Stack>
+                <Stack
+                  width="100%"
+                  justifyContent="space-between"
+                  direction={isMobile ? 'row' : 'column'}
+                  py={isMobile ? 0.5 : 0}
+                  gap={isMobile ? 10 : 1}
+                >
+                  <Stack
+                  // mt={3}
+                  >
+                    {user?.loyalty_point_balance > 0 && (
+                      <Typography variant="caption">
+                        {getText('loyalty_point_balance')}:{' '}
+                        <strong>{user?.loyalty_point_balance.toFixed(3)}</strong>
+                      </Typography>
+                    )}
+                    {user?.total_loyalty_points > 0 && (
+                      <Typography variant="caption">
+                        {getText('total_loyalty_points')}:{' '}
+                        <strong>{user?.total_loyalty_points.toFixed(3)}</strong>
+                      </Typography>
+                    )}
+                  </Stack>
+                  
                   {!isGuest && (
                     <Stack sx={{ alignItems: 'flex-start' }} justifyContent={isMobile && 'center'}>
                       <Stack gap={2} direction="row" justifyContent="end">
