@@ -226,7 +226,7 @@ export default function ProductShopDetailsView({ id: productName }) {
 
   const productVariations = variantSummery?.variations;
   // const renderSkeleton = <ProductDetailsSkeleton />;
-console.log(productVariations)
+// console.log(productVariations)
 
   const renderInventoryType = (
     <Box
