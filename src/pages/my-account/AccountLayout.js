@@ -53,7 +53,7 @@ export default function AccountLayout({ children }) {
   const isOrderDetails = pathname.startsWith('/my-account/orders/');
 
   const { user, logoutLoading } = useSelector(getProfileState);
-  // console.log('user', user);
+  console.log('user', user);
   const { accountTab } = useSelector(getSettingsState);
 
   const [openProfilePopup, setOpenProfilePopup] = useState(false);
@@ -152,35 +152,36 @@ export default function AccountLayout({ children }) {
   const cardCarousal = (
     <Swiper
       // loop
-        autoplay={false}
-        modules={[Navigation, Autoplay]}
-        navigation={{
-          prevEl: '.custom_prev_i1',
-          nextEl: '.custom_next_i1',
-        }}
-        spaceBetween={10}
-        onSwiper={(swiper) => {
-          swiperRef.current = swiper;
-          updateArrowVisibility(swiper);
-        }}
-        onSlideChange={(swiper) => updateArrowVisibility(swiper)}
-        className="custom-class position-relative account-layout-swiper"
-        // slidesPerView={2.2}
-        pagination={{ clickable: true }}
-        breakpoints={{
-          0: { slidesPerView: 1.4 },
-          450: { slidesPerView: 3 },
-          600: { slidesPerView: 3 },
-          960: { slidesPerView: 3 },
-          1029: { slidesPerView: 3 },
-          1280: { slidesPerView: 4 },
-        }}
-        style={{
-          padding: isMobile ? '0px 0px 0px 13px' : '0px 0px 0px 10px',
-          position: 'relative',
-        }}
-      >
-         <SwiperSlide style={{
+      autoplay={false}
+      modules={[Navigation, Autoplay]}
+      navigation={{
+        prevEl: '.custom_prev_i1',
+        nextEl: '.custom_next_i1',
+      }}
+      spaceBetween={10}
+      onSwiper={(swiper) => {
+        swiperRef.current = swiper;
+        updateArrowVisibility(swiper);
+      }}
+      onSlideChange={(swiper) => updateArrowVisibility(swiper)}
+      className="custom-class position-relative account-layout-swiper"
+      // slidesPerView={2.2}
+      pagination={{ clickable: true }}
+      breakpoints={{
+        0: { slidesPerView: 1.4 },
+        450: { slidesPerView: 3 },
+        600: { slidesPerView: 3 },
+        960: { slidesPerView: 3 },
+        1029: { slidesPerView: 3 },
+        1280: { slidesPerView: 4 },
+      }}
+      style={{
+        padding: isMobile ? '0px 0px 0px 13px' : '0px 0px 0px 10px',
+        position: 'relative',
+        width: '100%',
+      }}
+    >
+      {/* <SwiperSlide style={{
           position:"fixed",
           zIndex:1
          }}>
@@ -200,29 +201,29 @@ export default function AccountLayout({ children }) {
                 borderRadius: '10px',
               }}
             />
-          </SwiperSlide>
+          </SwiperSlide> */}
 
-        {futureLevels?.map((level, index) => (
-          <SwiperSlide key={index}>
-            <Image
-              alt="loyaltySlide"
-              src={level?.card_bg_image?.url}
-              sx={{
-                width: '100%',
-                filter: index === 0 ? 'none' : 'grayscale(1)',
-                // position: index === 0 ? 'sticky' : 'absolute',
-                // right: index === 0 ? '41px' : '-10px',
-                // zIndex: index === 0 ? 10 : 50,
-                borderRadius: '10px',
-              }}
-              imageStyle={{
-                width: '100%',
-                height: '100%',
-                borderRadius: '10px',
-              }}
-            />
-          </SwiperSlide>
-        ))}
+      {futureLevels?.map((level, index) => (
+        <SwiperSlide key={index}>
+          <Image
+            alt="loyaltySlide"
+            src={level?.card_bg_image?.url}
+            sx={{
+              width: '100%',
+              filter: index === 0 ? 'none' : 'grayscale(1)',
+              // position: index === 0 ? 'sticky' : 'absolute',
+              // right: index === 0 ? '41px' : '-10px',
+              // zIndex: index === 0 ? 10 : 50,
+              borderRadius: '10px',
+            }}
+            imageStyle={{
+              width: '100%',
+              height: '100%',
+              borderRadius: '10px',
+            }}
+          />
+        </SwiperSlide>
+      ))}
       {isMobile && showPrevArrow && (
         <IconButton
           sx={{
@@ -267,9 +268,106 @@ export default function AccountLayout({ children }) {
           {rtl ? <KeyboardArrowLeftRoundedIcon /> : <ChevronRightRoundedIcon />}
         </IconButton>
       )}
-      </Swiper>
+    </Swiper>
   );
-  
+  const inactiveCardCarousal = (
+    <Swiper
+      // loop
+      autoplay={false}
+      modules={[Navigation, Autoplay]}
+      navigation={{
+        prevEl: '.custom_prev_i1',
+        nextEl: '.custom_next_i1',
+      }}
+      spaceBetween={10}
+      onSwiper={(swiper) => {
+        swiperRef.current = swiper;
+        updateArrowVisibility(swiper);
+      }}
+      onSlideChange={(swiper) => updateArrowVisibility(swiper)}
+      className="custom-class position-relative account-layout-swiper"
+      // slidesPerView={2.2}
+      pagination={{ clickable: true }}
+      breakpoints={{
+        0: { slidesPerView: 1.4 },
+        450: { slidesPerView: 3 },
+        600: { slidesPerView: 3 },
+        960: { slidesPerView: 3 },
+        1029: { slidesPerView: 3 },
+        1280: { slidesPerView: 4 },
+      }}
+      style={{
+        padding: isMobile ? '0px 0px 0px 13px' : '0px 0px 0px 10px',
+        position: 'relative',
+      }}
+    >
+      {loyaltyList?.loyaltyLevels?.map((level, index) => (
+        <SwiperSlide key={index}>
+          <Image
+            alt="loyaltySlide"
+            src={level?.card_bg_image?.url}
+            sx={{
+              width: '100%',
+              filter: 'grayscale(1)',
+              // position: index === 0 ? 'sticky' : 'absolute',
+              // right: index === 0 ? '41px' : '-10px',
+              // zIndex: index === 0 ? 10 : 50,
+              borderRadius: '10px',
+            }}
+            imageStyle={{
+              width: '100%',
+              height: '100%',
+              borderRadius: '10px',
+            }}
+          />
+        </SwiperSlide>
+      ))}
+      {isMobile && showPrevArrow && (
+        <IconButton
+          sx={{
+            position: 'absolute',
+            top: '50%',
+            // right: '10px',
+            left: '10px',
+            zIndex: 9,
+            transform: 'translateY(-50%)',
+            color: colors.themeSecondary,
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+            backgroundColor: 'white',
+            ':hover': {
+              color: colors.themeSecondary,
+              backgroundColor: 'white',
+            },
+          }}
+          onClick={() => swiperRef.current?.slidePrev()}
+        >
+          {rtl ? <ChevronRightRoundedIcon /> : <KeyboardArrowLeftRoundedIcon />}
+        </IconButton>
+      )}
+      {isMobile && showNextArrow && (
+        <IconButton
+          onClick={() => swiperRef.current?.slideNext()}
+          sx={{
+            position: 'absolute',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+            top: '50%',
+            // left: '10px',
+            right: '10px',
+            color: colors.themeSecondary,
+            backgroundColor: 'white',
+            zIndex: 9,
+            transform: 'translateY(-50%)',
+            ':hover': {
+              color: colors.themeSecondary,
+              backgroundColor: 'white',
+            },
+          }}
+        >
+          {rtl ? <KeyboardArrowLeftRoundedIcon /> : <ChevronRightRoundedIcon />}
+        </IconButton>
+      )}
+    </Swiper>
+  );
   return (
     <>
       {openProfilePopup && (
@@ -419,19 +517,16 @@ export default function AccountLayout({ children }) {
                     </Stack>
                   )}
                 </Stack>
-
-              
               </Stack>
               {!isMobile && (
-                <>
-              
-                  {cardCarousal}
-                </>
+                <>{user?.current_loyalty_level?.uid ? cardCarousal : inactiveCardCarousal}</>
               )}
             </Stack>
           </Grid>
-          {isMobile && cardCarousal}
-
+          {/* {isMobile && cardCarousal} */}
+          {isMobile && (
+            <>{user?.current_loyalty_level?.uid ? cardCarousal : inactiveCardCarousal}</>
+          )}
           <Grid
             item
             xs={12}

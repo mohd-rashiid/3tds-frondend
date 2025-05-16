@@ -168,7 +168,6 @@ export default function ProductShopDetailsView({ id: productName }) {
       setIsExpanded(true);
     }
   };
-
   // cart functions start
   const { handleAddCart } = useHandleCart({ product });
 
@@ -227,6 +226,7 @@ export default function ProductShopDetailsView({ id: productName }) {
 
   const productVariations = variantSummery?.variations;
   // const renderSkeleton = <ProductDetailsSkeleton />;
+// console.log(productVariations)
 
   const renderInventoryType = (
     <Box
