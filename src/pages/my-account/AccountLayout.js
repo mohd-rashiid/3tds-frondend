@@ -474,7 +474,62 @@ export default function AccountLayout({ children }) {
                         )}
                       </>
                     )}
+                    <Stack
+                  // mt={3}
+                  >
+                    {user?.loyalty_point_balance > 0 && (
+                      <Typography variant="caption">
+                        {getText('loyalty_point_balance')}:{' '}
+                        <strong>{user?.loyalty_point_balance.toFixed(3)}</strong>
+                      </Typography>
+                    )}
+                    {user?.total_loyalty_points > 0 && (
+                      <Typography variant="caption">
+                        {getText('total_loyalty_points')}:{' '}
+                        <strong>{user?.total_loyalty_points.toFixed(3)}</strong>
+                      </Typography>
+                    )}
                   </Stack>
+                  </Stack>
+                  {isMobile&&(
+                  <Stack ml={6}>
+                    {!isGuest && (
+                    <Stack sx={{ alignItems: 'flex-start' }} justifyContent={isMobile && 'center'}>
+                      <Stack gap={2} direction="row" justifyContent="end">
+                        <Tooltip title={getText('logout')} arrow>
+                          <Box
+                            onClick={handleLogOut}
+                            py={0.5}
+                            // px={1.5}
+                            sx={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              // justifyContent: 'center',
+                              borderRadius: '12px',
+                              cursor: 'pointer',
+                              // '&:hover': {
+                              //   backgroundColor: 'grey.300',
+                              // },
+                              gap: '10px',
+                            }}
+                          >
+                            {!isMobile && (
+                              <Typography variant="body2">{getText('logout')}</Typography>
+                            )}
+                            <Iconify
+                              width={18}
+                              icon="mdi-light:logout"
+                              className="caption"
+                              onClick={handleOpenProfilePopup}
+                              sx={{ color: colors.themeBlack }}
+                            />
+                          </Box>
+                        </Tooltip>
+                      </Stack>
+                    </Stack>
+                  )}
+                  </Stack>
+                  )}
                 </Stack>
                 <Stack
                   width="100%"
@@ -483,6 +538,8 @@ export default function AccountLayout({ children }) {
                   py={isMobile ? 0.5 : 0}
                   gap={isMobile ? 10 : 1}
                 >
+                {!isMobile&&(
+
                   <Stack
                   // mt={3}
                   >
@@ -499,7 +556,9 @@ export default function AccountLayout({ children }) {
                       </Typography>
                     )}
                   </Stack>
-                  
+                  )}
+                  {!isMobile&&(
+<>
                   {!isGuest && (
                     <Stack sx={{ alignItems: 'flex-start' }} justifyContent={isMobile && 'center'}>
                       <Stack gap={2} direction="row" justifyContent="end">
@@ -534,6 +593,8 @@ export default function AccountLayout({ children }) {
                         </Tooltip>
                       </Stack>
                     </Stack>
+                  )}
+</>
                   )}
                 </Stack>
               </Stack>
