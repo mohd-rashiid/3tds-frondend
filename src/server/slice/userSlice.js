@@ -169,30 +169,58 @@ export const makeDefaultAddress = createAsyncThunk(
     }
   }
 );
+export const fetchUser = createAsyncThunk(
+  'user/me/',
+  async ({ ignoreCache } = {}, { rejectWithValue }) => {
+    const { isSuccess, token } = useGetToken(TOKEN_PREFIX);
+    console.log(ignoreCache); 
+    try {
+      if (isSuccess && token) {
+        if (!ignoreCache) {
+          const cachedData = getFromStorage('loginData');
+          if (cachedData?.timestamp) {
+            return cachedData;
+          }
+        }
 
-export const fetchUser = createAsyncThunk('user/me/', async (_, { rejectWithValue }) => {
-  const { isSuccess, token } = useGetToken(TOKEN_PREFIX);
-  try {
-    if (isSuccess && token) {
-      const cachedData = getFromStorage('loginData');
+        const response = await get(`/user/me`);
+        if (response.status === 2000) {
+          saveToStorage('loginData', response.data);
+          return response.data;
+        }
 
-      if (cachedData?.timestamp) {
-        return cachedData;
+        return rejectWithValue(response.message || 'Something went wrong');
       }
-
-      const response = await get(`/user/me`);
-      if (response.status === 2000) {
-        saveToStorage('loginData', response.data);
-        return response.data;
-      }
-
-      return rejectWithValue(response.message || 'Something went wrong');
+      return '';
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.message || 'Network Error');
     }
-    return '';
-  } catch (error) {
-    return rejectWithValue(error.response?.data?.message || 'Network Error');
   }
-});
+);
+
+// export const fetchUser = createAsyncThunk('user/me/', async (_, { rejectWithValue }) => {
+//   const { isSuccess, token } = useGetToken(TOKEN_PREFIX);
+//   try {
+//     if (isSuccess && token) {
+//       const cachedData = getFromStorage('loginData');
+
+//       if (cachedData?.timestamp) {
+//         return cachedData;
+//       }
+
+//       const response = await get(`/user/me`);
+//       if (response.status === 2000) {
+//         saveToStorage('loginData', response.data);
+//         return response.data;
+//       }
+
+//       return rejectWithValue(response.message || 'Something went wrong');
+//     }
+//     return '';
+//   } catch (error) {
+//     return rejectWithValue(error.response?.data?.message || 'Network Error');
+//   }
+// });
 
 export const updateUser = createAsyncThunk(
   'user/update',
