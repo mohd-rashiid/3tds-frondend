@@ -78,8 +78,8 @@ export default function AccountLayout({ children }) {
   }, [dispatch]);
 
   useEffect(() => {
-    dispatch(fetchUser());
-  }, [dispatch]);
+  dispatch(fetchUser({ ignoreCache: true }));
+}, [dispatch]);
 
   const currentUid = user?.current_loyalty_level?.uid;
   const levels = loyaltyList?.loyaltyLevels || [];
