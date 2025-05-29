@@ -390,7 +390,7 @@ export default function AddressForm({
 
   // country
   const selectedCountry = watch('country');
-
+console.log(selectedCountry)
   const [countrySearchText, setCountrySearchText] = useState('');
   const countryClicked = useBoolean(false);
 
