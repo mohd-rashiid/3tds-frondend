@@ -68,6 +68,10 @@ export default function MyAccountWishlist({ wishListData }) {
     };
     dispatch(fetchWishListUpdate(credentials));
   };
+const isSpecialProduct = product?.type === 'SPECIAL';
+// console.log(product)
+  const outOfStock = product?.stock <= 0;
+  const productIsNotAvailable = product?.price <= 0 || !product?.is_active || product?.is_deleted;
 
   return (
     <Stack
@@ -121,6 +125,8 @@ export default function MyAccountWishlist({ wishListData }) {
             </TextMaxLine>
 
             <Stack>
+              {!isSpecialProduct&&(
+
               <Box
                 component="span"
                 sx={{
@@ -140,6 +146,7 @@ export default function MyAccountWishlist({ wishListData }) {
                   )) ||
                   getText('in_stock')}
               </Box>
+              )}
 
               {/* <Typography variant="body2" sx={{ fontWeight: 300 }}>
               {getText('color')} : White
@@ -149,6 +156,7 @@ export default function MyAccountWishlist({ wishListData }) {
             </Typography> */}
             </Stack>
           </Stack>
+{!isSpecialProduct&&(
 
           <Stack direction="row" alignItems="center" width="fit-content" spacing={3}>
             <Typography variant="body2" sx={{ flexGrow: 1 }}>
@@ -176,6 +184,7 @@ export default function MyAccountWishlist({ wishListData }) {
               />
             </Stack>
           </Stack>
+)}
         </Stack>
       </Stack>
 
@@ -193,11 +202,14 @@ export default function MyAccountWishlist({ wishListData }) {
         textAlign="end"
       >
         <Stack>
-          {discountPercentage && offerPrice!==0 &&(
-            <Typography mx={1} variant="subtitle1" color="#26883A" sx={{ fontWeight: 700 }}>
-              {discountPercentage}% {getText('off')}
-            </Typography>
-          )}
+          {!isSpecialProduct&&(
+            <>
+{discountPercentage && offerPrice!==0 &&(
+  <Typography mx={1} variant="subtitle1" color="#26883A" sx={{ fontWeight: 700 }}>
+    {discountPercentage}% {getText('off')}
+  </Typography>
+)}
+
           <Typography
             variant="h5"
             sx={{
@@ -233,6 +245,8 @@ export default function MyAccountWishlist({ wishListData }) {
               </Box>
             )}
           </Typography>
+            </>
+          )}
 
           {!product?.is_free_delivery_product ? (
             <Typography
@@ -257,12 +271,15 @@ export default function MyAccountWishlist({ wishListData }) {
           )}
         </Stack>
         <Stack direction="row" alignItems="center" justifyContent="flex-end">
+                  {!isSpecialProduct && (
+<>
           <Button
             fullWidth
             // disabled={}
             size="small"
             color="inherit"
             variant="outlined"
+  disabled={productIsNotAvailable || outOfStock}
             startIcon={<Iconify icon="solar:cart-plus-bold" width={24} />}
             onClick={handleAddToCart}
             sx={{
@@ -274,7 +291,10 @@ export default function MyAccountWishlist({ wishListData }) {
               // color: colors.themePrimary,
             }}
           >
-            {getText('add_to_cart')}
+    {productIsNotAvailable || outOfStock
+                 ? getText('out_of_stock')
+                 : getText('add_to_cart')}
+            {/* {getText('add_to_cart')} */}
           </Button>
           <IconButton
             size="small"
@@ -283,6 +303,9 @@ export default function MyAccountWishlist({ wishListData }) {
           >
             <DeleteIcon fontSize="small" />
           </IconButton>
+          </>
+
+                  )}
         </Stack>
       </Stack>
     </Stack>

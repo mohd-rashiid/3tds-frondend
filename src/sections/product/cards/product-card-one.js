@@ -56,12 +56,14 @@ export default function ProductCardOne({
   const handleAddToCart = () => {
     handleAddCart();
   };
+  // console.log('product>>>>>>', product);
+  const isSpecialProduct = product?.type === 'SPECIAL';
 
   const outOfStock = product?.stock <= 0;
   const { productRoute } = useProductPathname(product);
 
   const { discountPercentage, offerPrice } = useProductOfferPriceCalculator(product);
-// console.log(discountPercentage)
+  // console.log(discountPercentage)
   const translatedProductName = useTranslatedText(product?.name);
   const currencyConversionOfferPrice = useCurrencyConversion(offerPrice);
   const currencyConversionPrice = useCurrencyConversion(product?.price);
@@ -86,7 +88,7 @@ export default function ProductCardOne({
     productLabels;
 
   const ProductImage = (
-    <Tooltip title={outOfStock ? 'Out of stock' : ''} placement="bottom-end">
+    <Tooltip title={!isSpecialProduct && outOfStock ? 'Out of stock' : ''} placement="bottom-end">
       <>
         {/* // first image  */}
         <Image
@@ -98,21 +100,26 @@ export default function ProductCardOne({
             margin: 'auto',
           }}
           imageStyle={{
-            ...(outOfStock && {
-              opacity: 0.48,
-              filter: 'grayscale(1)',
-            }),
+            ...(!isSpecialProduct &&
+              outOfStock && {
+                opacity: 0.48,
+                filter: 'grayscale(1)',
+              }),
             borderRadius: '10px',
             aspectRatio: '1/1',
             objectFit: 'contain',
           }}
+          // className={`product-image ${
+          //   product?.images[1]?.url && !outOfStock && 'hover-image-available'
+          // }`}
           className={`product-image ${
-            product?.images[1]?.url && !outOfStock && 'hover-image-available'
+            product?.images[1]?.url && !(!isSpecialProduct && outOfStock) && 'hover-image-available'
           }`}
         />
 
         {/* // second image  */}
-        {!outOfStock && product?.images[1]?.url && (
+        {/* {!outOfStock && product?.images[1]?.url && ( */}
+        {!(!isSpecialProduct && outOfStock) && product?.images[1]?.url && (
           <Image
             alt={translatedTextTwo}
             src={transformedImageTwo}
@@ -122,10 +129,11 @@ export default function ProductCardOne({
               margin: 'auto',
             }}
             imageStyle={{
-              ...(outOfStock && {
-                opacity: 0.48,
-                filter: 'grayscale(1)',
-              }),
+              ...(!isSpecialProduct &&
+                outOfStock && {
+                  opacity: 0.48,
+                  filter: 'grayscale(1)',
+                }),
               borderRadius: '10px',
               aspectRatio: '1/1',
               objectFit: 'contain',
@@ -188,10 +196,11 @@ export default function ProductCardOne({
               maxHeight: '200px',
             }}
             imageStyle={{
-              ...(outOfStock && {
-                opacity: 0.48,
-                filter: 'grayscale(1)',
-              }),
+              ...(!isSpecialProduct &&
+                outOfStock && {
+                  opacity: 0.48,
+                  filter: 'grayscale(1)',
+                }),
               borderRadius: '10px',
               aspectRatio: '1/1',
               objectFit: 'contain',
@@ -200,7 +209,7 @@ export default function ProductCardOne({
         )}
       </OspLink>
 
-      {outOfStock && (
+      {!isSpecialProduct && outOfStock && (
         <Stack className="out-of-stock-container p-1">
           <Typography sx={{ color: '#fff', fontWeight: 400 }} variant="body2">
             {getText('out_of_stock')}
@@ -309,76 +318,78 @@ export default function ProductCardOne({
           {productLabelThree}
         </Label>
       )}
+      {!isSpecialProduct && (
+        <Stack
+          mt={1}
+          direction="row"
+          alignItems="center"
+          justifyContent="space-between"
+          spacing={0.5}
+        >
+          {offerPrice !== 0 && discountPercentage && (
+            <Typography
+              variant="subtitle2"
+              color="#30ae4a"
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+              }}
+            >
+              <ArrowDownwardRoundedIcon
+                fontSize="small"
+                sx={{ mr: 0.6, height: '15px', width: '15px' }}
+              />
+              {discountPercentage}% {getText('off')}
+            </Typography>
+          )}
 
-      <Stack
-        mt={1}
-        direction="row"
-        alignItems="center"
-        justifyContent="space-between"
-        spacing={0.5}
-      >
-        {offerPrice !==0 && discountPercentage && (
-          <Typography
-            variant="subtitle2"
-            color="#30ae4a"
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-            }}
-          >
-            <ArrowDownwardRoundedIcon
-              fontSize="small"
-              sx={{ mr: 0.6, height: '15px', width: '15px' }}
-            />
-            {discountPercentage}% {getText('off')}
+          {/* // label group 4 */}
+          {productLabelFour && (
+            <Label
+              variant="soft"
+              color="error"
+              sx={{
+                padding: '0 14px 0px 10px',
+                with: 'fit-content',
+                color: '#ff0000',
+              }}
+              className="width-fit-content"
+            >
+              <LocalFireDepartmentRoundedIcon
+                fontSize="small"
+                sx={{ mr: 0.6, height: '15px', width: '15px' }}
+              />
+              {productLabelFour}
+            </Label>
+          )}
+        </Stack>
+      )}
+      {!isSpecialProduct && (
+        <Stack direction="row" alignItems="center" spacing={0.5}>
+          <Typography variant="caption" color="black" sx={{ fontSize: '14px' }}>
+            {translateCurrencyText}
           </Typography>
-        )}
+          <Typography variant="subtitle2" color="black" sx={{ fontSize: '16px', fontWeight: 700 }}>
+            {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
+          </Typography>
 
-        {/* // label group 4 */}
-        {productLabelFour && (
-          <Label
-            variant="soft"
-            color="error"
-            sx={{
-              padding: '0 14px 0px 10px',
-              with: 'fit-content',
-              color: '#ff0000',
-            }}
-            className="width-fit-content"
-          >
-            <LocalFireDepartmentRoundedIcon
-              fontSize="small"
-              sx={{ mr: 0.6, height: '15px', width: '15px' }}
-            />
-            {productLabelFour}
-          </Label>
-        )}
-      </Stack>
-
-      <Stack direction="row" alignItems="center" spacing={0.5}>
-        <Typography variant="caption" color="black" sx={{ fontSize: '14px' }}>
-          {translateCurrencyText}
-        </Typography>
-        <Typography variant="subtitle2" color="black" sx={{ fontSize: '16px', fontWeight: 700 }}>
-          {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
-        </Typography>
-
-        {offerPrice && offerPrice < product?.price ? (
-          <Box
-            component="span"
-            sx={{
-              color: 'text.disabled',
-              textDecoration: 'line-through',
-              fontSize: '14px',
-              fontWeight: 400,
-            }}
-          >
-            {currencyConversionPrice}
-          </Box>
-        ) : (
-          ''
-        )}
-      </Stack>
+          {offerPrice && offerPrice < product?.price ? (
+            <Box
+              component="span"
+              sx={{
+                color: 'text.disabled',
+                textDecoration: 'line-through',
+                fontSize: '14px',
+                fontWeight: 400,
+              }}
+            >
+              {currencyConversionPrice}
+            </Box>
+          ) : (
+            ''
+          )}
+        </Stack>
+      )}
 
       {productLabelFive && (
         <Label

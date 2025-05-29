@@ -40,6 +40,9 @@ const ProductCardThree = ({ product }) => {
   const showOfferText = useBoolean(false);
   const { productRoute } = useProductPathname(product);
   const { handleAddCart } = useHandleCart({ product });
+  const isSpecialProduct = product?.type === 'SPECIAL';
+  const outOfStock = product?.stock <= 0;
+  const productIsNotAvailable = product?.price <= 0 || !product?.is_active || product?.is_deleted;
 
   const handleAddToCart = () => {
     handleAddCart();
@@ -234,52 +237,58 @@ const ProductCardThree = ({ product }) => {
               )}
 
               <Stack direction="row" alignItems="center" spacing={2}>
-                <Box display="flex" gap={1} alignItems="center">
-                  <Typography
-                    color="black"
-                    variant="h5"
-                    display="flex"
-                    gap={0.5}
-                    alignItems="center"
-                  >
-                    <Typography color="black" fontSize={17}>
-                      {currency?.symbol}
-                    </Typography>
-                    {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
-                  </Typography>
-                  {offerPrice && offerPrice < product?.price ? (
-                    <Box
-                      component="span"
-                      sx={{
-                        color: 'black',
-                        textDecoration: 'line-through',
-                        fontSize: '17px',
-                        fontWeight: 400,
-                      }}
-                    >
-                      {currencyConversionPrice}
-                    </Box>
-                  ) : (
-                    ''
-                  )}
-                </Box>
-                <Stack direction="row" alignItems="center" spacing={1} flexWrap="wrap">
-                  {discountPercentage && offerPrice !== 0 && (
+                {!isSpecialProduct && (
+                  <Box display="flex" gap={1} alignItems="center">
                     <Typography
-                      variant="subtitle2"
-                      color="#30ae4a"
-                      fontWeight={700}
-                      sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                      }}
+                      color="black"
+                      variant="h5"
+                      display="flex"
+                      gap={0.5}
+                      alignItems="center"
                     >
-                      <ArrowDownwardRoundedIcon
-                        fontSize="small"
-                        sx={{ height: '15px', fontWeight: 700 }}
-                      />
-                      {discountPercentage}% {getText('off')}
+                      <Typography color="black" fontSize={17}>
+                        {currency?.symbol}
+                      </Typography>
+                      {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
                     </Typography>
+                    {offerPrice && offerPrice < product?.price ? (
+                      <Box
+                        component="span"
+                        sx={{
+                          color: 'black',
+                          textDecoration: 'line-through',
+                          fontSize: '17px',
+                          fontWeight: 400,
+                        }}
+                      >
+                        {currencyConversionPrice}
+                      </Box>
+                    ) : (
+                      ''
+                    )}
+                  </Box>
+                )}
+                <Stack direction="row" alignItems="center" spacing={1} flexWrap="wrap">
+                  {!isSpecialProduct && (
+                    <>
+                      {discountPercentage && offerPrice !== 0 && (
+                        <Typography
+                          variant="subtitle2"
+                          color="#30ae4a"
+                          fontWeight={700}
+                          sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                          }}
+                        >
+                          <ArrowDownwardRoundedIcon
+                            fontSize="small"
+                            sx={{ height: '15px', fontWeight: 700 }}
+                          />
+                          {discountPercentage}% {getText('off')}
+                        </Typography>
+                      )}
+                    </>
                   )}
                   {productLabelFour && (
                     <Label
@@ -326,20 +335,26 @@ const ProductCardThree = ({ product }) => {
           </OspLink>
           <Stack direction="row" alignItems="center" spacing={2} mt={3}>
             <Box>
-              <Button
-                size="medium"
-                onClick={handleAddToCart}
-                sx={{
-                  backgroundColor: '#3258DD',
-                  px: screenWidth > 1300 ? 4 : 2,
-                  py: 1,
-                  color: 'white',
-                  borderRadius: '4px',
-                  '&:hover': { backgroundColor: '#3258DD', color: 'white' },
-                }}
-              >
-                {getText('add_to_cart')}
-              </Button>
+              {!isSpecialProduct && (
+                <Button
+                  size="medium"
+                  onClick={handleAddToCart}
+                  disabled={productIsNotAvailable || outOfStock}
+                  sx={{
+                    backgroundColor: productIsNotAvailable || outOfStock ? '#e0e0e0' : '#3258DD',
+                    px: screenWidth > 1300 ? 4 : 2,
+                    py: 1,
+                    color: productIsNotAvailable || outOfStock ? '#666' : 'white',
+                    borderRadius: '4px',
+                    '&:hover': { backgroundColor: '#3258DD', color: 'white' },
+                  }}
+                >
+                  {/* {getText('add_to_cart')} */}
+                  {productIsNotAvailable || outOfStock
+                    ? getText('out_of_stock')
+                    : getText('add_to_cart')}
+                </Button>
+              )}
             </Box>
             {showOfferText?.value && (
               <Box>
