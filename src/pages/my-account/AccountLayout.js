@@ -77,7 +77,7 @@ export default function AccountLayout({ children }) {
     dispatch(fetchLoyalty());
   }, [dispatch]);
 
-useEffect(() => {
+  useEffect(() => {
   dispatch(fetchUser({ ignoreCache: true }));
 }, [dispatch]);
 

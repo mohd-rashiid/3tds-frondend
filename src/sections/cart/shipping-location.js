@@ -31,7 +31,7 @@ export default function ShippingLocation({ weighCategory, orderType }) {
   const { localState } = useSelector(getOrderState);
   const { states, basicSettings } = useSelector(getSettingsState);
   const { isMobile } = useScreenWidth();
-
+console.log(states)
   const [stateSearchText, setStateSearchText] = useState('');
   const [selectedState, setSelectedState] = useState('');
 
@@ -45,7 +45,9 @@ export default function ShippingLocation({ weighCategory, orderType }) {
       },
       page: 1,
       search: stateSearchText,
-      limit: states?.total || 10,
+      // limit: states?.total || 20,
+            limit: 20,
+
     };
 
     dispatch(fetchStates(credentials));
@@ -112,7 +114,7 @@ export default function ShippingLocation({ weighCategory, orderType }) {
   const renderStateDropdown = stateOptions && (
     <Autocomplete
       // fullWidth
-      sx={{ mt: 0.6 }}
+      sx={{ mt: 0.6,minWidth:'220px' }}
       size="small"
       options={stateOptions}
       value={selectedState}

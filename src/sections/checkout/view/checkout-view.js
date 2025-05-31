@@ -476,8 +476,12 @@ export default function CheckoutView() {
   }, [allAddress]);
 
   // form data (watch)
-  const selectedCountry = watch('country');
-  const selectedState = watch('state');
+  const selectedCountry = watch('shipping_address.country');
+  const selectedState = watch('shipping_address.state');
+
+  //   const selectedCountry = watch('country');
+  // const selectedState = watch('state');
+
   const payment_type = watch('payment.method');
   const delivery_type = watch('payment.delivery_type');
   const is_billing_same_as_shipping = watch('payment.is_billing_same_as_shipping');
@@ -561,7 +565,7 @@ export default function CheckoutView() {
         },
         page: 1,
         search: stateSearchText,
-        limit: 10,
+        limit: 20,
       };
       dispatch(fetchStates(credentials));
     }
@@ -579,7 +583,7 @@ export default function CheckoutView() {
         },
         page: 1,
         search: districtSearchText,
-        limit: 10,
+        limit: 20,
       };
       dispatch(fetchDistrict(credentials));
     }
@@ -600,8 +604,8 @@ export default function CheckoutView() {
       LANDMARK: { label: 'Landmark', type: 'text' },
       AREA: { label: 'Area', type: 'text' },
       CITY: { label: 'City', type: 'text' },
-      DISTRICT: { label: 'District', type: 'text' },
-      STATE: { label: 'State', type: 'text' },
+      DISTRICT: { label: 'Wilayat', type: 'text' },
+      STATE: { label: 'Governate', type: 'text' },
       COUNTRY: { label: 'Country', type: 'text' },
       PINCODE: { label: 'Pincode', type: 'text' },
       WHATSAPP_NUMBER: { label: 'WhatsApp Number', type: 'text' },
@@ -612,7 +616,7 @@ export default function CheckoutView() {
 
   const handleRenderInputs = (input, type) => {
     const span = isMobile ? 'span 2' : 'span 1';
-
+// console.log('type,',type)
     switch (input?.field) {
       case 'DISTRICT':
         return (
@@ -639,7 +643,7 @@ export default function CheckoutView() {
                       size="small"
                       label={handleInputProperties(input?.field)?.label}
                       onChange={(e) => setDistrictSearchText(e.target.value)}
-                      placeholder="Select district"
+                      placeholder="Select wilayat"
                       required={input?.is_required}
                       sx={{ maxHeight: '50px' }}
                       error={!!error}
@@ -726,7 +730,7 @@ export default function CheckoutView() {
                       size="small"
                       label={handleInputProperties(input?.field)?.label}
                       onChange={(e) => setStateSearchText(e.target.value)}
-                      placeholder={getText('select_your_state')}
+                      placeholder={getText('select_your_governate')}
                       required={input?.is_required}
                       sx={{ maxHeight: '50px' }}
                       error={!!error}

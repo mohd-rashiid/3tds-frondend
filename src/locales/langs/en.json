@@ -449,5 +449,7 @@
   "minimum_points":"Minimum Points",
   "terms":"terms",
  "loyalty_point_balance":"Loyalty point balance",
- "total_loyalty_points":"Total loyalty points"
+ "total_loyalty_points":"Total loyalty points",
+"select_your_governate": "Select your Governate"
+
 }

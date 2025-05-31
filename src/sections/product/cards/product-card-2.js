@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import parse from 'html-react-parser';
 
 import SouthRoundedIcon from '@mui/icons-material/SouthRounded';
 import { Box, Card, Stack, Rating, Typography } from '@mui/material';
@@ -42,8 +43,10 @@ const ProductCardTwo = ({ product }) => {
   );
   const [productLabelOne, productLabelTwo, productLabelThree, productLabelFour, productLabelFive] =
     productLabels;
+  const translatedProductDescription = useTranslatedText(product?.description);
 
   const outOfStock = product?.stock <= 0;
+  const isSpecialProduct = product?.type === 'SPECIAL';
 
   const { discountPercentage, offerPrice } = useProductOfferPriceCalculator(product);
 
@@ -86,10 +89,11 @@ const ProductCardTwo = ({ product }) => {
                   imageStyle={{
                     objectFit: 'contain',
                     height: '100%',
-                    ...(outOfStock && {
-                      opacity: 0.48,
-                      filter: 'grayscale(1)',
-                    }),
+                    ...(!isSpecialProduct &&
+                      outOfStock && {
+                        opacity: 0.48,
+                        filter: 'grayscale(1)',
+                      }),
                   }}
                 />
               ) : (
@@ -148,6 +152,7 @@ const ProductCardTwo = ({ product }) => {
               <TextMaxLine line={2} fontSize={isMobile ? 15 : 16}>
                 {useTranslatedText(product?.name)}
               </TextMaxLine>
+
               {product?.average_rating ? (
                 <Stack direction="row" alignItems="center" spacing={0.5}>
                   <Typography color="black" fontSize={15}>
@@ -169,6 +174,13 @@ const ProductCardTwo = ({ product }) => {
               ) : (
                 ''
               )}
+              {isSpecialProduct && product?.description && (
+                <Box pr={isMobile ? 1 : 8}>
+                  <TextMaxLine line={2} variant="caption" sx={{ color: '#919EAB' }}>
+                    {parse(translatedProductDescription)}
+                  </TextMaxLine>
+                </Box>
+              )}
             </Box>
             <Box>
               <Stack
@@ -176,36 +188,40 @@ const ProductCardTwo = ({ product }) => {
                 spacing={2}
                 justifyContent={isMobile ? 'space-between' : 'flex-start'}
               >
-                {!isMobile && offerPrice !== 0 && discountPercentage && (
-                  <Typography
-                    variant="subtitle2"
-                    color="#30ae4a"
-                    sx={{
-                      display: 'flex',
-                      alignItems: 'center',
-                    }}
-                  >
-                    <ArrowDownwardRoundedIcon
-                      fontSize="small"
-                      sx={{ mr: 0.6, height: '15px', width: '15px' }}
-                    />
-                    {discountPercentage}% {getText('off')}
-                  </Typography>
-                )}
-                {isMobile && offerPrice && offerPrice < product?.price ? (
-                  <Box
-                    component="span"
-                    sx={{
-                      color: 'text.disabled',
-                      textDecoration: 'line-through',
-                      fontSize: '14px',
-                      fontWeight: 400,
-                    }}
-                  >
-                    {currency?.symbol} {currencyConversionPrice}
-                  </Box>
-                ) : (
-                  ''
+                {!isSpecialProduct && (
+                  <>
+                    {!isMobile && offerPrice !== 0 && discountPercentage && (
+                      <Typography
+                        variant="subtitle2"
+                        color="#30ae4a"
+                        sx={{
+                          display: 'flex',
+                          alignItems: 'center',
+                        }}
+                      >
+                        <ArrowDownwardRoundedIcon
+                          fontSize="small"
+                          sx={{ mr: 0.6, height: '15px', width: '15px' }}
+                        />
+                        {discountPercentage}% {getText('off')}
+                      </Typography>
+                    )}
+                    {isMobile && offerPrice && offerPrice < product?.price ? (
+                      <Box
+                        component="span"
+                        sx={{
+                          color: 'text.disabled',
+                          textDecoration: 'line-through',
+                          fontSize: '14px',
+                          fontWeight: 400,
+                        }}
+                      >
+                        {currency?.symbol} {currencyConversionPrice}
+                      </Box>
+                    ) : (
+                      ''
+                    )}
+                  </>
                 )}
                 <Box>
                   {productLabelFour && (
@@ -228,59 +244,61 @@ const ProductCardTwo = ({ product }) => {
                   )}
                 </Box>
               </Stack>
-              <Stack
-                direction="row"
-                alignItems="center"
-                spacing={1}
-                justifyContent={isMobile ? 'space-between' : 'flex-start'}
-                mb={1}
-              >
-                <Typography
-                  variant="body1"
-                  component="div"
-                  display="flex"
-                  color="black"
+              {!isSpecialProduct && (
+                <Stack
+                  direction="row"
                   alignItems="center"
-                  gap={0.5}
+                  spacing={1}
+                  justifyContent={isMobile ? 'space-between' : 'flex-start'}
+                  mb={1}
                 >
-                  {currency?.symbol}
-                  <Typography variant="h6">
-                    {' '}
-                    {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
-                  </Typography>
-                </Typography>
-                {isMobile && discountPercentage && offerPrice !== 0 && (
                   <Typography
-                    variant="subtitle2"
-                    color="#30ae4a"
-                    sx={{
-                      display: 'flex',
-                      alignItems: 'center',
-                    }}
+                    variant="body1"
+                    component="div"
+                    display="flex"
+                    color="black"
+                    alignItems="center"
+                    gap={0.5}
                   >
-                    <ArrowDownwardRoundedIcon
-                      fontSize="small"
-                      sx={{ mr: 0.6, height: '15px', width: '15px' }}
-                    />
-                    {discountPercentage}% {getText('off')}
+                    {currency?.symbol}
+                    <Typography variant="h6">
+                      {' '}
+                      {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
+                    </Typography>
                   </Typography>
-                )}
-                {!isMobile && offerPrice && offerPrice < product?.price ? (
-                  <Box
-                    component="span"
-                    sx={{
-                      color: 'text.disabled',
-                      textDecoration: 'line-through',
-                      fontSize: '14px',
-                      fontWeight: 400,
-                    }}
-                  >
-                    {currencyConversionPrice}
-                  </Box>
-                ) : (
-                  ''
-                )}
-              </Stack>
+                  {isMobile && discountPercentage && offerPrice !== 0 && (
+                    <Typography
+                      variant="subtitle2"
+                      color="#30ae4a"
+                      sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <ArrowDownwardRoundedIcon
+                        fontSize="small"
+                        sx={{ mr: 0.6, height: '15px', width: '15px' }}
+                      />
+                      {discountPercentage}% {getText('off')}
+                    </Typography>
+                  )}
+                  {!isMobile && offerPrice && offerPrice < product?.price ? (
+                    <Box
+                      component="span"
+                      sx={{
+                        color: 'text.disabled',
+                        textDecoration: 'line-through',
+                        fontSize: '14px',
+                        fontWeight: 400,
+                      }}
+                    >
+                      {currencyConversionPrice}
+                    </Box>
+                  ) : (
+                    ''
+                  )}
+                </Stack>
+              )}
             </Box>
             {isMobile ? (
               <Box>
