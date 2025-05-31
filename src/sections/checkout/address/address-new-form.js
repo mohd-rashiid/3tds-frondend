@@ -357,8 +357,8 @@ export default function AddressForm({
       LANDMARK: { label: 'Landmark', type: 'text' },
       AREA: { label: 'Area', type: 'text' },
       CITY: { label: 'City', type: 'text' },
-      DISTRICT: { label: 'District', type: 'text' },
-      STATE: { label: 'State', type: 'text' },
+      DISTRICT: { label: 'Wilayat', type: 'text' },
+      STATE: { label: 'Governate', type: 'text' },
       COUNTRY: { label: 'Country', type: 'text' },
       PINCODE: { label: 'Pincode', type: 'text' },
       WHATSAPP_NUMBER: { label: 'WhatsApp Number', type: 'text' },
@@ -373,7 +373,7 @@ export default function AddressForm({
 
   // country
   const selectedCountry = watch('country');
-
+// console.log(selectedCountry)
   const [countrySearchText, setCountrySearchText] = useState('');
   const countryClicked = useBoolean(false);
 
@@ -423,7 +423,7 @@ export default function AddressForm({
         },
         page: 1,
         search: stateSearchText,
-        limit: 10,
+        limit: 20,
       };
       dispatch(fetchStates(credentials));
     }
@@ -457,7 +457,7 @@ export default function AddressForm({
         },
         page: 1,
         search: districtSearchText,
-        limit: 10,
+        limit: 20,
       };
       dispatch(fetchDistrict(credentials));
     }
@@ -503,7 +503,7 @@ export default function AddressForm({
                       size="small"
                       label={handleInputProperties(input?.field)?.label}
                       onChange={(e) => setDistrictSearchText(e.target.value)}
-                      placeholder="Select district"
+                      placeholder="Select wilayat"
                       required={input?.is_required}
                       sx={{ maxHeight: '50px' }}
                       error={!!error}
@@ -589,7 +589,7 @@ export default function AddressForm({
                       size="small"
                       label={handleInputProperties(input?.field)?.label}
                       onChange={(e) => setStateSearchText(e.target.value)}
-                      placeholder={getText('select_your_state')}
+                      placeholder={getText('select_your_governate')}
                       required={input?.is_required}
                       sx={{ maxHeight: '50px' }}
                       error={!!error}

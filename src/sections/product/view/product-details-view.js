@@ -62,6 +62,7 @@ import OspLink from 'src/components/link/osp-link';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
+import Section from 'src/sections/webPages/view';
 import TopSlider from 'src/sections/home/top-slider';
 import useHandleCart from 'src/sections/cart/hooks/useHandleCart';
 import ShippingLocation from 'src/sections/cart/shipping-location';
@@ -226,7 +227,7 @@ export default function ProductShopDetailsView({ id: productName }) {
 
   const productVariations = variantSummery?.variations;
   // const renderSkeleton = <ProductDetailsSkeleton />;
-// console.log(productVariations)
+  // console.log(productVariations)
 
   const renderInventoryType = (
     <Box
@@ -658,7 +659,7 @@ export default function ProductShopDetailsView({ id: productName }) {
                           }}
                         />
                       )}
-                    {/* /* orderType !== 'PREORDER' */} 
+                    {/* /* orderType !== 'PREORDER' */}
                     {product?.is_free_delivery_product ? (
                       <Typography
                         mt={0.4}
@@ -870,7 +871,10 @@ export default function ProductShopDetailsView({ id: productName }) {
           productId={mainProductId}
         />
       )}
-
+      {/* //pages */}
+      <Grid xs={12} md={12} lg={12} mt={0}>
+        {product?.page?.uid && <Section page={product?.page} />}
+      </Grid>
       {relatedProduct?.related_products?.length > 0 && (
         <Grid xs={12} md={12} lg={12} mt={0}>
           <Typography
@@ -891,6 +895,7 @@ export default function ProductShopDetailsView({ id: productName }) {
               }}
             />
           </Typography>
+
           <RelatedProductCarousel products={relatedProduct?.related_products} />
         </Grid>
       )}

@@ -25,22 +25,24 @@ import VideoSection from '../sections/videoSection';
 import { BrandItemSkeleton } from '../webPages-skeleton';
 import ProductVariant from '../sections/product-variant';
 
-export default function SectionView({ id }) {
+export default function SectionView({ page }) {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
   const params = useParams();
   const { screenWidth } = useScreenWidth();
-
+// console.log(page)
   const { singlePage, loading, sections } = useSelector(getWebPageState);
   const [allSections, setAllSections] = useState([]);
   // const [pages, setPages] = useState(1);
   // const total = sections?.total;
   const limit = 20;
   // const allPages = Math.ceil(total / limit);
-
+   const pageName = page?.title?.english.replace(/ /g, '-');
+          const pageUrl = page?.url;
+          // console.log(pageName)
   useEffect(() => {
-    dispatch(fetchAllPageSingleView({ pageTitle: params?.id }));
-  }, [dispatch, params?.id]);
+    dispatch(fetchAllPageSingleView({ pageTitle: pageName||pageUrl || params?.id}));
+  }, [dispatch, pageName, pageUrl, params?.id]);
 
   useEffect(() => {
     if (singlePage?.uid) {
@@ -159,5 +161,5 @@ export default function SectionView({ id }) {
 SectionView.displayName = 'BrandDetailsView';
 
 SectionView.propTypes = {
-  id: PropTypes.string,
+  page: PropTypes.string,
 };

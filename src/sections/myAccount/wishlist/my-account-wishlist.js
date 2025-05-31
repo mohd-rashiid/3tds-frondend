@@ -68,6 +68,10 @@ export default function MyAccountWishlist({ wishListData }) {
     };
     dispatch(fetchWishListUpdate(credentials));
   };
+  const isSpecialProduct = product?.type === 'SPECIAL';
+  // console.log(product)
+  const outOfStock = product?.stock <= 0;
+  const productIsNotAvailable = product?.price <= 0 || !product?.is_active || product?.is_deleted;
 
   return (
     <Stack
@@ -121,25 +125,27 @@ export default function MyAccountWishlist({ wishListData }) {
             </TextMaxLine>
 
             <Stack>
-              <Box
-                component="span"
-                sx={{
-                  typography: 'caption',
-                  textTransform: 'capitalize',
-                  color:
-                    (isOutOfStock && 'error.main') ||
-                    (isLowStock && 'warning.main') ||
-                    'success.main',
-                }}
-              >
-                {(isOutOfStock && getText('out_of_stock')) ||
-                  (isLowStock && (
-                    <>
-                      {getText('only')} {product?.stock} {getText('left_in_stock')}
-                    </>
-                  )) ||
-                  getText('in_stock')}
-              </Box>
+              {!isSpecialProduct && (
+                <Box
+                  component="span"
+                  sx={{
+                    typography: 'caption',
+                    textTransform: 'capitalize',
+                    color:
+                      (isOutOfStock && 'error.main') ||
+                      (isLowStock && 'warning.main') ||
+                      'success.main',
+                  }}
+                >
+                  {(isOutOfStock && getText('out_of_stock')) ||
+                    (isLowStock && (
+                      <>
+                        {getText('only')} {product?.stock} {getText('left_in_stock')}
+                      </>
+                    )) ||
+                    getText('in_stock')}
+                </Box>
+              )}
 
               {/* <Typography variant="body2" sx={{ fontWeight: 300 }}>
               {getText('color')} : White
@@ -149,33 +155,34 @@ export default function MyAccountWishlist({ wishListData }) {
             </Typography> */}
             </Stack>
           </Stack>
+          {!isSpecialProduct && (
+            <Stack direction="row" alignItems="center" width="fit-content" spacing={3}>
+              <Typography variant="body2" sx={{ flexGrow: 1 }}>
+                {getText('quantity')}
+              </Typography>
 
-          <Stack direction="row" alignItems="center" width="fit-content" spacing={3}>
-            <Typography variant="body2" sx={{ flexGrow: 1 }}>
-              {getText('quantity')}
-            </Typography>
-
-            <Stack
-              spacing={1}
-              sx={{
-                backgroundColor: '#EEF0F4',
-                borderRadius: '8px',
-              }}
-            >
-              <IncrementorButton
-                name="quantity"
-                quantity={quantity}
-                disabledDecrease={quantity <= 1}
-                disabledIncrease={quantity >= product?.stock}
-                onIncrease={() => setQuantity(quantity + 1)}
-                onDecrease={() => setQuantity(quantity - 1)}
+              <Stack
+                spacing={1}
                 sx={{
-                  padding: isMobile ? '2px' : '4px',
+                  backgroundColor: '#EEF0F4',
+                  borderRadius: '8px',
                 }}
-                // loading
-              />
+              >
+                <IncrementorButton
+                  name="quantity"
+                  quantity={quantity}
+                  disabledDecrease={quantity <= 1}
+                  disabledIncrease={quantity >= product?.stock}
+                  onIncrease={() => setQuantity(quantity + 1)}
+                  onDecrease={() => setQuantity(quantity - 1)}
+                  sx={{
+                    padding: isMobile ? '2px' : '4px',
+                  }}
+                  // loading
+                />
+              </Stack>
             </Stack>
-          </Stack>
+          )}
         </Stack>
       </Stack>
 
@@ -193,96 +200,115 @@ export default function MyAccountWishlist({ wishListData }) {
         textAlign="end"
       >
         <Stack>
-          {discountPercentage && offerPrice!==0 &&(
-            <Typography mx={1} variant="subtitle1" color="#26883A" sx={{ fontWeight: 700 }}>
-              {discountPercentage}% {getText('off')}
-            </Typography>
-          )}
-          <Typography
-            variant="h5"
-            sx={{
-              flexDirection: 'row',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: isMobile ? 'flex-start' : 'flex-end',
-              gap: 0.8,
-            }}
-          >
-            <Typography
-              component="span"
-              variant="subtitle2"
-              sx={{ fontWeight: 400, marginBottom: '-4px' }}
-            >
-              {translateCurrencyText}
-            </Typography>
-            {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
+          {!isSpecialProduct && (
+            <>
+              {discountPercentage && offerPrice !== 0 && (
+                <Typography mx={1} variant="subtitle1" color="#26883A" sx={{ fontWeight: 700 }}>
+                  {discountPercentage}% {getText('off')}
+                </Typography>
+              )}
 
-            {offerPrice && offerPrice < product?.price && (
-              <Box
-                component="span"
+              <Typography
+                variant="h5"
                 sx={{
-                  color: 'text.disabled',
-                  textDecoration: 'line-through',
-                  lineHeight: 'normal',
-                  marginBottom: '-4px',
+                  flexDirection: 'row',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: isMobile ? 'flex-start' : 'flex-end',
+                  gap: 0.8,
                 }}
               >
-                <Typography component="span" variant="subtitle1">
-                  {currencyConversionPrice}
+                <Typography
+                  component="span"
+                  variant="subtitle2"
+                  sx={{ fontWeight: 400, marginBottom: '-4px' }}
+                >
+                  {translateCurrencyText}
                 </Typography>
-              </Box>
-            )}
-          </Typography>
+                {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
 
-          {!product?.is_free_delivery_product ? (
-            <Typography
-              mt={0.4}
-              component="div"
-              variant="subtitle2"
-              color="#26883A"
-              sx={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'flex-end',
-                padding: '0 2px',
-                fontWeight: 600,
-              }}
-            >
-              <Iconify icon="la:shipping-fast" sx={{ mr: 1.2, height: '18px', width: '18px' }} />
+                {offerPrice && offerPrice < product?.price && (
+                  <Box
+                    component="span"
+                    sx={{
+                      color: 'text.disabled',
+                      textDecoration: 'line-through',
+                      lineHeight: 'normal',
+                      marginBottom: '-4px',
+                    }}
+                  >
+                    <Typography component="span" variant="subtitle1">
+                      {currencyConversionPrice}
+                    </Typography>
+                  </Box>
+                )}
+              </Typography>
+            </>
+          )}
+          {!isSpecialProduct && (
+            <>
+              {!product?.is_free_delivery_product ? (
+                <Typography
+                  mt={0.4}
+                  component="div"
+                  variant="subtitle2"
+                  color="#26883A"
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'flex-end',
+                    padding: '0 2px',
+                    fontWeight: 600,
+                  }}
+                >
+                  <Iconify
+                    icon="la:shipping-fast"
+                    sx={{ mr: 1.2, height: '18px', width: '18px' }}
+                  />
 
-              {getText('free_delivery')}
-            </Typography>
-          ) : (
-            ''
+                  {getText('free_delivery')}
+                </Typography>
+              ) : (
+                ''
+              )}
+            </>
           )}
         </Stack>
         <Stack direction="row" alignItems="center" justifyContent="flex-end">
-          <Button
-            fullWidth
-            // disabled={}
-            size="small"
-            color="inherit"
-            variant="outlined"
-            startIcon={<Iconify icon="solar:cart-plus-bold" width={24} />}
-            onClick={handleAddToCart}
-            sx={{
-              whiteSpace: 'nowrap',
-              backgroundColor: 'transparent',
-              '&:hover': { backgroundColor: '#e4e4e4' },
-              borderRadius: '8px',
-              // border: '1px solid colors.themePrimary,
-              // color: colors.themePrimary,
-            }}
-          >
-            {getText('add_to_cart')}
-          </Button>
-          <IconButton
-            size="small"
-            sx={{ ml: 1, borderRadius: 1, border: '1px solid #f2f2f2' }}
-            onClick={handleWishList}
-          >
-            <DeleteIcon fontSize="small" />
-          </IconButton>
+          {!isSpecialProduct && (
+            <>
+              <Button
+                fullWidth
+                // disabled={}
+                size="small"
+                color="inherit"
+                variant="outlined"
+                disabled={productIsNotAvailable || outOfStock}
+                startIcon={<Iconify icon="solar:cart-plus-bold" width={24} />}
+                onClick={handleAddToCart}
+                sx={{
+                  whiteSpace: 'nowrap',
+                  backgroundColor: 'transparent',
+                  '&:hover': { backgroundColor: '#e4e4e4' },
+                  borderRadius: '8px',
+                  // border: '1px solid colors.themePrimary,
+                  // color: colors.themePrimary,
+                }}
+              >
+                {productIsNotAvailable || outOfStock
+                  ? getText('out_of_stock')
+                  : getText('add_to_cart')}
+                {/* {getText('add_to_cart')} */}
+              </Button>
+              <IconButton
+                size="small"
+                sx={{ ml: 1, borderRadius: 1, border: '1px solid #f2f2f2' }}
+                onClick={handleWishList}
+              >
+                <DeleteIcon fontSize="small" />
+              </IconButton>
+            </>
+          )}
         </Stack>
       </Stack>
     </Stack>

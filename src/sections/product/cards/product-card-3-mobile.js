@@ -37,6 +37,10 @@ const ProductCardThreeMobile = ({ product }) => {
   const handleAddToCart = () => {
     handleAddCart();
   };
+  const isSpecialProduct = product?.type === 'SPECIAL';
+
+  const outOfStock = product?.stock <= 0;
+  const productIsNotAvailable = product?.price <= 0 || !product?.is_active || product?.is_deleted;
 
   const translatedText = useTranslatedText(product?.images[0]?.alt_text);
   const transformedImage = useImageTransformation(product?.images[0]?.url);
@@ -179,55 +183,61 @@ const ProductCardThreeMobile = ({ product }) => {
               ) : (
                 ''
               )}
-              {offerPrice && offerPrice < product?.price ? (
-                <Box
-                  component="span"
-                  sx={{
-                    color: 'text.disabled',
-                    textDecoration: 'line-through',
-                    fontSize: '14px',
-                    fontWeight: 400,
-                  }}
-                >
-                  {currency?.symbol} {currencyConversionPrice}
-                </Box>
-              ) : (
-                ''
+              {!isSpecialProduct && (
+                <>
+                  {offerPrice && offerPrice < product?.price ? (
+                    <Box
+                      component="span"
+                      sx={{
+                        color: 'text.disabled',
+                        textDecoration: 'line-through',
+                        fontSize: '14px',
+                        fontWeight: 400,
+                      }}
+                    >
+                      {currency?.symbol} {currencyConversionPrice}
+                    </Box>
+                  ) : (
+                    ''
+                  )}
+                </>
               )}
-              <Stack direction="row" alignItems="center" justifyContent="space-between" pb={1}>
-                <Box display="flex" gap={1} alignItems="center">
-                  <Typography
-                    color="black"
-                    variant="h5"
-                    display="flex"
-                    gap={0.5}
-                    alignItems="center"
-                    component="div"
-                  >
-                    <Typography variant="body2" color="black">
-                      {currency?.symbol}
+              {!isSpecialProduct && (
+                <Stack direction="row" alignItems="center" justifyContent="space-between" pb={1}>
+                  <Box display="flex" gap={1} alignItems="center">
+                    <Typography
+                      color="black"
+                      variant="h5"
+                      display="flex"
+                      gap={0.5}
+                      alignItems="center"
+                      component="div"
+                    >
+                      <Typography variant="body2" color="black">
+                        {currency?.symbol}
+                      </Typography>
+                      {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
                     </Typography>
-                    {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
-                  </Typography>
-                </Box>
-                {discountPercentage && offerPrice !== 0 && (
-                  <Typography
-                    variant="subtitle2"
-                    color="#30ae4a"
-                    fontWeight={700}
-                    sx={{
-                      display: 'flex',
-                      alignItems: 'center',
-                    }}
-                  >
-                    <ArrowDownwardRoundedIcon
-                      fontSize="small"
-                      sx={{ height: '15px', width: '15px', fontWeight: 700 }}
-                    />
-                    {discountPercentage}% {getText('off')}
-                  </Typography>
-                )}
-              </Stack>
+                  </Box>
+                  {discountPercentage && offerPrice !== 0 && (
+                    <Typography
+                      variant="subtitle2"
+                      color="#30ae4a"
+                      fontWeight={700}
+                      sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <ArrowDownwardRoundedIcon
+                        fontSize="small"
+                        sx={{ height: '15px', width: '15px', fontWeight: 700 }}
+                      />
+                      {discountPercentage}% {getText('off')}
+                    </Typography>
+                  )}
+                </Stack>
+              )}
               {product?.is_free_delivery_product ? (
                 <Typography
                   mt={0.2}
@@ -299,21 +309,27 @@ const ProductCardThreeMobile = ({ product }) => {
           </Typography>
         </Box>
         <Box width="50%">
-          <Button
-            size="medium"
-            onClick={handleAddToCart}
-            fullWidth
-            sx={{
-              backgroundColor: '#3258DD',
-              px: 4,
-              py: 1,
-              color: 'white',
-              borderRadius: '4px',
-              '&:hover': { backgroundColor: '#3258DD', color: 'white' },
-            }}
-          >
-            {getText('add_to_cart')}
-          </Button>
+          {!isSpecialProduct && (
+            <Button
+              size="medium"
+              onClick={handleAddToCart}
+              disabled={productIsNotAvailable || outOfStock}
+              fullWidth
+              sx={{
+                backgroundColor: productIsNotAvailable || outOfStock ? '#e0e0e0' : '#3258DD',
+                px: 4,
+                py: 1,
+                color: productIsNotAvailable || outOfStock ? '#666' : 'white',
+                borderRadius: '4px',
+                '&:hover': { backgroundColor: '#3258DD', color: 'white' },
+              }}
+            >
+              {/* {getText('add_to_cart')} */}
+              {productIsNotAvailable || outOfStock
+                ? getText('out_of_stock')
+                : getText('add_to_cart')}
+            </Button>
+          )}
         </Box>
       </Stack>
     </Card>
