@@ -11,7 +11,7 @@ const ROOTS = {
 
 const usePathPrefix = () => {
   const { currentLang } = useLocales();
-  return currentLang.value === 'ar' ? '/ar/' : '/';
+  return currentLang.value === 'ar' ? '/' : '/';
 };
 
 export const usePaths = () => {

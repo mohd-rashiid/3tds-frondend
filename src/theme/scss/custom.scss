@@ -241,7 +241,7 @@ $themeSecondary: #af291f;
   }
 
   input {
-    font-size: 14px;
+    font-size: 16px;
     min-width: 80px !important;
     font-weight: 600;
   }
@@ -252,7 +252,12 @@ $themeSecondary: #af291f;
     }
   }
 }
-
+.search_for_products,.login-phone,.otp-login{
+  input {
+    font-size: 16px !important; 
+  
+  }
+}
 .checkout-mobile-button {
   position: fixed !important;
   bottom: 74px;

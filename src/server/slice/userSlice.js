@@ -197,6 +197,7 @@ export const fetchUser = createAsyncThunk(
     }
   }
 );
+
 // export const fetchUser = createAsyncThunk('user/me/', async (_, { rejectWithValue }) => {
 //   const { isSuccess, token } = useGetToken(TOKEN_PREFIX);
 //   try {
