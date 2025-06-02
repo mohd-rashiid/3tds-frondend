@@ -1,12 +1,14 @@
 import Slider from 'react-slick';
-import { useEffect } from 'react';
 import PropTypes from 'prop-types';
+import { useRef, useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Box } from '@mui/system';
 import { Stack, Divider, Typography, IconButton } from '@mui/material';
+import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
+import KeyboardArrowLeftRoundedIcon from '@mui/icons-material/KeyboardArrowLeftRounded';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
@@ -31,8 +33,10 @@ export const ProductCarousal = ({ groupDetail }) => {
   const { isMobile } = useScreenWidth();
   const rtl = useLayoutStyle();
   const dispatch = useDispatch();
-
+  const swiperRef = useRef(null);
+  // const swiperRefMain = useRef(null);
   const { products } = useSelector(getProductState);
+  const sliderRef = useRef();
 
   const categories = groupDetail?.type === 'SINGLE_CATEGORY' && groupDetail?.categories[0]?.uid;
   const brands = groupDetail?.type === 'SINGLE_BRAND' && groupDetail?.brands[0]?.uid;
@@ -101,16 +105,16 @@ export const ProductCarousal = ({ groupDetail }) => {
 
   const translatedTitle = useTranslatedText(groupDetail?.title);
 
-  const Settings = {
-    dots: false,
-    infinite: false,
-    speed: 500,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    centerPadding: 20,
-    draggable: true,
-    initialSlide: 1,
-  };
+  // const Settings = {
+  //   dots: false,
+  //   infinite: false,
+  //   speed: 500,
+  //   slidesToShow: 1,
+  //   slidesToScroll: 1,
+  //   centerPadding: 20,
+  //   draggable: true,
+  //   initialSlide: 1,
+  // };
 
   return (
     <Stack>
@@ -182,20 +186,68 @@ export const ProductCarousal = ({ groupDetail }) => {
           <Divider sx={{ mb: 2, mt: 1 }} />
         </OspLink>
       )}
-      <Slider {...Settings}>
-        {groupDetail?.images?.map((item, key) => (
-          <OspLink href={groupDetail?.link || ''} key={key}>
-            <MainBannerCarousel bannerDetail={item} />
-          </OspLink>
-        ))}
-      </Slider>
-      <Box mt={2}>
+      <Box sx={{ position: 'relative' }}>
+        <Slider
+          ref={sliderRef}
+          modules={[Navigation, Autoplay]}
+          slidesPerView={1}
+          spaceBetween={20}
+          loop={false}
+          speed={500}
+          // onSwiper={(swiper) => {
+          //   swiperRefMain.current = swiper;
+          // }}
+        >
+          {groupDetail?.images?.map((item, key) => (
+            <OspLink href={groupDetail?.link || ''} key={key}>
+              <MainBannerCarousel bannerDetail={item} />
+            </OspLink>
+          ))}
+        </Slider>
+        <IconButton
+          sx={{
+            position: 'absolute',
+            top: '50%',
+            right: '10px',
+            zIndex: 9,
+            transform: 'translateY(-50%)',
+          }}
+          onClick={() => sliderRef.current?.slickNext()}
+        >
+          {rtl ? (
+            <KeyboardArrowLeftRoundedIcon sx={{ color: 'black' }} />
+          ) : (
+            <ChevronRightRoundedIcon sx={{ color: 'black' }} />
+          )}
+        </IconButton>
+
+        <IconButton
+          onClick={() => sliderRef.current?.slickPrev()}
+          sx={{
+            position: 'absolute',
+            top: '50%',
+            left: '10px',
+            zIndex: 9,
+            transform: 'translateY(-50%)',
+          }}
+        >
+          {rtl ? (
+            <ChevronRightRoundedIcon sx={{ color: 'black' }} />
+          ) : (
+            <KeyboardArrowLeftRoundedIcon sx={{ color: 'black' }} />
+          )}
+        </IconButton>
+      </Box>
+      <Box mt={2} sx={{ position: 'relative' }}>
         <Swiper
           autoplay={false}
           modules={[Navigation, Autoplay]}
           navigation={{
             prevEl: '.custom_prev_i1',
             nextEl: '.custom_next_i1',
+          }}
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
           }}
           spaceBetween={10}
           className="custom-class position-relative"
@@ -226,6 +278,39 @@ export const ProductCarousal = ({ groupDetail }) => {
             </SwiperSlide>
           ))}
         </Swiper>
+        <IconButton
+          sx={{
+            position: 'absolute',
+            top: '50%',
+            right: '10px',
+            zIndex: 9,
+            transform: 'translateY(-50%)',
+          }}
+          onClick={() => swiperRef.current?.slideNext()}
+        >
+          {rtl ? (
+            <KeyboardArrowLeftRoundedIcon sx={{ color: 'black' }} />
+          ) : (
+            <ChevronRightRoundedIcon sx={{ color: 'black' }} />
+          )}
+        </IconButton>
+
+        <IconButton
+          onClick={() => swiperRef.current?.slidePrev()}
+          sx={{
+            position: 'absolute',
+            top: '50%',
+            left: '10px',
+            zIndex: 9,
+            transform: 'translateY(-50%)',
+          }}
+        >
+          {rtl ? (
+            <ChevronRightRoundedIcon sx={{ color: 'black' }} />
+          ) : (
+            <KeyboardArrowLeftRoundedIcon sx={{ color: 'black' }} />
+          )}
+        </IconButton>
       </Box>
     </Stack>
   );

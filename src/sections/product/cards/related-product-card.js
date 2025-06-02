@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 
@@ -7,19 +7,22 @@ import { Box, IconButton } from '@mui/material';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import KeyboardArrowLeftRoundedIcon from '@mui/icons-material/KeyboardArrowLeftRounded';
 
+import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
+
 import ProductCardOne from './product-card-one';
 
 // SwiperCore.use([Navigation, Autoplay]);
 
 function RelatedProductCarousel({ products }) {
-  const [showPrevArrow, setShowPrevArrow] = useState(false);
-  const [showNextArrow, setShowNextArrow] = useState(false);
+  // const [showPrevArrow, setShowPrevArrow] = useState(false);
+  // const [showNextArrow, setShowNextArrow] = useState(false);
   const swiperRef = useRef(null);
+  const rtl = useLayoutStyle();
 
-  const updateArrowVisibility = (swiper) => {
-    setShowPrevArrow(swiper.activeIndex > 0);
-    setShowNextArrow(!swiper.isEnd);
-  };
+  // const updateArrowVisibility = (swiper) => {
+  //   setShowPrevArrow(swiper.activeIndex > 0);
+  //   setShowNextArrow(!swiper.isEnd);
+  // };
 
   return (
     // <Box className="sub-banner-slider" sx={{ position: 'relative' }}>
@@ -29,7 +32,7 @@ function RelatedProductCarousel({ products }) {
         modules={[Navigation, Autoplay]}
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
-          updateArrowVisibility(swiper);
+          // updateArrowVisibility(swiper);
         }}
         spaceBetween={15}
         navigation={{
@@ -37,7 +40,7 @@ function RelatedProductCarousel({ products }) {
           nextEl: '.custom_next_sub_banner',
         }}
         className="custom-class mt-2"
-        onSlideChange={(swiper) => updateArrowVisibility(swiper)}
+        // onSlideChange={(swiper) => updateArrowVisibility(swiper)}
         breakpoints={{
           300: {
             slidesPerView: 2,
@@ -69,34 +72,35 @@ function RelatedProductCarousel({ products }) {
         ))}
       </Swiper>
 
-      {showPrevArrow && (
-        <IconButton
-          sx={{
-            position: 'absolute',
-            top: '50%',
-            right: '10px',
-            zIndex: 9,
-            transform: 'translateY(-50%)',
-          }}
-          onClick={() => swiperRef.current?.slidePrev()}
-        >
-          <ChevronRightRoundedIcon />
-        </IconButton>
-      )}
-      {showNextArrow && (
-        <IconButton
-          onClick={() => swiperRef.current?.slideNext()}
-          sx={{
-            position: 'absolute',
-            top: '50%',
-            left: '10px',
-            zIndex: 9,
-            transform: 'translateY(-50%)',
-          }}
-        >
-          <KeyboardArrowLeftRoundedIcon />
-        </IconButton>
-      )}
+      {/* {showPrevArrow && ( */}
+      <IconButton
+        onClick={() => swiperRef.current?.slideNext()}
+        sx={{
+          position: 'absolute',
+          top: '50%',
+          right: '10px',
+          zIndex: 9,
+          transform: 'translateY(-50%)',
+        }}
+      >
+        {rtl ? <KeyboardArrowLeftRoundedIcon /> : <ChevronRightRoundedIcon />}
+      </IconButton>
+      {/* )} */}
+      {/* {showNextArrow && ( */}
+      <IconButton
+        onClick={() => swiperRef.current?.slidePrev()}
+        sx={{
+          position: 'absolute',
+          top: '50%',
+          left: '10px',
+          zIndex: 9,
+          transform: 'translateY(-50%)',
+        }}
+      >
+        {rtl ? <ChevronRightRoundedIcon /> : <KeyboardArrowLeftRoundedIcon />}
+      </IconButton>
+
+      {/* )} */}
     </Box>
   );
 }
