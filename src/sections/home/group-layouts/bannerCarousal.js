@@ -1,10 +1,13 @@
-import React from 'react';
 import PropTypes from 'prop-types';
+import React, { useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 
-import { Box } from '@mui/material';
+import { Box, IconButton } from '@mui/material';
+import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
+import KeyboardArrowLeftRoundedIcon from '@mui/icons-material/KeyboardArrowLeftRounded';
 
+import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import useImageTransformation from 'src/hooks/useImageTransformation';
 
 import Image from 'src/components/image';
@@ -14,11 +17,16 @@ import { useResponsive } from '../../../hooks/useResponsive';
 
 export const BannerCarousal = ({ groupDetail }) => {
   const { isMobile } = useResponsive();
+  const swiperRef = useRef(null);
+  const rtl = useLayoutStyle();
 
   return (
     <Box position="relative">
       <Swiper
         autoplay={false}
+        onSwiper={(swiper) => {
+          swiperRef.current = swiper;
+        }}
         modules={[Navigation, Autoplay]}
         navigation={{
           prevEl: '.custom_prev_bnr',
@@ -55,6 +63,39 @@ export const BannerCarousal = ({ groupDetail }) => {
           </SwiperSlide>
         ))}
       </Swiper>
+      <IconButton
+        sx={{
+          position: 'absolute',
+          top: '50%',
+          right: '10px',
+          zIndex: 9,
+          transform: 'translateY(-50%)',
+        }}
+        onClick={() => swiperRef.current?.slideNext()}
+      >
+        {rtl ? (
+          <KeyboardArrowLeftRoundedIcon sx={{ color: 'black' }} />
+        ) : (
+          <ChevronRightRoundedIcon sx={{ color: 'black' }} />
+        )}
+      </IconButton>
+
+      <IconButton
+        onClick={() => swiperRef.current?.slidePrev()}
+        sx={{
+          position: 'absolute',
+          top: '50%',
+          left: '10px',
+          zIndex: 9,
+          transform: 'translateY(-50%)',
+        }}
+      >
+        {rtl ? (
+          <ChevronRightRoundedIcon sx={{ color: 'black' }} />
+        ) : (
+          <KeyboardArrowLeftRoundedIcon sx={{ color: 'black' }} />
+        )}
+      </IconButton>
     </Box>
   );
 };
