@@ -74,6 +74,7 @@ function RelatedProductCarousel({ products }) {
 
       {/* {showPrevArrow && ( */}
       <IconButton
+        onClick={() => swiperRef.current?.slideNext()}
         sx={{
           position: 'absolute',
           top: '50%',
@@ -81,14 +82,13 @@ function RelatedProductCarousel({ products }) {
           zIndex: 9,
           transform: 'translateY(-50%)',
         }}
-        onClick={() => swiperRef.current?.slidePrev()}
       >
         {rtl ? <KeyboardArrowLeftRoundedIcon /> : <ChevronRightRoundedIcon />}
       </IconButton>
       {/* )} */}
       {/* {showNextArrow && ( */}
       <IconButton
-        onClick={() => swiperRef.current?.slideNext()}
+        onClick={() => swiperRef.current?.slidePrev()}
         sx={{
           position: 'absolute',
           top: '50%',
@@ -99,6 +99,7 @@ function RelatedProductCarousel({ products }) {
       >
         {rtl ? <ChevronRightRoundedIcon /> : <KeyboardArrowLeftRoundedIcon />}
       </IconButton>
+
       {/* )} */}
     </Box>
   );

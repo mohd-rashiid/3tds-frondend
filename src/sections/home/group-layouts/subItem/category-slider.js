@@ -64,7 +64,7 @@ function CategorySlider({ handleData }) {
           //   backgroundColor: 'grey',
           // },
         }}
-        onClick={() => swiperRef.current?.slidePrev()}
+        onClick={() => swiperRef.current?.slideNext()}
       >
         {rtl ? (
           <KeyboardArrowLeftRoundedIcon sx={{ color: 'black' }} />
@@ -74,7 +74,7 @@ function CategorySlider({ handleData }) {
       </IconButton>
 
       <IconButton
-        onClick={() => swiperRef.current?.slideNext()}
+        onClick={() => swiperRef.current?.slidePrev()}
         sx={{
           position: 'absolute',
           top: '50%',

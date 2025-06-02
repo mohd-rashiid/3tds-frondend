@@ -70,7 +70,7 @@ function BrandSlider({ handleData, setPage }) {
           //   backgroundColor: 'grey',
           // },
         }}
-        onClick={() => swiperRef.current?.slidePrev()}
+        onClick={() => swiperRef.current?.slideNext()}
       >
         {rtl ? (
           <KeyboardArrowLeftRoundedIcon sx={{ color: 'black' }} />
@@ -80,7 +80,7 @@ function BrandSlider({ handleData, setPage }) {
       </IconButton>
 
       <IconButton
-        onClick={() => swiperRef.current?.slideNext()}
+        onClick={() => swiperRef.current?.slidePrev()}
         sx={{
           position: 'absolute',
           top: '50%',

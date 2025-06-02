@@ -212,7 +212,7 @@ export const ProductCarousal = ({ groupDetail }) => {
             zIndex: 9,
             transform: 'translateY(-50%)',
           }}
-          onClick={() => sliderRef.current?.slickPrev()}
+          onClick={() => sliderRef.current?.slickNext()}
         >
           {rtl ? (
             <KeyboardArrowLeftRoundedIcon sx={{ color: 'black' }} />
@@ -222,7 +222,7 @@ export const ProductCarousal = ({ groupDetail }) => {
         </IconButton>
 
         <IconButton
-          onClick={() => sliderRef.current?.slickNext()}
+          onClick={() => sliderRef.current?.slickPrev()}
           sx={{
             position: 'absolute',
             top: '50%',
@@ -286,7 +286,7 @@ export const ProductCarousal = ({ groupDetail }) => {
             zIndex: 9,
             transform: 'translateY(-50%)',
           }}
-          onClick={() => swiperRef.current?.slidePrev()}
+          onClick={() => swiperRef.current?.slideNext()}
         >
           {rtl ? (
             <KeyboardArrowLeftRoundedIcon sx={{ color: 'black' }} />
@@ -296,7 +296,7 @@ export const ProductCarousal = ({ groupDetail }) => {
         </IconButton>
 
         <IconButton
-          onClick={() => swiperRef.current?.slideNext()}
+          onClick={() => swiperRef.current?.slidePrev()}
           sx={{
             position: 'absolute',
             top: '50%',

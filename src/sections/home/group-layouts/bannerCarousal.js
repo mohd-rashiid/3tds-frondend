@@ -71,7 +71,7 @@ export const BannerCarousal = ({ groupDetail }) => {
           zIndex: 9,
           transform: 'translateY(-50%)',
         }}
-        onClick={() => swiperRef.current?.slidePrev()}
+        onClick={() => swiperRef.current?.slideNext()}
       >
         {rtl ? (
           <KeyboardArrowLeftRoundedIcon sx={{ color: 'black' }} />
@@ -81,7 +81,7 @@ export const BannerCarousal = ({ groupDetail }) => {
       </IconButton>
 
       <IconButton
-        onClick={() => swiperRef.current?.slideNext()}
+        onClick={() => swiperRef.current?.slidePrev()}
         sx={{
           position: 'absolute',
           top: '50%',
