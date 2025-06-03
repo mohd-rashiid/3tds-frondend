@@ -1,10 +1,10 @@
-import React from "react";
+import React from 'react';
 
-import { usePathname } from "src/routes/hooks";
+import { usePathname } from 'src/routes/hooks';
 
-import MetaHead from "src/utils/metaHead";
+import MetaHead from 'src/utils/metaHead';
 
-import { frontEndUrl } from "src/server/http";
+import { frontEndUrl } from 'src/server/http';
 
 // import Home from "src/sections/home";
 const Home = React.lazy(() => import('src/sections/home'));

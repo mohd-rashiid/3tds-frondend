@@ -82,7 +82,9 @@ export default function OrderSinglePage() {
     orderSingleView?.total_shipping_price
   );
   const currencyConvertedCODCharge = useCurrencyConversion(orderSingleView?.cod_charge);
-  const currencyConvertedGrossTotalPrice = useCurrencyConversion(orderSingleView?.gross_total_amount);
+  const currencyConvertedGrossTotalPrice = useCurrencyConversion(
+    orderSingleView?.gross_total_amount
+  );
   const currencyConvertedPreorderAdvanceAmount = useCurrencyConversion(
     orderSingleView?.preorder_advance_amount
   );
@@ -473,8 +475,9 @@ export default function OrderSinglePage() {
                 </Typography>
               )}
               {orderSingleView?.estimated_delivery_date &&
-                currentStatus === 'PROCESSING' && 
-                orderSingleView?.delivery_type === 'HOME_DELIVERY' && orderSingleView?.order_type==='DIRECT' &&(
+                currentStatus === 'PROCESSING' &&
+                orderSingleView?.delivery_type === 'HOME_DELIVERY' &&
+                orderSingleView?.order_type === 'DIRECT' && (
                   <Typography component="span" variant="body2" color="green">
                     {getText('estimated_delivery')} &nbsp;:
                     <Typography ml={1} component="span" variant="body2" display="inline">
@@ -650,7 +653,7 @@ export default function OrderSinglePage() {
                     {currencyConvertedDeliveryCharge}
                   </Typography>
                 </Stack>
-                {orderSingleView?.cod_charge >0 && (
+                {orderSingleView?.cod_charge > 0 && (
                   <Stack direction="row" justifyContent="space-between">
                     <Typography variant="body2" sx={{ py: 0.5 }}>
                       {getText('cod_charge')}

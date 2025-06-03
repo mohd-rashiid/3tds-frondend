@@ -276,7 +276,7 @@ function Searchbar({ isFullPage }) {
       )}
     </Box>
   );
- 
+
   return (
     <>
       {isFullPage ? (

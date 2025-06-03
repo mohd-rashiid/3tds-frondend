@@ -67,7 +67,9 @@ export default function AddressItem({
                 {getText('default')}
               </Label>
             )}
-            {is_last_used && <Label color="primary"> {is_last_used ?  getText('recently_used') : ''}</Label>}
+            {is_last_used && (
+              <Label color="primary"> {is_last_used ? getText('recently_used') : ''}</Label>
+            )}
           </Stack>
 
           <Stack ml={1}>

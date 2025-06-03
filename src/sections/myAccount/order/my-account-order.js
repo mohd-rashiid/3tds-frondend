@@ -39,8 +39,8 @@ export default function MyAccountOrderProduct({ row, onView, orderId }) {
     image_url,
     // product_price,
   } = row;
-// console.log('row',row)
-// console.log('product',product)
+  // console.log('row',row)
+  // console.log('product',product)
   const { orderSingleView } = useSelector(getOrderSingleViewState);
 
   const getText = useLocalizedText();
@@ -216,8 +216,7 @@ export default function MyAccountOrderProduct({ row, onView, orderId }) {
           </TableCell>
           {/* <TableCell sx={{ color: '#1C252E', width: 100 }}>00.00 </TableCell> */}
           <TableCell sx={{ color: '#1C252E' }}>
-
-          {currencyConvertedTotalProductTaxAmount > 0 ? (
+            {currencyConvertedTotalProductTaxAmount > 0 ? (
               <> {currencyConvertedTotalProductTaxAmount}</>
             ) : (
               '---'

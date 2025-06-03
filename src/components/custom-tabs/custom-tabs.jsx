@@ -75,8 +75,7 @@ export function CustomTabs({ children, slotProps, sx, ...other }) {
 }
 
 CustomTabs.propTypes = {
-    children: PropTypes.any,
-    slotProps: PropTypes.any,
-    sx:PropTypes.any
-  };
-  
+  children: PropTypes.any,
+  slotProps: PropTypes.any,
+  sx: PropTypes.any,
+};

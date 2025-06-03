@@ -5,10 +5,12 @@ import { covertToJSON } from 'src/utils/stateToJson';
 
 import { post } from '../http';
 
-
 export const createEnquiry = createAsyncThunk(
   'review/create',
-  async ({ state, handleClear, handleClose, enqueueSnackbar,setOpenEnquirySuccess }, { rejectWithValue }) => {
+  async (
+    { state, handleClear, handleClose, enqueueSnackbar, setOpenEnquirySuccess },
+    { rejectWithValue }
+  ) => {
     try {
       const response = await post(`/enquiry/user/new`, state);
       if (response.status === 2000) {
@@ -48,7 +50,6 @@ const enquirySlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-  
     builder
       .addCase(createEnquiry.pending, (state) => {
         state.loading = true;
@@ -73,7 +74,6 @@ const enquirySlice = createSlice({
         state.loading = false;
         state.error = action.error.message;
       });
-  
   },
 });
 

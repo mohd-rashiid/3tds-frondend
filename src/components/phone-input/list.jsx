@@ -18,7 +18,7 @@ import { usePopover } from '../custom-popover';
 import { getCountry, applyFilter } from './utils';
 import SearchNotFound from '../search-not-found/search-not-found';
 
-export function CountryListPopover({ countryCode, onClickCountry, }) {
+export function CountryListPopover({ countryCode, onClickCountry }) {
   const popover = usePopover();
   const [searchCountry, setSearchCountry] = useState('');
 
@@ -47,7 +47,7 @@ export function CountryListPopover({ countryCode, onClickCountry, }) {
   );
 
   const renderList = (
-    <MenuList sx={{ px: 1.5, }}>
+    <MenuList sx={{ px: 1.5 }}>
       {dataFiltered.map((country) => {
         if (!country.code) {
           return null;
@@ -93,20 +93,17 @@ export function CountryListPopover({ countryCode, onClickCountry, }) {
               display: 'flex',
               flexDirection: 'column',
               mt: 1,
-              width: "280px"
+              width: '280px',
             }}
             className="country_code_card"
           >
-
             <CardContent sx={{ px: 1.5, py: 1.5 }}>
               <TextField
                 autoFocus
                 fullWidth
                 size="small"
-
                 value={searchCountry}
                 onChange={(e) => setSearchCountry(e.target.value)}
-
                 placeholder="Search..."
                 InputProps={{
                   startAdornment: (
@@ -127,7 +124,6 @@ export function CountryListPopover({ countryCode, onClickCountry, }) {
             </Box>
           </Card>
         </ClickAwayListener>
-
       )}
     </>
   );

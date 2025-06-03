@@ -58,7 +58,7 @@ export default function ProductSinglePage() {
           image: SEOData?.og_tag_image || (product?.images && product?.images[0]),
         }}
       />
-     
+
       <ProductShopDetailsView id={id} />
     </>
   );

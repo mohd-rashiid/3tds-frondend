@@ -55,7 +55,7 @@ export default function CategorySinglePage() {
           image: SEOData?.og_tag_image || categoryDetails?.logo,
         }}
       />
-     
+
       <CategorySingleView params={id} />
     </>
   );

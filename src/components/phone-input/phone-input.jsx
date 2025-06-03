@@ -11,18 +11,28 @@ import { CountryListPopover } from './list';
 // ----------------------------------------------------------------------
 
 export const PhoneInput = forwardRef(
-  ({ value, onChange, placeholder, country: inputCountryCode, disableSelect, setSelectedCode, ...other }, ref) => {
+  (
+    {
+      value,
+      onChange,
+      placeholder,
+      country: inputCountryCode,
+      disableSelect,
+      setSelectedCode,
+      ...other
+    },
+    ref
+  ) => {
     const defaultCountryCode = getCountryCode(value, inputCountryCode);
 
     const [selectedCountry, setSelectedCountry] = useState(defaultCountryCode);
 
     const handleCode = (code) => {
-      setSelectedCountry(code)
-      setSelectedCode(code)
-    }
+      setSelectedCountry(code);
+      setSelectedCode(code);
+    };
 
     return (
-
       <PhoneNumberInput
         ref={ref}
         country={selectedCountry}
@@ -31,25 +41,24 @@ export const PhoneInput = forwardRef(
         onChange={onChange}
         placeholder={placeholder ?? 'Enter phone number'}
         sx={{
-          position: "relative",
+          position: 'relative',
         }}
         InputProps={
           disableSelect
             ? undefined
             : {
-              startAdornment: (
-                <InputAdornment position="start" sx={{ ml: 1, }}>
-                  <CountryListPopover
-                    countryCode={selectedCountry}
-                    onClickCountry={(inputValue) => handleCode(inputValue)}
-                  />
-                </InputAdornment>
-              ),
-            }
+                startAdornment: (
+                  <InputAdornment position="start" sx={{ ml: 1 }}>
+                    <CountryListPopover
+                      countryCode={selectedCountry}
+                      onClickCountry={(inputValue) => handleCode(inputValue)}
+                    />
+                  </InputAdornment>
+                ),
+              }
         }
         {...other}
       />
-
     );
   }
 );

@@ -616,7 +616,7 @@ export default function CheckoutView() {
 
   const handleRenderInputs = (input, type) => {
     const span = isMobile ? 'span 2' : 'span 1';
-// console.log('type,',type)
+    // console.log('type,',type)
     switch (input?.field) {
       case 'DISTRICT':
         return (
@@ -831,7 +831,7 @@ export default function CheckoutView() {
           <>
             {cartItem?.product?.order_type === 'PREORDER' &&
             cartItem?.product?.is_preorder_advance_needed === true &&
-            cartItem?.product?.preorder_advance_amount>0 ? (
+            cartItem?.product?.preorder_advance_amount > 0 ? (
               <FormControlLabel
                 value="ONLINE"
                 control={<Radio />}

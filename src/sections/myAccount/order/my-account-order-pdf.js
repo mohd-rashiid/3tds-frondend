@@ -41,7 +41,8 @@ export default function MyAccountOrderProductPdf({ row, onView, index }) {
   return (
     <TableBody>
       <TableRow>
-        <TableCell className={rtl&&'rtl-left'} 
+        <TableCell
+          className={rtl && 'rtl-left'}
           sx={{
             width: 15,
             borderBottom: '1px solid #E2E2E2 !important',
@@ -51,7 +52,11 @@ export default function MyAccountOrderProductPdf({ row, onView, index }) {
         </TableCell>
         <TableCell sx={{ color: '#1C252E', borderBottom: '1px solid #E2E2E2 !important' }}>
           <Stack>
-            <TextMaxLine line={2} className={rtl&&'rtl-left'} sx={{ fontWeight: 'fontWeightSemiBold', fontSize: '11px' }}>
+            <TextMaxLine
+              line={2}
+              className={rtl && 'rtl-left'}
+              sx={{ fontWeight: 'fontWeightSemiBold', fontSize: '11px' }}
+            >
               {translatedProductName}
             </TextMaxLine>
           </Stack>

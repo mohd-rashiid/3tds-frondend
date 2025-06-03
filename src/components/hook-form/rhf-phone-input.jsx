@@ -6,7 +6,6 @@ import { PhoneInput } from '../phone-input/phone-input';
 // ----------------------------------------------------------------------
 
 export function RHFPhoneInput({ name, helperText, setSelectedCode, ...other }) {
-
   const { control, setValue } = useFormContext();
 
   return (

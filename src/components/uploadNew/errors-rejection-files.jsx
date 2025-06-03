@@ -9,7 +9,6 @@ import { fData } from 'src/utils/format-number';
 
 import { fileData } from 'src/components/file-thumbnail';
 
-
 // ----------------------------------------------------------------------
 
 export default function RejectionFiles({ fileRejections }) {

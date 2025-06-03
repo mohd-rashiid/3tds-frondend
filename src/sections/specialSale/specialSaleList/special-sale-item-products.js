@@ -43,10 +43,16 @@ export default function SpecialSaleProductComp({ products, loading }) {
               <Button
                 variant="contained"
                 onClick={handleViewMore}
-                sx={{ backgroundColor: '#F3F3FC', fontWeight:'400',color: 'black', paddingX: '65px' ,borderRadius:'4px',boxShadow:'unset',
+                sx={{
+                  backgroundColor: '#F3F3FC',
+                  fontWeight: '400',
+                  color: 'black',
+                  paddingX: '65px',
+                  borderRadius: '4px',
+                  boxShadow: 'unset',
                   '&:hover': {
-                    backgroundColor: '#F3F3FC'
-                  }
+                    backgroundColor: '#F3F3FC',
+                  },
                 }}
               >
                 {getText('view_more')}

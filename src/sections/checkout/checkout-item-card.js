@@ -40,7 +40,7 @@ export default function CheckoutProductList({ cartItem }) {
 
   return (
     <Stack direction="row" px={2} py={1} alignItems="start" justifyContent="space-between">
-      <Stack direction='row' spacing={0.5} > 
+      <Stack direction="row" spacing={0.5}>
         <Stack>
           {product?.images?.length > 0 ? (
             <Image
@@ -125,9 +125,13 @@ export default function CheckoutProductList({ cartItem }) {
         <IconButton
           onClick={() => handleRemoveCart(quantity)}
           size="small"
-          sx={{ ml: 1, borderRadius: 0.5,  '&:hover': {
-            borderRadius: '50%',
-          }, }}
+          sx={{
+            ml: 1,
+            borderRadius: 0.5,
+            '&:hover': {
+              borderRadius: '50%',
+            },
+          }}
         >
           <ClearIcon fontSize="small" sx={{ width: '15px', height: '15px', color: 'red' }} />
         </IconButton>
