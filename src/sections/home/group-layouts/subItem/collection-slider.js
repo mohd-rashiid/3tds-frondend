@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
-import React, { useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
+import React, { useRef, useState, useEffect } from 'react';
 
 import { Box, IconButton } from '@mui/material';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
@@ -14,7 +14,21 @@ import CollectionOrSaleData from '../../collectionOrSpecialSaleList';
 function CollectionSlider({ handleData, groupDetail }) {
   const swiperRef = useRef(null);
   const rtl = useLayoutStyle();
+  const [currentSlidesPerView, setCurrentSlidesPerView] = useState(0);
+  useEffect(() => {
+    const updateSlidesPerView = () => {
+      if (swiperRef.current) {
+        setCurrentSlidesPerView(swiperRef?.current?.params?.slidesPerView);
+      }
+    };
 
+    updateSlidesPerView(); // Initial update
+    window.addEventListener('resize', updateSlidesPerView); // Update on resize
+
+    return () => {
+      window.removeEventListener('resize', updateSlidesPerView);
+    };
+  }, []);
   return (
     <Box sx={{ position: 'relative' }}>
       <Swiper
@@ -22,6 +36,12 @@ function CollectionSlider({ handleData, groupDetail }) {
         modules={[Navigation, Autoplay]}
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
+          setCurrentSlidesPerView(swiper.params.slidesPerView); // initial set
+        }}
+        onResize={() => {
+          if (swiperRef.current) {
+            setCurrentSlidesPerView(swiperRef.current.params.slidesPerView);
+          }
         }}
         spaceBetween={20}
         navigation={{
@@ -54,39 +74,43 @@ function CollectionSlider({ handleData, groupDetail }) {
           </SwiperSlide>
         ))}
       </Swiper>
-      <IconButton
-        sx={{
-          position: 'absolute',
-          top: '50%',
-          right: '10px',
-          zIndex: 9,
-          transform: 'translateY(-50%)',
-        }}
-        onClick={() => swiperRef.current?.slideNext()}
-      >
-        {rtl ? (
-          <KeyboardArrowLeftRoundedIcon sx={{ color: 'black' }} />
-        ) : (
-          <ChevronRightRoundedIcon sx={{ color: 'black' }} />
-        )}
-      </IconButton>
+      {handleData()?.length > currentSlidesPerView && (
+        <>
+          <IconButton
+            sx={{
+              position: 'absolute',
+              top: '50%',
+              right: '10px',
+              zIndex: 9,
+              transform: 'translateY(-50%)',
+            }}
+            onClick={() => swiperRef.current?.slideNext()}
+          >
+            {rtl ? (
+              <KeyboardArrowLeftRoundedIcon sx={{ color: 'black' }} />
+            ) : (
+              <ChevronRightRoundedIcon sx={{ color: 'black' }} />
+            )}
+          </IconButton>
 
-      <IconButton
-        onClick={() => swiperRef.current?.slidePrev()}
-        sx={{
-          position: 'absolute',
-          top: '50%',
-          left: '10px',
-          zIndex: 9,
-          transform: 'translateY(-50%)',
-        }}
-      >
-        {rtl ? (
-          <ChevronRightRoundedIcon sx={{ color: 'black' }} />
-        ) : (
-          <KeyboardArrowLeftRoundedIcon sx={{ color: 'black' }} />
-        )}
-      </IconButton>
+          <IconButton
+            onClick={() => swiperRef.current?.slidePrev()}
+            sx={{
+              position: 'absolute',
+              top: '50%',
+              left: '10px',
+              zIndex: 9,
+              transform: 'translateY(-50%)',
+            }}
+          >
+            {rtl ? (
+              <ChevronRightRoundedIcon sx={{ color: 'black' }} />
+            ) : (
+              <KeyboardArrowLeftRoundedIcon sx={{ color: 'black' }} />
+            )}
+          </IconButton>
+        </>
+      )}
     </Box>
   );
 }

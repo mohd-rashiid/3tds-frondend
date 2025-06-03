@@ -211,7 +211,7 @@ const LoginView = ({ type = 'normal' }) => {
         </Box>
       </Stack>
       <Box>
-        <RHFCode name="otp" className='otp-login' />
+        <RHFCode name="otp" className="otp-login" />
         <Typography variant="body2" display="flex" pt={1} gap={0.5}>
           {`${getText('didnt_get_otp')}`}
           {isDisabled ? (
@@ -235,7 +235,7 @@ const LoginView = ({ type = 'normal' }) => {
 
   const renderMobileForm = (
     <Stack spacing={2.5} mb={3}>
-      <Box className='login-phone'>
+      <Box className="login-phone">
         <RHFPhoneField
           name="phone"
           label={getText('Phone')}

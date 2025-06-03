@@ -31,7 +31,7 @@ export default function ShippingLocation({ weighCategory, orderType }) {
   const { localState } = useSelector(getOrderState);
   const { states, basicSettings } = useSelector(getSettingsState);
   const { isMobile } = useScreenWidth();
-console.log(states)
+  console.log(states);
   const [stateSearchText, setStateSearchText] = useState('');
   const [selectedState, setSelectedState] = useState('');
 
@@ -46,8 +46,7 @@ console.log(states)
       page: 1,
       search: stateSearchText,
       // limit: states?.total || 20,
-            limit: 20,
-
+      limit: 20,
     };
 
     dispatch(fetchStates(credentials));
@@ -114,7 +113,7 @@ console.log(states)
   const renderStateDropdown = stateOptions && (
     <Autocomplete
       // fullWidth
-      sx={{ mt: 0.6,minWidth:'220px' }}
+      sx={{ mt: 0.6, minWidth: '220px' }}
       size="small"
       options={stateOptions}
       value={selectedState}
@@ -277,7 +276,7 @@ console.log(states)
         <Typography variant="body2" sx={{ fontWeight: '700' }}>
           {translateCurrencyText} {currencyConvertedShippingCharge}
         </Typography>
-         <Box>{deliveryMessage}</Box>
+        <Box>{deliveryMessage}</Box>
       </Typography>
 
       <Stack

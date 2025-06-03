@@ -52,7 +52,7 @@ export default function MyAccountProfileDialog({ open, setOpen, isUpdate }) {
   const getText = useLocalizedText();
 
   const { loading, user } = useSelector(getProfileState);
-console.log('user', user);
+  console.log('user', user);
   const ProfileSchema = Yup.object().shape({
     name: Yup.string(),
     email: Yup.string().email(getText('email_error')).required(getText('Email required')),
@@ -111,7 +111,14 @@ console.log('user', user);
           <RHFTextField name="name" label="Name" type="string" placeholder="Name" size="medium" />
         </Grid>
         <Grid xs={12} md={12} item>
-          <RHFTextField required name="email" label="Email" type="email" placeholder="Email" size="medium" />
+          <RHFTextField
+            required
+            name="email"
+            label="Email"
+            type="email"
+            placeholder="Email"
+            size="medium"
+          />
         </Grid>
         <Grid xs={12} md={12} item>
           <Stack>

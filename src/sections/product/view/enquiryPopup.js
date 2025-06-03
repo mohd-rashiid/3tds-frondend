@@ -60,7 +60,6 @@ export default function EnquiryDialog({
   const { isMobile } = useScreenWidth();
   const paths = usePaths();
 
- 
   const dispatch = useDispatch();
   const getText = useLocalizedText();
   // console.log('product',product)
@@ -155,7 +154,11 @@ export default function EnquiryDialog({
                 setCountryCode={setCountryCode}
               />
             </Box>
-            <Typography variant="caption" mt={1} color={showLengthError ? 'error' : 'text.secondary'}>
+            <Typography
+              variant="caption"
+              mt={1}
+              color={showLengthError ? 'error' : 'text.secondary'}
+            >
               {showLengthError && (
                 <span style={{ marginLeft: 8 }}>
                   Phone number must be exactly {expectedLength} digits

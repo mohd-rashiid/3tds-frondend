@@ -411,7 +411,7 @@ export default function CartProductList({ cartItem }) {
                 </>
               )}
 
-              {discountPercentage && offerPrice!==0 &&(
+              {discountPercentage && offerPrice !== 0 && (
                 <Typography mx={1} variant="body1" color="#26883A" sx={{ fontWeight: 700 }}>
                   {discountPercentage}% {getText('off')}
                 </Typography>

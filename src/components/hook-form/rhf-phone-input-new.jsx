@@ -22,10 +22,10 @@ export default function RHFPhoneField({
   isFiledErrored,
   ...other
 }) {
-  const isOpenCountryCode = useBoolean(false) // better method
+  const isOpenCountryCode = useBoolean(false); // better method
 
   const onClickCountry = (value) => {
-    isOpenCountryCode.onFalse()
+    isOpenCountryCode.onFalse();
     setCountryCode(value);
   };
 
@@ -33,7 +33,12 @@ export default function RHFPhoneField({
     <Stack
       direction="row"
       width="100%"
-      sx={{ border: '1px solid #efefef', borderRadius: 1, position: "relative", marginBottom: isFiledErrored ? "20px" : "0px" }}
+      sx={{
+        border: '1px solid #efefef',
+        borderRadius: 1,
+        position: 'relative',
+        marginBottom: isFiledErrored ? '20px' : '0px',
+      }}
       {...other}
     >
       <ClickAwayListener onClickAway={() => isOpenCountryCode.onFalse()}>
@@ -79,7 +84,11 @@ export default function RHFPhoneField({
                 borderRadius: 1,
               }}
             >
-              <CustomCountryListPopover isOpenCountryCode={isOpenCountryCode} onClickCountry={onClickCountry} countryCode={countryCode} />
+              <CustomCountryListPopover
+                isOpenCountryCode={isOpenCountryCode}
+                onClickCountry={onClickCountry}
+                countryCode={countryCode}
+              />
             </Stack>
           )}
         </Box>

@@ -30,18 +30,18 @@ export default function SectionView({ page }) {
   const dispatch = useDispatch();
   const params = useParams();
   const { screenWidth } = useScreenWidth();
-// console.log(page)
+  // console.log(page)
   const { singlePage, loading, sections } = useSelector(getWebPageState);
   const [allSections, setAllSections] = useState([]);
   // const [pages, setPages] = useState(1);
   // const total = sections?.total;
   const limit = 20;
   // const allPages = Math.ceil(total / limit);
-   const pageName = page?.title?.english.replace(/ /g, '-');
-          const pageUrl = page?.url;
-          // console.log(pageName)
+  const pageName = page?.title?.english.replace(/ /g, '-');
+  const pageUrl = page?.url;
+  // console.log(pageName)
   useEffect(() => {
-    dispatch(fetchAllPageSingleView({ pageTitle: pageName||pageUrl || params?.id}));
+    dispatch(fetchAllPageSingleView({ pageTitle: pageName || pageUrl || params?.id }));
   }, [dispatch, pageName, pageUrl, params?.id]);
 
   useEffect(() => {

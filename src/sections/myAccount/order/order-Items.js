@@ -2,14 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 import { Stack } from '@mui/system';
-import {
-  Card,
-  Paper,
-  Table,
-  Divider,
-  TableBody,
-  TableContainer,
-} from '@mui/material';
+import { Card, Paper, Table, Divider, TableBody, TableContainer } from '@mui/material';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';

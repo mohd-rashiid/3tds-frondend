@@ -50,7 +50,11 @@ export default function SplashScreen({ sx, ...other }) {
             repeat: Infinity,
           }}
         >
-          <Logo isFav disabledLink sx={{ width: 64, height: 64, objectFit: 'contain' ,aspectRatio: '1/1',}} />
+          <Logo
+            isFav
+            disabledLink
+            sx={{ width: 64, height: 64, objectFit: 'contain', aspectRatio: '1/1' }}
+          />
         </m.div>
 
         <Box

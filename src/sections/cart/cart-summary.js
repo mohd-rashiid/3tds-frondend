@@ -8,7 +8,7 @@ import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import CardContent from '@mui/material/CardContent';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import {  Tooltip, Accordion, AccordionSummary, AccordionDetails } from '@mui/material';
+import { Tooltip, Accordion, AccordionSummary, AccordionDetails } from '@mui/material';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useGetToken } from 'src/hooks/useHandleSessions';
@@ -286,8 +286,11 @@ export default function CartSummary({ priceDetails }) {
         title={
           <Box display="flex" justifyContent="space-between" alignItems="center">
             <span>{getText('price_details')}</span>
-            {isPreorderProduct && <Typography  variant='body2'color='blue'>
-              {getText('preorder')}</Typography>}
+            {isPreorderProduct && (
+              <Typography variant="body2" color="blue">
+                {getText('preorder')}
+              </Typography>
+            )}
           </Box>
         }
       />
@@ -358,11 +361,12 @@ export default function CartSummary({ priceDetails }) {
   const renderSummeryMobile = (
     <>
       {isPreorderProduct && (
-          <Stack p={2} justifyContent="flex-end" alignItems="end">
-          <Typography  variant='body2'color='blue' >
-              {getText('preorder')}</Typography>
-          </Stack>
-        )}
+        <Stack p={2} justifyContent="flex-end" alignItems="end">
+          <Typography variant="body2" color="blue">
+            {getText('preorder')}
+          </Typography>
+        </Stack>
+      )}
       <Accordion
         defaultExpanded
         sx={{
@@ -374,8 +378,6 @@ export default function CartSummary({ priceDetails }) {
         }}
         className="cart-summery-box"
       >
-      
-
         <AccordionSummary
           expandIcon={<ExpandMoreIcon />}
           aria-controls="panel3-content"

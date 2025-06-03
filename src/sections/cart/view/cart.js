@@ -10,7 +10,7 @@ import Grid from '@mui/material/Unstable_Grid2';
 import InfoIcon from '@mui/icons-material/Info';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
-import {  Divider, Container, IconButton, LinearProgress } from '@mui/material';
+import { Divider, Container, IconButton, LinearProgress } from '@mui/material';
 
 import { usePaths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
@@ -222,7 +222,6 @@ export default function CartView() {
                 {getText('Proceed_to_Buy')}
               </LoadingButton>
             </OspLink>
-          
           </Grid>
 
           {products?.products?.length >= 0 && (

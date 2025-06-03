@@ -173,7 +173,7 @@ export const fetchUser = createAsyncThunk(
   'user/me/',
   async ({ ignoreCache } = {}, { rejectWithValue }) => {
     const { isSuccess, token } = useGetToken(TOKEN_PREFIX);
-    console.log(ignoreCache); 
+    console.log(ignoreCache);
     try {
       if (isSuccess && token) {
         if (!ignoreCache) {

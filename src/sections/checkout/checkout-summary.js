@@ -762,7 +762,7 @@ export default function CheckoutSummary({ notShowShipping }) {
                     {cart?.order_data?.next_order_loyalty_points != null
                       ? cart.order_data.next_order_loyalty_points.toFixed(3)
                       : '0.000'}
-                  {getText('points')}
+                    {getText('points')}
                   </Typography>
                 </Box>
 

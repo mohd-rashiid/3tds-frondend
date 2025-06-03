@@ -41,7 +41,6 @@ export const FlagIcon = forwardRef(({ code, sx, ...other }, ref) => {
 
 FlagIcon.displayName = 'FlagIcon';
 
-
 FlagIcon.propTypes = {
   code: PropTypes.any,
   sx: PropTypes.any,

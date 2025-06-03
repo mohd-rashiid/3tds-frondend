@@ -2,13 +2,13 @@ import { Navigate, useRoutes } from 'react-router-dom';
 
 import { useLocales } from 'src/locales';
 
-import { generateRoutes, } from './routes';
+import { generateRoutes } from './routes';
 
 export default function Router() {
   const { currentLang } = useLocales();
-  const lang = currentLang?.value
+  const lang = currentLang?.value;
 
-  const transformedRoutes = generateRoutes(lang)
+  const transformedRoutes = generateRoutes(lang);
 
   return useRoutes([
     ...transformedRoutes.publicRoutes,

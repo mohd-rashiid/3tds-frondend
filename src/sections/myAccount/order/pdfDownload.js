@@ -345,7 +345,10 @@ function SingleViewPDFDownload({ data, componentRef }) {
                 {/* {getText('s_no')} */}
                 S.NO.
               </TableCell>
-              <TableCell className={rtl?'rtl-left invoice-pdf-table-head':"invoice-pdf-table-head"}  sx={{ minWidth: 150 }}>
+              <TableCell
+                className={rtl ? 'rtl-left invoice-pdf-table-head' : 'invoice-pdf-table-head'}
+                sx={{ minWidth: 150 }}
+              >
                 PRODUCT NAME
                 {/* {getText('product_name_capital')} */}
               </TableCell>

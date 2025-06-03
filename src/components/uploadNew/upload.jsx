@@ -526,9 +526,7 @@ const ImageItem = ({
         <Image
           alt={image?.public_id}
           src={image?.url}
-          sx={{
-
-          }}
+          sx={{}}
           imageStyle={{
             width: '150px',
             objectFit: 'contain',

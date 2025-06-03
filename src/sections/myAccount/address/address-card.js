@@ -142,23 +142,16 @@ function AddressCard({ addressData = {}, addressOnly }) {
       )}
 
       <Typography variant="caption" mt={2} mb={0.5}>
-         
         {getText('contact_no')} :
       </Typography>
       {phone && country_code && (
-        <Typography
-          variant="body2"
-          sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}
-        >
+        <Typography variant="body2" sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
           {/* <LocalPhoneIcon fontSize="small" sx={{ height: '14px' }} /> */}+{country_code} {phone}
         </Typography>
       )}
 
       {whatsapp_number && (
-        <Typography
-          variant="body2"
-          sx={{  display: 'flex', alignItems: 'center', gap: 0.5 }}
-        >
+        <Typography variant="body2" sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
           <Iconify icon="basil:whatsapp-outline" sx={{ height: '14px' }} />+
           {whatsapp_number_country_code} {whatsapp_number}
         </Typography>
