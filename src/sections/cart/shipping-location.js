@@ -112,13 +112,15 @@ export default function ShippingLocation({ weighCategory, orderType }) {
 
   const renderStateDropdown = stateOptions && (
     <Autocomplete
-      // fullWidth
       sx={{ mt: 0.6, minWidth: '220px' }}
       size="small"
       options={stateOptions}
       value={selectedState}
       onChange={handleStateChange}
       isOptionEqualToValue={(option, value) => option?.value === value?.value}
+      ListboxProps={{
+        style: { maxHeight: 150 },
+      }}
       renderInput={(params) => (
         <TextField
           size="small"
@@ -138,6 +140,11 @@ export default function ShippingLocation({ weighCategory, orderType }) {
             ),
           }}
           className="location-input"
+          sx={{
+            '& input': {
+              fontSize: isMobile ? '16px' : '14px',
+            },
+          }}
         />
       )}
     />

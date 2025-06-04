@@ -5,6 +5,7 @@ import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import { Typography } from '@mui/material';
 
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
 import useTranslatedText from 'src/hooks/useTranslatedText';
 import { useProductPathname } from 'src/hooks/useProductPathname';
 import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
@@ -23,6 +24,7 @@ export const product_label_layouts = ['LAYOUT_1', 'LAYOUT_2', 'LAYOUT_3', 'LAYOU
 
 export default function ProductGroupCard({ product = null, action = null, noCart = null }) {
   const { currency } = useCurrency();
+  const { isMobile } = useScreenWidth();
 
   const outOfStock = product?.stock <= 0;
   const { productRoute } = useProductPathname(product);
@@ -143,7 +145,11 @@ export default function ProductGroupCard({ product = null, action = null, noCart
         <Typography variant="caption" color="black" sx={{ fontSize: '14px' }}>
           {translateCurrencyText}
         </Typography>
-        <Typography variant="subtitle2" color="black" sx={{ fontSize: '16px', fontWeight: 700 }}>
+        <Typography
+          variant="subtitle2"
+          color="black"
+          sx={{ fontSize: isMobile ? '16px' : '14px', fontWeight: 700 }}
+        >
           {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
         </Typography>
 

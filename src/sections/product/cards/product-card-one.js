@@ -49,7 +49,7 @@ export default function ProductCardOne({
 }) {
   const getText = useLocalizedText();
   const { currency } = useCurrency();
-  const { screenWidth } = useScreenWidth();
+  const { screenWidth, isMobile } = useScreenWidth();
   const rtl = useLayoutStyle();
   const { handleAddCart, isSuccess } = useHandleCart({ product });
 
@@ -369,7 +369,11 @@ export default function ProductCardOne({
           <Typography variant="caption" color="black" sx={{ fontSize: '14px' }}>
             {translateCurrencyText}
           </Typography>
-          <Typography variant="subtitle2" color="black" sx={{ fontSize: '16px', fontWeight: 700 }}>
+          <Typography
+            variant="subtitle2"
+            color="black"
+            sx={{ fontSize: isMobile ? '16px' : '14px', fontWeight: 700 }}
+          >
             {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
           </Typography>
 

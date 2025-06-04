@@ -637,6 +637,9 @@ export default function CheckoutView() {
                   isOptionEqualToValue={(option, isEqualValue) =>
                     option?.value === isEqualValue?.value
                   }
+                  ListboxProps={{
+                    style: { maxHeight: 150 },
+                  }}
                   renderInput={(params) => (
                     <TextField
                       {...params}
@@ -645,7 +648,12 @@ export default function CheckoutView() {
                       onChange={(e) => setDistrictSearchText(e.target.value)}
                       placeholder="Select wilayat"
                       required={input?.is_required}
-                      sx={{ maxHeight: '50px' }}
+                      sx={{
+                        maxHeight: '50px',
+                        '& input': {
+                          fontSize: isMobile ? '16px' : '14px',
+                        },
+                      }}
                       error={!!error}
                       helperText={error ? error.message?.toLowerCase() : null}
                       InputLabelProps={{ shrink: true }}
@@ -677,6 +685,9 @@ export default function CheckoutView() {
                   isOptionEqualToValue={(option, isEqualValue) =>
                     option?.value === isEqualValue?.value
                   }
+                  ListboxProps={{
+                    style: { maxHeight: 150 },
+                  }}
                   renderInput={(params) => (
                     <TextField
                       {...params}
@@ -685,7 +696,12 @@ export default function CheckoutView() {
                       onChange={(e) => setCountrySearchText(e.target.value)}
                       placeholder="Select country"
                       required={input?.is_required}
-                      sx={{ maxHeight: '50px' }}
+                      sx={{
+                        maxHeight: '50px',
+                        '& input': {
+                          fontSize: isMobile ? '16px' : '14px',
+                        },
+                      }}
                       error={!!error}
                       helperText={error ? error.message?.toLowerCase() : null}
                       InputLabelProps={{ shrink: true }}
@@ -724,6 +740,9 @@ export default function CheckoutView() {
                   isOptionEqualToValue={(option, isEqualValue) =>
                     option?.value === isEqualValue?.value
                   }
+                  ListboxProps={{
+                    style: { maxHeight: 150 },
+                  }}
                   renderInput={(params) => (
                     <TextField
                       {...params}
@@ -732,7 +751,12 @@ export default function CheckoutView() {
                       onChange={(e) => setStateSearchText(e.target.value)}
                       placeholder={getText('select_your_governate')}
                       required={input?.is_required}
-                      sx={{ maxHeight: '50px' }}
+                      sx={{
+                        maxHeight: '50px',
+                        '& input': {
+                          fontSize: isMobile ? '16px' : '14px',
+                        },
+                      }}
                       error={!!error}
                       helperText={error ? error.message?.toLowerCase() : null}
                       InputLabelProps={{ shrink: true }}
@@ -756,6 +780,11 @@ export default function CheckoutView() {
               label="Address"
               fullWidth
               shrink
+              sx={{
+                '& textarea': {
+                  fontSize: isMobile ? '16px' : '14px',
+                },
+              }}
             />
           </Box>
         );
@@ -1388,6 +1417,9 @@ export default function CheckoutView() {
                         isOptionEqualToValue={(option, isEqualValue) =>
                           option?.id === isEqualValue?.id
                         }
+                        ListboxProps={{
+                          style: { maxHeight: 150 },
+                        }}
                         renderInput={(params) => (
                           <TextField
                             size="small"
@@ -1396,6 +1428,11 @@ export default function CheckoutView() {
                             placeholder={getText('pickup_location')}
                             required
                             onChange={(e) => setPickupSearchText(e.target.value)}
+                            sx={{
+                              '& input': {
+                                fontSize: isMobile ? '16px' : '14px',
+                              },
+                            }}
                           />
                         )}
                       />

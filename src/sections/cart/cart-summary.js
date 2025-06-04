@@ -183,103 +183,11 @@ export default function CartSummary({ priceDetails }) {
       )}
 
       <Divider sx={{ borderStyle: 'dashed' }} />
-
-      {/* {total_coupon_discount ? (
-        <Stack direction="row" justifyContent="space-between">
-          <Typography
-            variant="body2"
-            sx={{
-              color: 'text.secondary',
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-            }}
-          >
-            {getText('coupon_discount')}&nbsp;
-           
-            <Chip
-              label={coupon_code}
-              variant="filled"
-              color="success"
-              size="small"
-              onDelete={handleDelete}
-              deleteIcon={
-                <Tooltip title="Remove coupon">
-                  <CancelIcon />
-                </Tooltip>
-              }
-            />
-          </Typography>
-          <Typography variant="subtitle2" sx={{ color: 'green' }}>
-            {total_coupon_discount ? (
-              <>
-                // - {translateCurrencyText} {currencyConvertedTotalCouponDiscount}
-              </>
-            ) : (
-              '-'
-            )}
-          </Typography>
-        </Stack>
-      ) : (
-        ''
-      )} */}
     </>
   );
 
-  // const renderCouponForm = (
-  //   <>
-  //     {token && (
-  //       <>
-  //         <TextField
-  //           sx={{ mt: 0.5 }}
-  //           fullWidth
-  //           placeholder={getText('discount_codes_/_gifts')}
-  //           value={discountCode}
-  //           onChange={(e) => setDiscountCode(e.target.value)}
-  //           InputProps={{
-  //             endAdornment: (
-  //               <InputAdornment position="end">
-  //                 <Button
-  //                   color="primary"
-  //                   onClick={onApplyDiscount}
-  //                   sx={{ mr: -0.5 }}
-  //                   disabled={!discountCode}
-  //                 >
-  //                   {couponLoading ? <CircularProgress size={24} /> : getText('apply')}
-  //                 </Button>
-  //               </InputAdornment>
-  //             ),
-  //           }}
-  //         />
-  //         {!resetCouponData?.uid && isValidCoupon?.uid && (
-  //           <Typography
-  //             variant="caption"
-  //             color="primary"
-  //             sx={{ display: 'flex', alignItems: 'center' }}
-  //           >
-  //             <CheckCircleOutlineIcon sx={{ fontSize: 16, mr: 0.5 }} />
-  //             {getText('coupon_applied')}
-  //           </Typography>
-  //         )}
-  //         {!resetCouponData?.uid && isValidCoupon === 'Invalid Coupon!' ? (
-  //           <Typography
-  //             variant="caption"
-  //             color="error"
-  //             sx={{ display: 'flex', alignItems: 'center' }}
-  //           >
-  //             <ErrorOutlineIcon sx={{ fontSize: 16, mr: 0.5 }} />
-  //             {getText('invalid_coupon')}
-  //           </Typography>
-  //         ) : (
-  //           ''
-  //         )}
-  //       </>
-  //     )}
-  //   </>
-  // );
   const isPreorderProduct = cartItems?.[0]?.is_preorder_product;
-  // console.log('cartItems>>>>>',cartItems?.[0]?.is_preorder_product)
-  // console.log('isPreorderProduct',isPreorderProduct)
+
   const renderSummeryWeb = (
     <Card sx={{ mb: 3 }}>
       <CardHeader

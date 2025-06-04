@@ -238,9 +238,7 @@ export default function CartProductList({ cartItem }) {
             >
               {translateCurrencyText}
             </Typography>
-
             {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
-
             {offerPrice && offerPrice < product?.price && (
               <Box
                 component="span"
@@ -385,7 +383,7 @@ export default function CartProductList({ cartItem }) {
                 justifyContent: 'flex-start',
                 flexWrap: 'wrap',
                 gap: 0.8,
-                fontSize: '16px',
+                fontSize: isMobile ? '16px' : '14px',
               }}
             >
               <Typography variant="body1" sx={{ fontWeight: 400 }}>

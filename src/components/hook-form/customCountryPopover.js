@@ -8,6 +8,8 @@ import TextField from '@mui/material/TextField';
 import ListItemText from '@mui/material/ListItemText';
 import InputAdornment from '@mui/material/InputAdornment';
 
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
+
 import { countries } from 'src/assets/data/countries';
 
 import Iconify from 'src/components/iconify';
@@ -20,6 +22,7 @@ import SearchNotFound from '../search-not-found/search-not-found';
 
 export function CustomCountryListPopover({ countryCode, onClickCountry }) {
   const [searchCountry, setSearchCountry] = useState('');
+  const { isMobile } = useScreenWidth();
 
   const handleSearchCountry = useCallback((event) => {
     setSearchCountry(event.target.value);
@@ -85,6 +88,11 @@ export function CustomCountryListPopover({ countryCode, onClickCountry }) {
                 <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
               </InputAdornment>
             ),
+          }}
+          sx={{
+            '& input': {
+              fontSize: isMobile ? '16px' : '14px',
+            },
           }}
         />
       </Box>

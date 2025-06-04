@@ -497,6 +497,9 @@ export default function AddressForm({
                   isOptionEqualToValue={(option, isEqualValue) =>
                     option?.value === isEqualValue?.value
                   }
+                  ListboxProps={{
+                    style: { maxHeight: 150 },
+                  }}
                   renderInput={(params) => (
                     <TextField
                       {...params}
@@ -505,10 +508,14 @@ export default function AddressForm({
                       onChange={(e) => setDistrictSearchText(e.target.value)}
                       placeholder="Select wilayat"
                       required={input?.is_required}
-                      sx={{ maxHeight: '50px' }}
                       error={!!error}
                       helperText={error ? error.message : null}
                       InputLabelProps={{ shrink: true }}
+                      sx={{
+                        '& input': {
+                          fontSize: isMobile ? '16px' : '14px',
+                        },
+                      }}
                     />
                   )}
                   getOptionDisabled={(option) => option.value === 'loading'}
@@ -537,6 +544,9 @@ export default function AddressForm({
                   isOptionEqualToValue={(option, isEqualValue) =>
                     option?.value === isEqualValue?.value
                   }
+                  ListboxProps={{
+                    style: { maxHeight: 150 },
+                  }}
                   renderInput={(params) => (
                     <TextField
                       {...params}
@@ -545,7 +555,13 @@ export default function AddressForm({
                       onChange={(e) => setCountrySearchText(e.target.value)}
                       placeholder="Select country"
                       required={input?.is_required}
-                      sx={{ maxHeight: '50px' }}
+                      sx={{
+                        maxHeight: '50px',
+                        fontSize: '12px',
+                        '& input': {
+                          fontSize: isMobile ? '16px' : '14px',
+                        },
+                      }}
                       error={!!error}
                       helperText={error ? error.message : null}
                       InputLabelProps={{ shrink: true }}
@@ -580,6 +596,9 @@ export default function AddressForm({
                     };
                     dispatch(handleOrderLocalData(credentials));
                   }}
+                  ListboxProps={{
+                    style: { maxHeight: 150 },
+                  }}
                   isOptionEqualToValue={(option, isEqualValue) =>
                     option?.value === isEqualValue?.value
                   }
@@ -591,7 +610,12 @@ export default function AddressForm({
                       onChange={(e) => setStateSearchText(e.target.value)}
                       placeholder={getText('select_your_governate')}
                       required={input?.is_required}
-                      sx={{ maxHeight: '50px' }}
+                      sx={{
+                        maxHeight: '50px',
+                        '& input': {
+                          fontSize: isMobile ? '16px' : '14px',
+                        },
+                      }}
                       error={!!error}
                       helperText={error ? error.message : null}
                       InputLabelProps={{ shrink: true }}

@@ -118,6 +118,11 @@ export default function MyAccountProfileDialog({ open, setOpen, isUpdate }) {
             type="email"
             placeholder="Email"
             size="medium"
+            sx={{
+              '& input': {
+                fontSize: isMobile ? '16px' : '14px',
+              },
+            }}
           />
         </Grid>
         <Grid xs={12} md={12} item>
