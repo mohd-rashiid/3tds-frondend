@@ -357,7 +357,12 @@ export default function CheckoutSummary({ notShowShipping }) {
       {token && (
         <>
           <TextField
-            sx={{ mt: 0.5 }}
+            sx={{
+              mt: 0.5,
+              '& input': {
+                fontSize: isMobile ? '16px' : '14px',
+              },
+            }}
             fullWidth
             placeholder={getText('discount_codes_/_gifts')}
             value={discountCode}

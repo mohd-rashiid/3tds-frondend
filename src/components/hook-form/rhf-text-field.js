@@ -3,6 +3,8 @@ import { Controller, useFormContext } from 'react-hook-form';
 
 import { styled } from '@mui/system';
 import TextField from '@mui/material/TextField';
+
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
 // ----------------------------------------------------------------------
 
 const RedAsteriskTextField = styled(TextField)({
@@ -23,6 +25,7 @@ export default function RHFTextField({
   ...other
 }) {
   const { control } = useFormContext();
+  const { isMobile } = useScreenWidth();
 
   return (
     <Controller
@@ -50,6 +53,11 @@ export default function RHFTextField({
           }}
           multiline={multiline}
           rows={rows}
+          sx={{
+            '& input': {
+              fontSize: isMobile ? '16px' : '14px',
+            },
+          }}
           {...other}
         />
       )}

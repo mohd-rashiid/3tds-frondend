@@ -11,6 +11,8 @@ import ListItemText from '@mui/material/ListItemText';
 import InputAdornment from '@mui/material/InputAdornment';
 import { Card, Typography, CardContent, ClickAwayListener } from '@mui/material';
 
+import { useScreenWidth } from 'src/hooks/useScreenWidth';
+
 import { countries } from 'src/assets/data/countries';
 
 import Iconify from '../iconify';
@@ -21,6 +23,8 @@ import SearchNotFound from '../search-not-found/search-not-found';
 export function CountryListPopover({ countryCode, onClickCountry }) {
   const popover = usePopover();
   const [searchCountry, setSearchCountry] = useState('');
+  const { isMobile } = useScreenWidth();
+
 
   const selectedCountry = getCountry(countryCode);
 
@@ -111,6 +115,11 @@ export function CountryListPopover({ countryCode, onClickCountry }) {
                       <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
                     </InputAdornment>
                   ),
+                }}
+                sx={{
+                  '& input': {
+                    fontSize: isMobile ? '16px' : "14px",
+                  },
                 }}
               />
             </CardContent>
