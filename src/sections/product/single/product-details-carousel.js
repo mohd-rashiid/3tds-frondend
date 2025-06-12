@@ -1,9 +1,11 @@
 import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
-import ReactPlayer from 'react-player';
 import { useSnackbar } from 'notistack';
 import { useRef, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+// import YouTube from 'react-youtube';
+
+import ReactPlayer from 'react-player';
 
 import Box from '@mui/material/Box';
 import { Stack } from '@mui/system';
@@ -281,6 +283,7 @@ export default function ProductDetailsCarousel({ product, productLabelOne, produ
                 }}
                 className="product-detail-vimeo-view-box"
               >
+                {/* <YouTube videoId={slide?.src?.url} iframeClassName="youtube_video_frame" /> */}
                 <ReactPlayer
                   url={`https://www.youtube.com/watch?v=${slide?.src?.url}`}
                   playing

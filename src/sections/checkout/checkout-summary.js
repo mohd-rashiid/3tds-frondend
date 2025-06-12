@@ -92,7 +92,7 @@ export default function CheckoutSummary({ notShowShipping }) {
 
   const {
     total_offer_discount,
-    items_price,
+    total_products_amount,
     total_coupon_discount,
     gross_total_amount,
     coupon_code,
@@ -141,7 +141,7 @@ export default function CheckoutSummary({ notShowShipping }) {
   //   total_shipping_price || total_shipping_discount
   // );
   // const currencyConvertedTotalShippingDiscount = useCurrencyConversion(total_shipping_discount);
-  const currencyConvertedTotalPriceWithoutOffer = useCurrencyConversion(items_price);
+  const currencyConvertedTotalPriceWithoutOffer = useCurrencyConversion(total_products_amount);
   const currencyConvertedTotalOfferDiscount = useCurrencyConversion(total_offer_discount);
   const currencyConvertedTotalCouponDiscount = useCurrencyConversion(total_coupon_discount);
   const currencyConvertedCodCharge = useCurrencyConversion(cod_charge);

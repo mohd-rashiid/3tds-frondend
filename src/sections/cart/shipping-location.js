@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useState, useEffect } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Stack } from '@mui/system';
@@ -23,7 +23,7 @@ import { getOrderState, getSettingsState } from 'src/server/selectors/selector';
 
 // ----------------------------------------------------------------------
 
-export default function ShippingLocation({ weighCategory, orderType }) {
+export default function ShippingLocation({ weighCategory }) {
   const dispatch = useDispatch();
   const getText = useLocalizedText();
   const { currency } = useCurrency();
@@ -31,9 +31,11 @@ export default function ShippingLocation({ weighCategory, orderType }) {
   const { localState } = useSelector(getOrderState);
   const { states, basicSettings } = useSelector(getSettingsState);
   const { isMobile } = useScreenWidth();
-  console.log(states);
   const [stateSearchText, setStateSearchText] = useState('');
   const [selectedState, setSelectedState] = useState('');
+
+  const getTextRef = useRef(getText);
+  getTextRef.current = getText;
 
   useEffect(() => {
     const credentials = {
@@ -45,22 +47,21 @@ export default function ShippingLocation({ weighCategory, orderType }) {
       },
       page: 1,
       search: stateSearchText,
-      // limit: states?.total || 20,
       limit: 20,
     };
 
     dispatch(fetchStates(credentials));
-  }, [dispatch, stateSearchText, states?.total]);
+  }, [dispatch, stateSearchText]);
 
-  const stateOptions = states?.states?.map((item) => {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    const label = useTranslatedText(item?.title);
-    return {
-      ...item,
-      label,
-      value: item?.uid,
-    };
-  });
+  const translate = useTranslatedText;
+
+  // const label = useTranslatedText(item?.title);
+
+  const stateOptions = states?.states?.map((item) => ({
+    ...item,
+    label: translate(item?.title),
+    value: item?.uid,
+  }));
 
   const default_country = stateOptions?.filter(
     (item) => item?.uid === basicSettings?.setup?.default_state?.uid
@@ -169,7 +170,7 @@ export default function ShippingLocation({ weighCategory, orderType }) {
       const updateMessage = (timeDiff, remainingDays, isSameDay) => {
         const hoursLeft = Math.floor(timeDiff / (1000 * 60 * 60)) % 24;
         const minutesLeft = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
-        const secondsLeft = Math.floor((timeDiff % (1000 * 60)) / 1000);
+        // const secondsLeft = Math.floor((timeDiff % (1000 * 60)) / 1000);
 
         if (remainingDays > 1) {
           return (
@@ -180,7 +181,7 @@ export default function ShippingLocation({ weighCategory, orderType }) {
               </Typography>
               <>{getText('order_within')}</>
               <Typography variant="body2" color={colors.themePrimary} sx={{ fontWeight: 700 }}>
-                {hoursLeft}h {minutesLeft}m {secondsLeft}s
+                {hoursLeft}h {minutesLeft}m{/* {secondsLeft}s */}
               </Typography>
             </Box>
           );
@@ -190,7 +191,7 @@ export default function ShippingLocation({ weighCategory, orderType }) {
           return (
             <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 0.3 }}>
               <Typography variant="body2" color={colors.themePrimary} sx={{ fontWeight: 700 }}>
-                {hoursLeft}h {minutesLeft}m {secondsLeft}s
+                {hoursLeft}h {minutesLeft}m{/* {secondsLeft}s */}
               </Typography>
             </Box>
           );
@@ -204,7 +205,7 @@ export default function ShippingLocation({ weighCategory, orderType }) {
             </Typography>
             <>{getText('order_within')}</>
             <Typography variant="body2" color={colors.themePrimary} sx={{ fontWeight: 700 }}>
-              {hoursLeft}h {minutesLeft}m {secondsLeft}s
+              {hoursLeft}h {minutesLeft}m{/* {secondsLeft}s */}
             </Typography>
           </Box>
         );
@@ -234,7 +235,7 @@ export default function ShippingLocation({ weighCategory, orderType }) {
           setDeliveryMessage(updateMessage(timeDiffTomorrow, remainingDays));
         }
       } else {
-        // After 12 PM, calculate delivery countdown for future days
+        //   // After 12 PM, calculate delivery countdown for future days
         const futureDeliveryTime = new Date(currentDate);
         futureDeliveryTime.setDate(futureDeliveryTime.getDate() + productDeliveryDay);
         futureDeliveryTime.setHours(deliveryStartHour, 0, 0, 0);
@@ -242,16 +243,19 @@ export default function ShippingLocation({ weighCategory, orderType }) {
         const timeDiff = futureDeliveryTime - currentDate;
         const remainingDays = Math.ceil(timeDiff / oneDayInMs);
 
-        setDeliveryMessage(updateMessage(timeDiff, remainingDays));
+        const finalMsg = updateMessage(timeDiff, remainingDays);
+
+        setDeliveryMessage(finalMsg);
       }
     };
 
     getDeliveryMessage();
 
-    const timer = setInterval(getDeliveryMessage, 1000);
+    const timer = setInterval(getDeliveryMessage, 60000);
 
     return () => clearInterval(timer);
-  }, [getText, productDeliveryDay]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [productDeliveryDay]);
 
   const currencyConvertedShippingCharge = useCurrencyConversion(shippingCharge());
 
@@ -309,5 +313,4 @@ export default function ShippingLocation({ weighCategory, orderType }) {
 
 ShippingLocation.propTypes = {
   weighCategory: PropTypes.any,
-  orderType: PropTypes.any,
 };

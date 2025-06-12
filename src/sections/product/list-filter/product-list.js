@@ -1,5 +1,7 @@
 import { m } from 'framer-motion';
+import { useEffect } from 'react';
 import PropTypes from 'prop-types';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
 import { Grid } from '@mui/material';
@@ -59,14 +61,32 @@ export default function ProductList({ isLarge, products, pagination, loading, ..
     </Grid>
   );
 
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // Sync page from URL on mount
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const pageFromUrl = parseInt(params.get('p'), 10);
+    if (pageFromUrl && pageFromUrl !== currentPage) {
+      setCurrentPage(pageFromUrl);
+    }
+    // eslint-disable-next-line
+  }, [location.search]);
+
+  const handlePageChange = (e, newPage) => {
+    setCurrentPage(newPage);
+    const params = new URLSearchParams(location.search);
+    params.set('p', newPage);
+    navigate({ search: params.toString() }, { replace: true });
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+  };
+
   const renderPagination = (
     <>
       {totalProducts > showLimit && (
         <Pagination
-          onChange={(e, newPage) => {
-            setCurrentPage(newPage);
-            window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
-          }}
+          onChange={handlePageChange}
           count={totalPages || 8}
           page={currentPage}
           sx={{
