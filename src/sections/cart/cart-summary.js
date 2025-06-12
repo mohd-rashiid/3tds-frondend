@@ -37,7 +37,7 @@ export default function CartSummary({ priceDetails }) {
 
   const {
     total_price,
-    items_price,
+    total_products_amount,
     // total_coupon_discount,
     // coupon_code,
     cod_charge,
@@ -101,7 +101,7 @@ export default function CartSummary({ priceDetails }) {
   const currencyConvertedTotalPriceWithoutOffer = useCurrencyConversion(totalPriceWithoutOffer);
   const currencyConvertedTotalOfferDiscount = useCurrencyConversion(totalOfferDiscount);
   const currencyConvertedTotalOfferDiscountLocal = useCurrencyConversion(totalOfferDiscountLocal);
-  const currencyConvertedItemsPrice = useCurrencyConversion(items_price);
+  const currencyConvertedItemsPrice = useCurrencyConversion(total_products_amount);
   // const currencyConvertedTotalCouponDiscount = useCurrencyConversion(total_coupon_discount);
   const currencyConvertedTotalShippingPrice = useCurrencyConversion(total_shipping_price);
   const currencyConvertedTotalPrice = useCurrencyConversion(total_price);

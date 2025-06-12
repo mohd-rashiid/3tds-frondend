@@ -54,19 +54,21 @@ const useHandleCart = ({ product }) => {
     };
   };
 
+  // changed items_price to total_products_amount
+
   const { offerPrice } = useProductOfferPriceCalculator(product);
 
   const handleAddItemToLocalCart = (quantity, action) => {
     const updatedCart = {
       ...cart,
       cart_items: cart?.cart_items?.length > 0 ? [...cart.cart_items] : [],
-      items_price: cart?.items_price ?? 0,
+      total_products_amount: cart?.total_products_amount ?? 0,
       total_discount: cart?.total_discount ?? 0,
       total_price: cart?.total_price ?? 0,
     };
 
     const productPrice = offerPrice || product?.price || 0;
-    updatedCart.items_price = 0;
+    updatedCart.total_products_amount = 0;
     updatedCart.total_discount = 0;
     updatedCart.total_price = 0;
 
@@ -97,7 +99,7 @@ const useHandleCart = ({ product }) => {
       });
     }
 
-    updatedCart.items_price = 0;
+    updatedCart.total_products_amount = 0;
     updatedCart.total_discount = 0;
 
     updatedCart.cart_items.forEach((item) => {
@@ -107,13 +109,13 @@ const useHandleCart = ({ product }) => {
       const itemPrice = itemOfferPrice || item.product?.price || 0;
       const originalPrice = item.product?.price || 0;
 
-      updatedCart.items_price += itemPrice * item.quantity;
+      updatedCart.total_products_amount += itemPrice * item.quantity;
       if (itemOfferPrice) {
         updatedCart.total_discount += (originalPrice - itemPrice) * item.quantity;
       }
     });
 
-    updatedCart.total_price = updatedCart.items_price;
+    updatedCart.total_price = updatedCart.total_products_amount;
 
     const credentials = {
       state: {
@@ -212,7 +214,7 @@ const useHandleCart = ({ product }) => {
         ];
       }
 
-      updatedCart.items_price = 0;
+      updatedCart.total_products_amount = 0;
       updatedCart.total_discount = 0;
 
       updatedCart.cart_items.forEach((item) => {
@@ -222,13 +224,14 @@ const useHandleCart = ({ product }) => {
         const itemPrice = itemOfferPrice || item.product?.price || 0;
         const originalPrice = item.product?.price || 0;
 
-        updatedCart.items_price += itemPrice * item.quantity;
+        updatedCart.total_products_amount += itemPrice * item.quantity;
         if (item.product?.offer_price) {
           updatedCart.total_discount += (originalPrice - itemPrice) * item.quantity;
         }
       });
 
-      updatedCart.total_price = (updatedCart.items_price || 0) - (updatedCart.total_discount || 0);
+      updatedCart.total_price =
+        (updatedCart.total_products_amount || 0) - (updatedCart.total_discount || 0);
 
       const credentials = {
         state: {
@@ -296,16 +299,16 @@ const useHandleCart = ({ product }) => {
 
 export default useHandleCart;
 
-// updatedCart.items_price = 0;
+// updatedCart.total_products_amount = 0;
 // updatedCart.cart_items.forEach((item) => {
 //   // eslint-disable-next-line react-hooks/rules-of-hooks
 //   const itemPrice = useProductOfferPriceCalculator(item).offerPrice || item.product?.price || 0;
-//   updatedCart.items_price += itemPrice * item.quantity;
+//   updatedCart.total_products_amount += itemPrice * item.quantity;
 // });
-// updatedCart.total_price = (updatedCart?.items_price ?? 0) - (updatedCart.total_discount ?? 0);
+// updatedCart.total_price = (updatedCart?.total_products_amount ?? 0) - (updatedCart.total_discount ?? 0);
 
-// updatedCart.items_price = 0;
+// updatedCart.total_products_amount = 0;
 // updatedCart.cart_items.forEach((item) => {
 //   const itemPrice = item.product?.offer_price || item.product?.price || 0;
-//   updatedCart.items_price += itemPrice * item.quantity;
+//   updatedCart.total_products_amount += itemPrice * item.quantity;
 // });

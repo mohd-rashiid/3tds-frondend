@@ -101,7 +101,7 @@ export const getLocalCart = createAsyncThunk('cart/local/get', async (_, { rejec
       ? JSON.parse(response)
       : {
           cart_items: [],
-          items_price: 0,
+          total_products_amount: 0,
           shipping_price: 0,
           total_discount: 0,
           total_price: 0,

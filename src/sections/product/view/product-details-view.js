@@ -179,21 +179,6 @@ export default function ProductShopDetailsView({ id: productName }) {
     }
   };
 
-  useEffect(() => {
-    let timeoutId;
-
-    if (buyLoading) {
-      timeoutId = setTimeout(() => {
-        setBuyLoading(false);
-      }, 5000);
-    }
-
-    return () => {
-      clearTimeout(timeoutId);
-    };
-  }, [buyLoading]);
-  // cart functions end
-
   // product variant start
   useEffect(() => {
     if (mainProductId) {
@@ -924,7 +909,7 @@ export default function ProductShopDetailsView({ id: productName }) {
     if (!product?.uid) {
       timeoutId = setTimeout(() => {
         setShowProduct404(true);
-      }, 5000);
+      }, 2000);
     } else {
       setShowProduct404(false);
     }
@@ -933,6 +918,22 @@ export default function ProductShopDetailsView({ id: productName }) {
       clearTimeout(timeoutId);
     };
   }, [product?.uid]);
+
+  useEffect(() => {
+    let timeoutId;
+
+    if (buyLoading) {
+      timeoutId = setTimeout(() => {
+        setBuyLoading(false);
+      }, 2000);
+    }
+
+    return () => {
+      clearTimeout(timeoutId);
+    };
+  }, [buyLoading]);
+  // cart functions end
+
   return (
     <>
       {openProfilePopup && (
