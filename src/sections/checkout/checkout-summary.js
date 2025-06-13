@@ -101,9 +101,9 @@ export default function CheckoutSummary({ notShowShipping }) {
     // tax_summary,
     // tax_value,
     // total_discount,
+    // total_offer_discount,
     cod_charge,
     redeemed_loyalty_points,
-    // total_offer_discount,
     total_shipping_price,
     total_shipping_discount,
   } = cart;
@@ -254,7 +254,7 @@ export default function CheckoutSummary({ notShowShipping }) {
         </Stack>
       )}
 
-      {currencyConvertedTotalShippingPrice > 0 && (
+      {currencyConvertedTotalShippingPrice > 0 ? (
         <Stack direction="row" justifyContent="space-between">
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {getText('shipping_fee')}
@@ -263,7 +263,22 @@ export default function CheckoutSummary({ notShowShipping }) {
             {translateCurrencyText} {currencyConvertedTotalShippingPrice}
           </Typography>
         </Stack>
+      ) : (
+        <>
+          {' '}
+          {currencyConvertedTotalShippingDiscount > 0 && (
+            <Stack direction="row" justifyContent="space-between">
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                {getText('shipping_fee')}
+              </Typography>
+              <Typography variant="subtitle2">
+                {translateCurrencyText} {currencyConvertedTotalShippingDiscount}
+              </Typography>
+            </Stack>
+          )}
+        </>
       )}
+
       {currencyConvertedTotalShippingDiscount > 0 && (
         <Stack direction="row" justifyContent="space-between">
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
