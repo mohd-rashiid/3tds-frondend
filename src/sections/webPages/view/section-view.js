@@ -4,10 +4,11 @@ import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 // import InfiniteScroll from 'react-infinite-scroll-component';
 
-import { Box, Stack } from '@mui/material';
 import Container from '@mui/material/Container';
+import { Box, Stack, Typography } from '@mui/material';
 
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
+import useTranslatedText from 'src/hooks/useTranslatedText';
 
 import { getWebPageState } from 'src/server/selectors/selector';
 import { fetchAllPageSingleView, fetchAllSectionForPage } from 'src/server/slice/webPagesSlice';
@@ -25,16 +26,20 @@ import VideoSection from '../sections/videoSection';
 import { BrandItemSkeleton } from '../webPages-skeleton';
 import ProductVariant from '../sections/product-variant';
 
-export default function SectionView({ page }) {
+export default function SectionView({ page, isProductView }) {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
   const params = useParams();
   const { screenWidth } = useScreenWidth();
-  // console.log(page)
+  // console.log(isProductView);
+
   const { singlePage, loading, sections } = useSelector(getWebPageState);
   const [allSections, setAllSections] = useState([]);
   // const [pages, setPages] = useState(1);
   // const total = sections?.total;
+  console.log(page);
+  // console.log(singlePage);
+
   const limit = 20;
   // const allPages = Math.ceil(total / limit);
   const pageName = page?.title?.english.replace(/ /g, '-');
@@ -62,8 +67,11 @@ export default function SectionView({ page }) {
           },
         },
       };
-      dispatch(fetchAllSectionForPage(credentials));
+      if (!isProductView && singlePage?.uid) {
+        dispatch(fetchAllSectionForPage(credentials));
+      }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dispatch, params.id, singlePage?.uid]);
 
   // const HandleFetchNextPage = () => {
@@ -117,20 +125,24 @@ export default function SectionView({ page }) {
     if (screenWidth < 1200) return 10;
     return 0;
   };
+  const translatedProductName = useTranslatedText(singlePage?.title ? singlePage?.title : '');
 
+  // console.log(paginatedSection);
   return (
-    <Box mt={getMarginTop()}>
-      <Container
-        className="padding-zero"
-        maxWidth={settings.themeStretch ? false : 'xl'}
-        sx={{
-          mb: 15,
-          minHeight: '500px',
-        }}
-      >
-        {loading && renderSkeleton}
-        <Stack>
-          {/* <InfiniteScroll
+    <>
+      {paginatedSection?.length > 0 ? (
+        <Box mt={getMarginTop()}>
+          <Container
+            className="padding-zero"
+            maxWidth={settings.themeStretch ? false : 'xl'}
+            sx={{
+              mb: 15,
+              minHeight: '500px',
+            }}
+          >
+            {loading && renderSkeleton}
+            <Stack>
+              {/* <InfiniteScroll
             scrollThreshold={0}
             dataLength={allSections?.length || 0}
             next={HandleFetchNextPage}
@@ -150,16 +162,28 @@ export default function SectionView({ page }) {
               ))}
             </Stack>
           </InfiniteScroll> */}
-          {allSections?.map((section, idx) => (
-            <Box>{handleSections(section)}</Box>
-          ))}
+              {allSections?.map((section, idx) => (
+                <Box>{handleSections(section)}</Box>
+              ))}
+            </Stack>
+          </Container>
+        </Box>
+      ) : (
+        <Stack height="100vh" alignItems="center" justifyContent="center">
+          <Typography variant="h4" textAlign="center" px={4}>
+            {translatedProductName}
+          </Typography>
+          <Typography variant="body2" color="grey">
+            No Sections added yet
+          </Typography>
         </Stack>
-      </Container>
-    </Box>
+      )}
+    </>
   );
 }
 SectionView.displayName = 'BrandDetailsView';
 
 SectionView.propTypes = {
   page: PropTypes.string,
+  isProductView: PropTypes.string,
 };

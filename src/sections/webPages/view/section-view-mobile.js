@@ -4,8 +4,10 @@ import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 // import InfiniteScroll from 'react-infinite-scroll-component';
 
-import { Box, Stack } from '@mui/material';
 import Container from '@mui/material/Container';
+import { Box, Stack, Typography } from '@mui/material';
+
+import useTranslatedText from 'src/hooks/useTranslatedText';
 
 import { getWebPageState } from 'src/server/selectors/selector';
 import { fetchAllPageSingleView, fetchAllSectionForPage } from 'src/server/slice/webPagesSlice';
@@ -23,7 +25,7 @@ import VideoSection from '../sections/videoSection';
 import { BrandItemSkeleton } from '../webPages-skeleton';
 import ProductVariant from '../sections/product-variant';
 
-export default function SectionViewMobile({ page }) {
+export default function SectionViewMobile({ page, isProductView }) {
   const settings = useSettingsContext();
   const dispatch = useDispatch();
   const params = useParams();
@@ -58,9 +60,10 @@ export default function SectionViewMobile({ page }) {
         },
       },
     };
-
-    dispatch(fetchAllSectionForPage(credentials));
-  }, [dispatch, params.id, singlePage?.uid]);
+    if (!isProductView && singlePage?.uid) {
+      dispatch(fetchAllSectionForPage(credentials));
+    }
+  }, [dispatch, isProductView, params.id, singlePage?.uid]);
 
   // const HandleFetchNextPage = () => {
   //   if (pages < allPages) {
@@ -108,20 +111,23 @@ export default function SectionViewMobile({ page }) {
         return '';
     }
   };
+  const translatedProductName = useTranslatedText(singlePage?.title ? singlePage?.title : '');
 
   return (
-    <Box>
-      <Container
-        className="padding-zero"
-        maxWidth={settings.themeStretch ? false : 'xl'}
-        sx={{
-          mb: 15,
-          minHeight: '500px',
-        }}
-      >
-        {loading && renderSkeleton}
-        <Stack>
-          {/* <InfiniteScroll
+    <>
+      {paginatedSection?.length > 0 ? (
+        <Box>
+          <Container
+            className="padding-zero"
+            maxWidth={settings.themeStretch ? false : 'xl'}
+            sx={{
+              mb: 15,
+              minHeight: '500px',
+            }}
+          >
+            {loading && renderSkeleton}
+            <Stack>
+              {/* <InfiniteScroll
             scrollThreshold={0}
             dataLength={allSections?.length || 0}
             next={HandleFetchNextPage}
@@ -141,16 +147,26 @@ export default function SectionViewMobile({ page }) {
               ))}
             </Stack>
           </InfiniteScroll> */}
-          {allSections?.map((section, idx) => (
-            <Box key={idx}>{handleSections(section)}</Box>
-          ))}
+              {allSections?.map((section, idx) => (
+                <Box key={idx}>{handleSections(section)}</Box>
+              ))}
+            </Stack>
+          </Container>
+        </Box>
+      ) : (
+        <Stack height="50vh" alignItems="center" justifyContent="center">
+          <Typography variant="h4" textAlign='center' px={3}>{translatedProductName}</Typography>
+          <Typography variant="body2" color="grey">
+            No Sections added yet
+          </Typography>
         </Stack>
-      </Container>
-    </Box>
+      )}{' '}
+    </>
   );
 }
 SectionViewMobile.displayName = 'BrandDetailsView';
 
 SectionViewMobile.propTypes = {
   page: PropTypes.string,
+  isProductView: PropTypes.any,
 };

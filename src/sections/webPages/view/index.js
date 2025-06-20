@@ -11,15 +11,15 @@ import { SplashScreen } from 'src/components/loading-screen';
 const SectionViewMobile = React.lazy(() => import('./section-view-mobile'));
 const SectionView = React.lazy(() => import('./section-view'));
 
-function Section({ page }) {
+function Section({ page ,isProductView}) {
   const { screenWidth } = useScreenWidth();
   return screenWidth < 700 ? (
     <React.Suspense fallback={<SplashScreen />}>
-      <SectionViewMobile page={page} />
+      <SectionViewMobile page={page} isProductView={isProductView} />
     </React.Suspense>
   ) : (
     <React.Suspense fallback={<SplashScreen />}>
-      <SectionView page={page} />
+      <SectionView page={page}  isProductView={isProductView}/>
     </React.Suspense>
   );
 }
@@ -27,4 +27,5 @@ function Section({ page }) {
 export default Section;
 Section.propTypes = {
   page: PropTypes.string,
+  isProductView: PropTypes.any,
 };

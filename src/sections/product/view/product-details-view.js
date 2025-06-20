@@ -62,13 +62,13 @@ import OspLink from 'src/components/link/osp-link';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
-import Section from 'src/sections/webPages/view';
 import TopSlider from 'src/sections/home/top-slider';
 import useHandleCart from 'src/sections/cart/hooks/useHandleCart';
 import ShippingLocation from 'src/sections/cart/shipping-location';
 
 import SocialShare from './social-share';
 import EnquiryDialog from './enquiryPopup';
+import ProductPageView from './product-page-view';
 import ProductVariantItem from './product-variant-item';
 import EnquirySuccessModal from './enquiry-success-modal';
 import ProductGroupWrapper from './product-group-wrapper';
@@ -554,7 +554,8 @@ export default function ProductShopDetailsView({ id: productName }) {
                         sx={{
                           padding: '8px 12px',
                           with: 'fit-content',
-                          height: isMobile ? '30px' : '32px',
+                          height:'100%',
+                          // height: isMobile ? '30px' : '32px',
                           backgroundColor: '#DDEAFF',
                           color: colors.themePrimary,
                         }}
@@ -564,7 +565,15 @@ export default function ProductShopDetailsView({ id: productName }) {
                           fontSize="small"
                           sx={{ mr: 0.6, height: '15px', width: '15px' }}
                         />
-                        <Typography variant="subtitle2" sx={{ fontSize: isMobile && '12px' }}>
+                        <Typography
+                          variant="subtitle2"
+                          sx={{
+                            fontSize: isMobile && '12px',
+                            wordBreak: 'break-word',
+                            whiteSpace: 'normal',
+                            overflowWrap: 'break-word',
+                          }}
+                        >
                           {productLabelThree}
                         </Typography>
                       </Label>
@@ -857,9 +866,7 @@ export default function ProductShopDetailsView({ id: productName }) {
         />
       )}
       {/* //pages */}
-      <Grid xs={12} md={12} lg={12} mt={0}>
-        {product?.page?.uid && <Section page={product?.page} />}
-      </Grid>
+      {product?.page?.uid && <ProductPageView product={product} />}
       {relatedProduct?.related_products?.length > 0 && (
         <Grid xs={12} md={12} lg={12} mt={0}>
           <Typography
