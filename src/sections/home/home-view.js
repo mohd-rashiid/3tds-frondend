@@ -105,6 +105,21 @@ export default function HomeView() {
     dispatch(fetchBanners(credentials));
   }, [dispatch]);
 
+  // available group combinations ✅
+  // 1. Product : HIGHLIGHT ✅
+  // 2. Product : CAROUSEL ✅
+  // 3. Product : IMAGE_GRID ❌
+  // 4. Product : ICON_CAROUSEL ❌
+  // 5. Product : BANNER ❌
+  // 6. Product : LIST_HORIZONTAL ✅
+  // 7. Product : OVERLAP_LIST ✅
+  // 8. Product : SPECIAL_SELL_CAROUSEL ✅
+
+  // 1. Category : ICON_CAROUSEL ✅
+
+  // 1. BANNERS : HIGHLIGHT ❌
+  // 2. BANNERS : CAROUSEL ❌
+
   const handleLayoutWithProduct = (group) => {
     switch (group.layout) {
       case 'IMAGE_GRID':
@@ -133,9 +148,9 @@ export default function HomeView() {
 
   const groupTypeHandler = (group) => {
     switch (group.type) {
-      case 'BANNERS':
       case 'PRODUCTS':
       case 'CATEGORIES':
+        // case 'BANNERS':
         // case 'BRANDS':
         return handleLayoutWithProduct(group);
       default:

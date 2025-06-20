@@ -1,14 +1,12 @@
 import Slider from 'react-slick';
 import PropTypes from 'prop-types';
+import { useRef, useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { useRef, useState, useEffect } from 'react';
 import { Autoplay, Navigation } from 'swiper/modules';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Box } from '@mui/system';
 import { Stack, Divider, Typography, IconButton } from '@mui/material';
-import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
-import KeyboardArrowLeftRoundedIcon from '@mui/icons-material/KeyboardArrowLeftRounded';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
@@ -33,11 +31,11 @@ export const ProductCarousal = ({ groupDetail }) => {
   const { isMobile } = useScreenWidth();
   const rtl = useLayoutStyle();
   const dispatch = useDispatch();
-  const swiperRef = useRef(null);
+  // const swiperRef = useRef(null);
   // const swiperRefMain = useRef(null);
   const { products } = useSelector(getProductState);
   const sliderRef = useRef();
-  const [currentSlidesPerView, setCurrentSlidesPerView] = useState(0);
+  // const [currentSlidesPerView, setCurrentSlidesPerView] = useState(0);
 
   const categories = groupDetail?.type === 'SINGLE_CATEGORY' && groupDetail?.categories[0]?.uid;
   const brands = groupDetail?.type === 'SINGLE_BRAND' && groupDetail?.brands[0]?.uid;
@@ -116,20 +114,20 @@ export const ProductCarousal = ({ groupDetail }) => {
   //   draggable: true,
   //   initialSlide: 1,
   // };
-  useEffect(() => {
-    const updateSlidesPerView = () => {
-      if (swiperRef.current) {
-        setCurrentSlidesPerView(swiperRef?.current?.params?.slidesPerView);
-      }
-    };
+  // useEffect(() => {
+  //   const updateSlidesPerView = () => {
+  //     if (swiperRef.current) {
+  //       setCurrentSlidesPerView(swiperRef?.current?.params?.slidesPerView);
+  //     }
+  //   };
 
-    updateSlidesPerView(); // Initial update
-    window.addEventListener('resize', updateSlidesPerView); // Update on resize
+  //   updateSlidesPerView(); // Initial update
+  //   window.addEventListener('resize', updateSlidesPerView); // Update on resize
 
-    return () => {
-      window.removeEventListener('resize', updateSlidesPerView);
-    };
-  }, []);
+  //   return () => {
+  //     window.removeEventListener('resize', updateSlidesPerView);
+  //   };
+  // }, []);
   return (
     <Stack>
       {translatedTitle && (
@@ -218,7 +216,7 @@ export const ProductCarousal = ({ groupDetail }) => {
             </OspLink>
           ))}
         </Slider>
-        {groupDetail?.images?.length > 1 && (
+        {/* {groupDetail?.images?.length > 1 && (
           <>
             <IconButton
               sx={{
@@ -254,7 +252,7 @@ export const ProductCarousal = ({ groupDetail }) => {
               )}
             </IconButton>
           </>
-        )}
+        )} */}
       </Box>
       <Box mt={2} sx={{ position: 'relative' }}>
         <Swiper
@@ -264,23 +262,23 @@ export const ProductCarousal = ({ groupDetail }) => {
             prevEl: '.custom_prev_i1',
             nextEl: '.custom_next_i1',
           }}
-          onSwiper={(swiper) => {
-            swiperRef.current = swiper;
-            setCurrentSlidesPerView(swiper.params.slidesPerView); // initial set
-          }}
-          onResize={() => {
-            if (swiperRef.current) {
-              setCurrentSlidesPerView(swiperRef.current.params.slidesPerView);
-            }
-          }}
+          // onSwiper={(swiper) => {
+          //   swiperRef.current = swiper;
+          //   setCurrentSlidesPerView(swiper.params.slidesPerView); // initial set
+          // }}
+          // onResize={() => {
+          //   if (swiperRef.current) {
+          //     setCurrentSlidesPerView(swiperRef.current.params.slidesPerView);
+          //   }
+          // }}
           spaceBetween={10}
           className="custom-class position-relative"
           breakpoints={{
             300: {
-              slidesPerView: 2,
+              slidesPerView: 2.3,
             },
             480: {
-              slidesPerView: 2,
+              slidesPerView: 2.3,
             },
             600: {
               slidesPerView: 3,
@@ -302,7 +300,7 @@ export const ProductCarousal = ({ groupDetail }) => {
             </SwiperSlide>
           ))}
         </Swiper>
-        {finalGroupWithActiveProducts?.length > currentSlidesPerView && (
+        {/* {finalGroupWithActiveProducts?.length > currentSlidesPerView && (
           <>
             <IconButton
               sx={{
@@ -338,7 +336,7 @@ export const ProductCarousal = ({ groupDetail }) => {
               )}
             </IconButton>
           </>
-        )}
+        )} */}
       </Box>
     </Stack>
   );
