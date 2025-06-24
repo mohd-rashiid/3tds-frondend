@@ -308,6 +308,8 @@ export default function ProductCardOne({
           sx={{
             padding: '0 14px 0px 10px',
             width: screenWidth > 400 ? 'fit-content' : '170px',
+            height: 'auto',
+            whiteSpace: 'break-spaces',
           }}
           className={screenWidth > 400 ? 'width-fit-content' : ''}
         >
@@ -315,7 +317,9 @@ export default function ProductCardOne({
             fontSize="small"
             sx={{ mr: 0.6, height: '15px', width: '15px' }}
           />
-          {productLabelThree}
+          <TextMaxLine line={2} variant="caption" sx={{ whitespace: 'nowrap' }}>
+            {productLabelThree}
+          </TextMaxLine>
         </Label>
       )}
       {!isSpecialProduct && (
