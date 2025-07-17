@@ -96,9 +96,9 @@ function SingleViewPDFDownload({ data, componentRef }) {
   );
   const currencyConvertedTotalProductAmount = useCurrencyConversion(data?.total_products_amount);
   const currencyConvertedTotalShippingPrice = useCurrencyConversion(data?.total_shipping_price);
-  const currencyConvertedShippingPriceTaxAmount = useCurrencyConversion(
-    data?.shipping_price_tax_amount
-  );
+  // const currencyConvertedShippingPriceTaxAmount = useCurrencyConversion(
+  //   data?.shipping_price_tax_amount
+  // );
   const currencyConvertedTotalProductTaxAmount = useCurrencyConversion(data?.gross_total_amount);
 
   return (
@@ -533,10 +533,9 @@ function SingleViewPDFDownload({ data, componentRef }) {
               DELIVERY CHARGE
               {/* {getText('delivery_charge_capital')} */}
             </Typography>
-            <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+            {/* <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
               DELIVERY CHARGE TAX
-              {/* {getText('delivery_charge_tax_capital')} */}
-            </Typography>
+            </Typography> */}
             <Typography
               variant="h4"
               sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}
@@ -597,7 +596,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
               )}
               {/* {data?.total_shipping_price ? `OMR ${data.total_shipping_price}` : '--'} */}
             </Typography>
-            <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
+            {/* <Typography variant="body2" sx={{ py: 0.5, color: 'rgba(0, 0, 0, 1)' }}>
               {data?.shipping_price_tax_amount ? (
                 <Box display="inline-flex" className={rtl && 'arabic-pdf-default-text'} gap={0.5}>
                   <span>{currency?.title?.english}</span>
@@ -606,8 +605,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
               ) : (
                 '--'
               )}
-              {/* {data?.shipping_price_tax_amount ? `OMR ${data.shipping_price_tax_amount}` : '--'} */}
-            </Typography>
+            </Typography> */}
             <Typography
               variant="h4"
               sx={{ py: 0.5, fontWeight: 'bold', color: 'rgba(0, 0, 0, 1)' }}

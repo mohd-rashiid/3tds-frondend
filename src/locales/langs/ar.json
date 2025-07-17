@@ -448,6 +448,7 @@
   "gross_total": "المجموع الإجمالي",
   "total_tax_amount": "إجمالي مبلغ الضريبة",
   "cancel_initiated_at": "الإلغاء بدأ في",
+  "cancel_initiated": "تم بدء الإلغاء",
   "estimated_delivery": "التسليم المقدر",
   "advance_amount": "المبلغ المقدم",
   "balance_amount": "المبلغ المتبقي",

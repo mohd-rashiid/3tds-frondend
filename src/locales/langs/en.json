@@ -380,6 +380,7 @@
   "total_tax_amount": "Total Tax Amount",
   "gross_total": "Gross Total",
   "cancel_initiated_at": "Cancel initiated at",
+  "cancel_initiated": "Cancel initiated ",
   "estimated_delivery": "Estimated Delivery",
   "balance_amount": "Balance Amount",
   "advance_amount": "Advance Amount",
