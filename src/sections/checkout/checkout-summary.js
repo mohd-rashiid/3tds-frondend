@@ -69,6 +69,7 @@ export default function CheckoutSummary({ notShowShipping }) {
   const translateCurrencyText = useTranslatedText(currency?.title);
 
   const { cart } = useSelector(getCartState);
+
   const {
     couponLoading,
     bulkLoading,
@@ -108,7 +109,11 @@ export default function CheckoutSummary({ notShowShipping }) {
     total_shipping_discount,
   } = cart;
 
+  console.log('total_shipping_discount>>>>>>>', cart);
+
   const checkoutItemList = cart?.cart_items;
+
+  // console.log(checkoutItemList)
 
   // const modifiedCartItem = checkoutItemList?.map((i) => ({
   //   price: i.product?.price,
