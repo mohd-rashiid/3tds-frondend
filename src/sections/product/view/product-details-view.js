@@ -64,7 +64,7 @@ import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
 import TopSlider from 'src/sections/home/top-slider';
 import useHandleCart from 'src/sections/cart/hooks/useHandleCart';
-import ShippingLocation from 'src/sections/cart/shipping-location';
+// import ShippingLocation from 'src/sections/cart/shipping-location';
 
 import SocialShare from './social-share';
 import EnquiryDialog from './enquiryPopup';
@@ -144,7 +144,7 @@ export default function ProductShopDetailsView({ id: productName }) {
   const currencyConversionPreOrderAdvanceAmount = useCurrencyConversion(
     product?.preorder_advance_amount
   );
-
+// console.log('product>>>>>>>>>>>>>>>>>>',product)
   const productLabels = product_label_layouts?.map((layout) =>
     // eslint-disable-next-line react-hooks/rules-of-hooks
     useTranslatedText(product?.product_labels?.find((i) => i.layout === layout)?.title)
@@ -675,12 +675,12 @@ export default function ProductShopDetailsView({ id: productName }) {
                       </Typography>
                     ) : (
                       <>
-                        {productOrderType !== 'PREORDER' && (
+                        {/* {productOrderType !== 'PREORDER' && (
                           <ShippingLocation
                             weighCategory={product?.weight_category}
                             orderType={product?.order_type}
                           />
-                        )}
+                        )} */}
                       </>
                     )}
                   </>
