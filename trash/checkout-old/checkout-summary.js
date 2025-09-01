@@ -12,7 +12,9 @@ import CardContent from '@mui/material/CardContent';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Button, Accordion, AccordionDetails, AccordionSummary } from '@mui/material';
 
-import { paths } from 'src/routes/paths';
+// import { paths } from 'src/routes/paths';
+
+import { paths } from 'src/routes/sections/paths';
 
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
@@ -211,7 +213,7 @@ export default function CheckoutSummary({ notShowShipping }) {
               mb={3}
             >
               <Image
-                alt="buildex-loading"
+                alt="loading"
                 src="https://res.cloudinary.com/osperb/image/upload/v1727350655/Buildex/shopping-cart_15576198_yrhjj6.gif"
                 sx={{
                   maxWidth: '100px',

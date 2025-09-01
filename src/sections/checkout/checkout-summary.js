@@ -470,7 +470,7 @@ export default function CheckoutSummary({ notShowShipping }) {
           </Stack>
 
           <Typography variant="subtitle2">
-            {getText('save_more_with_buildex_store')} <br /> {getText('loyalty_points')}
+            {getText('save_more_with_ABC_store')} <br /> {getText('loyalty_points')}
           </Typography>
           <Stack direction="row" justifyContent="space-between" alignItems="center">
             <Stack direction="row" gap={1} alignContent="center">
@@ -602,7 +602,7 @@ export default function CheckoutSummary({ notShowShipping }) {
                 mb={3}
               >
                 <Image
-                  alt="buildex-loading"
+                  alt="ABC-loading"
                   src="https://res.cloudinary.com/osperb/image/upload/v1727350655/Buildex/shopping-cart_15576198_yrhjj6.gif"
                   sx={{
                     maxWidth: '100px',

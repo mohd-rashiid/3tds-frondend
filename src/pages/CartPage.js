@@ -14,20 +14,20 @@ export default function CartPage() {
       <MetaHead
         canonicalUrl={canonicalUrl}
         title="Your Shopping Cart"
-        description="Review the items in your shopping cart on Buildex. Make sure you’ve got everything you need before checking out. Shop top brands and quality products today!"
-        keywords="shopping cart, Buildex, checkout, online shopping, review cart, top brands, quality products"
+        description="Review the items in your shopping cart on ABC. Make sure you’ve got everything you need before checking out. Shop top brands and quality products today!"
+        keywords="shopping cart, ABC, checkout, online shopping, review cart, top brands, quality products"
         openGraph={{
-          title: 'Your Shopping Cart - Buildex E-Commerce Platform',
+          title: 'Your Shopping Cart - ABC E-Commerce Platform',
           description:
-            'Check out the items in your cart on Buildex. Complete your purchase of top-quality products from leading brands with fast and secure checkout options.',
+            'Check out the items in your cart on ABC. Complete your purchase of top-quality products from leading brands with fast and secure checkout options.',
           image: {
             url: '/assets/images/logs/favIcon.png',
           },
         }}
         twitter={{
-          title: 'Your Shopping Cart - Buildex E-Commerce Platform',
+          title: 'Your Shopping Cart - ABC E-Commerce Platform',
           description:
-            'Check out the items in your cart on Buildex. Complete your purchase of top-quality products from leading brands with fast and secure checkout options.',
+            'Check out the items in your cart on ABC. Complete your purchase of top-quality products from leading brands with fast and secure checkout options.',
           image: {
             url: '/assets/images/logs/favIcon.png',
           },

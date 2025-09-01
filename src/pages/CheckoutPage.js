@@ -14,20 +14,20 @@ export default function CheckoutPage() {
       <MetaHead
         canonicalUrl={canonicalUrl}
         title="Secure Checkout"
-        description="Complete your purchase securely with Buildex. Enjoy a seamless checkout experience with various payment options."
-        keywords="checkout, secure payment, e-commerce, Buildex, online shopping, order confirmation"
+        description="Complete your purchase securely with ABC. Enjoy a seamless checkout experience with various payment options."
+        keywords="checkout, secure payment, e-commerce, ABC, online shopping, order confirmation"
         openGraph={{
-          title: 'Secure Checkout - Buildex E-Commerce Platform',
+          title: 'Secure Checkout - ABC E-Commerce Platform',
           description:
-            'Complete your purchase securely with Buildex. Enjoy a seamless checkout experience with various payment options.',
+            'Complete your purchase securely with ABC. Enjoy a seamless checkout experience with various payment options.',
           image: {
             url: '/assets/images/logs/favIcon.png',
           },
         }}
         twitter={{
-          title: 'Secure Checkout - Buildex E-Commerce Platform',
+          title: 'Secure Checkout - ABC E-Commerce Platform',
           description:
-            'Complete your purchase securely with Buildex. Enjoy a seamless checkout experience with various payment options.',
+            'Complete your purchase securely with ABC. Enjoy a seamless checkout experience with various payment options.',
           image: {
             url: '/assets/images/logs/favIcon.png',
           },

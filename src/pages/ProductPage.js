@@ -14,17 +14,17 @@ export default function ProductPage() {
       <MetaHead
         canonicalUrl={canonicalUrl}
         title="Product - online shop"
-        description="Browse through our extensive collection of products. Find the best deals and enjoy a seamless shopping experience at Buildex."
-        keywords="products, online shop, e-commerce, Buildex, buy products, best deals, featured items"
+        description="Browse through our extensive collection of products. Find the best deals and enjoy a seamless shopping experience at ABC."
+        keywords="products, online shop, e-commerce, ABC, buy products, best deals, featured items"
         openGraph={{
           title: 'Product - online shop',
           description:
-            'Browse through our extensive collection of products. Find the best deals and enjoy a seamless shopping experience at Buildex.',
+            'Browse through our extensive collection of products. Find the best deals and enjoy a seamless shopping experience at ABC.',
         }}
         twitter={{
           title: 'Product - online shop',
           description:
-            'Browse through our extensive collection of products. Find the best deals and enjoy a seamless shopping experience at Buildex.',
+            'Browse through our extensive collection of products. Find the best deals and enjoy a seamless shopping experience at ABC.',
         }}
       />
       <ProductShopView />

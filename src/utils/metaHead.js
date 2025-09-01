@@ -6,14 +6,14 @@ const commonMetaData = (title) => ({
   frontendUrl: 'https://buildexstores.com',
   title: `${title || 'Home'}`,
   favIcon: '/assets/images/logs/favIcon.png',
-  twitterSite: '@Buildex',
+  twitterSite: '@ABC',
   description:
-    'Welcome to Buildex! Shop a wide range of quality products from top brands. Find the best deals on electronics, fashion, home appliances, and more. Fast shipping and great prices await you!',
+    'Welcome to ABC! Shop a wide range of quality products from top brands. Find the best deals on electronics, fashion, home appliances, and more. Fast shipping and great prices await you!',
   image: {
     url: '/assets/images/logs/favIcon.png',
     width: 1200,
     height: 630,
-    alt: 'Buildex E-Commerce Platform',
+    alt: 'ABC E-Commerce Platform',
   },
   type: 'website',
   url: 'https://buildexstores.com',

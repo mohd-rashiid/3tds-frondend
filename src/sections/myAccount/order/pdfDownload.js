@@ -140,7 +140,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
             {rtl ? ': Sold By' : 'Sold By :'}
           </Typography>
           <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
-            Bulldex Stores
+            ABC Stores
             {/* {getText('buildex_stores')}  */}
           </Typography>
           <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>

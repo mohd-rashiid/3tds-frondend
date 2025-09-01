@@ -14,15 +14,15 @@ import OspLink from '../link/osp-link';
 const Logo = forwardRef(({ isFooter, isFav, disabledLink = false, sx, ...other }, ref) => {
   const paths = usePaths();
 
-  const getImageSrc = () => {
-    if (isFooter) {
-      return '/assets/images/logs/footer-logo.webp';
-    }
-    if (isFav) {
-      return '/assets/images/logs/favIcon.png';
-    }
-    return '/assets/images/logs/logo.webp';
-  };
+  // const getImageSrc = () => {
+  //   if (isFooter) {
+  //     return '/assets/images/logs/footer-logo.webp';
+  //   }
+  //   if (isFav) {
+  //     return '/assets/images/logs/favIcon.png';
+  //   }
+  //   return '/assets/images/logs/logo.webp';
+  // };
 
   const logo = (
     <Box
@@ -37,8 +37,8 @@ const Logo = forwardRef(({ isFooter, isFav, disabledLink = false, sx, ...other }
       {...other}
     >
       <Image
-        alt="buildex-logo"
-        src={getImageSrc()}
+        alt="logo"
+        // src={getImageSrc()}
         disabledEffect
         sx={{ borderRadius: 1, aspectRatio: 1 / 1, objectFit: 'contain' }}
       />

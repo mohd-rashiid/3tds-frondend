@@ -16,15 +16,15 @@ export default function OnlineOrderRedirectPage() {
       <MetaHead
         canonicalUrl={canonicalUrl}
         title="Order Redirect"
-        description="Thank you for shopping with Buildex!"
-        keywords="Buildex, order tracking, thank you for shopping"
+        description="Thank you for shopping with ABC!"
+        keywords="ABC, order tracking, thank you for shopping"
         openGraph={{
-          title: 'Order Redirect - Buildex E-Commerce Platform',
-          description: 'Thank you for shopping with Buildex!',
+          title: 'Order Redirect - ABC E-Commerce Platform',
+          description: 'Thank you for shopping with ABC!',
         }}
         twitter={{
-          title: 'Order Redirect - Buildex E-Commerce Platform',
-          description: 'Thank you for shopping with Buildex!',
+          title: 'Order Redirect - ABC E-Commerce Platform',
+          description: 'Thank you for shopping with ABC!',
         }}
       />
       <PaymentRedirect />

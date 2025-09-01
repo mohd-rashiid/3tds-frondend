@@ -172,9 +172,9 @@ const LoginView = ({ type = 'normal' }) => {
   const renderHead = (
     <Stack spacing={2} sx={{ mb: 4 }}>
       {type === 'normal' ? (
-        <Typography variant="h4">{getText('login_to_buildex')}</Typography>
+        <Typography variant="h4">{getText('login_to_ABC')}</Typography>
       ) : (
-        <Typography variant="subtitle1">{getText('login_to_buildex')}</Typography>
+        <Typography variant="subtitle1">{getText('login_to_ABC')}</Typography>
       )}
       {otp && (
         <Typography component="div" display="flex" alignItems="center" gap={0.5} variant="body2">
