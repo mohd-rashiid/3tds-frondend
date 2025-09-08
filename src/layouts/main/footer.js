@@ -65,7 +65,7 @@ export default function Footer() {
 
   const footerContactData = [
     {
-      title: getText('po_box:_1869,_pc_112,_muscat,_sultanate_of_oman'),
+      title: getText('title'),
       icon: <AddressIcon />,
     },
     {
