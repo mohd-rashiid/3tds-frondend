@@ -189,7 +189,7 @@ export default function Footer() {
       {path === '/' && (
         <Stack px={5} pb={3} pt={8}>
           <Typography component="h1" variant="h6" color="text.secondary">
-            Shop the Best Deals at ABC Stores - Your Trusted Online Shopping Destination
+            Shop the Best Deals at Al-Mistqa Stores - Your Trusted Online Shopping Destination
           </Typography>
           {/* <Typography variant="body1" color="text.secondary" pt={0.5}>
             Discover a seamless online shopping experience in Oman with Buildex Stores! We offer a
