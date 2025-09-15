@@ -40,17 +40,17 @@ export default function LoginPage() {
       <MetaHead
         canonicalUrl={canonicalUrl}
         title="Login"
-        description="Access your account securely on ABC E-Commerce Platform. Log in to manage your orders and enjoy a seamless shopping experience."
-        keywords="login, account access, e-commerce, ABC, user login, sign in"
+        description="Access your account securely on ALMISTQA E-Commerce Platform. Log in to manage your orders and enjoy a seamless shopping experience."
+        keywords="login, account access, e-commerce, ALMISTQA, user login, sign in"
         openGraph={{
-          title: 'Login - ABC E-Commerce Platform',
+          title: 'Login - ALMISTQA E-Commerce Platform',
           description:
-            'Access your account securely on ABC E-Commerce Platform. Log in to manage your orders and enjoy a seamless shopping experience.',
+            'Access your account securely on ALMISTQA E-Commerce Platform. Log in to manage your orders and enjoy a seamless shopping experience.',
         }}
         twitter={{
-          title: 'Login - ABC E-Commerce Platform',
+          title: 'Login - ALMISTQA E-Commerce Platform',
           description:
-            'Access your account securely on ABC E-Commerce Platform. Log in to manage your orders and enjoy a seamless shopping experience.',
+            'Access your account securely on ALMISTQA E-Commerce Platform. Log in to manage your orders and enjoy a seamless shopping experience.',
         }}
       />
       <LoginView />
