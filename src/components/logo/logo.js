@@ -14,23 +14,23 @@ import OspLink from '../link/osp-link';
 const Logo = forwardRef(({ isFooter, isFav, disabledLink = false, sx, ...other }, ref) => {
   const paths = usePaths();
 
-  // const getImageSrc = () => {
-  //   if (isFooter) {
-  //     return '/assets/images/logs/footer-logo.webp';
-  //   }
-  //   if (isFav) {
-  //     return '/assets/images/logs/favIcon.png';
-  //   }
-  //   return '/assets/images/logs/logo.webp';
-  // };
+  const getImageSrc = () => {
+    if (isFooter) {
+      return '/assets/images/logs/footer-logo.webp';
+    }
+    if (isFav) {
+      return '/assets/images/logs/favIcon.png';
+    }
+    return '/assets/images/logs/logo.webp';
+  };
 
   const logo = (
     <Box
       ref={ref}
       component="div"
       sx={{
-        maxWidth: isFooter ? 150 : 300,
-        maxHeight: isFooter ? 38 : 40,
+        maxWidth: isFooter ? 80 : 100,
+        maxHeight: isFooter ? 38 : 35,
         display: 'inline-flex',
         ...sx,
       }}
@@ -38,9 +38,9 @@ const Logo = forwardRef(({ isFooter, isFav, disabledLink = false, sx, ...other }
     >
       <Image
         alt="logo"
-        // src={getImageSrc()}
+        src={getImageSrc()}
         disabledEffect
-        sx={{ borderRadius: 1, aspectRatio: 1 / 1, objectFit: 'contain' }}
+        sx={{ borderRadius: 1, objectFit: 'contain' }}
       />
     </Box>
   );

@@ -16,15 +16,15 @@ export default function OnlineOrderRedirectPage() {
       <MetaHead
         canonicalUrl={canonicalUrl}
         title="Order Redirect"
-        description="Thank you for shopping with ABC!"
-        keywords="ABC, order tracking, thank you for shopping"
+        description="Thank you for shopping with ALMISTQA!"
+        keywords="ALMISTQA, order tracking, thank you for shopping"
         openGraph={{
-          title: 'Order Redirect - ABC E-Commerce Platform',
-          description: 'Thank you for shopping with ABC!',
+          title: 'Order Redirect - ALMISTQA E-Commerce Platform',
+          description: 'Thank you for shopping with ALMISTQA!',
         }}
         twitter={{
-          title: 'Order Redirect - ABC E-Commerce Platform',
-          description: 'Thank you for shopping with ABC!',
+          title: 'Order Redirect - ALMISTQA E-Commerce Platform',
+          description: 'Thank you for shopping with ALMISTQA!',
         }}
       />
       <PaymentRedirect />

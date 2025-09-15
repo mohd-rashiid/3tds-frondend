@@ -14,20 +14,20 @@ export default function CollectionPage() {
       <MetaHead
         canonicalUrl={canonicalUrl}
         title="Explore Our Collection"
-        description="Discover a wide range of products in our collection. Find the best deals and enjoy seamless shopping experience with ABC."
-        keywords="collection, products, shopping, e-commerce, ABC, featured products, best deals"
+        description="Discover a wide range of products in our collection. Find the best deals and enjoy seamless shopping experience with ALMISTQA."
+        keywords="collection, products, shopping, e-commerce, ALMISTQA, featured products, best deals"
         openGraph={{
-          title: 'Explore Our Collection - ABC E-Commerce Platform',
+          title: 'Explore Our Collection - ALMISTQA E-Commerce Platform',
           description:
-            'Discover a wide range of products in our collection. Find the best deals and enjoy seamless shopping experience with ABC.',
+            'Discover a wide range of products in our collection. Find the best deals and enjoy seamless shopping experience with ALMISTQA.',
           image: {
             url: '/assets/images/logs/favIcon.png',
           },
         }}
         twitter={{
-          title: 'Explore Our Collection - ABC E-Commerce Platform',
+          title: 'Explore Our Collection - ALMISTQA E-Commerce Platform',
           description:
-            'Discover a wide range of products in our collection. Find the best deals and enjoy seamless shopping experience with ABC.',
+            'Discover a wide range of products in our collection. Find the best deals and enjoy seamless shopping experience with ALMISTQA.',
           image: {
             url: '/assets/images/logs/favIcon.png',
           },

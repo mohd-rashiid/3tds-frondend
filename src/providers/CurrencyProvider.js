@@ -10,8 +10,8 @@ export const CurrencyProvider = ({ children }) => {
 
   const defaultCurrency = localState || {
     conversion_rate: 1,
-    symbol: 'SR',
-    title: { arabic: 'ريال سعودي', english: 'SR' },
+    symbol: 'SAR',
+    title: { arabic: 'ريال سعودي', english: 'SAR' },
     uid: '2a3b3ec5-2541-4b5d-88f4-6240fdca3c3d',
   };
 
