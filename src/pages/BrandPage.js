@@ -19,14 +19,14 @@ export default function BrandPage() {
         keywords=""
         openGraph={{
           title: 'Shop Top Brands',
-          description: 'Browse top brands and find the best deals on quality products at Buildex.',
+          description: 'Browse top brands and find the best deals on quality products at ALMISTQA.',
           image: {
             url: '/assets/images/logs/favIcon.png',
           },
         }}
         twitter={{
           title: 'Shop Top Brands',
-          description: 'Browse top brands and find the best deals on quality products at Buildex.',
+          description: 'Browse top brands and find the best deals on quality products at ALMISTQA.',
           image: {
             url: '/assets/images/logs/favIcon.png',
           },

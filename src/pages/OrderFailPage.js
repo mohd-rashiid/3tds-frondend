@@ -15,16 +15,16 @@ export default function OrderFailPage() {
         canonicalUrl={canonicalUrl}
         title="Order Failed "
         description="Oops! Your order could not be processed. Learn more about what went wrong and how you can complete your purchase successfully."
-        keywords="Buildex, order failed, payment issue, transaction error, shopping support"
+        keywords="ALMISTQA, order failed, payment issue, transaction error, shopping support"
         openGraph={{
-          title: 'Order Failed  - Buildex E-Commerce Platform',
+          title: 'Order Failed  - ALMISTQA E-Commerce Platform',
           description:
             'We encountered an issue processing your order. Find out how to resolve payment or transaction errors and retry your purchase.',
         }}
         twitter={{
-          title: 'Order Failed  - Buildex E-Commerce Platform',
+          title: 'Order Failed  - ALMISTQA E-Commerce Platform',
           description:
-            'An error occurred with your order. Learn how to retry your purchase or get support from Buildex.',
+            'An error occurred with your order. Learn how to retry your purchase or get support from ALMISTQA.',
         }}
       />
       <OrderFail />

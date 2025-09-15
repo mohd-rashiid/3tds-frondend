@@ -65,7 +65,7 @@ export default function Footer() {
 
   const footerContactData = [
     {
-      title: getText('po_box:_1869,_pc_112,_muscat,_sultanate_of_oman'),
+      title: getText('title'),
       icon: <AddressIcon />,
     },
     {
@@ -189,9 +189,9 @@ export default function Footer() {
       {path === '/' && (
         <Stack px={5} pb={3} pt={8}>
           <Typography component="h1" variant="h6" color="text.secondary">
-            Shop the Best Deals at Buildex Stores - Your Trusted Online Shopping Destination in Oman
+            Shop the Best Deals at ALMISTQA Stores - Your Trusted Online Shopping Destination
           </Typography>
-          <Typography variant="body1" color="text.secondary" pt={0.5}>
+          {/* <Typography variant="body1" color="text.secondary" pt={0.5}>
             Discover a seamless online shopping experience in Oman with Buildex Stores! We offer a
             wide range of products, including electronics, gadgets, camping items, kids` toys, and
             tools, all delivered conveniently across Oman (Incl Muscat, Salalah, Sur, Duqm, Nizwa,
@@ -199,7 +199,7 @@ export default function Footer() {
             high-quality items. Whether you`re looking for everyday essentials or exclusive offers,
             Buildex Stores has something for everyone. Shop now and enjoy unbeatable convenience and
             value!
-          </Typography>
+          </Typography> */}
         </Stack>
       )}
       <Box

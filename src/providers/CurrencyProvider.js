@@ -9,9 +9,9 @@ export const CurrencyProvider = ({ children }) => {
   const localState = Storage?.get('site-currency');
 
   const defaultCurrency = localState || {
-    conversion_rate_from_omr: 1,
-    symbol: 'OMR',
-    title: { arabic: 'ريال عماني', english: 'OMR' },
+    conversion_rate: 1,
+    symbol: 'SAR',
+    title: { arabic: 'ريال سعودي', english: 'SAR' },
     uid: '2a3b3ec5-2541-4b5d-88f4-6240fdca3c3d',
   };
 

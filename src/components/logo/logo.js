@@ -29,18 +29,18 @@ const Logo = forwardRef(({ isFooter, isFav, disabledLink = false, sx, ...other }
       ref={ref}
       component="div"
       sx={{
-        maxWidth: isFooter ? 150 : 300,
-        maxHeight: isFooter ? 38 : 40,
+        maxWidth: isFooter ? 80 : 100,
+        maxHeight: isFooter ? 38 : 35,
         display: 'inline-flex',
         ...sx,
       }}
       {...other}
     >
       <Image
-        alt="buildex-logo"
+        alt="logo"
         src={getImageSrc()}
         disabledEffect
-        sx={{ borderRadius: 1, aspectRatio: 1 / 1, objectFit: 'contain' }}
+        sx={{ borderRadius: 1, objectFit: 'contain' }}
       />
     </Box>
   );

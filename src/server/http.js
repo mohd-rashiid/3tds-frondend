@@ -4,14 +4,14 @@ import { useGetToken } from '../hooks/useHandleSessions';
 
 // apply base url for axios
 export const TOKEN_PREFIX = 'token';
-export const RESOURCE_BASE_URL = 'https://res.buildex.osperb.com';
+export const RESOURCE_BASE_URL = 'https://res.3tds.osperb.com';
 
 export const frontEndUrl = 'https://buildexstores.com';
-export const timeZone = 'Asia/Muscat';
+export const timeZone = 'Asia/Riyadh';
 
-export const env = 'prod';
+export const env = 'dev';
 
-export const DEV_BASE_URL = 'https://booking.buildex.osperb.com';
+export const DEV_BASE_URL = 'https://booking.3tds.osperb.com';
 export const PRO_BASE_URL = 'https://booking.buildexstores.com';
 export const ONE_HOUR = 60 * 60 * 1000; // one hour
 export const defaultPaymentMethod = 'ONLINE'; // ONLINE COD

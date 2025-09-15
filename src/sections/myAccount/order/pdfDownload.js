@@ -140,17 +140,15 @@ function SingleViewPDFDownload({ data, componentRef }) {
             {rtl ? ': Sold By' : 'Sold By :'}
           </Typography>
           <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
-            Bulldex Stores
+            ALMISTQA Stores
             {/* {getText('buildex_stores')}  */}
           </Typography>
-          <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
+          {/* <Typography variant="body2" color="#000000" sx={{ marginBottom: '4px' }}>
             PO Box : 1869, PC 112, Muscat,
-            {/* {getText('po_box_:_1869,_pc_112,_muscat')} */}
           </Typography>
           <Typography variant="body2" color="#000000">
             Sultanate of Oman
-            {/* {getText('Sultanate_of_oman')}  */}
-          </Typography>
+          </Typography> */}
         </Box>
         <Divider
           orientation="vertical"
