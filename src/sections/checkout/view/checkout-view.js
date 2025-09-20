@@ -58,7 +58,7 @@ import {
   fetchCountry,
   fetchDistrict,
   fetchSettings,
-  fetchPickupLocation,
+  // fetchPickupLocation,
 } from 'src/server/slice/settingsSlice';
 
 import Iconify from 'src/components/iconify';
@@ -184,7 +184,7 @@ export default function CheckoutView() {
   const [currentSelectedAddress, setCurrentSelectedAddress] = useState(null);
   const [selectedAddressId, setSelectedAddressId] = useState('');
 
-  const [pickupSearchText, setPickupSearchText] = useState('');
+  const [setPickupSearchText] = useState('');
   const [selectedPickup, setSelectedPickup] = useState('');
   const [billingAddress, setBillingAddress] = useState({});
   const SelectedPickupTitle = useTranslatedText(selectedPickup?.title);
@@ -213,9 +213,9 @@ export default function CheckoutView() {
     setSelectedAddressId('');
   };
 
-  const deliveryOption = isGuest
-    ? shippingSettings?.shipping?.guest_delivery_option
-    : shippingSettings?.shipping?.user_delivery_option;
+  // const deliveryOption = isGuest
+  //   ? shippingSettings?.shipping?.guest_delivery_option
+  //   : shippingSettings?.shipping?.user_delivery_option;
 
   const paymentOption = isGuest
     ? paymentSettings?.payment?.guest_payment_option
@@ -487,23 +487,23 @@ export default function CheckoutView() {
   const is_billing_same_as_shipping = watch('payment.is_billing_same_as_shipping');
   const shippingSate = watch('shipping_address.state');
 
-  // api calls
-  useEffect(() => {
-    if (delivery_type === 'STORE_PICKUP') {
-      const credentials = {
-        state: {
-          filter_data: {
-            is_deleted: false,
-            is_active: true,
-          },
-        },
-        page: 1,
-        search: pickupSearchText,
-        limit: pickupLocations?.total || 10,
-      };
-      dispatch(fetchPickupLocation(credentials));
-    }
-  }, [delivery_type, dispatch, pickupLocations?.total, pickupSearchText]);
+  // // api calls
+  // useEffect(() => {
+  //   if (delivery_type === 'STORE_PICKUP') {
+  //     const credentials = {
+  //       state: {
+  //         filter_data: {
+  //           is_deleted: false,
+  //           is_active: true,
+  //         },
+  //       },
+  //       page: 1,
+  //       search: pickupSearchText,
+  //       limit: pickupLocations?.total || 10,
+  //     };
+  //     dispatch(fetchPickupLocation(credentials));
+  //   }
+  // }, [delivery_type, dispatch, pickupLocations?.total, pickupSearchText]);
 
   useEffect(() => {
     const credentials = {
@@ -830,23 +830,23 @@ export default function CheckoutView() {
         );
     }
   };
-  const renderDeliveryOptions = () => {
-    switch (deliveryOption) {
-      case 'BOTH':
-        return [
-          { label: getText('home_delivery'), value: 'HOME_DELIVERY' },
-          { label: getText('store_pickup'), value: 'STORE_PICKUP' },
-        ];
-      case 'HOME_DELIVERY':
-        return [{ label: getText('home_delivery'), value: 'HOME_DELIVERY' }];
+  // const renderDeliveryOptions = () => {
+  //   switch (deliveryOption) {
+  //     case 'BOTH':
+  //       return [
+  //         { label: getText('home_delivery'), value: 'HOME_DELIVERY' },
+  //         { label: getText('store_pickup'), value: 'STORE_PICKUP' },
+  //       ];
+  //     case 'HOME_DELIVERY':
+  //       return [{ label: getText('home_delivery'), value: 'HOME_DELIVERY' }];
 
-      case 'STORE_PICKUP':
-        return [{ label: getText('store_pickup'), value: 'STORE_PICKUP' }];
+  //     case 'STORE_PICKUP':
+  //       return [{ label: getText('store_pickup'), value: 'STORE_PICKUP' }];
 
-      default:
-        return [];
-    }
-  };
+  //     default:
+  //       return [];
+  //   }
+  // };
 
   const cartItem = cart?.cart_items?.length ? cart?.cart_items[0] : null;
   const currencyConvertedPreorderPrice = useCurrencyConversion(
@@ -1233,7 +1233,7 @@ export default function CheckoutView() {
                 zIndex: 0,
               }}
             >
-              <Stack
+              {/* <Stack
                 direction="column"
                 justifyContent="space-between"
                 alignItems="start"
@@ -1249,7 +1249,7 @@ export default function CheckoutView() {
                   name="payment.delivery_type"
                   options={renderDeliveryOptions()}
                 />
-              </Stack>
+              </Stack> */}
               <Divider sx={{ my: 1 }} />
 
               {delivery_type === 'HOME_DELIVERY' ? (

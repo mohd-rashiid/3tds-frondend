@@ -309,7 +309,7 @@ export default function CheckoutSummary({ notShowShipping }) {
       ) : (
         ''
       )}
-      {redeemed_loyalty_points > 0 ? (
+      {/* {redeemed_loyalty_points > 0 ? (
         <Stack direction="row" justifyContent="space-between">
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {getText('points_redeemed')}{' '}
@@ -320,7 +320,7 @@ export default function CheckoutSummary({ notShowShipping }) {
         </Stack>
       ) : (
         ''
-      )}
+      )} */}
       {!isMobile && <Divider sx={{ borderStyle: 'dashed', mb: 1.5, mt: 1 }} />}
       {total_coupon_discount ? (
         <>
@@ -667,7 +667,7 @@ export default function CheckoutSummary({ notShowShipping }) {
           </Stack>
         </CardContent>
       </Card>
-      {cart?.order_data?.next_order_loyalty_points > 0 && (
+      {/* {cart?.order_data?.next_order_loyalty_points > 0 && (
         <Box
           sx={{
             mt: -5,
@@ -701,7 +701,7 @@ export default function CheckoutSummary({ notShowShipping }) {
             {getText('on_this_order_capo')}
           </Typography>
         </Box>
-      )}
+      )} */}
     </>
   );
 
@@ -783,12 +783,12 @@ export default function CheckoutSummary({ notShowShipping }) {
                     alt="coin"
                     sx={{ width: 20, height: 20, mr: 0.5 }}
                   />
-                  <Typography variant="body2" sx={{ color: 'green' }}>
+                  {/* <Typography variant="body2" sx={{ color: 'green' }}>
                     {cart?.order_data?.next_order_loyalty_points != null
                       ? cart.order_data.next_order_loyalty_points.toFixed(3)
                       : '0.000'}
                     {getText('points')}
-                  </Typography>
+                  </Typography> */}
                 </Box>
 
                 <Typography variant="caption" sx={{ ml: 0.5 }}>
