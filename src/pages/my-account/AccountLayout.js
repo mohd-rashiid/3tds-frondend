@@ -389,7 +389,7 @@ export default function AccountLayout({ children }) {
               py={isMobile ? 0 : 1}
               // px={isMobile ? 0 : ''}
               direction={screenWidth < 786 ? 'column' : 'row'}
-              justifyContent="end"
+              justifyContent="start"
               alignItems={isMobile ? 'start' : 'center'}
               borderRadius={!isMobile && '12px'}
               sx={{
@@ -605,9 +605,9 @@ export default function AccountLayout({ children }) {
                   )}
                 </Stack>
               </Stack>
-              {!isMobile && (
+              {/* {!isMobile && (
                 <>{user?.current_loyalty_level?.uid ? cardCarousal : inactiveCardCarousal}</>
-              )}
+              )} */}
             </Stack>
           </Grid>
           {/* {isMobile && cardCarousal} */}
