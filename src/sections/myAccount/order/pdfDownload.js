@@ -14,7 +14,6 @@ import {
   TableRow,
   TableCell,
   TableHead,
-  CardMedia,
   Typography,
 } from '@mui/material';
 
@@ -22,7 +21,7 @@ import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useLayoutStyle } from 'src/hooks/useLayoutStyle';
 import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 
-import logo from 'src/assets/images/invoice -logo.png';
+// import logo from 'src/assets/images/invoice -logo.png';
 import { table } from 'src/theme/overrides/components/table';
 import { useCurrency } from 'src/providers/CurrencyProvider';
 
@@ -108,7 +107,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
     //   }}
     // >
     <Stack ref={componentRef} px={10}>
-      <Stack direction="row" alignItems="center" justifyContent="center" py={5}>
+      {/* <Stack direction="row" alignItems="center" justifyContent="center" py={5}>
         <CardMedia
           component="img"
           src={logo}
@@ -118,7 +117,7 @@ function SingleViewPDFDownload({ data, componentRef }) {
             objectFit: 'contain',
           }}
         />
-      </Stack>
+      </Stack> */}
       <Divider color="#d3d3d3" />
       <Stack py={2} direction="row" alignItems="center" justifyContent="center">
         <Typography

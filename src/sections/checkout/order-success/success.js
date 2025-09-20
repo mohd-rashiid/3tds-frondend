@@ -92,11 +92,11 @@ export const OrderSuccess = () => {
               width: 'fit-content',
             }}
           >
-            <Typography variant="body2" color="primary">
+            {/* <Typography variant="body2" color="primary">
               {getText('you_earned')}{' '}
               <strong>{orderSingleView?.order_loyalty_points?.toFixed(3)}</strong>{' '}
               {getText('loyalty_points')} 🎉
-            </Typography>
+            </Typography> */}
           </Box>
         )}
 
