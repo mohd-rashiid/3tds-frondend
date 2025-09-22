@@ -61,60 +61,66 @@ export default function BrandListCarousel() {
     }
   }, [page, brandData]);
 
+  console.log(allBrands?.length);
+
   return (
     <>
-      <OspLink href="/brands" sx={{ '&:hover': { textDecoration: 'none' } }}>
-        <Stack direction="row" justifyContent="space-between" alignItems="flex-end">
-          <Box position="relative">
-            <Typography variant="body1" fontSize={isMobile ? 18 : 20} color="black">
-              {getText('top_brands')}
-            </Typography>
-            <Box
-              sx={{
-                backgroundColor: colors.themeSecondary,
-                height: 2,
-                width: 150,
-                position: 'absolute',
-                bottom: -9,
-              }}
-            />
-          </Box>
+      {allBrands?.length > 0 && (
+        <>
+          <OspLink href="/brands" sx={{ '&:hover': { textDecoration: 'none' } }}>
+            <Stack direction="row" justifyContent="space-between" alignItems="flex-end">
+              <Box position="relative">
+                <Typography variant="body1" fontSize={isMobile ? 18 : 20} color="black">
+                  {getText('top_brands')}
+                </Typography>
+                <Box
+                  sx={{
+                    backgroundColor: colors.themeSecondary,
+                    height: 2,
+                    width: 150,
+                    position: 'absolute',
+                    bottom: -9,
+                  }}
+                />
+              </Box>
 
-          <Typography
-            variant="body2"
-            display="flex"
-            alignItems="center"
-            gap={2}
-            color="text.disabled"
-          >
-            {getText('view_all')}
-            <IconButton
-              sx={{
-                backgroundColor: colors.themePrimary,
-                borderRadius: '50%',
-                p: isMobile ? '5px' : 0.5,
-                '&:hover': {
-                  backgroundColor: colors.themePrimary,
-                },
-              }}
-            >
-              <Iconify
-                icon={`solar:alt-arrow-${rtl ? 'left' : 'right'}-outline`}
-                width={isMobile ? 12 : 20}
-                color="white"
+              <Typography
+                variant="body2"
+                display="flex"
+                alignItems="center"
+                gap={2}
+                color="text.disabled"
+              >
+                {getText('view_all')}
+                <IconButton
+                  sx={{
+                    backgroundColor: colors.themePrimary,
+                    borderRadius: '50%',
+                    p: isMobile ? '5px' : 0.5,
+                    '&:hover': {
+                      backgroundColor: colors.themePrimary,
+                    },
+                  }}
+                >
+                  <Iconify
+                    icon={`solar:alt-arrow-${rtl ? 'left' : 'right'}-outline`}
+                    width={isMobile ? 12 : 20}
+                    color="white"
+                  />
+                </IconButton>
+              </Typography>
+            </Stack>
+            <Divider sx={{ mb: 2, mt: 1 }} />
+            {loading && (
+              <LinearProgress
+                color="inherit"
+                sx={{ height: '2px', mt: -2.3, mb: 2, color: '#AF291F' }}
               />
-            </IconButton>
-          </Typography>
-        </Stack>
-        <Divider sx={{ mb: 2, mt: 1 }} />
-        {loading && (
-          <LinearProgress
-            color="inherit"
-            sx={{ height: '2px', mt: -2.3, mb: 2, color: '#AF291F' }}
-          />
-        )}
-      </OspLink>
-      <BrandSlider handleData={allBrands || []} setPage={setPage} />
+            )}
+          </OspLink>
+          <BrandSlider handleData={allBrands || []} setPage={setPage} />
+        </>
+      )}
     </>
   );
 }
