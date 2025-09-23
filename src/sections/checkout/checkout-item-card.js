@@ -74,7 +74,7 @@ export default function CheckoutProductList({ cartItem }) {
           )}
         </Stack>
 
-        <Stack spacing={1} direction="column" sx={{ maxWidth: '160px' }}>
+        <Stack spacing={1} direction="column" sx={{ maxWidth: '160px', pl: 1.5 }}>
           <Box
             component="span"
             sx={{

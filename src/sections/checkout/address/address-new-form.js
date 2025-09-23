@@ -506,7 +506,7 @@ export default function AddressForm({
                       size="small"
                       label={handleInputProperties(input?.field)?.label}
                       onChange={(e) => setDistrictSearchText(e.target.value)}
-                      placeholder="Select wilayat"
+                      placeholder="Select Governorate"
                       required={input?.is_required}
                       error={!!error}
                       helperText={error ? error.message : null}
@@ -608,7 +608,7 @@ export default function AddressForm({
                       size="small"
                       label={handleInputProperties(input?.field)?.label}
                       onChange={(e) => setStateSearchText(e.target.value)}
-                      placeholder={getText('select_your_governate')}
+                      placeholder={getText('select_your_province')}
                       required={input?.is_required}
                       sx={{
                         maxHeight: '50px',
