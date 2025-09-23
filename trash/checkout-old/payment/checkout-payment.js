@@ -1,8 +1,6 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
-import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -34,8 +32,8 @@ export default function CheckoutPayment({ dataOption, completeOrder }) {
     subTotal: 3030,
   };
   const dispatch = useDispatch();
-  const { enqueueSnackbar } = useSnackbar();
-  const navigate = useNavigate();
+  // const { enqueueSnackbar } = useSnackbar();
+  // const navigate = useNavigate();
   const { isMobile } = useScreenWidth();
   const getText = useLocalizedText();
   const { currency } = useCurrency();
@@ -63,14 +61,13 @@ export default function CheckoutPayment({ dataOption, completeOrder }) {
   } = methods;
 
   const payment_type = localState?.payment_type || 'ONLINE';
-  const deliveryType = localState?.delivery_type;
-  const pickupLocation = localState?.pickup_location;
+  // const deliveryType = localState?.delivery_type;
+  // const pickupLocation = localState?.pickup_location;
 
   const customLoading = useBoolean(false);
 
   const onSubmit = handleSubmit(async (data) => {
-    const readyToCreateOrder = completeOrder();
-
+    // const readyToCreateOrder = completeOrder();
     // customLoading.onTrue();
     // const credentials = {
     //   state: {
@@ -84,9 +81,7 @@ export default function CheckoutPayment({ dataOption, completeOrder }) {
     //   route: navigate,
     //   customLoading,
     // };
-
     // console.log('credentials', credentials);
-
     // if (payment_type === 'COD') {
     //   dispatch(createCODOrder(credentials));
     // } else {

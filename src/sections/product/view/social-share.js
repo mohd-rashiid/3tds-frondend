@@ -26,7 +26,7 @@ function SocialShare({ product, isMobile, productIsNotAvailable }) {
   const translatedProductName = useTranslatedText(product?.name ? product?.name : '');
 
   // product share
-  const shareBaseUrl = 'https://buildexstores.com/products/';
+  const shareBaseUrl = 'https://almistqa.3tds.com/product/';
   const openMenu = useBoolean(false);
   const socialProductUrl = `${shareBaseUrl}${params?.id}`;
 
