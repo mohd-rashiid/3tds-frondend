@@ -86,7 +86,7 @@ export default function MobileHeader() {
               alt="logo"
               src="/assets/images/logs/logo.webp"
               disabledEffect
-              sx={{ borderRadius: 1, maxWidth: screenWidth <= 400 ? 220 : 235, maxHeight: 40 }}
+              sx={{ borderRadius: 1, maxWidth: screenWidth <= 400 ? 220 : 190, maxHeight: 50 }}
             />
           </OspLink>
         </Box>

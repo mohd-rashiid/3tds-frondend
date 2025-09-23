@@ -133,7 +133,7 @@ export default function OrderItemRow({ order }) {
                   <Typography
                     variant="caption"
                     color="primary"
-                    sx={{ fontWeight: '400', width: '100px' }}
+                    sx={{ fontWeight: '400', width: '100px', pl: 1 }}
                   >
                     {`${order?.product_price_discount?.toFixed(3)} ${getText('discount')}`}
                   </Typography>
