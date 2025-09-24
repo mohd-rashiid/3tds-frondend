@@ -80,13 +80,18 @@ export default function MobileHeader() {
         alignItems="center"
         mb={2}
       >
-        <Box>
+        <Box pb={1}>
           <OspLink href={paths.public.home} sx={{ display: 'contents' }}>
             <Image
               alt="logo"
               src="/assets/images/logs/logo.webp"
               disabledEffect
-              sx={{ borderRadius: 1, maxWidth: screenWidth <= 400 ? 220 : 190, maxHeight: 50 }}
+              sx={{
+                borderRadius: 1,
+                width: '170px',
+                maxWidth: screenWidth <= 400 ? 220 : 180,
+                maxHeight: 40,
+              }}
             />
           </OspLink>
         </Box>
