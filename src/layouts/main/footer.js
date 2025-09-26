@@ -65,7 +65,7 @@ export default function Footer() {
 
   const footerContactData = [
     {
-      title: getText('title'),
+      title: getText('Najran'),
       icon: <AddressIcon />,
     },
     {
@@ -77,7 +77,7 @@ export default function Footer() {
       icon: <MailIcon />,
     },
     {
-      title: <>{getText('customer_care')}: +968-79998866</>,
+      title: <>{getText('customer_care')}: +966-556539024</>,
       icon: <ContactIcon />,
     },
     {
@@ -207,7 +207,7 @@ export default function Footer() {
         component="footer"
         sx={{
           position: 'relative',
-          bgcolor: '#242b35',
+          bgcolor: '#243f53',
         }}
       >
         <Divider />
