@@ -207,7 +207,7 @@ export default function Footer() {
         component="footer"
         sx={{
           position: 'relative',
-          bgcolor: '#242b35',
+          bgcolor: '#243f53',
         }}
       >
         <Divider />

@@ -67,7 +67,7 @@ export default function Header() {
   };
 
   return (
-    <AppBar sx={{ backgroundColor: '#232B35' }}>
+    <AppBar sx={{ backgroundColor: '#243f53' }}>
       <Toolbar
         className="header-scroll"
         disableGutters
