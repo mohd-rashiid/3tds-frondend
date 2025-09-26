@@ -206,7 +206,7 @@ export default function MobileFooter() {
       component="footer"
       sx={{
         position: 'relative',
-        bgcolor: '#242b35',
+        bgcolor: '#243f53',
         pb: handleFooterPaddingBottom(),
         zIndex: 0,
       }}

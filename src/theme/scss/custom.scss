@@ -8,24 +8,21 @@ $themeSecondary: #af291f;
   }
 }
 // my account swiper
-.account-layout-swiper{
-
-  .swiper-horizontal{
-
-     width:100% !important;
+.account-layout-swiper {
+  .swiper-horizontal {
+    width: 100% !important;
   }
-  .swiper-wrapper{
+  .swiper-wrapper {
     justify-content: flex-start;
   }
   .swiper-slide:last-child {
     margin-right: 0 !important;
   }
   @media screen and (max-width: 1029px) {
-    .swiper-wrapper{
+    .swiper-wrapper {
       justify-content: flex-start;
     }
   }
-  
 }
 //arabic pdf to english
 .arabic-pdf-default {
@@ -68,9 +65,9 @@ $themeSecondary: #af291f;
 // checkout accordion
 
 // .mobile-checkout-accordion {
-  .css-t0rq3m-MuiPaper-root-MuiAccordion-root:before {
-    height: 0px !important;
-  }
+.css-t0rq3m-MuiPaper-root-MuiAccordion-root:before {
+  height: 0px !important;
+}
 // }
 // mfd
 .download-invoice {
@@ -252,10 +249,11 @@ $themeSecondary: #af291f;
     }
   }
 }
-.search_for_products,.login-phone,.otp-login{
+.search_for_products,
+.login-phone,
+.otp-login {
   input {
-    font-size: 16px !important; 
-  
+    font-size: 16px !important;
   }
 }
 .checkout-mobile-button {
@@ -729,7 +727,7 @@ $themeSecondary: #af291f;
 }
 
 footer div div {
-  background-color: #242b35 !important;
+  background-color: #243f53 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }

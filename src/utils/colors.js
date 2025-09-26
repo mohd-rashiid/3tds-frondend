@@ -1,6 +1,6 @@
 export const colors = {
   themePrimary: '#2874F0', // blue
-  themeSecondary: '#AF291F', // red
+  themeSecondary: '#89CFF0', // baby blue
   themeGreen: '#30AE4A', // green
   themeGreenLight: '#A6CFA866', // light green
   themeBlack: '#232B35', //  black

@@ -69,7 +69,7 @@ export default function MobileHeader() {
 
   return (
     <Box
-      sx={{ backgroundColor: '#232B35', zIndex: 15, position: 'fixed' }}
+      sx={{ backgroundColor: '#243f53', zIndex: 15, position: 'fixed' }}
       py={2}
       px={2}
       width="100%"
