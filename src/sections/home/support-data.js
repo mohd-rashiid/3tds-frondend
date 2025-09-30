@@ -20,7 +20,7 @@ export default function Supports() {
     {
       logo: '/assets/images/home/img9.png',
       title: getText('free_shipping'),
-      description: getText('on_order_over_omr_30'),
+      description: getText('on_order_over_sar_30'),
     },
     {
       logo: '/assets/images/home/img7.png',

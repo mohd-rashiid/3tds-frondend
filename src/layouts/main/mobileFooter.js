@@ -64,7 +64,7 @@ export default function MobileFooter() {
       type: 'custom_children',
       children: [
         {
-          title: getText('po_box:_1869,_pc_112,_muscat,_sultanate_of_oman'),
+          title: getText('Najran'),
           link: '#',
           link_type: 'INTERNAL',
           icon: <AddressIcon />,
@@ -230,6 +230,7 @@ export default function MobileFooter() {
                   boxShadow: 'none',
                 }}
                 className="footer-accordian"
+                defaultExpanded // <-- This makes the accordion open by default
               >
                 <AccordionSummary
                   expandIcon={<ExpandMoreIcon sx={{ color: '#878787' }} />}
