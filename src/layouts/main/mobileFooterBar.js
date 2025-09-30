@@ -83,7 +83,7 @@ const MobileFooterBar = () => {
     <footer
       className="main"
       style={{
-        backgroundColor: '#232B35',
+        backgroundColor: '#243f53',
         position: 'fixed',
         bottom: 0,
         width: '100%',
