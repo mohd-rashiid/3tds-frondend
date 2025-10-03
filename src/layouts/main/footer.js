@@ -342,12 +342,13 @@ export default function Footer() {
             >
               ©{new Date().getFullYear()} {siteName}
               <Typography variant="caption">
-                Designed & Developed by&nbsp;
-                <OspLink href="https://osperb.com/" type="EXTERNAL">
+                {/* Designed & Developed by&nbsp; */}
+                {/* <OspLink href="https://osperb.com/" type="EXTERNAL">
                   <Typography variant="caption" color="#fff" pl={0.5}>
                     osperb
                   </Typography>
-                </OspLink>
+                </OspLink> */}
+                3TDS Design and Development
               </Typography>
             </Typography>
 
