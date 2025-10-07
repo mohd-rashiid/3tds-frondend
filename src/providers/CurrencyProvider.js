@@ -3,14 +3,16 @@ import { useMemo, useState, useEffect, useContext, createContext } from 'react';
 
 import Storage from 'src/utils/localStorage';
 
+import { ReactComponent as CurrencySymbol } from 'src/assets/images/currency-symbol.svg';
+
 const CurrencyContext = createContext();
 
 export const CurrencyProvider = ({ children }) => {
   const localState = Storage?.get('site-currency');
 
-  const defaultCurrency = localState || {
+  const defaultCurrency = {
     conversion_rate: 1,
-    symbol: 'SAR',
+    symbol: <CurrencySymbol height={17} width={17} />,
     title: { arabic: 'ريال سعودي', english: 'SAR' },
     uid: '2a3b3ec5-2541-4b5d-88f4-6240fdca3c3d',
   };

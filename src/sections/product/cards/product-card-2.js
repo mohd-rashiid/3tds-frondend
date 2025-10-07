@@ -260,7 +260,7 @@ const ProductCardTwo = ({ product }) => {
                     alignItems="center"
                     gap={0.5}
                   >
-                    {currency?.symbol}
+                    <span className="currency-symbol">{currency?.symbol}</span>{' '}
                     <Typography variant="h6">
                       {' '}
                       {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
