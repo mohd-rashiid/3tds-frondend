@@ -864,3 +864,35 @@ footer div div {
 }
 
 // shibili end //
+.currency-symbol {
+  svg {
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+    fill: #2874f0;
+  }
+}
+.currency-symbol-single-view {
+  svg {
+    width: 18px;
+    height: 25px;
+    vertical-align: middle;
+    fill: #2874f0;
+  }
+}
+.currency-symbol-cart {
+  svg {
+    width: 15px;
+    height: 16px;
+    vertical-align: middle;
+    fill: #2874f0;
+  }
+}
+.currency-symbol-static {
+  svg {
+    width: 15px;
+    height: 13px;
+    vertical-align: middle;
+    fill: #2874f0;
+  }
+}

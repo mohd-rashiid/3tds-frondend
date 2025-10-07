@@ -167,7 +167,9 @@ export default function OrderItemRow({ order }) {
                   alignItems: 'center',
                 }}
               >
-                {translateCurrencyText}&nbsp;
+                {/* {translateCurrencyText} */}
+                {currency?.symbol}
+                &nbsp;
                 <Typography component="span" variant="subtitle2" sx={{ fontWeight: 'bold' }}>
                   {order?.product_price}
                 </Typography>

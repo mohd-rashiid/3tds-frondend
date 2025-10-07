@@ -51,7 +51,6 @@ export default function MyAccountWishlist({ wishListData }) {
   const translatedProductName = useTranslatedText(product?.name);
   const currencyConversionOfferPrice = useCurrencyConversion(offerPrice);
   const currencyConversionPrice = useCurrencyConversion(product?.price);
-  const translateCurrencyText = useTranslatedText(currency?.title);
 
   const { handleAddCart } = useHandleCart({ product });
   const handleAddToCart = () => {
@@ -223,7 +222,7 @@ export default function MyAccountWishlist({ wishListData }) {
                   variant="subtitle2"
                   sx={{ fontWeight: 400, marginBottom: '-4px' }}
                 >
-                  {translateCurrencyText}
+                  {currency?.symbol}
                 </Typography>
                 {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
 

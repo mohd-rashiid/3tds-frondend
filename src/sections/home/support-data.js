@@ -5,11 +5,14 @@ import { Grid, Stack, Typography } from '@mui/material';
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
 
+import { useCurrency } from 'src/providers/CurrencyProvider';
+
 import Image from 'src/components/image';
 
 export default function Supports() {
   const getText = useLocalizedText();
   const { isMobile } = useScreenWidth();
+  const { currency } = useCurrency();
 
   const featureData = [
     {
@@ -20,7 +23,8 @@ export default function Supports() {
     {
       logo: '/assets/images/home/img9.png',
       title: getText('free_shipping'),
-      description: getText('on_order_over_sar_30'),
+      description: getText('on_order_over_30'), // remove the `_sar_` part
+      hasCurrency: true, // add flag if needed
     },
     {
       logo: '/assets/images/home/img7.png',
@@ -69,7 +73,15 @@ export default function Supports() {
                 {item?.title}
               </Typography>
               <Typography variant="caption" color="black" fontSize={isMobile ? 10 : 12}>
-                {item?.description}
+                {item?.hasCurrency ? (
+                  <>
+                    {item?.description.split('30')[0]}
+                    <span className="currency-symbol-static">{currency?.symbol} </span>
+                    30
+                  </>
+                ) : (
+                  item?.description
+                )}
               </Typography>
             </Stack>
           </Stack>

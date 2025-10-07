@@ -92,7 +92,8 @@ export default function CheckoutProductList({ cartItem }) {
           <Box>
             <Stack direction="row" justifyContent="flex-start" spacing={0.6}>
               <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                {translateCurrencyText}
+                {/* {translateCurrencyText} */}
+                <span className="currency-symbol-cart">{currency?.symbol}</span>
               </Typography>
               <Typography variant="subtitle2" display="flex" gap={0.5}>
                 {offerPrice && offerPrice < product?.price && (

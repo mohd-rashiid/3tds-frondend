@@ -169,7 +169,6 @@ export default function CheckoutView() {
 
   const { currency } = useCurrency();
   const { cart } = useSelector(getCartState);
-  const translateCurrencyText = useTranslatedText(currency?.title);
   const currencyConvertedTotalPrice = useCurrencyConversion(cart?.gross_total_amount);
   const cartItems = cart?.cart_items || [];
   const cartEmpty = !cartItems?.length;
@@ -1608,7 +1607,9 @@ export default function CheckoutView() {
                     loading={isSubmitting || customLoading.value}
                     className={isMobile && 'checkout-mobile-button'}
                   >
-                    {getText('pay_advance')} {translateCurrencyText}{' '}
+                    {getText('pay_advance')}
+                    <span className="currency-symbol-cart">{currency?.symbol}</span>
+                    {/* {translateCurrencyText}{' '} */}
                     {currencyConvertedPreorderPrice}
                   </LoadingButton>
                 ) : (
@@ -1628,7 +1629,9 @@ export default function CheckoutView() {
                     className={isMobile && 'checkout-mobile-button'}
                   >
                     {payment_type === 'ONLINE'
-                      ? `${getText('pay')} ${translateCurrencyText} ${currencyConvertedTotalPrice}`
+                      ? `${getText('pay')} ${(
+                          <span className="currency-symbol-cart">{currency?.symbol}</span>
+                        )} ${currencyConvertedTotalPrice}`
                       : getText('complete_order')}
                   </LoadingButton>
                 )}

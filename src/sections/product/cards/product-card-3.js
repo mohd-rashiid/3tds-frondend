@@ -246,9 +246,7 @@ const ProductCardThree = ({ product }) => {
                       gap={0.5}
                       alignItems="center"
                     >
-                      <Typography color="black" fontSize={17}>
-                        {currency?.symbol}
-                      </Typography>
+                      <span className="currency-symbol">{currency?.symbol} </span>
                       {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
                     </Typography>
                     {offerPrice && offerPrice < product?.price ? (
