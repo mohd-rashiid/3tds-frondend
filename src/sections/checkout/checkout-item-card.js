@@ -36,7 +36,6 @@ export default function CheckoutProductList({ cartItem }) {
   const translatedProductName = useTranslatedText(product?.name);
   const currencyConversionOfferPrice = useCurrencyConversion(offerPrice);
   const currencyConversionPrice = useCurrencyConversion(product?.price);
-  const translateCurrencyText = useTranslatedText(currency?.title);
 
   return (
     <Stack direction="row" px={2} py={1} alignItems="start" justifyContent="space-between">
