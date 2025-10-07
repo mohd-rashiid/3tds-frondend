@@ -144,7 +144,7 @@ export default function ProductShopDetailsView({ id: productName }) {
   const currencyConversionPreOrderAdvanceAmount = useCurrencyConversion(
     product?.preorder_advance_amount
   );
-// console.log('product>>>>>>>>>>>>>>>>>>',product)
+  // console.log('product>>>>>>>>>>>>>>>>>>',product)
   const productLabels = product_label_layouts?.map((layout) =>
     // eslint-disable-next-line react-hooks/rules-of-hooks
     useTranslatedText(product?.product_labels?.find((i) => i.layout === layout)?.title)
@@ -342,12 +342,12 @@ export default function ProductShopDetailsView({ id: productName }) {
           variant="subtitle2"
           sx={{
             fontWeight: 400,
-            fontSize: isMobile ? '16px' : '16px',
+            fontSize: isMobile ? '16px' : '24px',
             // marginBottom: isMobile ? '-4px' : '-2px',
             lineHeight: '22px',
           }}
         >
-          {translateCurrencyText}
+          <span className="currency-symbol-single-view">{currency?.symbol} </span>{' '}
         </Typography>
       </m.div>
 
@@ -554,7 +554,7 @@ export default function ProductShopDetailsView({ id: productName }) {
                         sx={{
                           padding: '8px 12px',
                           with: 'fit-content',
-                          height:'100%',
+                          height: '100%',
                           // height: isMobile ? '30px' : '32px',
                           backgroundColor: '#DDEAFF',
                           color: colors.themePrimary,

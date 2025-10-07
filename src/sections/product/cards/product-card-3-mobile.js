@@ -195,7 +195,8 @@ const ProductCardThreeMobile = ({ product }) => {
                         fontWeight: 400,
                       }}
                     >
-                      {currency?.symbol} {currencyConversionPrice}
+                      <span className="currency-symbol">{currency?.symbol}</span>{' '}
+                      {currencyConversionPrice}
                     </Box>
                   ) : (
                     ''
@@ -213,9 +214,7 @@ const ProductCardThreeMobile = ({ product }) => {
                       alignItems="center"
                       component="div"
                     >
-                      <Typography variant="body2" color="black">
-                        {currency?.symbol}
-                      </Typography>
+                      <span className="currency-symbol">{currency?.symbol}</span>{' '}
                       {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
                     </Typography>
                   </Box>

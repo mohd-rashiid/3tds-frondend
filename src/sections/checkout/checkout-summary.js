@@ -66,8 +66,6 @@ export default function CheckoutSummary({ notShowShipping }) {
 
   const { isMobile } = useScreenWidth();
 
-  const translateCurrencyText = useTranslatedText(currency?.title);
-
   const { cart } = useSelector(getCartState);
 
   const {
@@ -200,7 +198,8 @@ export default function CheckoutSummary({ notShowShipping }) {
         </Typography>
         <Typography variant="subtitle2">
           {' '}
-          {translateCurrencyText} {currencyConvertedTotalPriceWithoutOffer}
+          <span className="currency-symbol-cart">{currency?.symbol}</span>{' '}
+          {currencyConvertedTotalPriceWithoutOffer}
         </Typography>
       </Stack>
 
@@ -210,7 +209,8 @@ export default function CheckoutSummary({ notShowShipping }) {
             {getText('offer_discount')}
           </Typography>
           <Typography variant="subtitle2" sx={{ color: 'green' }}>
-            - {translateCurrencyText} {currencyConvertedTotalOfferDiscount}
+            - <span className="currency-symbol-cart">{currency?.symbol}</span>{' '}
+            {currencyConvertedTotalOfferDiscount}
           </Typography>
         </Stack>
       )}
@@ -224,7 +224,8 @@ export default function CheckoutSummary({ notShowShipping }) {
             </Typography>
           </Typography>
           <Typography variant="subtitle2" color="green">
-            - {translateCurrencyText} {currencyConvertedTotalCouponDiscount}
+            - <span className="currency-symbol-cart">{currency?.symbol}</span>{' '}
+            {currencyConvertedTotalCouponDiscount}
           </Typography>
         </Stack>
       ) : (
@@ -239,7 +240,8 @@ export default function CheckoutSummary({ notShowShipping }) {
           {' '}
           {total_discount ? (
             <>
-              - {translateCurrencyText} {total_discount}
+              -   <span className="currency-symbol-cart">{currency?.symbol}</span> {' '}
+               {total_discount}
             </>
           ) : (
             '-'
@@ -254,7 +256,8 @@ export default function CheckoutSummary({ notShowShipping }) {
             {getText('cod_charge')}
           </Typography>
           <Typography variant="subtitle2">
-            {translateCurrencyText} {currencyConvertedCodCharge}
+            <span className="currency-symbol-cart">{currency?.symbol}</span>{' '}
+            {currencyConvertedCodCharge}
           </Typography>
         </Stack>
       )}
@@ -265,7 +268,8 @@ export default function CheckoutSummary({ notShowShipping }) {
             {getText('shipping_fee')}
           </Typography>
           <Typography variant="subtitle2">
-            {translateCurrencyText} {currencyConvertedTotalShippingPrice}
+            <span className="currency-symbol-cart">{currency?.symbol}</span>{' '}
+            {currencyConvertedTotalShippingPrice}
           </Typography>
         </Stack>
       ) : (
@@ -277,7 +281,8 @@ export default function CheckoutSummary({ notShowShipping }) {
                 {getText('shipping_fee')}
               </Typography>
               <Typography variant="subtitle2">
-                {translateCurrencyText} {currencyConvertedTotalShippingDiscount}
+                <span className="currency-symbol-cart">{currency?.symbol}</span>{' '}
+                {currencyConvertedTotalShippingDiscount}
               </Typography>
             </Stack>
           )}
@@ -290,7 +295,8 @@ export default function CheckoutSummary({ notShowShipping }) {
             {getText('shipping_discount')}
           </Typography>
           <Typography variant="subtitle2" color="green">
-            - {translateCurrencyText} {currencyConvertedTotalShippingDiscount}
+            - <span className="currency-symbol-cart">{currency?.symbol}</span>{' '}
+            {currencyConvertedTotalShippingDiscount}
           </Typography>
         </Stack>
       )}
@@ -303,7 +309,7 @@ export default function CheckoutSummary({ notShowShipping }) {
             </Tooltip>
           </Typography>
           <Typography variant="subtitle2">
-            {translateCurrencyText} {cod_charge}
+            <span className="currency-symbol-cart">{currency?.symbol}</span> {cod_charge}
           </Typography>
         </Stack>
       ) : (
@@ -315,7 +321,8 @@ export default function CheckoutSummary({ notShowShipping }) {
             {getText('points_redeemed')}{' '}
           </Typography>
           <Typography variant="subtitle2" color="#30AE4A">
-            - {translateCurrencyText} {currencyConvertedLoyaltyPoints}
+            -   <span className="currency-symbol-cart">{currency?.symbol}</span> {' '}
+             {currencyConvertedLoyaltyPoints}
           </Typography>
         </Stack>
       ) : (
@@ -359,7 +366,8 @@ export default function CheckoutSummary({ notShowShipping }) {
             <Typography variant="subtitle2" sx={{ color: 'green' }}>
               {total_coupon_discount ? (
                 <>
-                  - {translateCurrencyText} {currencyConvertedTotalCouponDiscount}
+                  - <span className="currency-symbol-cart">{currency?.symbol}</span>{' '}
+                  {currencyConvertedTotalCouponDiscount}
                 </>
               ) : (
                 '-'
@@ -547,7 +555,8 @@ export default function CheckoutSummary({ notShowShipping }) {
             <Typography variant="caption">
               {getText('you_saved')}{' '}
               <Typography variant="caption" component="span" color="#00A76F">
-                {translateCurrencyText} {currencyConvertedLoyaltyPoints}
+                <span className="currency-symbol-cart">{currency?.symbol}</span>{' '}
+                {currencyConvertedLoyaltyPoints}
               </Typography>{' '}
               {getText('on_this_Order')} !
             </Typography>
@@ -657,7 +666,8 @@ export default function CheckoutSummary({ notShowShipping }) {
               <Typography variant="subtitle1">{getText('Total')} </Typography>
               <Box sx={{ textAlign: 'right' }}>
                 <Typography variant="subtitle1" sx={{ color: 'default.main' }}>
-                  {translateCurrencyText} {currencyConvertedTotalPrice}
+                  <span className="currency-symbol-cart">{currency?.symbol}</span>{' '}
+                  {currencyConvertedTotalPrice}
                 </Typography>
                 <Typography variant="caption" sx={{ fontStyle: 'italic' }}>
                   ({getText('Inclusive_of_VAT')})
@@ -748,7 +758,8 @@ export default function CheckoutSummary({ notShowShipping }) {
               </Typography>
             </Box>
             <Typography variant="h6" sx={{ color: 'default.main' }}>
-              {translateCurrencyText} {currencyConvertedTotalPrice}
+              <span className="currency-symbol-cart">{currency?.symbol}</span>{' '}
+              {currencyConvertedTotalPrice}
             </Typography>
           </Stack>
         </AccordionSummary>

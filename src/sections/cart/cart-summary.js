@@ -13,7 +13,7 @@ import { Tooltip, Accordion, AccordionSummary, AccordionDetails } from '@mui/mat
 import useLocalizedText from 'src/hooks/useLocalizedText';
 import { useGetToken } from 'src/hooks/useHandleSessions';
 import { useScreenWidth } from 'src/hooks/useScreenWidth';
-import useTranslatedText from 'src/hooks/useTranslatedText';
+// import useTranslatedText from 'src/hooks/useTranslatedText';
 import useCurrencyConversion from 'src/hooks/useCurrencyConversion';
 
 import { colors } from 'src/utils/colors';
@@ -29,9 +29,11 @@ export default function CartSummary({ priceDetails }) {
   // const { enqueueSnackbar } = useSnackbar();
   const { screenWidth } = useScreenWidth();
 
-  const translateCurrencyText = useTranslatedText(currency?.title);
+  // const translateCurrencyText = useTranslatedText(currency?.title);
   const getText = useLocalizedText();
   // const dispatch = useDispatch();
+
+  console.log(currency);
 
   // const { couponLoading, isValidCoupon, resetCouponData } = useSelector(getOrderState);
 
@@ -122,7 +124,9 @@ export default function CartSummary({ priceDetails }) {
           {getText('price')} ({cartItems?.length} {getText('item')})
         </Typography>
         <Typography variant="subtitle2">
-          {translateCurrencyText} {currencyConvertedTotalPriceWithoutOffer}
+          {/* {translateCurrencyText}  */}
+          <span className="currency-symbol-cart">{currency?.symbol}</span>{' '}
+          {currencyConvertedTotalPriceWithoutOffer}
         </Typography>
       </Stack>
 
@@ -132,7 +136,7 @@ export default function CartSummary({ priceDetails }) {
             {getText('offer_discount')}
           </Typography>
           <Typography variant="subtitle2" sx={{ color: 'green' }}>
-            - {translateCurrencyText}{' '}
+            - <span className="currency-symbol-cart">{currency?.symbol}</span>{' '}
             {token ? currencyConvertedTotalOfferDiscount : currencyConvertedTotalOfferDiscountLocal}
           </Typography>
         </Stack>
@@ -146,7 +150,8 @@ export default function CartSummary({ priceDetails }) {
           <Typography variant="subtitle2" sx={{ color: 'green' }}>
             {total_discount ? (
               <>
-                - {translateCurrencyText} {total_discount?.toFixed(3)}
+                - <span className="currency-symbol-cart">{currency?.symbol}</span>{' '}
+                {total_discount?.toFixed(3)}
               </>
             ) : (
               '-'
@@ -162,7 +167,8 @@ export default function CartSummary({ priceDetails }) {
           {getText('sub_total')}
         </Typography>
         <Typography variant="subtitle2">
-          {translateCurrencyText} {currencyConvertedItemsPrice}
+          <span className="currency-symbol-cart">{currency?.symbol}</span>{' '}
+          {currencyConvertedItemsPrice}
         </Typography>
       </Stack>
 
@@ -175,7 +181,7 @@ export default function CartSummary({ priceDetails }) {
             </Tooltip>
           </Typography>
           <Typography variant="subtitle2">
-            {translateCurrencyText} {cod_charge}
+            <span className="currency-symbol-cart">{currency?.symbol}</span> {cod_charge}
           </Typography>
         </Stack>
       ) : (
@@ -227,7 +233,7 @@ export default function CartSummary({ priceDetails }) {
 
             {total_shipping_price ? (
               <Typography variant="subtitle2">
-                {translateCurrencyText}&nbsp;
+                <span className="currency-symbol-cart">{currency?.symbol}</span>&nbsp;
                 {currencyConvertedTotalShippingPrice}
               </Typography>
             ) : (
@@ -254,7 +260,8 @@ export default function CartSummary({ priceDetails }) {
             <Typography variant="h6">{getText('Total')} </Typography>
             <Box sx={{ textAlign: 'right' }}>
               <Typography variant="h6" sx={{ color: 'default.main' }}>
-                {translateCurrencyText} {currencyConvertedTotalPrice}
+                <span className="currency-symbol-cart">{currency?.symbol}</span>{' '}
+                {currencyConvertedTotalPrice}
               </Typography>
               <Typography variant="caption" sx={{ fontStyle: 'italic' }}>
                 ({getText('Inclusive_of_VAT')})
@@ -302,7 +309,8 @@ export default function CartSummary({ priceDetails }) {
               </Typography>
             </Box>
             <Typography variant="h6" sx={{ color: 'default.main' }}>
-              {translateCurrencyText} {currencyConvertedTotalPrice}
+              <span className="currency-symbol-cart">{currency?.symbol}</span>{' '}
+              {currencyConvertedTotalPrice}
             </Typography>
           </Stack>
         </AccordionSummary>

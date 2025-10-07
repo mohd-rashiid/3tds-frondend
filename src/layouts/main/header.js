@@ -109,7 +109,7 @@ export default function Header() {
 
             {screenWidth >= 1200 && (
               <Stack sx={{ display: 'flex', alignItems: 'center' }} flexDirection="row" gap={1.5}>
-                <NavCurrency />
+                {/* <NavCurrency /> */}
 
                 {currentLang?.value === 'en' ? (
                   <Button

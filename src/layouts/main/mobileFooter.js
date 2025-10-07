@@ -80,7 +80,7 @@ export default function MobileFooter() {
           icon: <MailIcon />,
         },
         {
-          title: <>{getText('customer_care')}: +968-79998866</>,
+          title: <>{getText('customer_care')}: +966-556539024</>,
           link: '#',
           link_type: 'INTERNAL',
           icon: <ContactIcon />,

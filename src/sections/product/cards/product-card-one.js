@@ -67,7 +67,7 @@ export default function ProductCardOne({
   const translatedProductName = useTranslatedText(product?.name);
   const currencyConversionOfferPrice = useCurrencyConversion(offerPrice);
   const currencyConversionPrice = useCurrencyConversion(product?.price);
-  const translateCurrencyText = useTranslatedText(currency?.title);
+  // const translateCurrencyText = useTranslatedText(currency?.title);
 
   const translatedAltText = useTranslatedText(
     product?.images[0]?.alt_text ? product?.images[0]?.alt_text : {}
@@ -371,7 +371,8 @@ export default function ProductCardOne({
       {!isSpecialProduct && (
         <Stack direction="row" alignItems="center" spacing={0.5}>
           <Typography variant="caption" color="black" sx={{ fontSize: '14px' }}>
-            {translateCurrencyText}
+            <span className="currency-symbol">{currency?.symbol}</span>
+            {/* {translateCurrencyText} */}
           </Typography>
           <Typography
             variant="subtitle2"

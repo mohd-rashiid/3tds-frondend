@@ -148,7 +148,6 @@ SubBannerImage.propTypes = {
 
 const CarouselItem = ({ item }) => {
   const { currency } = useCurrency();
-  const translateCurrencyText = useTranslatedText(currency?.title);
   const { isMobile } = useScreenWidth();
   const getText = useLocalizedText();
   const transformedImage = useImageTransformation(item?.image_url);
@@ -234,7 +233,7 @@ const CarouselItem = ({ item }) => {
                 alignItems: 'center',
               }}
             >
-              {translateCurrencyText}&nbsp;
+              {currency?.symbol}&nbsp;
               <Typography component="span" variant="caption" sx={{ fontWeight: 'bold' }}>
                 {currencyConversionPrice}
               </Typography>
