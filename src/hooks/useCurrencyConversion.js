@@ -13,7 +13,7 @@ const useCurrencyConversion = (price) => {
     }
 
     const convertedPrice = price * conversionRate;
-    return convertedPrice.toFixed(3);
+    return convertedPrice.toFixed(2);
   }, [price, conversionRate]);
 };
 

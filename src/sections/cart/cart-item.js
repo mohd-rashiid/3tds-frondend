@@ -234,9 +234,9 @@ export default function CartProductList({ cartItem }) {
           >
             <Typography
               variant="body2"
-              sx={{ fontWeight: 400, marginBottom: '-4px', fontSize: '16px' }}
+              sx={{ fontWeight: 400, marginBottom: '-4px', fontSize: '16px', textAlign: 'start' }}
             >
-              <span className="currency-symbol-cart">{currency?.symbol}</span>{' '}
+              <span className="currency-symbol-cart-product-list">{currency?.symbol}</span>{' '}
             </Typography>
             {offerPrice ? currencyConversionOfferPrice : currencyConversionPrice}
             {offerPrice && offerPrice < product?.price && (

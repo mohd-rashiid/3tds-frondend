@@ -768,7 +768,7 @@ export default function CheckoutSummary({ notShowShipping }) {
           <Stack p={2} spacing={2}>
             {renderSummeryInfo}
           </Stack>
-          {cart?.order_data?.next_order_loyalty_points > 0 && (
+          {/* {cart?.order_data?.next_order_loyalty_points > 0 && (
             <Stack>
               <Box
                 sx={{
@@ -794,12 +794,12 @@ export default function CheckoutSummary({ notShowShipping }) {
                     alt="coin"
                     sx={{ width: 20, height: 20, mr: 0.5 }}
                   />
-                  {/* <Typography variant="body2" sx={{ color: 'green' }}>
+                  <Typography variant="body2" sx={{ color: 'green' }}>
                     {cart?.order_data?.next_order_loyalty_points != null
                       ? cart.order_data.next_order_loyalty_points.toFixed(3)
                       : '0.000'}
                     {getText('points')}
-                  </Typography> */}
+                  </Typography>
                 </Box>
 
                 <Typography variant="caption" sx={{ ml: 0.5 }}>
@@ -807,7 +807,7 @@ export default function CheckoutSummary({ notShowShipping }) {
                 </Typography>
               </Box>
             </Stack>
-          )}
+          )} */}
         </AccordionDetails>
       </Accordion>
     </>

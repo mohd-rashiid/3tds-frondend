@@ -61,8 +61,6 @@ export default function BrandListCarousel() {
     }
   }, [page, brandData]);
 
-  console.log(allBrands?.length);
-
   return (
     <>
       {allBrands?.length > 0 && (
