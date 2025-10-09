@@ -218,7 +218,7 @@ export default function AddressForm({
         middle_name: addressDetail?.middle_name,
         last_name: addressDetail?.last_name,
         email: addressDetail?.email,
-        country_code: addressDetail?.country_code,
+        country_code: addressDetail?.country_code || '+966',
         address: addressDetail?.address,
         address_line_1: addressDetail?.address_line_1,
         address_line_2: addressDetail?.address_line_2,
@@ -287,12 +287,12 @@ export default function AddressForm({
   };
 
   useEffect(() => {
-    setCountryCode(addressDetail?.country_code || '968');
-    setWhatsappCountryCode(addressDetail?.whatsapp_number_country_code || '968');
+    setCountryCode(addressDetail?.country_code || '966');
+    setWhatsappCountryCode(addressDetail?.whatsapp_number_country_code || '966');
   }, [addressDetail?.country_code, addressDetail?.whatsapp_number_country_code]);
 
-  const [countryCode, setCountryCode] = useState('968');
-  const [whatsappCountryCode, setWhatsappCountryCode] = useState('968');
+  const [countryCode, setCountryCode] = useState('966');
+  const [whatsappCountryCode, setWhatsappCountryCode] = useState('966');
 
   const onHandleSubmit = async (data) => {
     if (isBillingAddress === true) {

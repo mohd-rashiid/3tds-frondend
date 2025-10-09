@@ -54,13 +54,13 @@ const LoginView = ({ type = 'normal' }) => {
   const [isDisabled, setIsDisabled] = useState(true);
   const [mobileNumber, setMobileNumber] = useState('');
   const [selectedCountryCode, setSelectedCountryCode] = useState('');
-  const [countryCode, setCountryCode] = useState('968');
+  const [countryCode, setCountryCode] = useState('966');
 
   const LoginSchema = Yup.object().shape({
     phone: Yup.string()
       .length(
-        countryCode === '968' ? 8 : 10,
-        `Phone number must be exactly ${countryCode === '968' ? 8 : 10} digits`
+        countryCode === '966' ? 8 : 10,
+        `Phone number must be exactly ${countryCode === '966' ? 8 : 10} digits`
       )
       .required('Phone number is required'),
   });

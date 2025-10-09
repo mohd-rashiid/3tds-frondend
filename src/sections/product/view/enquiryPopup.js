@@ -63,15 +63,15 @@ export default function EnquiryDialog({
   const dispatch = useDispatch();
   const getText = useLocalizedText();
   // console.log('product',product)
-  const [countryCode, setCountryCode] = useState('968');
+  const [countryCode, setCountryCode] = useState('966');
   const { loading, user } = useSelector(getProfileState);
   const ProfileSchema = Yup.object().shape({
     name: Yup.string(),
     message: Yup.string(),
     phone: Yup.string()
       .length(
-        countryCode === '968' ? 8 : 10,
-        `Phone number must be exactly ${countryCode === '968' ? 8 : 10} digits`
+        countryCode === '966' ? 8 : 10,
+        `Phone number must be exactly ${countryCode === '966' ? 8 : 10} digits`
       )
       .required('Phone number is required'),
   });

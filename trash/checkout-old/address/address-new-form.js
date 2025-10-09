@@ -293,14 +293,14 @@ export default function AddressForm({
   };
 
   useEffect(() => {
-    setCountryCode(addressDetail?.country_code || '968');
-    setWhatsappCountryCode(addressDetail?.whatsapp_number_country_code || '968');
+    setCountryCode(addressDetail?.country_code || '966');
+    setWhatsappCountryCode(addressDetail?.whatsapp_number_country_code || '966');
   }, [addressDetail?.country_code, addressDetail?.whatsapp_number_country_code]);
 
   // const [selectedPhoneCode, setSelectedPhoneCode] = useState('986');
   // const [selectedWhatsappCode, setSelectedWhatsappCode] = useState('986');
-  const [countryCode, setCountryCode] = useState('968');
-  const [whatsappCountryCode, setWhatsappCountryCode] = useState('968');
+  const [countryCode, setCountryCode] = useState('966');
+  const [whatsappCountryCode, setWhatsappCountryCode] = useState('966');
 
   // const handlePhoneInputChange = (value) => {
   //   const country_code = getCountryCallingCode(value);
@@ -390,7 +390,7 @@ export default function AddressForm({
 
   // country
   const selectedCountry = watch('country');
-console.log(selectedCountry)
+  console.log(selectedCountry);
   const [countrySearchText, setCountrySearchText] = useState('');
   const countryClicked = useBoolean(false);
 

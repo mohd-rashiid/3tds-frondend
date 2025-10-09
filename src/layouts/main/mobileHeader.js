@@ -23,7 +23,7 @@ import OspLink from 'src/components/link/osp-link';
 
 import NavMobile from './nav/mobile';
 import Searchbar from '../common/searchbar';
-import NavCurrency from './nav/desktop/nav-currency';
+// import NavCurrency from './nav/desktop/nav-currency';
 
 // ----------------------------------------------------------------------
 
@@ -97,7 +97,7 @@ export default function MobileHeader() {
         </Box>
 
         <Stack direction="row" alignItems="center">
-          <NavCurrency />
+          {/* <NavCurrency /> */}
 
           {currentLang?.value === 'en' ? (
             <Button

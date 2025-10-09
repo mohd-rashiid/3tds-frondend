@@ -1,14 +1,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+// import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
+// import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { Box, Stack, Divider, Typography, ClickAwayListener } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import { RHFTextField } from '.';
-import { CustomCountryListPopover } from './customCountryPopover';
+// import { CustomCountryListPopover } from './customCountryPopover';
 
 // ----------------------------------------------------------------------
 
@@ -24,10 +24,12 @@ export default function RHFPhoneField({
 }) {
   const isOpenCountryCode = useBoolean(false); // better method
 
-  const onClickCountry = (value) => {
-    isOpenCountryCode.onFalse();
-    setCountryCode(value);
-  };
+  // const onClickCountry = (value) => {
+  //   isOpenCountryCode.onFalse();
+  //   setCountryCode(value);
+  // };
+
+  console.log(countryCode);
 
   return (
     <Stack
@@ -66,11 +68,11 @@ export default function RHFPhoneField({
             onClick={() => isOpenCountryCode.onToggle()}
           >
             {countryCode}
-            {isOpenCountryCode.value ? (
+            {/* {isOpenCountryCode.value ? (
               <KeyboardArrowUpIcon fontSize="small" />
             ) : (
               <KeyboardArrowDownIcon fontSize="small" />
-            )}
+            )} */}
           </Typography>
           {isOpenCountryCode.value && (
             <Stack
@@ -84,11 +86,11 @@ export default function RHFPhoneField({
                 borderRadius: 1,
               }}
             >
-              <CustomCountryListPopover
+              {/* <CustomCountryListPopover
                 isOpenCountryCode={isOpenCountryCode}
-                onClickCountry={onClickCountry}
+                // onClickCountry={onClickCountry}
                 countryCode={countryCode}
-              />
+              /> */}
             </Stack>
           )}
         </Box>

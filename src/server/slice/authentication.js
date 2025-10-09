@@ -26,7 +26,9 @@ export const loginUser = createAsyncThunk(
         });
         return response.data;
       }
-      return enqueueSnackbar(response.data.message, {
+      console.log(response);
+
+      return enqueueSnackbar(response.message, {
         variant: 'error',
       });
     } catch (error) {
@@ -110,7 +112,7 @@ export const guestUserLogin = createAsyncThunk(
         }
         return response.data;
       }
-      return enqueueSnackbar(response.data.message, {
+      return enqueueSnackbar(response.message, {
         variant: 'error',
       });
     } catch (error) {

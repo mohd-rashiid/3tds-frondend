@@ -277,8 +277,8 @@ export default function CheckoutView() {
   const customLoading = useBoolean(false);
   const rtl = useLayoutStyle();
 
-  const [countryCode, setCountryCode] = useState('968');
-  const [whatsappCountryCode, setWhatsappCountryCode] = useState('968');
+  const [countryCode, setCountryCode] = useState('966');
+  const [whatsappCountryCode, setWhatsappCountryCode] = useState('966');
 
   const mobileAddressStyle = isMobile
     ? {
